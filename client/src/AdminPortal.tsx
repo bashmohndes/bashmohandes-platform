@@ -170,7 +170,7 @@ export function AdminPortal() {
   if (statusQ.isPending && !status) {
     return (
       <div dir="rtl" style={DARK_VARS}
-        className="flex min-h-screen items-center justify-center bg-[#0b1220] text-[#f1f5f9]">
+        className="admin-portal flex min-h-screen w-full max-w-full items-center justify-center overflow-x-clip bg-[#0b1220] text-[#f1f5f9]">
         <p className="font-black" role="status">جارٍ فتح بوابة الإدارة…</p>
       </div>
     );
@@ -205,7 +205,7 @@ export function AdminPortal() {
 
   return (
     <div dir={lang === "ar" ? "rtl" : "ltr"} style={DARK_VARS}
-      className="min-h-screen bg-[#0b1220] text-[#f1f5f9]">
+      className="admin-portal min-h-screen w-full max-w-full overflow-x-clip bg-[#0b1220] text-[#f1f5f9]">
       {/* الشريط الجانبي الإداري — كمبيوتر */}
       <aside className="fixed inset-y-0 start-0 z-40 hidden w-72 flex-col overflow-y-auto border-e border-[#263650] bg-[#0f1a2e] lg:flex">
         <PortalBrand status={status} lang={lang} />
@@ -240,7 +240,7 @@ export function AdminPortal() {
         </div>
       </aside>
 
-      <div className="lg:ps-72">
+      <div className="min-w-0 max-w-full lg:ps-72">
         <header className="sticky top-0 z-30 border-b border-[#263650] bg-[#0f1a2e]/95 pt-safe backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2.5 sm:px-5">
             <button type="button" aria-label="فتح قائمة الإدارة" onClick={() => setMenuOpen(true)}
@@ -272,7 +272,7 @@ export function AdminPortal() {
           </div>
           <GlobalSearch token={token} goSection={setSection} />
           {/* تنقل أقسام الإدارة — هاتف */}
-          <nav aria-label="أقسام بوابة الإدارة" className="flex gap-1.5 overflow-x-auto px-3 pb-2.5 lg:hidden">
+          <nav aria-label="أقسام بوابة الإدارة" className="flex max-w-full gap-1.5 overflow-x-auto px-3 pb-2.5 lg:hidden">
             {visibleSections.map((s) => (
               <button key={s.id} type="button" aria-current={activeSection === s.id ? "page" : undefined}
                 onClick={() => setSection(s.id)}
@@ -307,7 +307,7 @@ export function AdminPortal() {
           </div>
         )}
 
-        <main className="mx-auto max-w-7xl px-3 pb-16 sm:px-5">
+        <main className="mx-auto w-full min-w-0 max-w-7xl px-3 pb-16 sm:px-5">
           {!platformProps ? (
             <div className="grid gap-4 pt-6" aria-label="جارٍ تجهيز بوابة الإدارة">
               <div className="h-32 animate-pulse rounded-[24px] bg-[#14213a]" />
@@ -478,7 +478,7 @@ function AdminLogin(props: {
 
   return (
     <div dir={props.lang === "ar" ? "rtl" : "ltr"} style={DARK_VARS}
-      className="min-h-screen bg-[#0b1220] text-[#f1f5f9]">
+      className="admin-portal min-h-screen w-full max-w-full overflow-x-clip bg-[#0b1220] text-[#f1f5f9]">
       <main className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center px-5 py-10 pb-safe">
         <span className="flex h-20 w-20 items-center justify-center rounded-[26px] bg-[#0d5c3a] text-[#e8b93e] shadow-[0_6px_0_rgba(0,0,0,.4)]">
           <ShieldCheck size={44} />
@@ -780,13 +780,13 @@ function DashboardSection({ token, can, goSection, lang }: {
           </button>
         </div>
       </section>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+      <div className="grid min-w-0 grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
         {cards.filter((c) => c.show).map((c) => (
           <button key={c.label} type="button"
             onClick={() => c.section && goSection(c.section)}
-            className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-4 text-start shadow-sm transition hover:border-[var(--good)] active:translate-y-[2px]">
+            className="min-w-0 max-w-full rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-3 text-start shadow-sm transition hover:border-[var(--good)] active:translate-y-[2px] sm:p-4">
             <p className="text-2xl font-black text-[var(--good)]">{c.value}</p>
-            <p className="mt-1 text-sm font-bold text-[var(--dim)]">{c.label}</p>
+            <p className="mt-1 break-words text-sm font-bold leading-relaxed text-[var(--dim)]">{c.label}</p>
           </button>
         ))}
       </div>
