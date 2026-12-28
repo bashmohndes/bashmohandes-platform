@@ -19,9 +19,9 @@ COPY --from=build /app/client/src/assets ./client/src/assets
 COPY --from=build /app/server ./server
 COPY --from=build /app/runtime ./runtime
 COPY --from=build /app/drizzle ./drizzle
-# data/ تُركَّب كحجم (volume) من docker-compose حتى لا تضيع
-# قاعدة البيانات والملفات عند تحديث الصورة
-VOLUME ["/app/data"]
+# لا تعليمة VOLUME هنا: Railway يرفضها في التحقق من Dockerfile.
+# البيانات الدائمة تُركَّب من الخارج على /app/data:
+# Railway Volume أو volume في docker-compose.
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
   CMD bun -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
