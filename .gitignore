@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+.env
+# البيانات الحية والأسرار لا تدخل Git أبدًا
+data/
+*.db
+*.db-wal
+*.db-shm

@@ -1,0 +1,48 @@
+# تشغيل المنصة على خادمك مع HTTPS تلقائي عبر Caddy.
+# 1) وجّه نطاقك (DNS) إلى IP الخادم.
+# 2) عدّل DOMAIN في ملف .env (انسخه من .env.example).
+# 3) docker compose up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      DATA_DIR: /app/data
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
+      AUTOMATION_INTERVAL_MINUTES: ${AUTOMATION_INTERVAL_MINUTES:-360}
+    volumes:
+      - ./data:/app/data
+    expose:
+      - "3000"
+
+  backup:
+    build: .
+    restart: unless-stopped
+    command: ["sh", "-c", "while true; do bun run runtime/backup.ts; sleep 86400; done"]
+    environment:
+      DATA_DIR: /app/data
+    volumes:
+      - ./data:/app/data
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?اضبط DOMAIN في ملف .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
+  caddy_config:

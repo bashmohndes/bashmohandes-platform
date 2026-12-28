@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="باشمهندس التعليمية — منصة سودانية لتعليم الإنجليزية العامة والأكاديمية والعلمية: الأساسيات Pre-A1 وA1–C2، تساهيل العلمي للجامعيين، والإنجليزية العميقة. دروس تفاعلية وواجبات وامتحانات وشهادات إتمام." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0a4a30" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="باشمهندس التعليمية" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="باشمهندس التعليمية | BAASHMOHANDIS Educational Platform" />
+    <meta property="og:description" content="Learn English. Master Your Field. Build Your Future. — الأساسيات Pre-A1 وA1–C2، تساهيل العلمي، والإنجليزية العميقة." />
+    <meta property="og:locale" content="ar_SD" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
+    <link rel="icon" href="data:," />
+    <title>باشمهندس التعليمية</title>
+    <!-- واجهة الدخول الخارجية ثابتة في HTML نفسه: تظهر مع أول رسم
+         للصفحة قبل وصول حزمة التطبيق، وأزرارها شغالة فورًا — ضغطة
+         «تسجيل الدخول» أو «إنشاء حساب جديد» تُحفظ وتفتح النموذج
+         مباشرة بمجرد جاهزية التطبيق، فلا ينتظر الطالب على اتصال
+         بطيء أمام شاشة تحميل. لا هيكل منصة ولا قوائم ولا أكاديميات
+         ولا أسعار قبل إكمال إجراءات التسجيل. -->
+    <style>
+      .bash-entry{--bg:#f6f8fb;--surface:#fff;--text:#17202a;--dim:#5b6b7c;--border:#e2e8f0;
+        --board:#0a4a30;--chalk:#e8b93e;--good:#16a34a;--good-soft:#dcfce7;
+        --sky-soft:#e0f2fe;--amber-soft:#fef3c7;
+        min-height:100vh;color:var(--text);
+        background:radial-gradient(60rem 30rem at 110% -10%,rgba(232,185,62,.16),transparent 60%),
+        radial-gradient(50rem 26rem at -10% 0%,rgba(13,110,95,.14),transparent 60%),var(--bg);
+        font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+      @media (prefers-color-scheme:dark){.bash-entry{--bg:#0f172a;--surface:#1e293b;--text:#f1f5f9;
+        --dim:#a8b8c8;--border:#334155;--board:#0d5c3a;--good:#4ade80;--good-soft:#14532d;
+        --sky-soft:#0c3a54;--amber-soft:#4a3405}}
+      .bash-entry main{max-width:36rem;margin:0 auto;min-height:100vh;display:flex;
+        flex-direction:column;align-items:center;justify-content:center;
+        padding:2.5rem 1.25rem;text-align:center;box-sizing:border-box}
+      .bash-entry .logo{width:5rem;height:5rem;border-radius:26px;
+        background:linear-gradient(150deg,#10233f,var(--board) 60%,#0d6e5f);
+        color:var(--chalk);display:flex;align-items:center;justify-content:center;
+        border:2px solid rgba(232,185,62,.6);
+        box-shadow:0 10px 28px rgba(10,74,48,.35),0 6px 0 rgba(0,0,0,.28)}
+      .bash-entry .en{font-family:Georgia,"Times New Roman",serif;direction:ltr;unicode-bidi:isolate}
+      .bash-entry .platform-en{margin:1.25rem 0 0;font-size:13px;font-weight:700;
+        letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+      .bash-entry h1{margin:.5rem 0 0;font-size:2.25rem;font-weight:900;line-height:1.35}
+      .bash-entry .subtitle{margin:.75rem 0 0;font-size:1.125rem;font-weight:700;color:var(--dim)}
+      .bash-entry .slogan{margin:.375rem 0 0;font-size:15px;font-weight:900;
+        letter-spacing:.02em;color:var(--board)}
+      @media (prefers-color-scheme:dark){.bash-entry .slogan{color:var(--good)}}
+      .bash-entry .chips{margin:1.25rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+      .bash-entry .chip{border-radius:999px;padding:.5rem 1rem;font-weight:900}
+      .bash-entry .chip-basic{background:var(--good-soft);color:var(--good)}
+      .bash-entry .chip-tasahil{background:var(--sky-soft)}
+      .bash-entry .chip-deep{background:var(--amber-soft)}
+      .bash-entry .actions{margin-top:1.5rem;width:100%;display:grid;gap:.75rem}
+      .bash-entry .actions button{font:inherit;cursor:pointer;border:0;width:100%;
+        min-height:60px;border-radius:1rem;padding:1rem 1.5rem;font-size:1.25rem;
+        font-weight:900;box-shadow:0 5px 0 rgba(0,0,0,.3);touch-action:manipulation}
+      .bash-entry .actions button:active{transform:translateY(3px);box-shadow:none}
+      .bash-entry .actions button:disabled{cursor:wait;opacity:.75}
+      .bash-entry .btn-login{background:linear-gradient(135deg,var(--board),#0d6e5f);color:#fff}
+      .bash-entry .gold-line{height:4px;width:10rem;margin:1.75rem auto 0;border-radius:999px;
+        background:linear-gradient(90deg,transparent,var(--chalk),transparent)}
+      .bash-entry .btn-register{background:var(--chalk);color:#241a02}
+      .bash-entry .steps{margin:1.5rem 0 0;max-width:28rem;font-weight:700;
+        line-height:1.8;color:var(--dim)}
+      .bash-entry .support{font:inherit;cursor:pointer;border:0;background:none;
+        margin-top:1.25rem;font-size:1.125rem;font-weight:900;color:var(--text);
+        min-height:44px;touch-action:manipulation}
+      .bash-entry .shield{margin:2rem 0 0;font-weight:700;line-height:1.8;color:var(--dim)}
+      .bash-entry .loading{margin:1.5rem 0 0;display:flex;align-items:center;gap:.5rem;
+        font-size:1rem;font-weight:700;color:var(--dim)}
+      .bash-entry .spinner{display:inline-block;width:1.25rem;height:1.25rem;flex-shrink:0;
+        border:3px solid rgba(127,127,127,.35);border-top-color:var(--good);
+        border-radius:50%;animation:bashSpin .8s linear infinite}
+      @keyframes bashSpin{to{transform:rotate(360deg)}}
+      @media (prefers-reduced-motion:reduce){.bash-entry .spinner{animation:none}}
+      .bash-entry .recovery{margin-top:1.25rem;width:100%;box-sizing:border-box;
+        border:2px solid var(--chalk);border-radius:1rem;padding:1rem;
+        font-weight:700;line-height:1.8;background:var(--surface)}
+      .bash-entry .recovery button{font:inherit;cursor:pointer;border:0;margin-top:.75rem;
+        min-height:3.5rem;width:100%;border-radius:1rem;padding:1rem 1.5rem;
+        font-size:1.125rem;font-weight:900;background:var(--board);color:#fff}
+      .bash-entry [hidden]{display:none!important}
+    </style>
+    <script src="./src/main.tsx" type="module"></script>
+  </head>
+  <body>
+    <div data-generated-space-root="">
+      <div class="bash-entry" dir="rtl">
+        <main>
+          <span class="logo" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+          </span>
+          <p class="en platform-en">Baashmohandis Educational Platform</p>
+          <h1>مرحباً بك في<br />باشمهندس التعليمية</h1>
+
+          <!-- زائر بلا جلسة: واجهة الدخول الخارجية كاملة وقابلة للضغط فورًا -->
+          <div id="bash-entry-welcome">
+            <p class="subtitle">ابدأ رحلتك التعليمية الآن</p>
+            <p class="en slogan">Learn English. Master Your Field. Build Your Future.</p>
+            <div class="chips" aria-label="أكاديميات المنصة">
+              <span class="chip chip-basic">الأساسيات <span class="en">Pre-A1 · A1–C2</span></span>
+              <span class="chip chip-tasahil">تساهيل العلمي</span>
+              <span class="chip chip-deep">الإنجليزية العميقة</span>
+            </div>
+            <div class="gold-line" aria-hidden="true"></div>
+            <div class="actions">
+              <button type="button" class="btn-login" id="bash-entry-login">تسجيل الدخول</button>
+              <button type="button" class="btn-register" id="bash-entry-register">إنشاء حساب جديد</button>
+            </div>
+            <p class="loading" id="bash-entry-opening" role="status" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="bash-entry-opening-text">جارٍ الفتح…</span>
+            </p>
+            <p class="steps">إنشاء الحساب ← تأكيد البريد الإلكتروني ← اختيار الكورس ودفع
+              الرسوم ← اعتماد الإدارة وتفعيل اشتراكك في تخصصك المحدد ←
+              دخول المنصة من الداخل.</p>
+            <button type="button" class="support" id="bash-entry-support">الدعم والشكاوى</button>
+            <p class="shield">دروس تفاعلية · واجبات وامتحانات · شهادات إتمام · حسابك محمي ومستقل</p>
+          </div>
+
+          <!-- جلسة محفوظة أو رابط تحقق أو غرفة إدارة: تحميل قصير فقط -->
+          <p class="loading" id="bash-entry-loading" role="status" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="bash-entry-loading-text">جارٍ التحميل…</span>
+          </p>
+
+          <div class="recovery" id="bash-entry-recovery" hidden>
+            <p id="bash-entry-recovery-text" style="margin:0"></p>
+            <button type="button" id="bash-entry-reload">إعادة تحميل المنصة</button>
+          </div>
+          <noscript><p class="loading">هذه المنصة تحتاج تفعيل JavaScript في المتصفح لتعمل.</p></noscript>
+        </main>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var INTENT_KEY = "bash-entry-intent";
+        function stillStatic() { return Boolean(document.querySelector(".bash-entry")); }
+        var welcome = document.getElementById("bash-entry-welcome");
+        var loading = document.getElementById("bash-entry-loading");
+        var loadingText = document.getElementById("bash-entry-loading-text");
+        var opening = document.getElementById("bash-entry-opening");
+        var openingText = document.getElementById("bash-entry-opening-text");
+
+        // طالب له جلسة محفوظة، أو رابط تحقق شهادة، أو غرفة الإدارة:
+        // لا واجهة ترحيب ولا أزرار دخول — تحميل قصير ثم وجهته مباشرة.
+        var hasSession = false;
+        try {
+          hasSession = Boolean(localStorage.getItem("bash-token")
+            || sessionStorage.getItem("bash-token"));
+        } catch (e) { /* ignore */ }
+        var isAdmin = window.location.hash.indexOf("#/admin") === 0;
+        var isVerify = /[?&]verify=/.test(window.location.search);
+        if (hasSession || isAdmin || isVerify) {
+          if (welcome) welcome.hidden = true;
+          if (loading) loading.hidden = false;
+          if (loadingText) {
+            loadingText.textContent = isAdmin
+              ? "جارٍ فتح غرفة الإدارة…"
+              : isVerify
+                ? "جارٍ فتح صفحة التحقق من الشهادة…"
+                : "جارٍ فتح حسابك…";
+          }
+        }
+
+        // ضغطة الدخول/إنشاء الحساب/الدعم قبل جاهزية التطبيق تُحفظ
+        // وتُنفَّذ فور فتحه، فلا تضيع ولا ينتظر الطالب بلا فائدة.
+        function choose(intent, label) {
+          try { sessionStorage.setItem(INTENT_KEY, intent); } catch (e) { /* ignore */ }
+          ["bash-entry-login", "bash-entry-register", "bash-entry-support"].forEach(function (id) {
+            var btn = document.getElementById(id);
+            if (btn) btn.disabled = true;
+          });
+          if (openingText) openingText.textContent = label;
+          if (opening) opening.hidden = false;
+        }
+        var loginBtn = document.getElementById("bash-entry-login");
+        if (loginBtn) loginBtn.addEventListener("click", function () {
+          choose("login", "جارٍ فتح تسجيل الدخول…");
+        });
+        var registerBtn = document.getElementById("bash-entry-register");
+        if (registerBtn) registerBtn.addEventListener("click", function () {
+          choose("register", "جارٍ فتح إنشاء حساب جديد…");
+        });
+        var supportBtn = document.getElementById("bash-entry-support");
+        if (supportBtn) supportBtn.addEventListener("click", function () {
+          choose("support", "جارٍ فتح الدعم والشكاوى…");
+        });
+
+        // إذا تعثر تحميل حزمة التطبيق أصلًا (اتصال مقطوع مثلًا) تظهر
+        // رسالة واضحة مع زر إعادة تحميل بدل شاشة عالقة بلا نهاية.
+        var recovery = document.getElementById("bash-entry-recovery");
+        var recoveryText = document.getElementById("bash-entry-recovery-text");
+        function showRecovery(message) {
+          if (!stillStatic() || !recovery) return;
+          if (recoveryText) recoveryText.textContent = message;
+          recovery.hidden = false;
+        }
+        window.addEventListener("error", function (event) {
+          var t = event && event.target;
+          if (t && (t.tagName === "SCRIPT" || t.tagName === "LINK")) {
+            showRecovery("تعذّر تحميل ملفات المنصة. تحقق من اتصال الإنترنت ثم اضغط إعادة التحميل، وستفتح واجهة التسجيل مباشرة.");
+          }
+        }, true);
+        var reloadBtn = document.getElementById("bash-entry-reload");
+        if (reloadBtn) reloadBtn.addEventListener("click", function () {
+          reloadBtn.disabled = true;
+          reloadBtn.textContent = "جارٍ إعادة التحميل…";
+          window.location.reload();
+        });
+        setTimeout(function () {
+          showRecovery("ما زال التحميل جاريًا — على الاتصال البطيء قد يستغرق الفتح وقتًا أطول. إذا بدا أن التحميل توقف تمامًا، تحقق من اتصال الإنترنت ثم أعد التحميل.");
+        }, 45000);
+      })();
+    </script>
+  </body>
+</html>

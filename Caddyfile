@@ -1,0 +1,6 @@
+# Caddy يصدر شهادة HTTPS تلقائيًا من Let's Encrypt لنطاقك
+# ويمرّر الطلبات إلى خادم المنصة. DOMAIN يأتي من ملف .env.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000
+}
