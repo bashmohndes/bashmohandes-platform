@@ -79,6 +79,7 @@ async function sendBrevoViaHost(ctx: Ctx, cfg: BrevoConfig, args: {
     }
     return {
       ok: false, status: 0, summary: "", providerRef: "", attempts: 0,
+      category: "host_unavailable",
       error: `تعذّر تنفيذ إرسال Brevo على المضيف: ${message}`.slice(0, 400),
     };
   }
@@ -693,8 +694,21 @@ async function brevoConfig(ctx: Ctx) {
     "brevo_api_key", "brevo_sender_name", "brevo_sender_email",
     "brevo_connection_status", "brevo_last_test_at", "brevo_last_test_status",
     "brevo_last_test_summary",
+    "brevo_last_error_at", "brevo_last_error_category", "brevo_last_error",
   ]);
-  const apiKey = process.env.BREVO_API_KEY || (m.brevo_api_key ?? "");
+  // تطبيع قيمة المتغير: نسخ المفتاح في Railway قد يلتقط علامات اقتباس
+  // أو مسافات/أسطرًا زائدة، وهي وحدها كافية لرفض Brevo للمفتاح.
+  const normalizeKey = (v: string) =>
+    v.trim().replace(/^["']+|["']+$/g, "").replace(/\s+/g, "");
+  const envKey = normalizeKey(process.env.BREVO_API_KEY ?? "");
+  const dbKey = normalizeKey(m.brevo_api_key ?? "");
+  const apiKey = envKey || dbKey;
+  const keySource = envKey ? "env" : dbKey ? "admin" : "none";
+  // نوع المفتاح للإدارة فقط: xkeysib- مفتاح API الصحيح، وxsmtpsib-
+  // مفتاح SMTP يرفضه API دائمًا — تشخيصه هنا يوفر دورة فشل كاملة.
+  const keyKind = !apiKey ? "none"
+    : apiKey.startsWith("xkeysib-") ? "api"
+    : apiKey.startsWith("xsmtpsib-") ? "smtp" : "unknown";
   const senderName = (m.brevo_sender_name ?? "").trim()
     || (process.env.BREVO_FROM_NAME ?? "").trim() || BREVO_SENDER_NAME_DEFAULT;
   const senderEmail = (m.brevo_sender_email ?? "").trim()
@@ -715,6 +729,10 @@ async function brevoConfig(ctx: Ctx) {
     senderName: senderName.trim() || BREVO_SENDER_NAME_DEFAULT,
     senderEmail: senderEmail.trim(),
     lastTestAt, lastTestStatus, lastTestSummary,
+    keySource, keyKind,
+    lastErrorAt: m.brevo_last_error_at ?? "",
+    lastErrorCategory: m.brevo_last_error_category ?? "",
+    lastError: m.brevo_last_error ?? "",
     brevo: configured
       ? { apiKey: apiKey.trim(), senderName: senderName.trim() || BREVO_SENDER_NAME_DEFAULT, senderEmail: senderEmail.trim() } satisfies BrevoConfig
       : null,
@@ -735,16 +753,49 @@ async function attemptEmailDelivery(ctx: Ctx, args: {
 } | null> {
   const cfg = known ?? await brevoConfig(ctx);
   if (!cfg.configured || !cfg.brevo) return null;
+  if (cfg.keyKind === "smtp") {
+    // مفتاح SMTP لا يعمل مع API أبدًا: فشل مشخص فورًا بدل محاولة
+    // محكوم عليها بالرفض، والعلاج في رسالة الإدارة والسجل فقط.
+    const error = "المفتاح المضبوط مفتاح SMTP يبدأ بـ xsmtpsib-، والمنصة تحتاج مفتاح API يبدأ بـ xkeysib- من Brevo ← SMTP & API ← API Keys. حدّث BREVO_API_KEY في Railway أو مفتاح الإدارة.";
+    console.error(`[brevo] delivery failed category=smtp_key_wrong_type source=${cfg.keySource}`);
+    try {
+      await Promise.all([
+        setSetting(ctx, "brevo_last_error_at", now().toISOString()),
+        setSetting(ctx, "brevo_last_error_category", "smtp_key_wrong_type"),
+        setSetting(ctx, "brevo_last_error", error),
+        setSetting(ctx, "brevo_connection_status", "error"),
+      ]);
+    } catch { /* التشخيص لا يعطل التسجيل */ }
+    return { status: "failed", providerRef: "", contact: args.toEmail, error };
+  }
   const result = await sendBrevoViaHost(ctx, cfg.brevo, {
     toEmail: args.toEmail, toName: args.toName,
     subject: args.subject, text: args.body,
     replyToEmail: args.replyToEmail, replyToName: args.replyToName,
   });
+  // تشخيص آمن للإدارة والسجلات فقط: تصنيف سبب رفض Brevo ونصه دون
+  // المفتاح أبدًا، حتى يعرف المالك العلاج بالضبط (حجب IP، مفتاح،
+  // مرسل، شبكة) بدل رسالة الطالب البسيطة وحدها.
+  if (!result.ok) {
+    console.error(`[brevo] delivery failed category=${result.category} status=${result.status} source=${cfg.keySource} kind=${cfg.keyKind} detail=${result.error.slice(0, 300)}`);
+  }
   try {
-    if (result.ok && cfg.status !== "connected") {
-      await setSetting(ctx, "brevo_connection_status", "connected");
-    } else if (!result.ok && (result.status === 401 || result.status === 403)) {
-      await setSetting(ctx, "brevo_connection_status", "error");
+    if (result.ok) {
+      await Promise.all([
+        ...(cfg.status !== "connected"
+          ? [setSetting(ctx, "brevo_connection_status", "connected")] : []),
+        setSetting(ctx, "brevo_last_error_at", ""),
+        setSetting(ctx, "brevo_last_error_category", ""),
+        setSetting(ctx, "brevo_last_error", ""),
+      ]);
+    } else {
+      await Promise.all([
+        setSetting(ctx, "brevo_last_error_at", now().toISOString()),
+        setSetting(ctx, "brevo_last_error_category", result.category),
+        setSetting(ctx, "brevo_last_error", result.error.slice(0, 600)),
+        ...(result.status === 401 || result.status === 403
+          ? [setSetting(ctx, "brevo_connection_status", "error")] : []),
+      ]);
     }
   } catch { /* تحديث الحالة لا يعطل تسجيل نتيجة الإرسال */ }
   return result.ok
@@ -9972,6 +10023,8 @@ export const Actions = {
             hasApiKey: z.boolean(), apiKeyMasked: z.string(),
             senderName: z.string(), senderEmail: z.string(),
             lastTestAt: z.string(), lastTestStatus: z.string(), lastTestSummary: z.string(),
+            keySource: z.string(), keyKind: z.string(),
+            lastErrorAt: z.string(), lastErrorCategory: z.string(), lastError: z.string(),
           }),
         }),
         whatsapp: z.object({ state: z.string(), businessNumber: z.string(), phoneNumberId: z.string(), templateNamespace: z.string(), noteAr: z.string() }),
@@ -10040,6 +10093,10 @@ export const Actions = {
               senderEmail: brevo.senderEmail, lastTestAt: brevo.lastTestAt,
               lastTestStatus: brevo.lastTestStatus,
               lastTestSummary: brevo.lastTestSummary,
+              keySource: brevo.keySource, keyKind: brevo.keyKind,
+              lastErrorAt: brevo.lastErrorAt,
+              lastErrorCategory: brevo.lastErrorCategory,
+              lastError: brevo.lastError,
             },
           },
         },

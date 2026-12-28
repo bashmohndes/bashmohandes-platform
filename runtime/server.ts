@@ -257,6 +257,16 @@ async function runAutomationTick() {
     console.error("[automation]", e instanceof Error ? e.message : e);
   }
 }
+// تشخيص إقلاع آمن: هل وصل BREVO_API_KEY للخدمة فعلًا؟ يُسجل الوجود
+// والنوع والطول فقط، لا القيمة أبدًا — يظهر في سجلات Railway للإدارة.
+{
+  const raw = (process.env.BREVO_API_KEY ?? "").trim().replace(/^["']+|["']+$/g, "");
+  const kind = !raw ? "missing"
+    : raw.startsWith("xkeysib-") ? "api-key"
+    : raw.startsWith("xsmtpsib-") ? "smtp-key-wrong-type" : "unknown-format";
+  console.log(`[brevo] BREVO_API_KEY ${kind}${raw ? ` length=${raw.length}` : ""}`);
+}
+
 const automationMinutes = Number(process.env.AUTOMATION_INTERVAL_MINUTES ?? 360);
 if (automationMinutes > 0) {
   setTimeout(runAutomationTick, 2 * 60000);

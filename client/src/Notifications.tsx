@@ -428,6 +428,22 @@ export function SmartNotificationsAdmin(props: PlatformProps) {
             )}
           </p>
         )}
+        {brevo && (brevo.keyKind === "smtp" || brevo.lastError) && (
+          <p className={warnCls} role="status">
+            تشخيص آخر فشل إرسال (للإدارة فقط)
+            {brevo.lastErrorAt ? ` (${brevo.lastErrorAt.slice(0, 16).replace("T", " ")})` : ""}:{" "}
+            {brevo.keyKind === "smtp"
+              ? "المفتاح المضبوط مفتاح SMTP يبدأ بـ xsmtpsib-، والمنصة تحتاج مفتاح API يبدأ بـ xkeysib- من Brevo ← SMTP & API ← API Keys."
+              : brevo.lastErrorCategory === "ip_blocked"
+                ? "Brevo يحجب عنوان IP الخاص بخادم المنصة (عناوين IP المعتمدة). افتح Brevo ← الأمان ← عناوين IP المعتمدة وعطّل حجب العناوين غير المعروفة، لأن عنوان خادم Railway يتغير، ثم اطلب رمزًا جديدًا."
+                : brevo.lastErrorCategory === "key_rejected"
+                  ? "Brevo رفض مفتاح API. أنشئ مفتاحًا جديدًا يبدأ بـ xkeysib- وحدّث BREVO_API_KEY في Railway ثم أعد النشر."
+                  : brevo.lastErrorCategory === "network" || brevo.lastErrorCategory === "network_timeout"
+                    ? "خادم المنصة لم يصل إلى Brevo (شبكة صادرة مقيدة أو مهلة). تحقق من حساب Railway عبر railway.com/verify ثم أعد النشر."
+                    : brevo.lastError}
+            {brevo.keySource === "env" ? " مصدر المفتاح: متغيرات Railway." : ""}
+          </p>
+        )}
         {brevo?.lastTestSummary && (
           <p className={brevo.lastTestStatus === "success" ? successCls : warnCls} role="status">
             آخر اختبار{brevo.lastTestAt ? ` (${brevo.lastTestAt.slice(0, 16).replace("T", " ")})` : ""}: {brevo.lastTestSummary}

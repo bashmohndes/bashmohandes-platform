@@ -28,6 +28,7 @@ export const contracts = definePrivilegedContracts({
       error: z.string(),
       providerRef: z.string(),
       attempts: z.number(),
+      category: z.string(),
     }),
     // سماح شبكة خارجية صريح لهذا المضيف فقط: Brevo Transactional Email API
     capabilities: ["network:https://api.brevo.com"],

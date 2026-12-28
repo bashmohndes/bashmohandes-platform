@@ -21,6 +21,25 @@ export interface BrevoResult {
   error: string;
   providerRef: string;
   attempts: number;
+  /** تصنيف سبب الفشل للإدارة والسجلات فقط — لا يظهر للطلاب أبدًا:
+   * ip_blocked (عناوين IP المعتمدة في Brevo تحجب خادم المنصة)،
+   * key_rejected (مفتاح غير صالح/نوع خاطئ)، sender_rejected،
+   * account_validation، rate_limited، provider_error، network. */
+  category: string;
+}
+
+/** تصنيف رد Brevo لتشخيص الإدارة: يفرّق حجب IP عن رفض المفتاح عن
+ * رفض المرسل، لأن علاج كلٍّ منها مختلف تمامًا. */
+export function classifyBrevoFailure(status: number, message: string, code: string): string {
+  const text = `${message} ${code}`.toLowerCase();
+  if (/authori[sz]ed_ips|unrecogni[sz]ed ip|ip address|ip not|not verified/.test(text)) return "ip_blocked";
+  if (status === 401 || status === 403 || /key not found|unauthorized|invalid api key/.test(text)) return "key_rejected";
+  if (/under_validation|account.*validat|not activated|activate/.test(text)) return "account_validation";
+  if (/sender|from.*not|domain.*not|not.*verified sender/.test(text)) return "sender_rejected";
+  if (status === 429) return "rate_limited";
+  if (status >= 500) return "provider_error";
+  if (status === 0) return "network";
+  return "provider_error";
 }
 
 const escapeHtml = (text: string) => text
@@ -105,7 +124,7 @@ async function attemptOnce(
       return {
         definitive: true,
         result: {
-          ok: true, status: res.status, error: "", attempts: attempt,
+          ok: true, status: res.status, error: "", attempts: attempt, category: "sent",
           providerRef: messageId.slice(0, 200),
           summary: `أُرسل البريد فعليًا عبر Brevo (المحاولة ${attempt}، خلال ${secs} ثوانٍ)${messageId ? ` (messageId: ${messageId})` : ""}`,
         },
@@ -118,7 +137,8 @@ async function attemptOnce(
       definitive: !retryable,
       result: {
         ok: false, status: res.status, summary: "", providerRef: "", attempts: attempt,
-        error: `رفض Brevo الإرسال: ${message}${code}`.slice(0, 400),
+        category: classifyBrevoFailure(res.status, message, String(data.code ?? "")),
+        error: `رفض Brevo الإرسال (HTTP ${res.status}): ${message}${code}`.slice(0, 400),
       },
     };
   } catch (e) {
@@ -126,6 +146,7 @@ async function attemptOnce(
       definitive: false,
       result: {
         ok: false, status: 0, summary: "", providerRef: "", attempts: attempt,
+        category: isTimeoutError(e) ? "network_timeout" : "network",
         error: networkErrorText(e),
       },
     };
@@ -258,7 +279,7 @@ export async function sendBrevoEmail(cfg: BrevoConfig, args: {
   const diagnosis = opts.probe === false ? "" : await probeBrevo(apiKey);
   return {
     ok: false, status: last?.status ?? 0, summary: "", providerRef: "",
-    attempts: launched,
+    attempts: launched, category: last?.category ?? "network",
     error: `${last?.error ?? "تعذّر الاتصال بـ Brevo"} بعد ${launched} محاولات متوازية.${diagnosis ? ` ${diagnosis}` : ""}`.slice(0, 600),
   };
 }
