@@ -1310,11 +1310,11 @@ async function offerSettings(ctx: Ctx) {
   ]);
   const enabled = m.offer_enabled ?? "1";
   const welcomePercent = m.offer_welcome_percent ?? "50";
-  const welcomeDays = m.offer_welcome_days ?? "25";
-  const postPercent = m.offer_post_percent ?? "35";
+  const welcomeDays = m.offer_welcome_days ?? "18";
+  const postPercent = m.offer_post_percent ?? "0";
   const stacking = m.offer_stacking_allowed ?? "0";
   const eligible = m.offer_eligible_levels ?? "";
-  const validityDays = m.offer_welcome_validity_days ?? "0";
+  const validityDays = m.offer_welcome_validity_days ?? "18";
   const fullSdg = m.offer_full_price_sdg ?? "";
   const fullUsd = m.offer_full_price_usd ?? "";
   const eligibleLevels = eligible.split(",").map((x) => x.trim()).filter((x) =>
@@ -1326,7 +1326,7 @@ async function offerSettings(ctx: Ctx) {
   return {
     enabled: enabled !== "0",
     welcomePercent: Math.min(95, Math.max(0, Number(welcomePercent) || 0)),
-    welcomeDays: Math.min(730, Math.max(1, Number(welcomeDays) || 25)),
+    welcomeDays: Math.min(730, Math.max(1, Number(welcomeDays) || 18)),
     postPercent: Math.min(95, Math.max(0, Number(postPercent) || 0)),
     stackingAllowed: stacking === "1",
     // فارغ = كل الدورات مشمولة بالخصم الدائم
@@ -2018,6 +2018,44 @@ async function verifyOtpCode(ctx: Ctx, user: UserRow, purpose: OtpPurpose,
 // تفعيل مؤجل: دفعة معتمدة لحساب كان غير موثّق لا تُفعَّل ولا يبدأ عدّ
 // مدتها قبل تأكيد البريد؛ فور التوثيق تُكمل المعالجة حسب الاعتماد نفسه
 // دون دفع ثانٍ ودون حذف أي سجل مالي.
+
+// تفعيل عرض أول 18 يومًا: اشتراك الكورس المختار فقط بمدته العادية،
+// ومعاينة جزئية (PREVIEW) لباقي الكليات حتى نهاية اليوم 18 من التسجيل.
+async function grantWelcomeCourse(ctx: Ctx, userId: string,
+  payment: typeof schema.payments.$inferSelect, starts: Date) {
+  const db = ctx.db<typeof schema>();
+  const offers = await offerSettings(ctx);
+  const level = payment.offerBaseLevel || payment.level;
+  const configs = await ensureConfigs(ctx);
+  const cfg = configs.find((c) => c.level === level);
+  const duration = cfg?.durationDays ?? DEFAULT_DURATIONS[level] ?? 30;
+  const expires = subscriptionExpiry(starts, duration);
+  const subId = uid();
+  await db.insert(schema.subscriptions).values({
+    id: subId, userId, level, status: "active", startsAt: starts,
+    expiresAt: expires, graceUntil: graceExpiry(expires, cfg?.graceDays ?? 0),
+    durationDays: duration, paymentId: payment.id,
+  });
+  const claim = (await db.select().from(schema.offerClaims)
+    .where(eq(schema.offerClaims.userId, userId)))[0];
+  const previewEnd = claim
+    ? new Date(claim.createdAt.getTime() + offers.welcomeDays * 86400000) : null;
+  if (previewEnd && previewEnd.getTime() > starts.getTime()) {
+    await db.insert(schema.subscriptions).values({
+      id: uid(), userId, level: "PREVIEW", status: "active", startsAt: starts,
+      expiresAt: previewEnd, graceUntil: previewEnd,
+      durationDays: offers.welcomeDays, paymentId: payment.id,
+    });
+  }
+  await db.update(schema.users).set({ level }).where(eq(schema.users.id, userId));
+  await db.update(schema.offerClaims).set({
+    welcomeStatus: "active", welcomePaymentId: payment.id,
+    welcomeSubscriptionId: subId, welcomeStartsAt: starts,
+    welcomeExpiresAt: previewEnd ?? expires, reason: "", updatedAt: now(),
+  }).where(eq(schema.offerClaims.userId, userId));
+  return { subId, level, duration, expires, previewEnd };
+}
+
 async function activateDeferredApprovedPayments(ctx: Ctx, user: UserRow) {
   const db = ctx.db<typeof schema>();
   const payments = (await db.select().from(schema.payments)
@@ -2043,24 +2081,7 @@ async function activateDeferredApprovedPayments(ctx: Ctx, user: UserRow) {
     if (linked) continue;
     const starts = now();
     if (payment.purpose === "welcome") {
-      const offers = await offerSettings(ctx);
-      const duration = payment.activationDurationDays ?? offers.welcomeDays;
-      const expires = subscriptionExpiry(starts, duration);
-      const subId = uid();
-      await db.insert(schema.subscriptions).values({
-        id: subId, userId: user.id, level: ALL_ACCESS_LEVEL, status: "active",
-        startsAt: starts, expiresAt: expires, graceUntil: expires,
-        durationDays: duration, paymentId: payment.id,
-      });
-      if (payment.offerBaseLevel) {
-        await db.update(schema.users).set({ level: payment.offerBaseLevel })
-          .where(eq(schema.users.id, user.id));
-      }
-      await db.update(schema.offerClaims).set({
-        welcomeStatus: "active", welcomePaymentId: payment.id,
-        welcomeSubscriptionId: subId, welcomeStartsAt: starts,
-        welcomeExpiresAt: expires, reason: "", updatedAt: now(),
-      }).where(eq(schema.offerClaims.userId, user.id));
+      await grantWelcomeCourse(ctx, user.id, payment, starts);
     } else {
       const configs = await ensureConfigs(ctx);
       const cfg = configs.find((c) => c.level === payment.level);
@@ -2088,6 +2109,29 @@ async function activateDeferredApprovedPayments(ctx: Ctx, user: UserRow) {
   }
 }
 
+// نقاط الإحالة: المدعو 30 والداعي 40 مرة واحدة عند تأكيد بريد المدعو
+async function awardReferralPoints(ctx: Ctx, user: UserRow) {
+  const db = ctx.db<typeof schema>();
+  const ref = (await db.select().from(schema.referrals)
+    .where(eq(schema.referrals.referredUserId, user.id)))[0];
+  if (!ref || ref.referrerId === user.id) return;
+  await db.insert(schema.pointsLedger).values([
+    { id: uid(), userId: user.id, points: 30, reason: "هدية الانضمام بكود إحالة", refId: `ref-invitee:${ref.id}` },
+    { id: uid(), userId: ref.referrerId, points: 40, reason: "دعوة صديق أكّد بريده", refId: `ref-inviter:${ref.id}` },
+  ]).onConflictDoNothing();
+  await notify(ctx, user.id, "حصلت على 30 نقطة 🎁",
+    "أهلاً بك! أضفنا 30 نقطة في محفظة نقاطك لأنك انضممت بكود إحالة. اجمع 150 نقطة واستبدلها بجواز استكشاف 7 أيام من صفحة إحالاتي ومكافآتي.", "referral");
+  await notify(ctx, ref.referrerId, "حصلت على 40 نقطة 🎁",
+    "صديقك الذي دعوته أكّد بريده، فأضفنا 40 نقطة في محفظة نقاطك. اجمع 150 نقطة واستبدلها بجواز استكشاف 7 أيام.", "referral");
+}
+async function pointsBalance(ctx: Ctx, userId: string) {
+  const rows = await ctx.db<typeof schema>().select().from(schema.pointsLedger)
+    .where(eq(schema.pointsLedger.userId, userId));
+  return { balance: rows.reduce((a, r) => a + r.points, 0),
+    history: rows.sort((a,b)=>b.createdAt.getTime()-a.createdAt.getTime()).slice(0,30)
+      .map((r)=>({ points:r.points, reason:r.reason, createdAt:r.createdAt.toISOString() })) };
+}
+
 async function markEmailVerified(ctx: Ctx, user: UserRow, via: "otp" | "admin") {
   const db = ctx.db<typeof schema>();
   if (user.emailVerificationStatus === "verified") {
@@ -2108,6 +2152,7 @@ async function markEmailVerified(ctx: Ctx, user: UserRow, via: "otp" | "admin") 
       .where(eq(schema.authOtps.id, otp.id));
   }
   await ensureJourney(ctx, user, "choose_course");
+  await awardReferralPoints(ctx, user).catch(() => undefined);
   await activateDeferredApprovedPayments(ctx, user);
   // استعادة الخطوة الصحيحة: دفعة معتمدة=نجاح، قيد مراجعة=حالة الطلب،
   // مرفوضة=عودة للدفع، ولا دفعة=اختيار الكورس مباشرة.
@@ -2143,13 +2188,12 @@ async function journeyQuote(ctx: Ctx, user: UserRow, level: string, currency: st
   const configs = await ensureConfigs(ctx);
   const cfg = configs.find((c) => c.level === level);
   const courseOriginal = await courseBasePrice(ctx, level, currency, user.country);
-  const welcomeBase = welcome
-    ? await welcomeBasePrice(ctx, offers, level, currency, user.country) : null;
-  const original = welcome ? welcomeBase : courseOriginal;
+  const welcomeBase = welcome ? courseOriginal : null;
+  const original = courseOriginal;
   let percent = 0; let source = ""; let labelAr = "";
   if (welcome) {
     percent = offers.welcomePercent; source = "welcome";
-    labelAr = `خصم العرض الترحيبي ${percent}% — وصول شامل لكل الأكاديميات`;
+    labelAr = `خصم أول ${offers.welcomeDays} يومًا ${percent}% على الكورس المختار + معاينة جزئية لباقي الكليات`;
   } else {
     const candidates: { percent: number; source: string; labelAr: string }[] = [];
     if (offerState?.postDiscountActive && offers.eligibleLevels.includes(level)) {
@@ -2176,7 +2220,7 @@ async function journeyQuote(ctx: Ctx, user: UserRow, level: string, currency: st
     welcomeBaseAmount: welcomeBase,
     discountPercent: percent, discountAmount,
     payableAmount: original === null ? null : Math.max(0, original - discountAmount),
-    durationDays: welcome ? offers.welcomeDays : (cfg?.durationDays ?? null),
+    durationDays: cfg?.durationDays ?? null,
     discountSource: source, discountLabelAr: labelAr,
     offerState: offerState?.state ?? "staff",
     expectedStartAr: "يبدأ الاشتراك يوم اعتماد الإدارة للدفع، ويوم التفعيل هو اليوم الأول.",
@@ -3054,6 +3098,7 @@ async function activeLevels(ctx: Ctx, userId: string): Promise<Set<string>> {
     if (st !== "active" && st !== "grace") continue;
     // العرض الترحيبي (ALL) يفتح كل الدورات والمستويات والأقسام دون استثناء
     if (s.level === ALL_ACCESS_LEVEL) for (const level of CONTENT_LEVELS) out.add(level);
+    else if (s.level === "PREVIEW") out.add("PREVIEW");
     else {
       out.add(s.level);
       if (s.level === "A1") out.add("PREA1");
@@ -4230,7 +4275,7 @@ async function loadPlatform(
       };
     })(),
     referral: await (async () => {
-      if (!me || (owner && !barrierStudent) || me.role === "teacher" || emailPending || barrierStudent) {
+      if (!me || (owner && !barrierStudent) || me.role === "teacher" || emailPending) {
         return {
           enabled: deepCfg.referralEnabled, target: deepCfg.referralTarget,
           baseUrl: guestBarrier || barrierStudent ? "" : deepCfg.referralBaseUrl,
@@ -5323,9 +5368,19 @@ export const Actions = {
       const [state, policy] = user && !all
         ? await Promise.all([userAcademicState(ctx, user.id), getPolicy(ctx)])
         : [null, null] as const;
+      const previewCounts = new Map<string, number>();
       return {
         lessons: lessonsAll
-          .filter((l) => all || (l.enabled && levels.has(l.level)))
+          .filter((l) => {
+            if (all) return true;
+            if (!l.enabled) return false;
+            if (levels.has(l.level)) return true;
+            if (!levels.has("PREVIEW")) return false;
+            const n = previewCounts.get(l.level) ?? 0;
+            if (n >= 2) return false;
+            previewCounts.set(l.level, n + 1);
+            return true;
+          })
           .map((l) => {
             const meta = {
               id: l.id, level: l.level, titleAr: l.titleAr, titleEn: l.titleEn, minutes: l.minutes,
@@ -5690,7 +5745,7 @@ export const Actions = {
       ];
       if (args.requestedRole === "student" && offers.enabled) {
         welcomeLines.push(offerClaim?.welcomeStatus === "eligible"
-          ? `عرضك الترحيبي جاهز: خصم ${offers.welcomePercent}% على اشتراكك الأول، وبعد اعتماد الدفع يُفتح لك كل شيء في المنصة لمدة ${offers.welcomeDays} يومًا. وبعد انتهائه تحصل على خصم دائم ${offers.postPercent}% على أي دورة.`
+          ? `خصمك جاهز: ${offers.welcomePercent}% على الكورس الذي تختاره خلال أول ${offers.welcomeDays} يومًا من تسجيلك، مع معاينة جزئية لباقي الكليات خلال الفترة نفسها. بعدها السعر الأصلي ويُفعَّل اشتراكك في الكورس المدفوع فقط.`
           : (offerClaim?.reason
             || "أكمل اشتراكك من صفحة الرسوم وستصلك حالة طلبك هنا."));
       }
@@ -6002,7 +6057,7 @@ export const Actions = {
           && mine.some((x) => x.idempotencyKey === args.idempotencyKey)) {
           return loadPlatform(ctx, args.token);
         }
-        const paymentLevelKey = args.purpose === "welcome" ? ALL_ACCESS_LEVEL : args.level;
+        const paymentLevelKey = args.purpose === "welcome" ? (args.baseLevel ?? args.level) : args.level;
         if (mine.some((x) => x.level === paymentLevelKey && x.purpose === args.purpose
           && operationNumberOf(x.reference) === operationNumber
           && !["rejected", "failed"].includes(x.status))) {
@@ -6074,9 +6129,7 @@ export const Actions = {
       }
       // السعر الأصلي من إعدادات الإدارة على الخادم فقط — أي مبلغ من المتصفح يُتجاهل،
       // ولا تُغيّر الخصومات السعر الأصلي للدورة
-      const baseAmount = isWelcome
-        ? await welcomeBasePrice(ctx, offers, baseLevel, args.currency, user.country)
-        : await courseBasePrice(ctx, args.level, args.currency, user.country);
+      const baseAmount = await courseBasePrice(ctx, isWelcome ? baseLevel : args.level, args.currency, user.country);
       if (args.purpose === "level") {
         const mySubs = await db.select().from(schema.subscriptions)
           .where(eq(schema.subscriptions.userId, user.id));
@@ -6148,7 +6201,7 @@ export const Actions = {
         ? Math.round((discountAmount / baseAmount) * 100)
         : Math.max(offerPercent, couponPercent);
       const payable = baseAmount === null ? null : Math.max(0, baseAmount - discountAmount);
-      const paymentLevel = isWelcome ? ALL_ACCESS_LEVEL : args.level;
+      const paymentLevel = isWelcome ? baseLevel : args.level;
       const id = uid();
       const invoiceNumber = `INV-${khartoumDateStr(now()).replace(/-/g, "")}-${id.slice(0, 6).toUpperCase()}`;
       await db.insert(schema.payments).values({
@@ -6486,18 +6539,11 @@ export const Actions = {
       } else if (args.decision === "approved" && payment.purpose === "welcome") {
         // اعتماد العرض الترحيبي: وصول شامل لكل شيء لمدة العرض من لحظة التفعيل
         const offers = await offerSettings(ctx);
-        const duration = args.durationDays ?? offers.welcomeDays;
         const starts = now();
-        const expires = subscriptionExpiry(starts, duration);
-        const subId = uid();
-        await db.insert(schema.subscriptions).values({
-          id: subId, userId: payment.userId, level: ALL_ACCESS_LEVEL, status: "active",
-          startsAt: starts, expiresAt: expires,
-          // لا فترة سماح للوصول الشامل: ينتهي بنهاية يومه الأخير تمامًا
-          graceUntil: expires,
-          durationDays: duration,
-          paymentId: payment.id,
-        });
+        const granted = await grantWelcomeCourse(ctx, payment.userId, payment, starts);
+        const duration = granted.duration;
+        const expires = granted.previewEnd ?? granted.expires;
+        const subId = granted.subId;
         const payer = (await db.select().from(schema.users).where(eq(schema.users.id, payment.userId)))[0];
         if (payment.offerBaseLevel) {
           await db.update(schema.users).set({ level: payment.offerBaseLevel })
@@ -6507,11 +6553,6 @@ export const Actions = {
           await db.update(schema.coupons).set({ status: "used" })
             .where(eq(schema.coupons.code, payment.couponCode));
         }
-        await db.update(schema.offerClaims).set({
-          welcomeStatus: "active", welcomePaymentId: payment.id,
-          welcomeSubscriptionId: subId, welcomeStartsAt: starts,
-          welcomeExpiresAt: expires, reason: "", updatedAt: now(),
-        }).where(eq(schema.offerClaims.userId, payment.userId));
         const newSub = (await db.select().from(schema.subscriptions)
           .where(eq(schema.subscriptions.id, subId)))[0];
         if (payment.offerBaseLevel && payment.offerBaseLevel !== "DEEP"
@@ -9467,6 +9508,8 @@ export const Actions = {
       notifications: z.array(z.object({
         id: z.string(), title: z.string(), body: z.string(), createdAt: z.string(),
       })),
+      points: z.object({ balance: z.number(), history: z.array(z.object({
+        points: z.number(), reason: z.string(), createdAt: z.string() })) }),
     }),
     async handler(ctx, args) {
       const user = await requireVerifiedUser(ctx, args.token);
@@ -9521,6 +9564,7 @@ export const Actions = {
             purpose: x.purpose, createdAt: x.createdAt.toISOString(),
             refundUsed: refundUsedIds.has(x.id),
           })),
+        points: await pointsBalance(ctx, user.id),
         notifications: notifs
           .filter((n) => n.kind.startsWith("referral") || n.kind === "referral")
           .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime()).slice(0, 30)
@@ -9528,6 +9572,43 @@ export const Actions = {
             id: n.id, title: n.title, body: n.body, createdAt: n.createdAt.toISOString(),
           })),
       };
+    },
+  }),
+
+  redeemPoints: defineAction({
+    description: "يستبدل 150 نقطة بجواز استكشاف 7 أيام: معاينة جزئية لباقي الكليات (أول درسين من كل مستوى) دون اشتراك كامل.",
+    request: z.object({ token: tokenArg }),
+    response: z.object({ ok: z.boolean(), balance: z.number(), noteAr: z.string() }),
+    async handler(ctx, args) {
+      const user = await requireVerifiedUser(ctx, args.token);
+      const db = ctx.db<typeof schema>();
+      const { balance } = await pointsBalance(ctx, user.id);
+      if (balance < 150) throw new Error(`رصيدك ${balance} نقطة؛ تحتاج 150 نقطة لجواز الاستكشاف. ادعُ أصدقاءك واجمع المزيد.`);
+      await db.insert(schema.pointsLedger).values({
+        id: uid(), userId: user.id, points: -150,
+        reason: "استبدال جواز استكشاف 7 أيام", refId: `redeem:${uid()}`,
+      });
+      const starts = now();
+      const existing = (await db.select().from(schema.subscriptions)
+        .where(eq(schema.subscriptions.userId, user.id)))
+        .filter((x) => x.level === "PREVIEW" && subState(x) === "active")
+        .sort((a,b)=>b.expiresAt.getTime()-a.expiresAt.getTime())[0];
+      let expires: Date;
+      if (existing) {
+        expires = endOfKhartoumDayPlus(existing.expiresAt, 7);
+        await db.update(schema.subscriptions).set({ expiresAt: expires, graceUntil: expires })
+          .where(eq(schema.subscriptions.id, existing.id));
+      } else {
+        expires = subscriptionExpiry(starts, 7);
+        await db.insert(schema.subscriptions).values({
+          id: uid(), userId: user.id, level: "PREVIEW", status: "active",
+          startsAt: starts, expiresAt: expires, graceUntil: expires,
+          durationDays: 7, paymentId: "",
+        });
+      }
+      ctx.invalidateQueries();
+      return { ok: true, balance: balance - 150,
+        noteAr: `فُعّل جواز الاستكشاف حتى ${khartoumDateStr(expires)}: أول درسين من كل مستوى في باقي الكليات.` };
     },
   }),
 

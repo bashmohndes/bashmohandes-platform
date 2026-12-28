@@ -672,6 +672,15 @@ export const referralRewards = sqliteTable("referral_rewards", {
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
 });
 
+export const pointsLedger = sqliteTable("points_ledger", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull(),
+  points: integer("points").notNull(),
+  reason: text("reason").notNull(),
+  refId: text("ref_id").notNull().unique(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
 export const deepProgress = sqliteTable("deep_progress", {
   userId: text("user_id").notNull(),
   lessonId: text("lesson_id").notNull(),

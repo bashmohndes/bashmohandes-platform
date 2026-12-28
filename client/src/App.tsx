@@ -17,7 +17,7 @@ import {
 import { api, type ApiResponse } from "./api";
 import { actionFields } from "@hatch/space-sdk/fields";
 import type { Actions } from "../../server/src/actions";
-import { AuthPage } from "./AuthJourney";
+import { AuthPage, VerifyEmailStep } from "./AuthJourney";
 
 import {
   AboutPage, AcademicPage, AccountPage, ExamsPage, FeesPage,
@@ -91,7 +91,7 @@ const emptyPlatform: Platform = {
     journeyStatus: "registered", canEnterPlatform: false, everActivated: false,
   },
   offers: {
-    enabled: true, welcomePercent: 50, welcomeDays: 25, welcomeValidityDays: 0, postPercent: 35,
+    enabled: true, welcomePercent: 50, welcomeDays: 18, welcomeValidityDays: 18, postPercent: 0,
     stackingAllowed: false, eligibleLevels: ["KIDS", "A1", "A2", "B1", "B2", "C1", "C2", "MED", "TASAHIL", "DEEP"],
     fullPriceSdg: 40000, fullPriceUsd: null,
     mine: {
@@ -560,6 +560,18 @@ export function App() {
             كاملة من الداخل. قبل اكتمال الإجراءات يبقى حاجز الدخول
             قائمًا وخطوتك محفوظة في حسابك.
           </p>
+        </main>
+      </div>
+    );
+  }
+
+  // حاجز تأكيد البريد: لا دورات ولا شراء ولا دفع ولا منصة قبل إدخال الرمز
+  if (emailPending && platform.me) {
+    return (
+      <div dir="rtl" className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+        <SafeAreaTopScrim backgroundColor="var(--bg)" />
+        <main className="mx-auto max-w-2xl px-4 pb-safe">
+          <VerifyEmailStep {...platformProps} onVerified={() => setPage("fees")} />
         </main>
       </div>
     );

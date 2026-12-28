@@ -841,12 +841,15 @@ export function FeesPage(props: PlatformProps & { initialLevel?: LevelId; payNon
           ? "هنا فقط: اشتراكك الحالي ودوراتك المشتراة وعروضك المؤهلة وتواريخ البداية والانتهاء وسجل مدفوعاتك وإيصالاتك والتجديد وشراء دورة جديدة."
           : "استعرض الدورات والأسعار والعروض قبل التسجيل؛ الدفع ورفع الإيصال من حسابك بعد إنشائه."}
       </p>
-      <p className="mt-1 leading-relaxed text-[var(--dim)]">
+      <ol className="mt-4 grid grid-cols-3 gap-2 text-center text-sm font-black" aria-label="خطوات الدفع">
+        {["١ · اختر الكورس", "٢ · حوّل المبلغ", "٣ · ارفع الإشعار"].map((x) => (
+          <li key={x} className="rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] px-2 py-3">{x}</li>
+        ))}
+      </ol>
+      <p className="mt-3 leading-relaxed text-[var(--dim)]">
         {offers?.enabled
-          ? `نظام العروض الدائمة: الطالب الجديد يحصل مرة واحدة على خصم ${offers.welcomePercent}% ووصول شامل لكل الدورات والمستويات والأقسام والمميزات لمدة ${offers.welcomeDays} يومًا بعد اعتماد الدفع، وبعد انتهائه خصم دائم ${offers.postPercent}% عند شراء أي دورة مؤهلة (تدفع ${100 - offers.postPercent}% فقط) ولكل دورة مدتها المستقلة. `
-          : "رسوم مستقلة لكل دورة بعملات متعددة ومدة اشتراك بالأيام تبدأ يوم اعتماد الدفع. "}
-        الدفع داخل السودان ببنكك ووسائل محلية مع مراجعة إدارية للإيصال، وخارجه عند ربط بوابة دولية حقيقية. ولا تُجمع الخصومات فوق بعضها أبدًا: يُطبق الخصم الواحد الأفضل لك تلقائيًا.
-        عند انتهاء أي اشتراك تُقفل دوراته المدفوعة وتبقى بياناتك وتقدمك ونتائجك محفوظة.
+          ? `خصم ${offers.welcomePercent}% في أول ${offers.welcomeDays} يومًا من تسجيلك على الكورس الذي تختاره، مع معاينة جزئية لباقي الكليات خلال الفترة نفسها. بعدها السعر الأصلي، ويُفعَّل اشتراكك في الكورس المدفوع فقط بعد اعتماد الإدارة.`
+          : "رسوم مستقلة لكل دورة، ومدة الاشتراك تبدأ يوم اعتماد الدفع."}
       </p>
       <div className="mt-3"><WhatsAppChannelLink platform={platform} /></div>
       <div className="mt-5"><OffersCard {...props} /></div>
@@ -942,8 +945,8 @@ export function FeesPage(props: PlatformProps & { initialLevel?: LevelId; payNon
                       السعر الأصلي: {sdg.toLocaleString("ar-SD")} جنيه سوداني
                       {welcomeMode && (
                         <span className="mt-1 block text-base font-black text-[var(--good)]">
-                          اشتراكك الأول الشامل بعرضك الترحيبي {offers?.welcomePercent}%: {afterDiscount(welcomeBase(platform, lv.id, "SDG") ?? sdg, offers?.welcomePercent ?? 0).toLocaleString("ar-SD")} جنيه
-                          {" "}لكل الدورات {offers?.welcomeDays} يومًا
+                          سعرك في أول {offers?.welcomeDays} يومًا بخصم {offers?.welcomePercent}%: {afterDiscount(sdg, offers?.welcomePercent ?? 0).toLocaleString("ar-SD")} جنيه
+                          {" "}+ معاينة جزئية لباقي الكليات
                         </span>
                       )}
                     </span>
@@ -985,7 +988,7 @@ export function FeesPage(props: PlatformProps & { initialLevel?: LevelId; payNon
         <h2 className="flex items-center gap-2 text-lg font-black">
           <Wallet size={20} className="text-[var(--good)]" />
           {welcomeMode
-            ? `الدفع وتفعيل العرض الترحيبي — وصول شامل ${offers?.welcomeDays} يومًا`
+            ? `الدفع لاشتراك ${levelName(level)} بخصم أول ${offers?.welcomeDays} يومًا`
             : `الدفع وشراء دورة ${levelName(level)}${offerPercent ? ` — ${discountLabel}` : ""}`}
         </h2>
         {ownActiveSub ? (

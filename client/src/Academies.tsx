@@ -628,6 +628,10 @@ export function ReferralsPage(props: PlatformProps) {
     }),
     onSuccess: () => { setDone("فُتحت دورتك المجانية 🎓 ابدأ التعلم من بطاقة أكاديميتها في الرئيسية."); void qc.invalidateQueries(); },
   });
+  const pointsMut = useMutation({
+    mutationFn: () => api.redeemPoints({ token: props.token }),
+    onSuccess: (r) => { setDone(r.noteAr); void qc.invalidateQueries(); },
+  });
   const refundMut = useMutation({
     mutationFn: (a: { rewardId: string; paymentId: string }) => api.requestReferralRefund({
       token: props.token, rewardId: a.rewardId, paymentId: a.paymentId,
@@ -663,6 +667,27 @@ export function ReferralsPage(props: PlatformProps) {
         ودفعه واعتماد الإدارة للدفع — لا زيارة الرابط ولا مجرد إنشاء الحساب.
       </p>
       <div className="mt-4"><InviteCard {...props} /></div>
+      <section className={`${cardCls} mt-4`} aria-label="محفظة النقاط">
+        <h2 className="text-xl font-black">محفظة نقاطك ⭐ {d.points.balance} نقطة</h2>
+        <p className="mt-1 leading-relaxed text-[var(--dim)]">
+          صديقك البجي بكودك بياخد 30 نقطة وانت بتاخد 40 نقطة فور تأكيد بريدو.
+          اجمع 150 نقطة واستبدلها بجواز استكشاف 7 أيام: أول درسين من كل مستوى في باقي الكليات.
+        </p>
+        <button type="button" disabled={pointsMut.isPending || d.points.balance < 150}
+          onClick={() => pointsMut.mutate()} className={`${btnPrimary} mt-3`}>
+          {pointsMut.isPending ? "جارٍ التفعيل…" : d.points.balance >= 150
+            ? "استبدل 150 نقطة بجواز استكشاف 7 أيام"
+            : `تحتاج ${150 - d.points.balance} نقطة إضافية للجواز`}
+        </button>
+        <ErrorNote error={pointsMut.error} />
+        {d.points.history.length > 0 && (
+          <ul className="mt-3 grid gap-1 text-sm font-bold text-[var(--dim)]">
+            {d.points.history.map((h, i) => (
+              <li key={i}>{h.points > 0 ? "+" : ""}{h.points} نقطة — {h.reason} · {h.createdAt.slice(0, 10)}</li>
+            ))}
+          </ul>
+        )}
+      </section>
       {done && <p className={`${successCls} mt-4`} role="status">{done}</p>}
       <ErrorNote error={redeemMut.error ?? refundMut.error} />
 
