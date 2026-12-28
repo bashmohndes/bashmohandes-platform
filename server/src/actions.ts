@@ -318,8 +318,9 @@ async function makeSession(ctx: Ctx, userId: string, remember = true, deviceLabe
     deviceLabel: deviceLabel.trim().slice(0, 120),
     scope, mfaVerifiedAt: scope === "admin" ? now() : null,
     lastSeenAt: now(),
-    // جلسة الإدارة قصيرة (12 ساعة) دائمًا؛ «تذكرني» للطالب فقط
-    expiresAt: new Date(Date.now() + (scope === "admin" ? 12 * 3600000
+    // جلسة الإدارة 30 يومًا محفوظة في متصفح المالك حتى لا يُطلب منه
+    // الدخول من جديد كلما خرج ورجع؛ «تذكرني» للطالب كما هو
+    expiresAt: new Date(Date.now() + (scope === "admin" ? 30 * 86400000
       : remember ? 90 * 86400000 : 12 * 3600000)),
   });
   return token;

@@ -87,7 +87,80 @@ function runMigrations() {
     }
   }
 }
+
 runMigrations();
+
+// ---------- بذرة حساب المالك الرسمي ----------
+// قاعدة Railway بلا Volume تُمسح عند إعادة النشر، فكان المالك يُطلب منه
+// إنشاء حساب من جديد كل مرة. عند كل إقلاع: إن لم يوجد حساب المالك
+// الرسمي بدور super_admin يُبذر تلقائيًا. كلمة المرور من متغير البيئة
+// OWNER_PASSWORD إن ضُبط في Railway Variables (اختيار المالك نفسه،
+// لا تُجبر على التغيير)، وإلا كلمة مؤقتة قوية مولّدة تظهر في سجلات
+// الخادم فقط ويُجبر على تغييرها أول دخول. لا كلمة مرور في الكود أبدًا.
+// بقاء البيانات نهائيًا (طلاب، دفعات، إعدادات) يحتاج Volume على
+// /app/data؛ البذرة تحل حساب المالك فقط ولا تخترع تخزينًا خارجيًا.
+async function seedOwnerAccount() {
+  const email = (process.env.OWNER_EMAIL || "yaserwd65@gmail.com").trim().toLowerCase();
+  const name = (process.env.OWNER_NAME || "مالك المنصة").trim();
+  const envPassword = process.env.OWNER_PASSWORD || "";
+  const forceReset = process.env.OWNER_RESET_PASSWORD === "1";
+  const existing = sqlite
+    .query("SELECT u.id AS id, sr.role AS role, sr.active AS active FROM users u " +
+      "LEFT JOIN staff_roles sr ON sr.user_id = u.id WHERE u.email = ?")
+    .get(email) as { id: string; role: string | null; active: number | null } | null;
+  if (existing && existing.role === "super_admin" && existing.active === 1 && !forceReset) {
+    console.log(`[owner] official owner account present: ${email}`);
+    return;
+  }
+  const generated = envPassword.length < 10;
+  const password = generated
+    ? randomBytes(18).toString("base64url") + "!9"
+    : envPassword;
+  const salt = crypto.randomUUID();
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256",
+      salt: new TextEncoder().encode(salt), iterations: 310000 }, key, 256);
+  const passwordHash = `pbkdf2$310000$${[...new Uint8Array(bits)]
+    .map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+  const now = Date.now();
+  let userId: string;
+  if (existing) {
+    userId = existing.id;
+    sqlite.prepare(
+      "UPDATE users SET name = ?, password_hash = ?, salt = ?, status = 'active', " +
+      "email_verification_status = 'verified', " +
+      "email_verified_at = COALESCE(email_verified_at, ?), mfa_required = 1, " +
+      "must_change_password = ? WHERE id = ?",
+    ).run(name, passwordHash, salt, now, generated ? 1 : 0, userId);
+  } else {
+    userId = crypto.randomUUID();
+    sqlite.prepare(
+      "INSERT INTO users (id, name, email, phone, password_hash, salt, role, " +
+      "requested_role, age_group, country, track, level, guardian_consent, " +
+      "email_opt_in, sms_opt_in, whatsapp_opt_in, status, " +
+      "email_verification_status, email_verified_at, mfa_enabled, " +
+      "mfa_required, mfa_secret, must_change_password, created_at) " +
+      "VALUES (?, ?, ?, '', ?, ?, 'teacher', 'teacher', 'adult', 'السودان', " +
+      "'adults', 'C2', 0, 1, 0, 0, 'active', 'verified', ?, 0, 1, '', ?, ?)",
+    ).run(userId, name, email, passwordHash, salt, now, generated ? 1 : 0, now);
+  }
+  sqlite.prepare(
+    "INSERT INTO staff_roles (user_id, role, active, granted_by, reason, " +
+    "permissions_json, created_at, updated_at) " +
+    "VALUES (?, 'super_admin', 1, 'owner-seed', 'حساب المالك الرسمي', '', ?, ?) " +
+    "ON CONFLICT(user_id) DO UPDATE SET role = 'super_admin', active = 1, updated_at = ?",
+  ).run(userId, now, now, now);
+  if (generated) {
+    console.log(`[owner] seeded official owner ${email} with a temporary password ` +
+      `(server log only, change on first login): ${password}`);
+    console.log("[owner] set OWNER_PASSWORD in Railway Variables to choose your own instead.");
+  } else {
+    console.log(`[owner] seeded official owner ${email} from OWNER_PASSWORD env var.`);
+  }
+}
+await seedOwnerAccount();
 
 const db = drizzle(sqlite);
 

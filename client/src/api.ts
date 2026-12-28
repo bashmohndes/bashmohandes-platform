@@ -12,18 +12,21 @@ import { createActionClient } from "@hatch/space-sdk/client";
 const rawApi = createActionClient<typeof Actions>();
 
 // بوابة الإدارة المنفصلة (#/admin): جلسة الإدارة محفوظة وحدها في
-// sessionStorage وتُحقن في كل إجراء إداري حتى تعمل مكونات الإدارة
+// localStorage (تبقى بعد إغلاق الصفحة والرجوع، لا تُطلب إعادة إنشاء
+// حساب) وتُحقن في كل إجراء إداري حتى تعمل مكونات الإدارة
 // الحالية للموظفين كما للمالك. في الواجهة العامة لا يُحقن شيء أبدًا،
 // والخادم يرفض أي جلسة غير إدارية مهما عرف الطالب عنوان الإجراء.
 export const ADMIN_TOKEN_KEY = "bash-admin-token";
 export function adminToken(): string | undefined {
-  try { return sessionStorage.getItem(ADMIN_TOKEN_KEY) ?? undefined; }
-  catch { return undefined; }
+  try {
+    return localStorage.getItem(ADMIN_TOKEN_KEY)
+      ?? sessionStorage.getItem(ADMIN_TOKEN_KEY) ?? undefined;
+  } catch { return undefined; }
 }
 export function setAdminToken(token: string | undefined) {
   try {
-    if (token) sessionStorage.setItem(ADMIN_TOKEN_KEY, token);
-    else sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+    if (token) localStorage.setItem(ADMIN_TOKEN_KEY, token);
+    else { localStorage.removeItem(ADMIN_TOKEN_KEY); sessionStorage.removeItem(ADMIN_TOKEN_KEY); }
   } catch { /* ignore */ }
 }
 const ADMIN_ACTIONS = new Set(["getSmartNotifications", "runAutomation"]);
