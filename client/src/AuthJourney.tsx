@@ -671,6 +671,17 @@ export function VerifyEmailStep(props: PlatformProps & { onVerified?: () => void
   const resendSecs = useCountdown(journey?.otp?.resendAvailableAt);
   const delivery = journey?.otp?.deliveryStatus ?? "";
   const delivered = delivery === "sent" || delivery === "delivered";
+  // فشل تسليم سابق (كقبل إصلاح Brevo ونجاح اختبار الإدارة) لا يبقى
+  // معروضًا كحالة نهائية: إعادة إرسال تلقائية محدودة مرتين عند فتح
+  // الصفحة بعد انتهاء التهدئة، ثم يبقى الزر اليدوي.
+  const autoResendRef = useRef(0);
+  useEffect(() => {
+    if (!delivery || delivered || delivery === "sending") return;
+    if (resendSecs > 0 || resendMut.isPending || autoResendRef.current >= 2) return;
+    autoResendRef.current += 1;
+    resendMut.mutate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [delivery, delivered, resendSecs]);
 
   /* إدخال الرقم السادس يؤكد الحساب تلقائيًا دون انتظار ضغطة إضافية */
   useEffect(() => {

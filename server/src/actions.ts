@@ -68,13 +68,20 @@ async function sendBrevoViaHost(ctx: Ctx, cfg: BrevoConfig, args: {
     const unavailable = ctx.viewer?.source === "cloudflare"
       || /privileged|not (available|declared|found)|unavailable/i.test(message);
     if (unavailable) {
-      // النسخة العامة المنشورة للطلاب: إرسال مباشر إلى Brevo بملف
-      // سريع (تدرج 3.5 ثوانٍ ومهلة كلية 20 ثانية وبلا فحص تشخيصي)
-      // حتى يصل رمز OTP أو يظهر فشله الصادق سريعًا، بدل انتظار
-      // مهل المضيف الطويلة أمام صفحة التحقق.
+      // الاستضافة الخارجية (Railway) خادم كامل: نفس ملف المضيف الطويل
+      // (تدرج 7 ثوانٍ ومهلة كلية 45 ثانية مع فحص تشخيصي للإدارة)، لأن
+      // الملف السريع كان يقطع إرسال OTP عند بطء Brevo رغم نجاح اختبار
+      // الإدارة في لحظة أسرع. النسخة العامة على Cloudflare وحدها بالملف
+      // السريع حتى لا ينتظر الطالب أمام صفحة التحقق.
+      if (ctx.viewer?.source === "cloudflare") {
+        return sendBrevoEmail(cfg, args, {
+          hedgeDelayMs: 3500, attemptTimeoutMs: 15000,
+          overallDeadlineMs: 20000, probe: false,
+        });
+      }
       return sendBrevoEmail(cfg, args, {
-        hedgeDelayMs: 3500, attemptTimeoutMs: 15000,
-        overallDeadlineMs: 20000, probe: false,
+        hedgeDelayMs: 7000, attemptTimeoutMs: 35000,
+        overallDeadlineMs: 45000, probe: true,
       });
     }
     return {
@@ -779,11 +786,21 @@ async function attemptEmailDelivery(ctx: Ctx, args: {
     } catch { /* التشخيص لا يعطل التسجيل */ }
     return { status: "failed", providerRef: "", contact: args.toEmail, error };
   }
-  const result = await sendBrevoViaHost(ctx, cfg.brevo, {
+  let result = await sendBrevoViaHost(ctx, cfg.brevo, {
     toEmail: args.toEmail, toName: args.toName,
     subject: args.subject, text: args.body,
     replyToEmail: args.replyToEmail, replyToName: args.replyToName,
   });
+  // اختلاف مسار الطالب عن اختبار الإدارة: اسم المستلم من تسجيل الطالب
+  // قد يرفضه Brevo كمعامل غير صالح (رموز/صياغة)، بينما اسم اختبار
+  // الإدارة ثابت. إعادة واحدة بلا اسم تفصل هذا السبب عن غيره.
+  if (!result.ok && result.status === 400 && args.toName
+    && /invalid_parameter|invalid parameter|name/.test(result.error.toLowerCase())) {
+    result = await sendBrevoViaHost(ctx, cfg.brevo, {
+      toEmail: args.toEmail, subject: args.subject, text: args.body,
+      replyToEmail: args.replyToEmail, replyToName: args.replyToName,
+    });
+  }
   // تشخيص آمن للإدارة والسجلات فقط: تصنيف سبب رفض Brevo ونصه دون
   // المفتاح أبدًا، حتى يعرف المالك العلاج بالضبط (حجب IP، مفتاح،
   // مرسل، شبكة) بدل رسالة الطالب البسيطة وحدها.
@@ -813,9 +830,11 @@ async function attemptEmailDelivery(ctx: Ctx, args: {
     ? { status: "sent", error: "", providerRef: result.providerRef, contact: args.toEmail }
     : {
         status: "failed", providerRef: "", contact: args.toEmail,
-        error: result.status === 0
-          ? `فشل إرسال البريد عبر Brevo: ${result.error}`
-          : `فشل إرسال البريد عبر Brevo: ${result.error} تأكد أن بريد المرسل موثّق في Brevo (Senders) وأن مفتاح API صالح.`,
+        error: result.category === "recipient_blocked" || result.category === "invalid_recipient"
+          ? `فشل إرسال البريد عبر Brevo: ${result.error} المستلم نفسه مرفوض/محجوب عند Brevo: راجع Transactional ← Logs وقائمة الحجب في Brevo، وتأكد من كتابة بريد الطالب حرفيًا، ثم اطلب رمزًا جديدًا.`
+          : result.status === 0
+            ? `فشل إرسال البريد عبر Brevo: ${result.error}`
+            : `فشل إرسال البريد عبر Brevo: ${result.error} تأكد أن بريد المرسل موثّق في Brevo (Senders) وأن مفتاح API صالح.`,
       };
 }
 
@@ -1232,7 +1251,7 @@ async function processNotificationQueue(ctx: Ctx) {
     const queuedEmail = (await db.select().from(schema.notificationDeliveries))
       .filter((d) => d.channel === "email"
         && ["queued_not_configured", "queued_provider_unverified"].includes(d.status)
-        && !["email_verification_queued", "password_reset_queued"].includes(d.eventKey)
+        && !["email_verify_queued", "password_reset_queued", "login_mfa_queued", "email_change_queued"].includes(d.eventKey)
         && d.attempts < MAX_DELIVERY_ATTEMPTS
         && d.createdAt.getTime() > Date.now() - 30 * 86400000)
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
@@ -1909,7 +1928,8 @@ async function journeyOut(ctx: Ctx, user: UserRow) {
     updatedAt: journey.updatedAt.toISOString(),
     otp: latestOtp ? {
       expiresAt: latestOtp.expiresAt.toISOString(),
-      resendAvailableAt: new Date(latestOtp.lastSentAt.getTime() + OTP_RESEND_COOLDOWN_MS).toISOString(),
+      resendAvailableAt: new Date(latestOtp.lastSentAt.getTime()
+        + (latestOtp.deliveryStatus !== "sent" ? 15000 : OTP_RESEND_COOLDOWN_MS)).toISOString(),
       // تفاصيل التسليم التقنية للإدارة والسجلات فقط، لا تصل واجهة الطالب
       deliveryStatus: latestOtp.deliveryStatus, deliveryError: "",
       attemptsLeft: Math.max(0, latestOtp.maxAttempts - latestOtp.attempts),
@@ -1937,11 +1957,17 @@ async function issueOtp(ctx: Ctx, user: UserRow, purpose: OtpPurpose, toEmailOve
     .filter((o) => o.purpose === purpose)
     .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   const last = mine[0];
-  if (last && Date.now() - last.lastSentAt.getTime() < OTP_RESEND_COOLDOWN_MS) {
-    const secs = Math.ceil((OTP_RESEND_COOLDOWN_MS - (Date.now() - last.lastSentAt.getTime())) / 1000);
+  // تهدئة كاملة بعد إرسال ناجح فقط؛ بعد فشل تسليم (كقبل إصلاح مفتاح
+  // Brevo) تهدئة قصيرة حتى لا يبقى الطالب محبوسًا رغم نجاح اختبار الإدارة.
+  const cooldownMs = last && last.deliveryStatus !== "sent"
+    ? 15000 : OTP_RESEND_COOLDOWN_MS;
+  if (last && Date.now() - last.lastSentAt.getTime() < cooldownMs) {
+    const secs = Math.ceil((cooldownMs - (Date.now() - last.lastSentAt.getTime())) / 1000);
     throw new Error(`انتظر ${secs} ثانية قبل طلب رمز جديد.`);
   }
-  const sentLastHour = mine.filter((o) => Date.now() - o.createdAt.getTime() < 3600000).length;
+  // حد الساعة على الرموز المرسلة فعلًا، لا على محاولات فاشلة لم تصل.
+  const sentLastHour = mine.filter((o) => Date.now() - o.createdAt.getTime() < 3600000
+    && ["sent", "sending"].includes(o.deliveryStatus)).length;
   if (sentLastHour >= OTP_MAX_SENDS_PER_HOUR) {
     throw new Error("وصلت إلى حد طلب الرموز لهذه الساعة. حاول لاحقًا أو تواصل مع الدعم.");
   }
@@ -5815,16 +5841,19 @@ export const Actions = {
         welcomeLines.push("طلب حساب المعلم بانتظار اعتماد الإدارة، وحتى الاعتماد يعمل حسابك كطالب.");
       }
       if (referralNote) welcomeLines.push(referralNote);
-      const registerNotices: Promise<unknown>[] = [
-        notify(ctx, id, "مرحبًا بك في باشمهندس التعليمية 🎓",
-          welcomeLines.join("\n\n"), "account_created").catch(() => undefined),
-      ];
-      // إصدار الرمز يُنتظر وتُعاد نتيجته الصادقة؛ لا ادعاء إرسال بلا تأكيد Brevo
+      // رمز OTP أولًا وحده: إشعار الترحيب بالبريد كان يُرسل بالتوازي مع
+      // الرمز، فيتنافس إرسالان متدرجا المحاولات على Brevo وشبكة Railway
+      // ويفشل الرمز بمهلة رغم نجاح اختبار الإدارة المنفرد. الترحيب بعد
+      // حسم الرمز، ولا ادعاء إرسال بلا تأكيد Brevo.
       let issuedOtp: Awaited<ReturnType<typeof issueOtp>> | null = null;
       if (newUser) {
         try { issuedOtp = await issueOtp(ctx, newUser, "email_verify"); }
         catch { issuedOtp = null; }
       }
+      const registerNotices: Promise<unknown>[] = [
+        notify(ctx, id, "مرحبًا بك في باشمهندس التعليمية 🎓",
+          welcomeLines.join("\n\n"), "account_created").catch(() => undefined),
+      ];
       registerNotices.push(
         audit(ctx, args.email, "register", args.requestedRole).catch(() => undefined));
       registerNotices.push(adminRoomNotify(ctx, args.requestedRole === "teacher" ? "urgent" : "admin",
@@ -10475,7 +10504,10 @@ export const Actions = {
         // فشل الاتصال (مهلة/شبكة) لا يعني أن المفتاح خاطئ: لا نُسقط حالة
         // «متصل» السابقة بسببه، ورفض Brevo الصريح وحده يعلّم الحالة خطأ.
         ...(result.ok
-          ? [setSetting(ctx, "brevo_connection_status", "connected")]
+          ? [setSetting(ctx, "brevo_connection_status", "connected"),
+             setSetting(ctx, "brevo_last_error_at", ""),
+             setSetting(ctx, "brevo_last_error_category", ""),
+             setSetting(ctx, "brevo_last_error", "")]
           : result.status !== 0 || result.error.includes("رفض مفتاح API")
             ? [setSetting(ctx, "brevo_connection_status", "error")]
             : cfg.status === "error"

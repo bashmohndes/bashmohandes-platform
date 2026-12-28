@@ -32,7 +32,9 @@ export interface BrevoResult {
  * رفض المرسل، لأن علاج كلٍّ منها مختلف تمامًا. */
 export function classifyBrevoFailure(status: number, message: string, code: string): string {
   const text = `${message} ${code}`.toLowerCase();
-  if (/authori[sz]ed_ips|unrecogni[sz]ed ip|ip address|ip not|not verified/.test(text)) return "ip_blocked";
+  if (/authori[sz]ed_ips|unrecogni[sz]ed ip|ip address|ip not/.test(text)) return "ip_blocked";
+  if (/blocked contact|contact.*blocked|blocklist|unsubscribed|hard bounce/.test(text)) return "recipient_blocked";
+  if (/email is not valid|invalid email|recipient.*invalid|invalid recipient|to.*not valid/.test(text)) return "invalid_recipient";
   if (status === 401 || status === 403 || /key not found|unauthorized|invalid api key/.test(text)) return "key_rejected";
   if (/under_validation|account.*validat|not activated|activate/.test(text)) return "account_validation";
   if (/sender|from.*not|domain.*not|not.*verified sender/.test(text)) return "sender_rejected";
