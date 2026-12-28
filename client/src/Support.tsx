@@ -181,7 +181,7 @@ export function CommunicationPreferencesCard(props: { token?: string }) {
         {row("marketing", "الرسائل التسويقية",
           "عروض وأخبار تعليمية اختيارية؛ إيقافها لا يؤثر في إشعارات حسابك.")}
         {row("emailOptIn", "إشعارات البريد الإلكتروني",
-          "نسخة بريدية من إشعاراتك المهمة عبر Brevo.")}
+          "نسخة بريدية من إشعاراتك المهمة.")}
         {row("smsOptIn", "رسائل SMS",
           "تُفعَّل عند ربط مزود SMS فعليًا؛ حتى ذلك الحين إشعاراتك داخل المنصة وبالبريد.")}
       </div>
@@ -234,9 +234,11 @@ function TicketCard(props: {
             : t.attachmentName}
         </p>
       )}
-      <p className="mt-2 text-sm font-bold text-[var(--dim)]">
-        حالة البريد: {EMAIL_STATUS_AR[t.emailStatus] ?? t.emailStatus}
-      </p>
+      {props.admin && (
+        <p className="mt-2 text-sm font-bold text-[var(--dim)]">
+          حالة البريد: {EMAIL_STATUS_AR[t.emailStatus] ?? t.emailStatus}
+        </p>
+      )}
       {t.messages.length > 1 && (
         <div className="mt-3 grid gap-2">
           {t.messages.slice(1).map((m) => (

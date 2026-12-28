@@ -724,13 +724,8 @@ export function VerifyEmailStep(props: PlatformProps & { onVerified?: () => void
               <b className="en" dir="ltr">{maskEmail(me.email)}</b>. أدخله هنا لتوثيق حسابك،
               وبعدها تنتقل مباشرة إلى اختيار الكورس والدفع. راجع مجلد الرسائل
               غير المرغوبة إن لم تجده.</>
-          : delivery === "failed"
-            ? <>أنشأنا رمز تأكيد لبريدك <b className="en" dir="ltr">{maskEmail(me.email)}</b> لكن
-                إرساله بالبريد فشل وسُجل الفشل لدى الإدارة. اضغط «إعادة إرسال الرمز»،
-                أو اطلب التوثيق اليدوي من الإدارة أسفله.</>
-            : <>أنشأنا رمز تأكيد لبريدك <b className="en" dir="ltr">{maskEmail(me.email)}</b> وسُجل
-                في الانتظار، ولم يُرسل بعد لأن مزود البريد غير مربوط. أدخل الرمز إن
-                وصلك لتوثيق حسابك، أو اطلب التوثيق اليدوي من الإدارة أسفله.</>}
+          : <>تعذر إرسال الرمز الآن إلى بريدك <b className="en" dir="ltr">{maskEmail(me.email)}</b>.
+              حاول بعد قليل بالضغط على «إعادة إرسال الرمز»، أو تواصل مع الدعم.</>}
       </p>
       <p className="mt-2 font-black">
         البريد: <span className="en" dir="ltr">{maskEmail(me.email)}</span>
@@ -740,14 +735,8 @@ export function VerifyEmailStep(props: PlatformProps & { onVerified?: () => void
       </p>
       {!delivered && (
         <div className="mt-4 rounded-2xl border-2 border-[var(--chalk)] bg-[var(--amber-soft)] p-4 leading-relaxed">
-          <p className="font-black">حالة إرسال الرمز بصدق</p>
-          <p className="mt-1">
-            {platform.authSettings.emailProviderNoteAr}
-            {" "}رمزك أُنشئ وحُفظ مهشّمًا وسُجل في مركز الإشعارات بحالة
-            {" "}<b>{delivery || "queued_not_configured"}</b>، ولم نعتبر الرسالة
-            مرسلة قبل نجاح إرسالها فعليًا. إن لم يصلك الرمز، اطلب التوثيق
-            اليدوي أسفله وستتحقق الإدارة من هويتك عبر رقم هاتفك المسجل.
-          </p>
+          <p>تعذر إرسال الرمز الآن، حاول بعد قليل أو تواصل مع الدعم. وإن لم يصلك،
+            اطلب التوثيق اليدوي أسفله.</p>
         </div>
       )}
       <div className="mt-5">

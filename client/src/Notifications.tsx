@@ -87,7 +87,7 @@ export function NotificationSettingsCard(props: PlatformProps) {
     <section className={cardCls} aria-label="إعدادات الإشعارات">
       <h2 className="flex items-center gap-2 font-black"><Bell size={18} /> إعدادات الإشعارات</h2>
       <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
-        إشعارات المنصة الداخلية تصلك هنا فورًا، ونسخة بريدية عبر Brevo بموافقتك.
+        إشعارات المنصة الداخلية تصلك هنا فورًا، ونسخة بريدية بموافقتك.
         رسائل الأمان والدفع الضرورية تُدار وفق متطلبات الخدمة ولا تختلط بالتسويق.
       </p>
       <div className="mt-3 grid gap-2.5">

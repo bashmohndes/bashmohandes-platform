@@ -684,6 +684,10 @@ async function whatsappConn(ctx: Ctx) {
 // نجاح إرسال فعلي (اختبار أو رسالة حقيقية)؛ عند غياب المفتاح أو فشل
 // الإرسال تبقى الرسالة في الانتظار/فاشلة بصدق دون ادعاء إرسال.
 const BREVO_SENDER_NAME_DEFAULT = "باشمهندس التعليمية";
+// المرسل الموثّق في Brevo: افتراضي آمن لقاعدة جديدة فارغة حتى يعمل
+// الإرسال من متغيرات البيئة وحدها. أولوية التغيير: إعدادات الإدارة،
+// ثم BREVO_FROM_EMAIL/BREVO_FROM_NAME، ثم هذا الافتراضي.
+const BREVO_SENDER_EMAIL_DEFAULT = "yaserwd65@gmail.com";
 async function brevoConfig(ctx: Ctx) {
   const m = await getSettingsMap(ctx, [
     "brevo_api_key", "brevo_sender_name", "brevo_sender_email",
@@ -691,8 +695,10 @@ async function brevoConfig(ctx: Ctx) {
     "brevo_last_test_summary",
   ]);
   const apiKey = process.env.BREVO_API_KEY || (m.brevo_api_key ?? "");
-  const senderName = m.brevo_sender_name ?? BREVO_SENDER_NAME_DEFAULT;
-  const senderEmail = m.brevo_sender_email ?? "";
+  const senderName = (m.brevo_sender_name ?? "").trim()
+    || (process.env.BREVO_FROM_NAME ?? "").trim() || BREVO_SENDER_NAME_DEFAULT;
+  const senderEmail = (m.brevo_sender_email ?? "").trim()
+    || (process.env.BREVO_FROM_EMAIL ?? "").trim() || BREVO_SENDER_EMAIL_DEFAULT;
   const status = m.brevo_connection_status ?? "not_configured";
   const lastTestAt = m.brevo_last_test_at ?? "";
   const lastTestStatus = m.brevo_last_test_status ?? "";
@@ -1842,7 +1848,8 @@ async function journeyOut(ctx: Ctx, user: UserRow) {
     otp: latestOtp ? {
       expiresAt: latestOtp.expiresAt.toISOString(),
       resendAvailableAt: new Date(latestOtp.lastSentAt.getTime() + OTP_RESEND_COOLDOWN_MS).toISOString(),
-      deliveryStatus: latestOtp.deliveryStatus, deliveryError: latestOtp.deliveryError,
+      // تفاصيل التسليم التقنية للإدارة والسجلات فقط، لا تصل واجهة الطالب
+      deliveryStatus: latestOtp.deliveryStatus, deliveryError: "",
       attemptsLeft: Math.max(0, latestOtp.maxAttempts - latestOtp.attempts),
     } : null,
     profile: profile ? {
@@ -1940,10 +1947,8 @@ async function issueOtp(ctx: Ctx, user: UserRow, purpose: OtpPurpose, toEmailOve
   // سجل التسليم في مركز الإشعارات + إشعار داخل المنصة، بنص عام بلا الرمز
   // نفسه حتى لا يُخزن مكشوفًا في أي سجل. الحالة هي نتيجة الإرسال الفعلية.
   const genericBody = deliveryStatus === "sent"
-    ? `مرحبًا ${user.name}، أُرسل رمز ${purposeAr} من 6 أرقام إلى بريدك الإلكتروني عبر Brevo، وهو صالح 5 دقائق ولمرة واحدة. راجع مجلد الرسائل غير المرغوبة إن لم تجده، ولا تشارك الرمز مع أي شخص.`
-    : deliveryStatus === "failed"
-      ? `مرحبًا ${user.name}، أُنشئ رمز ${purposeAr} من 6 أرقام صالح 5 دقائق، لكن إرساله بالبريد عبر Brevo فشل وسُجل الفشل بصدق لدى الإدارة. ${isVerify ? "اطلب التوثيق اليدوي من صفحة التأكيد أو تواصل مع الدعم." : "تواصل مع الدعم إن لم يصلك الرمز."}`
-      : `مرحبًا ${user.name}، أُنشئ رمز ${purposeAr} من 6 أرقام صالح 5 دقائق لحسابك. مزود البريد Brevo غير مربوط بعد، فالرسالة مسجلة في الانتظار ولم تُعتبر مرسلة؛ ${isVerify ? "اطلب التوثيق اليدوي من صفحة التأكيد أو تواصل مع الدعم." : "تواصل مع الدعم إن لم يصلك الرمز."}`;
+    ? `مرحبًا ${user.name}، أُرسل رمز ${purposeAr} من 6 أرقام إلى بريدك الإلكتروني، وهو صالح 5 دقائق ولمرة واحدة. راجع مجلد الرسائل غير المرغوبة إن لم تجده، ولا تشارك الرمز مع أي شخص.`
+    : `مرحبًا ${user.name}، تعذر إرسال رمز ${purposeAr} الآن. حاول بعد قليل أو تواصل مع الدعم.`;
   // لا إشعار داخل المنصة لرمز OTP: شاشة التحقق تعرض الحالة والرمز يصل
   // بالبريد؛ يبقى سجل التسليم وحده في مركز الإشعارات للإدارة.
   await db.insert(schema.notificationDeliveries).values({
@@ -1966,11 +1971,10 @@ async function issueOtp(ctx: Ctx, user: UserRow, purpose: OtpPurpose, toEmailOve
     expiresAt: expiresAt.toISOString(),
     resendAvailableAt: new Date(Date.now() + OTP_RESEND_COOLDOWN_MS).toISOString(),
     deliveryStatus,
+    // رسالة الطالب بسيطة دائمًا؛ سبب أي خلل تقني في السجلات والإدارة فقط
     noteAr: deliveryStatus === "sent"
-      ? `أُرسل رمز التحقق فعليًا إلى بريدك ${maskEmail(user.email)} عبر Brevo، وهو صالح 5 دقائق. راجع مجلد الرسائل غير المرغوبة إن لم تجده.`
-      : deliveryStatus === "failed"
-        ? "أُنشئ رمز التحقق لكن إرساله بالبريد فشل وسُجل الفشل بصدق لدى الإدارة. يمكنك طلب التوثيق اليدوي من الإدارة من نفس الصفحة أو التواصل مع الدعم."
-        : "أُنشئ رمز التحقق وسُجل في مركز الإشعارات. مزود البريد Brevo غير مربوط بعد، فلم تُرسل الرسالة فعليًا ولم نعتبرها مرسلة؛ يمكنك طلب التوثيق اليدوي من الإدارة من نفس الصفحة.",
+      ? `أُرسل رمز التحقق إلى بريدك ${maskEmail(user.email)}، وهو صالح 5 دقائق. راجع مجلد الرسائل غير المرغوبة إن لم تجده.`
+      : "تعذر إرسال الرمز الآن، حاول بعد قليل أو تواصل مع الدعم.",
   };
 }
 
@@ -4266,8 +4270,8 @@ async function loadPlatform(
         termsVersion: termsVersion || "1",
         termsText: settingsMap.terms_text_ar || DEFAULT_TERMS_AR,
         privacyText: settingsMap.privacy_text_ar || DEFAULT_PRIVACY_AR,
-        emailProviderState: providers.email.state,
-        emailProviderNoteAr: providers.email.noteAr,
+        // حالة المزود وتفاصيله للإدارة فقط؛ واجهة الطالب لا تراها أبدًا
+        emailProviderState: "", emailProviderNoteAr: "",
       };
     })(),
   };
@@ -5114,14 +5118,9 @@ const ticketResponse = z.object({
 function ticketEmailStatusFor(officialEmail: string) {
   return officialEmail ? "queued_provider_unverified" : "queued_no_official_email";
 }
-const ticketEmailNoteAr = (status: string, officialEmail: string) =>
-  status === "sent"
-    ? `حُفظ طلبك في المنصة ووصل إلى لوحة إدارة الدعم، وأُرسل فعليًا بالبريد عبر Brevo إلى البريد الرسمي ${officialEmail}.`
-    : status === "failed"
-      ? `حُفظ طلبك في المنصة ووصل إلى لوحة إدارة الدعم، لكن إرساله بالبريد إلى ${officialEmail} عبر Brevo فشل وسُجل الفشل بصدق؛ طلبك محفوظ وستتابعه الإدارة من اللوحة.`
-      : status === "queued_no_official_email"
-        ? "حُفظ طلبك في المنصة ووصل إلى لوحة إدارة الدعم. البريد الرسمي للدعم لم يُدخل بعد من الإدارة، فلم يُرسل الطلب بالبريد بعد؛ سيُجهز للإرسال إليه فور إدخاله وربط Brevo."
-        : `حُفظ طلبك في المنصة ووصل إلى لوحة إدارة الدعم، وهو مجهز للإرسال إلى البريد الرسمي ${officialEmail} فور ربط Brevo بمفتاح صالح؛ لم يُعتبر مرسلًا بالبريد قبل ذلك.`;
+// رسالة الطالب بسيطة؛ حالة البريد التقنية للإدارة والسجلات فقط
+const ticketEmailNoteAr = (_status: string, _officialEmail: string) =>
+  "حُفظ طلبك في المنصة ووصل إلى إدارة الدعم، وستتابعه الإدارة وترد عليك هنا.";
 
 /** إرسال طلب دعم فعليًا إلى البريد الرسمي عبر Brevo (ردّه يذهب لبريد الطالب). */
 async function sendTicketEmail(ctx: Ctx, t: {
@@ -10514,8 +10513,8 @@ export const Actions = {
         ok: true,
         // صياغة متماثلة سواء وُجد الحساب أم لا، وتعكس حالة Brevo الحقيقية
         noteAr: brevo.configured
-          ? "إن كان البريد مسجلًا لدينا، أُرسل رمز استعادة من 6 أرقام إلى بريدك عبر Brevo وهو صالح 5 دقائق. راجع مجلد الرسائل غير المرغوبة إن لم تجده، وتواصل مع الدعم إن لم يصلك."
-          : "إن كان البريد مسجلًا لدينا، أُنشئ رمز استعادة من 6 أرقام صالح 5 دقائق وسُجل في مركز الإشعارات. مزود البريد Brevo غير مربوط بعد، فالرسالة في الانتظار ولم تُعتبر مرسلة؛ تواصل مع الدعم إن لم يصلك الرمز.",
+          ? "إن كان البريد مسجلًا لدينا، أُرسل رمز استعادة من 6 أرقام إلى بريدك وهو صالح 5 دقائق. راجع مجلد الرسائل غير المرغوبة إن لم تجده."
+          : "إن كان البريد مسجلًا لدينا، تعذر إرسال الرمز الآن. حاول بعد قليل أو تواصل مع الدعم.",
         maskedEmail: maskEmail(args.email),
         // بيانات متماثلة دائمًا حتى لا تكشف الاستجابة وجود الحساب
         expiresAt: issued?.expiresAt ?? new Date(Date.now() + OTP_TTL_MS).toISOString(),
@@ -12516,7 +12515,7 @@ export const Actions = {
       return {
         ok: true, maskedEmail: maskEmail(args.newEmail),
         noteAr: issued.deliveryStatus === "sent"
-          ? `أُرسل رمز تأكيد فعليًا إلى بريدك الجديد ${maskEmail(args.newEmail)} عبر Brevo، وهو صالح 5 دقائق. أدخله هنا لإتمام التغيير.`
+          ? `أُرسل رمز تأكيد إلى بريدك الجديد ${maskEmail(args.newEmail)}، وهو صالح 5 دقائق. أدخله هنا لإتمام التغيير.`
           : `أُنشئ رمز تأكيد لبريدك الجديد ${maskEmail(args.newEmail)} صالح 5 دقائق، لكن إرساله بالبريد لم يُؤكَّد (الحالة: ${issued.deliveryStatus}) وسُجل لدى الإدارة. إن لم يصلك الرمز اطلب التوثيق اليدوي أو تواصل مع الدعم.`, 
       };
     },

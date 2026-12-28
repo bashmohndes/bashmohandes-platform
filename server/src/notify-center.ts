@@ -136,8 +136,13 @@ export function providerStatus(s: Record<string, string>): ProviderStatus {
   const domainVerified = s.email_domain_verified === "1";
   // Brevo هو مزود البريد الفعلي: مفتاح API + بريد مرسل من الإدارة،
   // و«متصل» فقط بعد نجاح إرسال فعلي (اختبار أو رسالة حقيقية).
+  // بريد المرسل: إعدادات الإدارة، ثم BREVO_FROM_EMAIL، ثم المرسل
+  // الموثّق الافتراضي — حتى لا تبقى قاعدة جديدة فارغة queued_not_configured
+  // رغم وجود BREVO_API_KEY في متغيرات البيئة.
+  const brevoSenderEmail = (s.brevo_sender_email ?? "").trim()
+    || (process.env.BREVO_FROM_EMAIL ?? "").trim() || "yaserwd65@gmail.com";
   const brevoConfigured = Boolean((process.env.BREVO_API_KEY || s.brevo_api_key || "").trim()
-    && (s.brevo_sender_email ?? "").trim());
+    && brevoSenderEmail);
   const brevoConnected = brevoConfigured && s.brevo_connection_status === "connected";
   const brevoError = brevoConfigured && s.brevo_connection_status === "error";
   const waNumber = (s.whatsapp_business_number ?? "").trim();
@@ -154,7 +159,7 @@ export function providerStatus(s: Record<string, string>): ProviderStatus {
         : brevoConfigured || (emailProvider && emailFrom) ? "configured_unverified"
         : "not_configured",
       provider: brevoConfigured ? "Brevo" : emailProvider,
-      from: brevoConfigured ? (s.brevo_sender_email ?? "").trim() : emailFrom,
+      from: brevoConfigured ? brevoSenderEmail : emailFrom,
       domainVerified,
       noteAr: brevoConnected
         ? "Brevo مربوط ومختبر بإرسال فعلي ناجح: رموز OTP وتأكيدات الحساب والدفع وإشعارات البريد تُرسل عبر Brevo Transactional Email وتُسجل نتيجتها بصدق."
