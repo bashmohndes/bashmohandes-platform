@@ -5,10 +5,9 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  Award, BarChart3, Bell, BookOpen, Copy, CreditCard, Download, FileCheck2,
-  GraduationCap, KeyRound, LayoutDashboard, LifeBuoy, Lock, LogOut, Menu,
-  MessagesSquare, Plus, ScrollText, Search, Send, Settings, ShieldCheck,
-  Trash2, UserCog, Users, X,
+  Award, BarChart3, BookOpen, Copy, CreditCard, Download, FileCheck2,
+  GraduationCap, KeyRound, LayoutDashboard, LifeBuoy, Lock, LogOut, Mail,
+  Menu, Phone, Plus, Search, Settings, ShieldCheck, Trash2, Users, X,
 } from "lucide-react";
 import { api, adminToken, setAdminToken, type ApiResponse } from "./api";
 import { actionFields } from "@hatch/space-sdk/fields";
@@ -19,25 +18,16 @@ import { ErrorNote, btnGhost, btnPrimary, cardCls, inputCls, labelCls, successCl
 import { levelName, type PageId, type Platform, type PlatformProps } from "./shared";
 import { deviceLabel } from "./shared";
 import { qrModules } from "./qrcode";
+import { MethodsAdmin, SimplePricesAdmin } from "./Platform";
 import {
-  AdminPage, AiServicesAdmin, MethodsAdmin, OffersAdmin, OverviewAdmin,
-  PricesRewardsAdmin, SimplePricesAdmin, WizardAdmin,
-} from "./Platform";
-import {
-  AdminRoomPage, EnrollmentAdmin, HomeworkQueueAdmin, LessonControlAdmin, PolicyAdmin,
+  EnrollmentAdmin, HomeworkQueueAdmin, LessonControlAdmin, PolicyAdmin,
 } from "./Academic";
 import { AdminCertificatesPage } from "./Certificates";
-import { SmartNotificationsAdmin } from "./Notifications";
 import { SupportAdmin } from "./Support";
-import { WhatsAppAdmin } from "./WhatsApp";
-import { SecurityAdmin } from "./Security";
-import { ReferralAdmin } from "./Academies";
-import { AuthJourneyAdmin } from "./AuthJourney";
 import { TasahilAdmin } from "./Tasahil";
 
 type Status = ApiResponse<typeof api, "adminPortalStatus">;
-type Section = "dashboard" | "readiness" | "students" | "academic" | "exams" | "certificates"
-  | "finance" | "communications" | "support" | "staff" | "security" | "system" | "room";
+type Section = "dashboard" | "students" | "finance" | "academic" | "support" | "system";
 
 const DARK_VARS = {
   "--bg": "#0b1220", "--surface": "#14213a", "--text": "#f1f5f9",
@@ -49,24 +39,29 @@ const DARK_VARS = {
 
 const SECTIONS: { id: Section; ar: string; en: string; perm: string; icon: ReactNode }[] = [
   { id: "dashboard", ar: "لوحة التحكم", en: "Dashboard", perm: "dashboard.view", icon: <LayoutDashboard size={19} /> },
-  { id: "readiness", ar: "جاهزية الإطلاق", en: "Launch Readiness", perm: "dashboard.view", icon: <BarChart3 size={19} /> },
-  { id: "students", ar: "إدارة الطلاب", en: "Student Management", perm: "students.view", icon: <Users size={19} /> },
-  { id: "academic", ar: "الإدارة الأكاديمية", en: "Academic Management", perm: "academic.view", icon: <BookOpen size={19} /> },
-  { id: "exams", ar: "إدارة الامتحانات", en: "Examination Management", perm: "exams.view", icon: <FileCheck2 size={19} /> },
-  { id: "certificates", ar: "إدارة الشهادات", en: "Certificate Management", perm: "certificates.view", icon: <Award size={19} /> },
-  { id: "finance", ar: "المالية والاشتراكات", en: "Finance & Subscriptions", perm: "finance.view", icon: <CreditCard size={19} /> },
-  { id: "communications", ar: "التواصل والإشعارات", en: "Communication & Notifications", perm: "communications.view", icon: <MessagesSquare size={19} /> },
-  { id: "support", ar: "الدعم والشكاوى", en: "Support & Complaints", perm: "support.view", icon: <LifeBuoy size={19} /> },
-  { id: "staff", ar: "الموظفون والصلاحيات", en: "Staff & Permissions", perm: "staff.view", icon: <UserCog size={19} /> },
-  { id: "security", ar: "الأمان والتدقيق", en: "Security & Audit", perm: "security.view", icon: <ShieldCheck size={19} /> },
-  { id: "system", ar: "إعدادات النظام", en: "System Settings", perm: "settings.view", icon: <Settings size={19} /> },
-  { id: "room", ar: "غرفة الإدارة", en: "Admin Room", perm: "dashboard.view", icon: <Bell size={19} /> },
+  { id: "students", ar: "الطلاب", en: "Students", perm: "students.view", icon: <Users size={19} /> },
+  { id: "finance", ar: "الدفعات والأسعار", en: "Payments & Prices", perm: "finance.view", icon: <CreditCard size={19} /> },
+  { id: "academic", ar: "المحتوى", en: "Content", perm: "academic.view", icon: <BookOpen size={19} /> },
+  { id: "support", ar: "الدعم", en: "Support", perm: "support.view", icon: <LifeBuoy size={19} /> },
+  { id: "system", ar: "الإعدادات", en: "Settings", perm: "settings.view", icon: <Settings size={19} /> },
 ];
+
+/* روابط الأقسام القديمة المحذوفة تُحوّل لأقرب قسم باقٍ، دون حذف أي بيانات. */
+const LEGACY_SECTIONS: Record<string, Section> = {
+  readiness: "dashboard", room: "dashboard",
+  exams: "academic", certificates: "academic",
+  communications: "support",
+  staff: "system", security: "system",
+};
+function resolveSection(part: string): Section {
+  if (SECTIONS.some((x) => x.id === part)) return part as Section;
+  return LEGACY_SECTIONS[part] ?? "dashboard";
+}
 
 function sectionFromHash(): Section {
   try {
     const part = window.location.hash.replace("#/admin", "").replace(/^\//, "");
-    return (SECTIONS.some((s) => s.id === part) ? part : "dashboard") as Section;
+    return resolveSection(part);
   } catch { return "dashboard"; }
 }
 
@@ -88,7 +83,7 @@ function GlobalSearch({ token, goSection }: {
       if (section === "finance") sessionStorage.setItem("admin-finance-search", refId);
     } catch { /* ignore */ }
     setOpen(false); setQuery("");
-    goSection((SECTIONS.some((s) => s.id === section) ? section : "dashboard") as Section);
+    goSection(resolveSection(section));
   };
   return (
     <div className="relative mx-auto w-full max-w-7xl px-3 pb-2.5 sm:px-5">
@@ -100,7 +95,7 @@ function GlobalSearch({ token, goSection }: {
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
           className="min-h-11 w-full rounded-full border border-[#263650] bg-[#14213a] py-2 pe-4 ps-11 font-bold text-white placeholder:text-[#a8b8c8]"
-          placeholder="بحث شامل: اسم طالب، بريد، رقم فاتورة، رقم شهادة، مرجع دعم…"
+          placeholder="بحث: اسم طالب، بريد، رقم فاتورة…"
           aria-label="بحث شامل في الإدارة" />
       </label>
       {open && query.trim().length >= 2 && (
@@ -183,16 +178,14 @@ export function AdminPortal() {
   }
   const permissions = status?.permissions ?? [];
   const can = (perm: string) => permissions.includes(perm);
-  const visibleSections = SECTIONS.filter((s) =>
-    can(s.perm) && (s.id !== "room"
-      || status?.role === "super_admin" || status?.role === "admin"));
+  const visibleSections = SECTIONS.filter((s) => can(s.perm));
   const activeSection = visibleSections.some((s) => s.id === section)
     ? section : visibleSections[0]?.id ?? "dashboard";
   const platform = platformQ.data as Platform | undefined;
   const go = (p: PageId) => {
     const map: Partial<Record<PageId, Section>> = {
-      admin: "system", adminRoom: "room", about: "support", fees: "finance",
-      account: "students", teacher: "academic", exams: "exams", academic: "academic",
+      admin: "system", adminRoom: "dashboard", about: "support", fees: "finance",
+      account: "students", teacher: "academic", exams: "academic", academic: "academic",
     };
     setSection(map[p] ?? "dashboard");
   };
@@ -218,12 +211,7 @@ export function AdminPortal() {
                   ? "bg-[#0d5c3a] text-white shadow-[0_4px_0_rgba(0,0,0,.35)]"
                   : "text-[#a8b8c8] hover:bg-[#14213a] hover:text-white"}`}>
               {s.icon}
-              <span className="min-w-0 flex-1">
-                <span className="block leading-tight">{t(s.ar, s.en)}</span>
-                <span className="en block text-[11px] font-bold opacity-70" dir="ltr">
-                  {lang === "ar" ? s.en : s.ar}
-                </span>
-              </span>
+              <span className="min-w-0 flex-1 leading-tight">{t(s.ar, s.en)}</span>
             </button>
           ))}
         </nav>
@@ -272,11 +260,11 @@ export function AdminPortal() {
           </div>
           <GlobalSearch token={token} goSection={setSection} />
           {/* تنقل أقسام الإدارة — هاتف */}
-          <nav aria-label="أقسام بوابة الإدارة" className="flex max-w-full gap-1.5 overflow-x-auto px-3 pb-2.5 lg:hidden">
+          <nav aria-label="أقسام بوابة الإدارة" className="grid max-w-full grid-cols-3 gap-1.5 px-3 pb-2.5 lg:hidden">
             {visibleSections.map((s) => (
               <button key={s.id} type="button" aria-current={activeSection === s.id ? "page" : undefined}
                 onClick={() => setSection(s.id)}
-                className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-black ${
+                className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[13px] font-black ${
                   activeSection === s.id ? "bg-[#0d5c3a] text-white" : "bg-[#14213a] text-[#a8b8c8]"}`}>
                 {s.icon} {t(s.ar, s.en)}
               </button>
@@ -322,40 +310,19 @@ export function AdminPortal() {
               {activeSection === "dashboard" && (
                 <DashboardSection token={token} can={can} goSection={setSection} lang={lang} />
               )}
-              {activeSection === "readiness" && (
-                <ReadinessSection token={token} can={can} />
-              )}
               {activeSection === "students" && (
-                <StudentsSection token={token} can={can} platformProps={platformProps} />
-              )}
-              {activeSection === "academic" && (
-                <AcademicSection token={token} can={can} platformProps={platformProps} />
-              )}
-              {activeSection === "exams" && (
-                <ExamsSection token={token} can={can} platformProps={platformProps} />
-              )}
-              {activeSection === "certificates" && (
-                <div className="pt-5"><AdminCertificatesPage token={token} /></div>
+                <StudentsSection token={token} can={can} />
               )}
               {activeSection === "finance" && (
                 <FinanceSection token={token} can={can} platformProps={platformProps} />
               )}
-              {activeSection === "communications" && (
-                <CommunicationsSection token={token} can={can} platformProps={platformProps} />
+              {activeSection === "academic" && (
+                <AcademicSection token={token} can={can} platformProps={platformProps} />
               )}
               {activeSection === "support" && (
                 <div className="pt-5"><SupportAdmin token={token} /></div>
               )}
-              {activeSection === "staff" && (
-                <StaffSection token={token} can={can} status={status} />
-              )}
-              {activeSection === "security" && (
-                <SecuritySection token={token} can={can} platformProps={platformProps} />
-              )}
-              {activeSection === "system" && (
-                <SystemSection token={token} can={can} status={status} platformProps={platformProps} />
-              )}
-              {activeSection === "room" && <AdminRoomPage {...platformProps} />}
+              {activeSection === "system" && <SystemSection can={can} />}
             </>
           )}
         </main>
@@ -702,36 +669,27 @@ function DashboardSection({ token, can, goSection, lang }: {
     queryFn: () => api.adminDashboard({ token }),
     refetchInterval: 60000,
   });
-  if (q.isPending) return <p className="py-10 text-center font-bold text-[var(--dim)]">جارٍ تحميل إحصائيات المنصة الحقيقية…</p>;
+  if (q.isPending) return <p className="py-10 text-center font-bold text-[var(--dim)]">جارٍ تحميل إحصائيات المنصة…</p>;
   if (!q.data) return <div className="pt-5"><ErrorNote error={q.error} /></div>;
   const s = q.data.stats;
-  const cards: { value: string; label: string; section?: Section; show: boolean }[] = [
-    { value: `${s.totalStudents}`, label: "إجمالي الطلاب المسجلين", section: "students", show: can("students.view") },
-    { value: `${s.activeStudents}`, label: "طلاب نشطون باشتراك مفعّل", section: "students", show: can("students.view") },
+  const cards: { value: string; label: string; section: Section; show: boolean }[] = [
+    { value: `${s.totalStudents}`, label: "إجمالي الطلاب", section: "students", show: can("students.view") },
+    { value: `${s.activeStudents}`, label: "طلاب باشتراك مفعّل", section: "students", show: can("students.view") },
     { value: `${s.newStudents7d}`, label: "طلاب جدد (7 أيام)", section: "students", show: can("students.view") },
-    { value: `${s.incompleteRegistration}`, label: "لم يكملوا التسجيل", section: "students", show: can("students.view") },
+    { value: `${s.pendingPayments}`, label: "دفعات بانتظار الاعتماد", section: "finance", show: can("finance.view") },
     { value: `${s.activeSubscriptions}`, label: "اشتراكات نشطة", section: "finance", show: can("finance.view") },
-    { value: `${s.expiredSubscriptions}`, label: "اشتراكات منتهية", section: "finance", show: can("finance.view") },
-    { value: `${s.pendingPayments}`, label: "مدفوعات قيد المراجعة", section: "finance", show: can("finance.view") },
-    { value: `${s.approvedPayments}`, label: "مدفوعات معتمدة", section: "finance", show: can("finance.view") },
-    { value: `${s.pendingRefunds}`, label: "طلبات استرداد مفتوحة", section: "finance", show: can("finance.view") },
     { value: s.revenueSdg === null ? "—" : s.revenueSdg.toLocaleString("ar-SD"), label: "إيرادات معتمدة (جنيه)", section: "finance", show: can("finance.view") },
-    { value: `${s.academies} / ${s.courses} / ${s.levels}`, label: "أكاديميات / كورسات منشورة / مستويات", section: "academic", show: can("academic.view") },
-    { value: `${s.activeExams}`, label: "امتحانات منشورة نشطة", section: "exams", show: can("exams.view") },
-    { value: `${s.certificatesIssued}`, label: "شهادات صادرة صالحة", section: "certificates", show: can("certificates.view") },
-    { value: `${s.referrals} / ${s.referralRewards}`, label: "إحالات / مكافآت متاحة", section: "finance", show: can("finance.view") },
+    { value: `${s.academies} / ${s.courses} / ${s.levels}`, label: "أكاديميات / كورسات / مستويات", section: "academic", show: can("academic.view") },
     { value: `${s.openSupport}`, label: "طلبات دعم مفتوحة", section: "support", show: can("support.view") },
-    { value: `${s.systemNotifications}`, label: "إشعارات نظام غير مقروءة", section: "room", show: true },
-    { value: `${s.securityAlerts24h}`, label: "تنبيهات أمنية (24 ساعة)", section: "security", show: can("security.view") },
   ];
   return (
     <div className="grid gap-4 pt-5">
       <div>
         <h1 className="text-3xl font-black">
-          {lang === "ar" ? "لوحة تحكم المدير" : "Administration Dashboard"}
+          {lang === "ar" ? "لوحة التحكم" : "Dashboard"}
         </h1>
         <p className="mt-1 font-bold text-[var(--dim)]">
-          إحصائيات حقيقية من قاعدة بيانات المنصة المركزية — لا أرقام تجريبية.
+          نظرة سريعة على المنصة، وأهم ما يحتاج قرارك.
         </p>
       </div>
       {q.data.alerts.length > 0 && (
@@ -743,47 +701,33 @@ function DashboardSection({ token, can, goSection, lang }: {
         </section>
       )}
       <section className={cardCls} aria-label="إجراءات سريعة">
-        <h2 className="font-black">إجراءات سريعة — قوائم تحتاج قرارك</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <h2 className="font-black">إجراءات سريعة</h2>
+        <div className="mt-3 grid grid-cols-2 gap-2 lg:flex lg:flex-wrap">
           {can("finance.view") && (
             <button type="button" onClick={() => goSection("finance")} className={btnPrimary}>
-              <CreditCard size={17} /> مراجعة مدفوعات ({s.pendingPayments})
+              <CreditCard size={17} /> اعتماد الدفعات ({s.pendingPayments})
             </button>
           )}
           {can("students.view") && (
             <button type="button" onClick={() => goSection("students")} className={btnGhost}>
-              <Users size={17} /> تسجيلات لم تكتمل ({s.incompleteRegistration})
-            </button>
-          )}
-          {can("support.view") && (
-            <button type="button" onClick={() => goSection("support")} className={btnGhost}>
-              <LifeBuoy size={17} /> دعم مفتوح ({s.openSupport})
+              <Users size={17} /> الطلاب
             </button>
           )}
           {can("finance.view") && (
             <button type="button" onClick={() => goSection("finance")} className={btnGhost}>
-              <ScrollText size={17} /> استرداد مفتوح ({s.pendingRefunds})
+              <Settings size={17} /> الأسعار والبنوك
             </button>
           )}
-          {can("certificates.view") && (
-            <button type="button" onClick={() => goSection("certificates")} className={btnGhost}>
-              <Award size={17} /> الشهادات
+          {can("settings.view") && (
+            <button type="button" onClick={() => goSection("system")} className={btnGhost}>
+              <LifeBuoy size={17} /> بيانات الدعم
             </button>
           )}
-          {can("security.view") && (
-            <button type="button" onClick={() => goSection("security")} className={btnGhost}>
-              <ShieldCheck size={17} /> الأمان والنسخ الاحتياطي
-            </button>
-          )}
-          <button type="button" onClick={() => goSection("readiness")} className={btnGhost}>
-            <BarChart3 size={17} /> جاهزية الإطلاق
-          </button>
         </div>
       </section>
-      <div className="grid min-w-0 grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+      <div className="grid min-w-0 grid-cols-2 gap-3 md:grid-cols-4">
         {cards.filter((c) => c.show).map((c) => (
-          <button key={c.label} type="button"
-            onClick={() => c.section && goSection(c.section)}
+          <button key={c.label} type="button" onClick={() => goSection(c.section)}
             className="min-w-0 max-w-full rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-3 text-start shadow-sm transition hover:border-[var(--good)] active:translate-y-[2px] sm:p-4">
             <p className="text-2xl font-black text-[var(--good)]">{c.value}</p>
             <p className="mt-1 break-words text-sm font-bold leading-relaxed text-[var(--dim)]">{c.label}</p>
@@ -793,10 +737,6 @@ function DashboardSection({ token, can, goSection, lang }: {
       <div className="grid gap-4 xl:grid-cols-2">
         <BarChart title="تسجيلات الطلاب — آخر 14 يومًا"
           rows={q.data.registrations14d.map((r) => ({ label: r.day.slice(5), value: r.count }))} />
-        {q.data.revenueByMonth.length > 0 && (
-          <BarChart title="الإيرادات المعتمدة شهريًا (جنيه)"
-            rows={q.data.revenueByMonth.map((r) => ({ label: r.month, value: r.sdg }))} />
-        )}
         <section className={cardCls} aria-label="المدفوعات بحسب الحالة">
           <h2 className="font-black">المدفوعات بحسب الحالة</h2>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -807,37 +747,12 @@ function DashboardSection({ token, can, goSection, lang }: {
             ))}
             {q.data.paymentsByStatus.length === 0 && <p className="text-[var(--dim)]">لا مدفوعات بعد.</p>}
           </div>
-          <h2 className="mt-5 font-black">الاشتراكات النشطة بحسب المستوى</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {q.data.subscriptionsByLevel.map((r) => (
-              <span key={r.level} className="rounded-full bg-[var(--good-soft)] px-3.5 py-2 font-black">
-                {levelName(r.level)}: {r.count}
-              </span>
-            ))}
-            {q.data.subscriptionsByLevel.length === 0 && <p className="text-[var(--dim)]">لا اشتراكات نشطة بعد.</p>}
-          </div>
         </section>
-        {q.data.recentActivity.length > 0 && (
-          <section className={cardCls} aria-label="أحدث العمليات الإدارية">
-            <h2 className="flex items-center gap-2 font-black"><ScrollText size={18} /> أحدث العمليات الإدارية</h2>
-            <div className="mt-3 grid gap-2">
-              {q.data.recentActivity.map((a, i) => (
-                <div key={i} className="rounded-2xl bg-[var(--bg)] p-3 text-sm">
-                  <p className="font-black">{a.action} <span className="text-[var(--dim)]">· {a.actor}</span></p>
-                  <p className="mt-0.5 break-words font-bold text-[var(--dim)]">
-                    {a.details} · {a.createdAt.slice(0, 16).replace("T", " ")}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
       </div>
     </div>
   );
 }
 
-/* ================= إدارة الطلاب ================= */
 function downloadText(filename: string, text: string, mime = "text/csv;charset=utf-8") {
   const url = URL.createObjectURL(new Blob([text], { type: mime }));
   const a = document.createElement("a");
@@ -845,9 +760,8 @@ function downloadText(filename: string, text: string, mime = "text/csv;charset=u
   URL.revokeObjectURL(url);
 }
 
-/* إجراءات ملف الطالب الكاملة: اشتراكاته (تمديد/إيقاف/تفعيل/إنهاء)،
-   منح يدوي موثق، إشعار فردي، إعادة كلمة مرور، وتوثيق/إعادة رمز البريد.
-   كل زر بصلاحيته ويُفرض على الخادم ويُدقق. */
+/* إجراءات ملف الطالب: اشتراكاته (تمديد/إيقاف/تفعيل/إنهاء)، منح يدوي
+   موثق، إعادة كلمة مرور، وتوثيق/إعادة رمز البريد. كل زر بصلاحيته. */
 function StudentActions({ token, can, student, subscriptions }: {
   token?: string; can: (p: string) => boolean;
   student: { id: string; name: string; emailVerificationStatus: string };
@@ -855,7 +769,6 @@ function StudentActions({ token, can, student, subscriptions }: {
 }) {
   const qc = useQueryClient();
   const [grant, setGrant] = useState({ level: "A1", days: "", reason: "" });
-  const [note, setNote] = useState({ title: "", body: "" });
   const [reset, setReset] = useState({ password: "", reason: "" });
   const [formError, setFormError] = useState("");
   const done = () => { void qc.invalidateQueries(); };
@@ -870,10 +783,6 @@ function StudentActions({ token, can, student, subscriptions }: {
       durationDays: grant.days ? Number(grant.days) : null, reason: grant.reason,
     }),
     onSuccess: () => { setGrant({ ...grant, reason: "" }); done(); },
-  });
-  const noteMut = useMutation({
-    mutationFn: () => api.adminBroadcast({ token, ...note, userId: student.id }),
-    onSuccess: () => { setNote({ title: "", body: "" }); done(); },
   });
   const resetMut = useMutation({
     mutationFn: () => api.adminResetUserPassword({
@@ -966,35 +875,6 @@ function StudentActions({ token, can, student, subscriptions }: {
           </form>
         )}
 
-        {can("communications.create") && (
-          <form noValidate className="grid gap-3 rounded-2xl border border-[var(--border)] p-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!note.title.trim()) { setFormError("اكتب عنوان الإشعار."); return; }
-              setFormError(""); noteMut.mutate();
-            }}>
-            <h3 className="flex items-center gap-2 font-black">
-              <Send size={18} /> إشعار فردي لهذا الطالب
-            </h3>
-            <label><span className={labelCls}>العنوان</span>
-              <input {...FIELDS.adminBroadcast.title} value={note.title}
-                aria-label="عنوان إشعار الطالب"
-                onChange={(e) => setNote({ ...note, title: e.target.value })}
-                className={inputCls} /></label>
-            <label><span className={labelCls}>النص</span>
-              <textarea {...FIELDS.adminBroadcast.body} rows={3} value={note.body}
-                aria-label="نص إشعار الطالب"
-                onChange={(e) => setNote({ ...note, body: e.target.value })}
-                className={inputCls} /></label>
-            <button type="submit" disabled={noteMut.isPending}
-              className={`${btnPrimary} justify-self-start`}>
-              إرسال الإشعار
-            </button>
-            {noteMut.isSuccess && <p className={successCls} role="status">أُرسل الإشعار إلى {student.name}.</p>}
-            <ErrorNote error={noteMut.error} />
-          </form>
-        )}
-
         {can("students.update") && (
           <form noValidate className="grid gap-3 rounded-2xl border border-[var(--border)] p-4"
             onSubmit={(e) => {
@@ -1011,7 +891,7 @@ function StudentActions({ token, can, student, subscriptions }: {
               <KeyRound size={18} /> إعادة تعيين كلمة المرور
             </h3>
             <p className="text-sm font-bold text-[var(--dim)]">
-              كلمة مؤقتة تُسلّم للطالب بقناة آمنة، تُنهى جلساته ويُطلب منه
+              كلمة مؤقتة تُسلّم للطالب مباشرة، تُنهى جلساته ويُطلب منه
               تغييرها عند أول دخول.
             </p>
             <label><span className={labelCls}>كلمة مرور مؤقتة</span>
@@ -1063,8 +943,8 @@ function StudentActions({ token, can, student, subscriptions }: {
   );
 }
 
-function StudentsSection({ token, can, platformProps }: {
-  token?: string; can: (p: string) => boolean; platformProps: PlatformProps;
+function StudentsSection({ token, can }: {
+  token?: string; can: (p: string) => boolean;
 }) {
   const qc = useQueryClient();
   const [search, setSearch] = useState("");
@@ -1342,15 +1222,13 @@ function StudentsSection({ token, can, platformProps }: {
         <p className="text-center font-bold text-[var(--dim)]">جارٍ فتح ملف الطالب…</p>
       )}
       <ErrorNote error={detailQ.error} />
-      {/* رحلة التسجيل وتوثيق البريد ضمن إدارة الطلاب */}
-      <AuthJourneyAdmin {...platformProps} />
     </div>
   );
 }
 
 
 /* مراجعة بشرية لمشاريع الإنجليزية العميقة: قائمة انتظار واعتماد/تحسين
-   بملاحظات ودرجة، وإشعار الطالب داخل المنصة فور الحفظ. */
+   بملاحظات ودرجة. */
 function DeepProjectReviewsAdmin({ token, can }: {
   token?: string; can: (p: string) => boolean;
 }) {
@@ -1384,7 +1262,7 @@ function DeepProjectReviewsAdmin({ token, can }: {
       <h2 className="text-xl font-black">مشاريع الإنجليزية العميقة — مراجعة بشرية</h2>
       <p className="mt-1 font-bold text-[var(--dim)]">
         كل مشروع يرسله الطالب يصل هنا. اعتمد أو اطلب تحسينًا بملاحظات ودرجة
-        بشرية، ويصل الطالب إشعار داخل المنصة فورًا.
+        بشرية.
         {q.data ? ` بانتظار المراجعة الآن: ${q.data.awaiting}.` : ""}
       </p>
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="تصفية حالة المراجعة">
@@ -1477,8 +1355,8 @@ function AcademicSection({ token, can, platformProps }: {
     <div className="grid gap-4 pt-5">
       <section className={cardCls} aria-label="الأكاديميات والكورسات والمستويات">
         <h1 className="flex items-center gap-2 text-2xl font-black">
-          <BookOpen size={24} /> الإدارة الأكاديمية
-          <span className="en text-base text-[var(--dim)]" dir="ltr">Academic Management</span>
+          <BookOpen size={24} /> المحتوى والأكاديميات
+          <span className="en text-base text-[var(--dim)]" dir="ltr">Content &amp; Academies</span>
         </h1>
         <p className="mt-1 font-bold leading-relaxed text-[var(--dim)]">
           الأكاديميات الثلاث: الأساسيات A1–C2 والأطفال والطبي، تساهيل العلمي
@@ -1562,6 +1440,22 @@ function AcademicSection({ token, can, platformProps }: {
         </section>
       )}
       <ErrorNote error={tasahilQ.error} />
+      {can("exams.view") && (
+        <details className="rounded-[24px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2">
+          <summary className="flex min-h-12 cursor-pointer items-center gap-2 font-black">
+            <FileCheck2 size={20} /> الامتحانات
+          </summary>
+          <ExamsSection token={token} can={can} platformProps={platformProps} />
+        </details>
+      )}
+      {can("certificates.view") && (
+        <details className="rounded-[24px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2">
+          <summary className="flex min-h-12 cursor-pointer items-center gap-2 font-black">
+            <Award size={20} /> الشهادات
+          </summary>
+          <div className="pb-4"><AdminCertificatesPage token={token} /></div>
+        </details>
+      )}
     </div>
   );
 }
@@ -1920,503 +1814,7 @@ function ExamsSection({ token, can, platformProps }: {
   );
 }
 
-/* ================= المالية والاشتراكات ================= */
-/* كل الاشتراكات في مكان واحد: بحث وتصفية وإجراءات، ومنح يدوي بالبحث
-   عن الطالب — بدل التنقل بين ملفات الطلاب واحدًا واحدًا. */
-function SubscriptionsManager({ token, can }: {
-  token?: string; can: (p: string) => boolean;
-}) {
-  const qc = useQueryClient();
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("");
-  const [level, setLevel] = useState("");
-  const listQ = useQuery({
-    queryKey: ["admin-subscriptions", token ?? "", search, status, level],
-    queryFn: () => api.adminSubscriptionsList({ token, search, status, level, limit: 300 }),
-  });
-  const subMut = useMutation({
-    mutationFn: (a: { subscriptionId: string; action: "extend30" | "expireNow" | "suspend" | "reactivate" | "complete" }) =>
-      api.adminSetSubscription({ token, ...a }),
-    onSuccess: () => { void qc.invalidateQueries(); },
-  });
-  const [studentQuery, setStudentQuery] = useState("");
-  const [grantStudent, setGrantStudent] = useState("");
-  const [grant, setGrant] = useState({ level: "A1", days: "", reason: "" });
-  const [formError, setFormError] = useState("");
-  const studentsQ = useQuery({
-    queryKey: ["admin-grant-students", token ?? "", studentQuery],
-    queryFn: () => api.adminStudents({
-      token, search: studentQuery, status: "", level: "", limit: 20,
-    }),
-    enabled: can("finance.approve") && studentQuery.trim().length >= 2,
-  });
-  const grantMut = useMutation({
-    mutationFn: () => api.adminGrantSubscription({
-      token, userId: grantStudent, level: grant.level,
-      durationDays: grant.days ? Number(grant.days) : null, reason: grant.reason,
-    }),
-    onSuccess: () => { setGrant({ ...grant, reason: "" }); void qc.invalidateQueries(); },
-  });
-  return (
-    <section className={cardCls} aria-label="إدارة كل الاشتراكات">
-      <h2 className="text-xl font-black">إدارة كل الاشتراكات</h2>
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <label><span className={labelCls}>بحث بطالب أو بريد</span>
-          <input {...FIELDS.adminSubscriptionsList.search} value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className={inputCls} aria-label="بحث الاشتراكات" placeholder="ابحث…" /></label>
-        <label><span className={labelCls}>الحالة</span>
-          <select value={status} onChange={(e) => setStatus(e.target.value)}
-            className={inputCls} aria-label="تصفية الاشتراكات بالحالة">
-            <option value="">كل الحالات</option>
-            <option value="active">مفعّل</option>
-            <option value="grace">فترة سماح</option>
-            <option value="expired">منتهٍ</option>
-            <option value="suspended">موقوف</option>
-            <option value="completed">مكتمل</option>
-          </select></label>
-        <label><span className={labelCls}>الدورة/المستوى</span>
-          <select value={level} onChange={(e) => setLevel(e.target.value)}
-            className={inputCls} aria-label="تصفية الاشتراكات بالمستوى">
-            <option value="">كل الدورات</option>
-            {["KIDS", "A1", "A2", "B1", "B2", "C1", "C2", "MED", "TASAHIL", "DEEP", "ALL"]
-              .map((l) => <option key={l} value={l}>{levelName(l)}</option>)}
-          </select></label>
-      </div>
-      <ErrorNote error={listQ.error} />
-      <p className="mt-3 font-bold text-[var(--dim)]">
-        {listQ.data ? `${listQ.data.total} اشتراك` : "جارٍ تحميل الاشتراكات…"}
-      </p>
-      <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[860px] text-sm">
-          <thead><tr className="border-b-2 border-[var(--border)] text-[var(--dim)]">
-            <th className="p-2.5 text-start font-black">الطالب</th>
-            <th className="p-2.5 text-start font-black">الدورة</th>
-            <th className="p-2.5 text-start font-black">الحالة</th>
-            <th className="p-2.5 text-start font-black">البداية ← الانتهاء</th>
-            <th className="p-2.5 text-start font-black">المتبقي</th>
-            <th className="p-2.5 text-start font-black">إجراءات</th>
-          </tr></thead>
-          <tbody>
-            {(listQ.data?.subscriptions ?? []).map((x) => (
-              <tr key={x.id} className="border-b border-[var(--border)] font-bold">
-                <td className="p-2.5">
-                  {x.userName}
-                  <span className="en block text-xs text-[var(--dim)]" dir="ltr">{x.userEmail}</span>
-                </td>
-                <td className="p-2.5">{levelName(x.level)}</td>
-                <td className="p-2.5">{x.status}</td>
-                <td className="p-2.5 text-[var(--dim)]">
-                  {x.startsAt.slice(0, 10)} ← {x.expiresAt.slice(0, 10)}
-                </td>
-                <td className="p-2.5">{x.remainingDays > 0 ? `${x.remainingDays} يومًا` : "—"}</td>
-                <td className="p-2.5">
-                  {can("finance.update") && (
-                    <span className="flex flex-wrap gap-1.5">
-                      <button type="button" disabled={subMut.isPending}
-                        onClick={() => subMut.mutate({ subscriptionId: x.id, action: "extend30" })}
-                        className={btnGhost}>تمديد 30</button>
-                      <button type="button" disabled={subMut.isPending}
-                        onClick={() => subMut.mutate({ subscriptionId: x.id, action: "reactivate" })}
-                        className={btnGhost}>إعادة تفعيل</button>
-                      <button type="button" disabled={subMut.isPending}
-                        onClick={() => subMut.mutate({ subscriptionId: x.id, action: "suspend" })}
-                        className={btnGhost}>إيقاف</button>
-                      <button type="button" disabled={subMut.isPending}
-                        onClick={() => subMut.mutate({ subscriptionId: x.id, action: "expireNow" })}
-                        className={btnGhost}>إنهاء</button>
-                    </span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {listQ.data && listQ.data.subscriptions.length === 0 && (
-          <p className="py-6 text-center font-bold text-[var(--dim)]">لا اشتراكات مطابقة.</p>
-        )}
-      </div>
-      <ErrorNote error={subMut.error} />
-
-      {can("finance.approve") && (
-        <form noValidate className="mt-5 grid gap-3 rounded-2xl border border-[var(--border)] p-4"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!grantStudent) { setFormError("ابحث عن الطالب واختره أولًا."); return; }
-            if (grant.reason.trim().length < 3) {
-              setFormError("اكتب سبب المنح للتدقيق."); return;
-            }
-            setFormError(""); grantMut.mutate();
-          }}>
-          <h3 className="font-black">منح اشتراك يدوي موثق لطالب</h3>
-          <label><span className={labelCls}>ابحث عن الطالب بالاسم أو البريد</span>
-            <input {...FIELDS.adminStudents.search} value={studentQuery} onChange={(e) => setStudentQuery(e.target.value)}
-              className={inputCls} aria-label="بحث طالب المنح" placeholder="اكتب حرفين على الأقل…" /></label>
-          {(studentsQ.data?.students ?? []).length > 0 && (
-            <div className="grid gap-1.5" role="listbox" aria-label="نتائج بحث الطلاب">
-              {studentsQ.data!.students.map((st) => (
-                <button key={st.id} type="button" role="option"
-                  aria-selected={grantStudent === st.id}
-                  onClick={() => setGrantStudent(st.id)}
-                  className={`min-h-11 rounded-2xl px-3.5 py-2 text-start font-black ${
-                    grantStudent === st.id
-                      ? "bg-[var(--good-soft)] text-[var(--good)]" : "bg-[var(--bg)]"}`}>
-                  {st.name} <span className="en text-sm text-[var(--dim)]" dir="ltr">{st.email}</span>
-                  <span className="block text-sm font-bold text-[var(--dim)]">
-                    البريد {st.emailVerificationStatus === "verified" ? "موثّق ✓" : "غير موثّق — لا منح قبل التوثيق"}
-                    {st.activeLevels.length > 0
-                      ? ` · مفعّل حاليًا: ${st.activeLevels.map(levelName).join("، ")}` : ""}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-          <div className="grid gap-3 sm:grid-cols-3">
-            <label><span className={labelCls}>الدورة/المستوى</span>
-              <select value={grant.level} aria-label="دورة المنح من المالية"
-                onChange={(e) => setGrant({ ...grant, level: e.target.value })}
-                className={inputCls}>
-                {["KIDS", "A1", "A2", "B1", "B2", "C1", "C2", "MED", "TASAHIL", "DEEP", "ALL"]
-                  .map((l) => <option key={l} value={l}>{levelName(l)}</option>)}
-              </select></label>
-            <label><span className={labelCls}>المدة بالأيام (فارغ = المضبوطة)</span>
-              <input {...FIELDS.adminGrantSubscription.durationDays} type="number" dir="ltr"
-                value={grant.days} aria-label="مدة المنح من المالية"
-                onChange={(e) => setGrant({ ...grant, days: e.target.value.replace(/[^0-9]/g, "") })}
-                className={inputCls} /></label>
-            <label><span className={labelCls}>سبب المنح</span>
-              <input {...FIELDS.adminGrantSubscription.reason} value={grant.reason}
-                aria-label="سبب المنح من المالية"
-                onChange={(e) => setGrant({ ...grant, reason: e.target.value })}
-                className={inputCls} /></label>
-          </div>
-          {formError && <p className={warnCls} role="alert">{formError}</p>}
-          <button type="submit" disabled={grantMut.isPending}
-            className={`${btnPrimary} justify-self-start`}>
-            منح الاشتراك وتفعيله
-          </button>
-          {grantMut.isSuccess && <p className={successCls} role="status">{grantMut.data.noteAr}</p>}
-          <ErrorNote error={grantMut.error} />
-          <ErrorNote error={studentsQ.error} />
-        </form>
-      )}
-    </section>
-  );
-}
-
-/* تقرير مالي كامل: تصفية وبحث ومجاميع إيرادات وتصدير CSV مدقق. */
-function FinanceReport({ token, can }: { token?: string; can: (p: string) => boolean }) {
-  const [filters, setFilters] = useState(() => {
-    let preset = "";
-    try {
-      preset = sessionStorage.getItem("admin-finance-search") ?? "";
-      sessionStorage.removeItem("admin-finance-search");
-    } catch { /* ignore */ }
-    return { search: preset, status: "", level: "", from: "", to: "" };
-  });
-  const reportQ = useQuery({
-    queryKey: ["admin-finance-report", token ?? "", filters],
-    queryFn: () => api.adminFinanceReport({ token, ...filters, exportCsv: false }),
-  });
-  const exportMut = useMutation({
-    mutationFn: () => api.adminFinanceReport({ token, ...filters, exportCsv: true }),
-    onSuccess: (r) => { if (r.csv) downloadText(r.filename, r.csv); },
-  });
-  const d = reportQ.data;
-  return (
-    <section className={cardCls} aria-label="التقرير المالي">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-xl font-black">التقرير المالي والفواتير</h2>
-        {can("finance.export") && (
-          <button type="button" disabled={exportMut.isPending}
-            onClick={() => exportMut.mutate()} className={`${btnGhost} ms-auto`}>
-            <Download size={17} /> تصدير CSV
-          </button>
-        )}
-      </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <label><span className={labelCls}>بحث بفاتورة/طالب/مرجع</span>
-          <input {...FIELDS.adminFinanceReport.search} value={filters.search}
-            onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-            className={inputCls} aria-label="بحث التقرير المالي" placeholder="ابحث…" /></label>
-        <label><span className={labelCls}>الحالة</span>
-          <select value={filters.status} aria-label="حالة الدفعة في التقرير"
-            onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-            className={inputCls}>
-            <option value="">كل الحالات</option>
-            <option value="pending">بانتظار الإرسال</option>
-            <option value="submitted">مُرسلة</option>
-            <option value="under_review">قيد المراجعة</option>
-            <option value="approved">معتمدة</option>
-            <option value="rejected">مرفوضة</option>
-            <option value="failed">فاشلة</option>
-            <option value="refunded">مستردة</option>
-          </select></label>
-        <label><span className={labelCls}>الدورة</span>
-          <select value={filters.level} aria-label="دورة التقرير المالي"
-            onChange={(e) => setFilters({ ...filters, level: e.target.value })}
-            className={inputCls}>
-            <option value="">كل الدورات</option>
-            {["KIDS", "A1", "A2", "B1", "B2", "C1", "C2", "MED", "TASAHIL", "DEEP", "ALL"]
-              .map((l) => <option key={l} value={l}>{levelName(l)}</option>)}
-          </select></label>
-        <label><span className={labelCls}>من تاريخ</span>
-          <input type="date" dir="ltr" value={filters.from} aria-label="من تاريخ"
-            onChange={(e) => setFilters({ ...filters, from: e.target.value })}
-            className={inputCls} /></label>
-        <label><span className={labelCls}>إلى تاريخ</span>
-          <input type="date" dir="ltr" value={filters.to} aria-label="إلى تاريخ"
-            onChange={(e) => setFilters({ ...filters, to: e.target.value })}
-            className={inputCls} /></label>
-      </div>
-      <ErrorNote error={reportQ.error} />
-      <ErrorNote error={exportMut.error} />
-      {d && (
-        <>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <span className="rounded-full bg-[var(--bg)] px-3.5 py-2 font-black">
-              {d.total} عملية
-            </span>
-            {d.byStatus.map((x) => (
-              <span key={x.status} className="rounded-full bg-[var(--bg)] px-3.5 py-2 font-black">
-                {x.status}: {x.count}
-              </span>
-            ))}
-            {d.approvedByCurrency.map((x) => (
-              <span key={x.currency} className="rounded-full bg-[var(--good-soft)] px-3.5 py-2 font-black text-[var(--good)]">
-                إيراد معتمد: {x.total.toLocaleString("ar-SD")} {x.currency} ({x.count})
-              </span>
-            ))}
-            {d.approvedByLevel.filter((x) => x.totalSdg > 0).map((x) => (
-              <span key={x.level} className="rounded-full bg-[var(--sky-soft)] px-3.5 py-2 font-black">
-                {levelName(x.level)}: {x.totalSdg.toLocaleString("ar-SD")} جنيه
-              </span>
-            ))}
-          </div>
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[900px] text-sm">
-              <thead><tr className="border-b-2 border-[var(--border)] text-[var(--dim)]">
-                <th className="p-2.5 text-start font-black">الفاتورة/الطلب</th>
-                <th className="p-2.5 text-start font-black">الطالب</th>
-                <th className="p-2.5 text-start font-black">الدورة</th>
-                <th className="p-2.5 text-start font-black">المبلغ/المستلم</th>
-                <th className="p-2.5 text-start font-black">الطريقة والمرجع</th>
-                <th className="p-2.5 text-start font-black">الحالة</th>
-                <th className="p-2.5 text-start font-black">التاريخ</th>
-              </tr></thead>
-              <tbody>
-                {d.rows.map((p) => (
-                  <tr key={p.id} className="border-b border-[var(--border)] font-bold">
-                    <td className="p-2.5">{p.invoiceNumber || "—"}
-                      {p.orderRef && <span className="block text-xs text-[var(--dim)]">{p.orderRef}</span>}
-                    </td>
-                    <td className="p-2.5">{p.userName}
-                      <span className="en block text-xs text-[var(--dim)]" dir="ltr">{p.userEmail}</span>
-                    </td>
-                    <td className="p-2.5">{levelName(p.level)}
-                      {p.discountPercent > 0 && (
-                        <span className="block text-xs text-[var(--good)]">خصم {p.discountPercent}%</span>
-                      )}
-                    </td>
-                    <td className="p-2.5">{p.amount ?? "—"} {p.currency}
-                      {p.receivedAmount !== null && (
-                        <span className="block text-xs text-[var(--dim)]">
-                          مستلم فعليًا {p.receivedAmount.toLocaleString("ar-SD")}
-                        </span>
-                      )}
-                    </td>
-                    <td className="p-2.5">{p.methodName || "—"}
-                      {p.reference && <span className="block text-xs text-[var(--dim)]">مرجع {p.reference}</span>}
-                      {p.senderName && <span className="block text-xs text-[var(--dim)]">{p.senderName}</span>}
-                    </td>
-                    <td className="p-2.5">{p.status}</td>
-                    <td className="p-2.5 text-[var(--dim)]">{p.createdAt.slice(0, 10)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {d.rows.length === 0 && (
-              <p className="py-6 text-center font-bold text-[var(--dim)]">لا عمليات مطابقة للتصفية.</p>
-            )}
-            {d.total > d.rows.length && (
-              <p className="mt-2 font-bold text-[var(--dim)]">
-                تُعرض أحدث {d.rows.length} من {d.total} — صدّر CSV للتقرير الكامل.
-              </p>
-            )}
-          </div>
-        </>
-      )}
-    </section>
-  );
-}
-
-/* طلبات استرداد المبلغ الزائد داخل المالية حيث يتوقعها المدير المالي،
-   بنفس دورة الحالات على الخادم: مراجعة ← تحقق ← تنفيذ ← تأكيد/رفض بسبب. */
-const REFUND_STATUS_AR: Record<string, string> = {
-  new: "طلب جديد", under_review: "قيد المراجعة",
-  verified: "تم التحقق واعتماد الاسترداد", processing: "قيد تنفيذ الاسترداد",
-  refunded: "تم الاسترداد", rejected: "مرفوض",
-};
-function RefundsManager({ token, can }: { token?: string; can: (p: string) => boolean }) {
-  const qc = useQueryClient();
-  const refundsQ = useQuery({
-    queryKey: ["admin-refunds-finance", token ?? ""],
-    queryFn: () => api.adminGetRefunds({ token }),
-  });
-  const [draft, setDraft] = useState<Record<string, {
-    verified: string; refunded: string; reason: string; note: string;
-    proof: { name: string; base64: string; mime: string } | null;
-  }>>({});
-  const draftOf = (id: string) => draft[id]
-    ?? { verified: "", refunded: "", reason: "", note: "", proof: null };
-  const updateMut = useMutation({
-    mutationFn: (a: { id: string; status: "under_review" | "verified" | "processing" | "refunded" | "rejected" }) => {
-      const d = draftOf(a.id);
-      return api.adminUpdateRefund({
-        token, refundId: a.id, status: a.status,
-        verifiedTransferred: d.verified ? Number(d.verified) : null,
-        refundedAmount: d.refunded ? Number(d.refunded) : null,
-        rejectReason: d.reason, adminNote: d.note,
-        proofName: d.proof?.name ?? "", proofBase64: d.proof?.base64 ?? "",
-        proofMime: d.proof?.mime ?? "",
-      });
-    },
-    onSuccess: () => { void qc.invalidateQueries(); },
-  });
-  const readProof = (id: string, file: File | undefined) => {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = String(reader.result ?? "");
-      const base64 = result.includes(",") ? result.split(",")[1] ?? "" : "";
-      setDraft({ ...draft, [id]: { ...draftOf(id), proof: { name: file.name, base64, mime: file.type } } });
-    };
-    reader.readAsDataURL(file);
-  };
-  const nextActions: Record<string, { status: "under_review" | "verified" | "processing" | "refunded" | "rejected"; label: string }[]> = {
-    new: [
-      { status: "under_review", label: "بدء المراجعة" },
-      { status: "verified", label: "تحقق واعتماد الاسترداد" },
-      { status: "rejected", label: "رفض بسبب" },
-    ],
-    under_review: [
-      { status: "verified", label: "تحقق واعتماد الاسترداد" },
-      { status: "rejected", label: "رفض بسبب" },
-    ],
-    verified: [
-      { status: "processing", label: "بدء تنفيذ الاسترداد" },
-      { status: "rejected", label: "رفض بسبب" },
-    ],
-    processing: [
-      { status: "refunded", label: "تأكيد تم الاسترداد" },
-      { status: "rejected", label: "رفض بسبب" },
-    ],
-    refunded: [], rejected: [],
-  };
-  return (
-    <section className={cardCls} aria-label="طلبات استرداد المبلغ الزائد">
-      <h2 className="text-xl font-black">طلبات استرداد المبلغ الزائد</h2>
-      <p className="mt-1 font-bold text-[var(--dim)]">
-        حق الطالب محفوظ: تحقق من التحويل، اعتمد، نفّذ يدويًا، ثم أكّد
-        مع الإثبات. لا يُسترد المبلغ نفسه مرتين.
-      </p>
-      <ErrorNote error={refundsQ.error} />
-      <div className="mt-4 grid gap-3">
-        {(refundsQ.data?.refunds ?? []).map((r) => {
-          const d = draftOf(r.id);
-          const set = (patch: Partial<typeof d>) =>
-            setDraft({ ...draft, [r.id]: { ...d, ...patch } });
-          return (
-            <article key={r.id} className="rounded-2xl bg-[var(--bg)] p-4">
-              <p className="font-black">
-                {r.userName} — {levelName(r.level)} · فاتورة {r.invoiceNumber || "—"}
-                <span className="ms-2 rounded-full bg-[var(--surface)] px-3 py-1 text-sm">
-                  {REFUND_STATUS_AR[r.status] ?? r.status}
-                </span>
-              </p>
-              <p className="mt-1.5 font-bold text-[var(--dim)]">
-                المستحق {r.dueAmount.toLocaleString("ar-SD")} {r.currency}
-                · ادّعى تحويل {r.claimedTransferred.toLocaleString("ar-SD")}
-                {r.verifiedTransferred !== null
-                  ? ` · متحقق منه ${r.verifiedTransferred.toLocaleString("ar-SD")}` : ""}
-                {" "}· الزائد {r.excessAmount.toLocaleString("ar-SD")} {r.currency}
-                {r.refundedAmount !== null
-                  ? ` · استُرد ${r.refundedAmount.toLocaleString("ar-SD")}` : ""}
-                {r.transferReference ? ` · مرجع ${r.transferReference}` : ""}
-                {` · ${r.createdAt.slice(0, 10)}`}
-              </p>
-              <p className="mt-1 font-bold text-[var(--dim)]">
-                بيانات الاسترداد: {r.contactInfo || "—"}
-                {r.reviewedBy ? ` · راجعه ${r.reviewedBy}` : ""}
-                {r.rejectReason ? ` · سبب الرفض: ${r.rejectReason}` : ""}
-              </p>
-              <div className="mt-2 flex flex-wrap gap-3">
-                {r.proofUrl && (
-                  <a href={r.proofUrl} target="_blank" rel="noreferrer"
-                    className="font-black text-[var(--good)] underline">إثبات تحويل الطالب</a>
-                )}
-                {r.adminProofUrl && (
-                  <a href={r.adminProofUrl} target="_blank" rel="noreferrer"
-                    className="font-black text-[var(--good)] underline">إثبات تنفيذ الاسترداد</a>
-                )}
-              </div>
-              {can("finance.approve") && (nextActions[r.status] ?? []).length > 0 && (
-                <div className="mt-3 grid gap-3">
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <label><span className={labelCls}>المحوّل المتحقق منه</span>
-                      <input {...FIELDS.adminUpdateRefund.verifiedTransferred}
-                        inputMode="numeric" dir="ltr" value={d.verified}
-                        aria-label={`المبلغ المتحقق منه لطلب ${r.userName}`}
-                        onChange={(e) => set({ verified: e.target.value.replace(/[^0-9]/g, "") })}
-                        className={inputCls} placeholder={String(r.claimedTransferred)} /></label>
-                    <label><span className={labelCls}>المبلغ المسترد فعليًا</span>
-                      <input {...FIELDS.adminUpdateRefund.refundedAmount}
-                        inputMode="numeric" dir="ltr" value={d.refunded}
-                        aria-label={`المبلغ المسترد لطلب ${r.userName}`}
-                        onChange={(e) => set({ refunded: e.target.value.replace(/[^0-9]/g, "") })}
-                        className={inputCls} placeholder={String(r.excessAmount)} /></label>
-                    <label><span className={labelCls}>سبب الرفض (عند الرفض)</span>
-                      <input {...FIELDS.adminUpdateRefund.rejectReason} value={d.reason}
-                        aria-label={`سبب رفض استرداد ${r.userName}`}
-                        onChange={(e) => set({ reason: e.target.value })}
-                        className={inputCls} /></label>
-                    <label><span className={labelCls}>إثبات تنفيذ الاسترداد (صورة اختيارية)</span>
-                      <input type="file" accept="image/jpeg,image/png,image/webp"
-                        aria-label={`إثبات استرداد ${r.userName}`}
-                        onChange={(e) => readProof(r.id, e.target.files?.[0])}
-                        className={inputCls} /></label>
-                  </div>
-                  {d.proof && (
-                    <p className="font-bold text-[var(--good)]">أُرفق الإثبات: {d.proof.name}</p>
-                  )}
-                  <div className="flex flex-wrap gap-2">
-                    {(nextActions[r.status] ?? []).map((a) => (
-                      <button key={a.status} type="button" disabled={updateMut.isPending}
-                        onClick={() => updateMut.mutate({ id: r.id, status: a.status })}
-                        className={a.status === "rejected"
-                          ? "inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[var(--coral)] px-5 py-2.5 font-black text-white"
-                          : btnPrimary}>
-                        {a.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </article>
-          );
-        })}
-        {refundsQ.data && refundsQ.data.refunds.length === 0 && (
-          <p className="py-6 text-center font-bold text-[var(--dim)]">
-            لا طلبات استرداد مبلغ زائد.
-          </p>
-        )}
-      </div>
-      {updateMut.isSuccess && <p className={successCls} role="status">{updateMut.data.noteAr}</p>}
-      <ErrorNote error={updateMut.error} />
-    </section>
-  );
-}
-
+/* ================= الدفعات والأسعار والبنوك ================= */
 function FinanceSection({ token, can, platformProps }: {
   token?: string; can: (p: string) => boolean; platformProps: PlatformProps;
 }) {
@@ -2441,13 +1839,12 @@ function FinanceSection({ token, can, platformProps }: {
     <div className="grid gap-4 pt-5">
       <section className={cardCls} aria-label="إدارة المدفوعات والاشتراكات">
         <h1 className="flex items-center gap-2 text-2xl font-black">
-          <CreditCard size={24} /> المالية والاشتراكات
-          <span className="en text-base text-[var(--dim)]" dir="ltr">Finance &amp; Subscription Management</span>
+          <CreditCard size={24} /> الدفعات والأسعار والبنوك
+          <span className="en text-base text-[var(--dim)]" dir="ltr">Payments, Prices &amp; Banks</span>
         </h1>
         <p className="mt-1 font-bold text-[var(--dim)]">
-          اعتماد/رفض إثباتات الدفع بسبب، الفواتير، الاشتراكات والتجديد،
-          الخصومات والعروض والاسترداد — كل قرار بمسؤول مسجل في التدقيق.
-          رفع صورة الإشعار وحده لا يفعّل اشتراكًا أبدًا.
+          راجع إثباتات الدفع واعتمدها أو ارفضها بسبب، وعدّل الأسعار
+          وبيانات البنوك تحت. رفع صورة الإشعار وحده لا يفعّل اشتراكًا.
         </p>
         <h2 className="mt-5 font-black">مدفوعات بانتظار المراجعة ({pending.length})</h2>
         <div className="mt-3 grid gap-3">
@@ -2534,699 +1931,116 @@ function FinanceSection({ token, can, platformProps }: {
           </table>
         </div>
       </section>
-      <SubscriptionsManager token={token} can={can} />
-      <FinanceReport token={token} can={can} />
-      <RefundsManager token={token} can={can} />
       {can("finance.update") && <SimplePricesAdmin {...platformProps} />}
-      {can("finance.update") && <OffersAdmin {...platformProps} />}
       {can("finance.update") && <MethodsAdmin {...platformProps} />}
-      {can("finance.update") && <PricesRewardsAdmin {...platformProps} />}
-      <ReferralAdmin {...platformProps} />
     </div>
   );
 }
 
-/* ================= التواصل والإشعارات ================= */
-function CommunicationsSection({ token, can, platformProps }: {
-  token?: string; can: (p: string) => boolean; platformProps: PlatformProps;
-}) {
-  const [broadcast, setBroadcast] = useState({ title: "", body: "" });
+/* ================= الإعدادات: بيانات الدعم فقط ================= */
+function SystemSection({ can }: { can: (p: string) => boolean }) {
+  const qc = useQueryClient();
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [emailVerificationRequired, setEmailVerificationRequired] = useState(false);
   const [formError, setFormError] = useState("");
-  const broadcastMut = useMutation({
-    mutationFn: () => api.adminBroadcast({ token, ...broadcast, userId: "" }),
-    onSuccess: () => setBroadcast({ title: "", body: "" }),
-  });
-  return (
-    <div className="grid gap-4 pt-5">
-      <section className={cardCls} aria-label="إدارة التواصل والإشعارات">
-        <h1 className="flex items-center gap-2 text-2xl font-black">
-          <MessagesSquare size={24} /> التواصل والإشعارات
-          <span className="en text-base text-[var(--dim)]" dir="ltr">Communication &amp; Notifications</span>
-        </h1>
-        <p className="mt-1 font-bold leading-relaxed text-[var(--dim)]">
-          البريد والقوالب والحملات المجدولة وحالات الإرسال والفشل.
-          إشعارات الطلاب داخل المنصة وبالبريد، وإعلانات المنصة العامة
-          في قناة واتساب الرسمية.
-        </p>
-        {can("communications.create") && (
-          <form noValidate className="mt-4 grid gap-3" onSubmit={(e) => {
-            e.preventDefault();
-            if (!broadcast.title.trim() || !broadcast.body.trim()) {
-              setFormError("اكتب عنوان الإشعار ونصه أولًا."); return;
-            }
-            setFormError(""); broadcastMut.mutate();
-          }}>
-            <h2 className="font-black">إشعار داخل المنصة لكل الطلاب</h2>
-            <label><span className={labelCls}>العنوان</span>
-              <input {...FIELDS.adminBroadcast.title} value={broadcast.title}
-                onChange={(e) => setBroadcast({ ...broadcast, title: e.target.value })}
-                className={inputCls} aria-label="عنوان الإشعار العام" /></label>
-            <label><span className={labelCls}>النص</span>
-              <textarea {...FIELDS.adminBroadcast.body} rows={3} value={broadcast.body}
-                onChange={(e) => setBroadcast({ ...broadcast, body: e.target.value })}
-                className={inputCls} aria-label="نص الإشعار العام" /></label>
-            {formError && <p className={warnCls} role="alert">{formError}</p>}
-            <button type="submit" disabled={broadcastMut.isPending} className={`${btnPrimary} justify-self-start`}>
-              إرسال الإشعار
-            </button>
-            {broadcastMut.isSuccess && <p className={successCls} role="status">أُرسل الإشعار داخل المنصة.</p>}
-            <ErrorNote error={broadcastMut.error} />
-          </form>
-        )}
-      </section>
-      <SmartNotificationsAdmin {...platformProps} />
-      <WhatsAppAdmin {...platformProps} />
-    </div>
-  );
-}
-
-/* ================= الموظفون والصلاحيات ================= */
-const ROLE_OPTIONS = [
-  ["super_admin", "Super Admin — المدير الرئيسي"],
-  ["admin", "Admin — مدير إداري"],
-  ["academic_manager", "Academic Manager — مدير أكاديمي"],
-  ["finance_manager", "Finance Manager — مدير مالي"],
-  ["exam_manager", "Exam Manager — مسؤول الامتحانات"],
-  ["certificate_manager", "Certificate Manager — مسؤول الشهادات"],
-  ["support_agent", "Support Agent — موظف دعم"],
-  ["content_manager", "Content Manager — مسؤول محتوى"],
-] as const;
-const MODULE_AR: Record<string, string> = {
-  dashboard: "لوحة التحكم", students: "الطلاب", academic: "الأكاديمي",
-  exams: "الامتحانات", certificates: "الشهادات", finance: "المالية",
-  communications: "التواصل", support: "الدعم", staff: "الموظفون",
-  security: "الأمان", settings: "الإعدادات", content: "المحتوى",
-};
-const ACTION_AR: Record<string, string> = {
-  view: "عرض", create: "إضافة", update: "تعديل",
-  delete: "حذف", approve: "اعتماد", export: "تصدير",
-};
-
-function PermissionMatrix({ modules, actions, value, onChange }: {
-  modules: string[]; actions: string[]; value: string[];
-  onChange: (v: string[]) => void;
-}) {
-  const toggle = (perm: string) =>
-    onChange(value.includes(perm) ? value.filter((x) => x !== perm) : [...value, perm]);
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[640px] text-sm">
-        <thead><tr className="border-b-2 border-[var(--border)] text-[var(--dim)]">
-          <th className="p-2 text-start font-black">الوحدة</th>
-          {actions.map((a) => (
-            <th key={a} className="p-2 text-center font-black">{ACTION_AR[a] ?? a}</th>
-          ))}
-        </tr></thead>
-        <tbody>
-          {modules.map((m) => (
-            <tr key={m} className="border-b border-[var(--border)]">
-              <td className="p-2 font-black">{MODULE_AR[m] ?? m}</td>
-              {actions.map((a) => {
-                const perm = `${m}.${a}`;
-                return (
-                  <td key={a} className="p-2 text-center">
-                    <input type="checkbox" checked={value.includes(perm)}
-                      onChange={() => toggle(perm)}
-                      className="h-6 w-6 accent-emerald-500"
-                      aria-label={`صلاحية ${ACTION_AR[a] ?? a} في ${MODULE_AR[m] ?? m}`} />
-                  </td>
-                );
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function StaffSection({ token, can, status }: {
-  token?: string; can: (p: string) => boolean; status?: Status;
-}) {
-  const qc = useQueryClient();
-  const listQ = useQuery({
-    queryKey: ["admin-staff", token ?? ""],
-    queryFn: () => api.adminStaffList({ token }),
-  });
-  const [form, setForm] = useState({
-    name: "", email: "", phone: "", password: "",
-    role: "support_agent" as typeof ROLE_OPTIONS[number][0], reason: "",
-    custom: false,
-  });
-  const [perms, setPerms] = useState<string[]>([]);
-  const [formError, setFormError] = useState("");
-  const [editing, setEditing] = useState("");
-  const createMut = useMutation({
-    mutationFn: () => api.adminCreateStaff({
-      token, name: form.name, email: form.email, phone: form.phone,
-      password: form.password, role: form.role, reason: form.reason,
-      permissions: form.custom ? perms : [],
-    }),
-    onSuccess: () => {
-      setForm({ ...form, name: "", email: "", phone: "", password: "", reason: "" });
-      void qc.invalidateQueries();
-    },
-  });
-  const setRoleMut = useMutation({
-    mutationFn: (a: { userId: string; role: string; active: boolean; permissions: string[] }) =>
-      api.adminSetStaffRole({
-        token, userId: a.userId,
-        role: a.role as typeof ROLE_OPTIONS[number][0] | "",
-        active: a.active, reason: "تعديل من بوابة إدارة الموظفين",
-        permissions: a.permissions,
-      }),
-    onSuccess: () => { setEditing(""); void qc.invalidateQueries(); },
-  });
-  const resetMfaMut = useMutation({
-    mutationFn: (userId: string) => api.adminResetStaffMfa({
-      token, userId, reason: "إعادة إعداد MFA من بوابة الإدارة",
-    }),
-    onSuccess: () => { void qc.invalidateQueries(); },
-  });
-  const [resetPwFor, setResetPwFor] = useState("");
-  const [resetPw, setResetPw] = useState({ password: "", reason: "" });
-  const [resetPwError, setResetPwError] = useState("");
-  const resetPwMut = useMutation({
-    mutationFn: (userId: string) => api.adminResetUserPassword({
-      token, userId,
-      temporaryPassword: resetPw.password, reason: resetPw.reason,
-    }),
-    onSuccess: () => {
-      setResetPw({ password: "", reason: "" }); setResetPwFor("");
-      void qc.invalidateQueries();
-    },
-  });
-  const modules = listQ.data?.modules ?? [];
-  const actions = listQ.data?.actions ?? [];
-  const roleDefaults = listQ.data?.roleDefaults ?? {};
-  return (
-    <div className="grid gap-4 pt-5">
-      <section className={cardCls} aria-label="إدارة الموظفين والصلاحيات">
-        <h1 className="flex items-center gap-2 text-2xl font-black">
-          <UserCog size={24} /> الموظفون والصلاحيات
-          <span className="en text-base text-[var(--dim)]" dir="ltr">Staff &amp; Permissions</span>
-        </h1>
-        <p className="mt-1 font-bold leading-relaxed text-[var(--dim)]">
-          المدير الرئيسي أعلى صلاحية. كل موظف بدور وصلاحيات دقيقة
-          (عرض/إضافة/تعديل/حذف/اعتماد/تصدير) تُفرض على الخادم، ولا
-          يستطيع موظف رفع صلاحياته أو إنشاء من هو أعلى منه.
-        </p>
-        <ErrorNote error={listQ.error} />
-        <div className="mt-4 grid gap-3">
-          {(listQ.data?.staff ?? []).map((st) => (
-            <article key={st.userId} className="rounded-2xl bg-[var(--bg)] p-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="font-black">{st.name}</p>
-                <span className="rounded-full bg-[var(--amber-soft)] px-3 py-1 text-sm font-black">
-                  {st.roleAr}
-                </span>
-                <span className="rounded-full bg-[var(--surface)] px-3 py-1 text-sm font-black">
-                  {st.active ? "مفعّل" : "معطّل"}
-                </span>
-                <span className="text-sm font-bold text-[var(--dim)]">
-                  MFA: {st.mfaEnrolled ? "معدّ ✓" : "بانتظار الإعداد"}
-                  {st.mustChangePassword ? " · كلمة مرور مؤقتة" : ""}
-                  {` · جلسات إدارة نشطة ${st.adminSessions}`}
-                  {st.customPermissions ? " · صلاحيات مخصصة" : " · صلاحيات الدور"}
-                </span>
-                <span className="en text-xs text-[var(--dim)]" dir="ltr">{st.email}</span>
-              </div>
-              <p className="mt-2 break-words text-sm font-bold text-[var(--dim)]">
-                {st.permissions.join(" · ")}
-              </p>
-              {can("staff.update") && (
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" className={btnGhost}
-                    onClick={() => { setEditing(editing === st.userId ? "" : st.userId); setPerms(st.permissions); }}>
-                    تعديل الصلاحيات
-                  </button>
-                  <button type="button" className={btnGhost} disabled={setRoleMut.isPending}
-                    onClick={() => setRoleMut.mutate({
-                      userId: st.userId, role: st.role, active: !st.active,
-                      permissions: st.customPermissions ? st.permissions : [],
-                    })}>
-                    {st.active ? "تعطيل فورًا وإنهاء الجلسات" : "إعادة تفعيل"}
-                  </button>
-                  <button type="button" className={btnGhost} disabled={resetMfaMut.isPending}
-                    onClick={() => resetMfaMut.mutate(st.userId)}>
-                    إعادة إعداد MFA
-                  </button>
-                  <button type="button" className={btnGhost}
-                    onClick={() => setResetPwFor(resetPwFor === st.userId ? "" : st.userId)}>
-                    <KeyRound size={16} /> إعادة كلمة المرور
-                  </button>
-                  <button type="button" className={btnGhost} disabled={setRoleMut.isPending}
-                    onClick={() => setRoleMut.mutate({
-                      userId: st.userId, role: "", active: false, permissions: [],
-                    })}>
-                    إزالة الدور الإداري
-                  </button>
-                </div>
-              )}
-              {resetPwFor === st.userId && (
-                <form noValidate className="mt-3 grid gap-3 rounded-2xl border border-[var(--border)] p-3"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (resetPw.password.length < 10) {
-                      setResetPwError("كلمة المرور المؤقتة 10 أحرف على الأقل."); return;
-                    }
-                    if (resetPw.reason.trim().length < 3) {
-                      setResetPwError("اكتب سبب إعادة التعيين للتدقيق."); return;
-                    }
-                    setResetPwError(""); resetPwMut.mutate(st.userId);
-                  }}>
-                  <p className="font-bold text-[var(--dim)]">
-                    كلمة مؤقتة لـ{st.name} تُنهي جلساته ويُطلب تغييرها عند أول
-                    دخول، ثم MFA كالمعتاد. لا إعادة لمن برتبتك أو أعلى إلا
-                    للمدير الرئيسي.
-                  </p>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <label><span className={labelCls}>كلمة مرور مؤقتة</span>
-                      <input {...FIELDS.adminResetUserPassword.temporaryPassword}
-                        type="password" value={resetPw.password}
-                        aria-label={`كلمة مرور ${st.name} المؤقتة`}
-                        onChange={(e) => setResetPw({ ...resetPw, password: e.target.value })}
-                        className={inputCls} /></label>
-                    <label><span className={labelCls}>سبب إعادة التعيين</span>
-                      <input {...FIELDS.adminResetUserPassword.reason} value={resetPw.reason}
-                        aria-label="سبب إعادة كلمة مرور الموظف"
-                        onChange={(e) => setResetPw({ ...resetPw, reason: e.target.value })}
-                        className={inputCls} /></label>
-                  </div>
-                  {resetPwError && <p className={warnCls} role="alert">{resetPwError}</p>}
-                  <button type="submit" disabled={resetPwMut.isPending}
-                    className={`${btnPrimary} justify-self-start`}>
-                    تعيين كلمة المرور المؤقتة
-                  </button>
-                  <ErrorNote error={resetPwMut.error} />
-                </form>
-              )}
-              {editing === st.userId && (
-                <div className="mt-3 grid gap-3 rounded-2xl border border-[var(--border)] p-3">
-                  <PermissionMatrix modules={modules} actions={actions}
-                    value={perms} onChange={setPerms} />
-                  <div className="flex flex-wrap gap-2">
-                    <button type="button" className={btnPrimary} disabled={setRoleMut.isPending}
-                      onClick={() => setRoleMut.mutate({
-                        userId: st.userId, role: st.role, active: st.active, permissions: perms,
-                      })}>
-                      حفظ الصلاحيات المخصصة
-                    </button>
-                    <button type="button" className={btnGhost} disabled={setRoleMut.isPending}
-                      onClick={() => setRoleMut.mutate({
-                        userId: st.userId, role: st.role, active: st.active, permissions: [],
-                      })}>
-                      العودة لصلاحيات الدور الافتراضية
-                    </button>
-                  </div>
-                </div>
-              )}
-            </article>
-          ))}
-          {listQ.data && listQ.data.staff.length === 0 && (
-            <p className="py-6 text-center font-bold text-[var(--dim)]">
-              لا موظفين بعد؛ أنشئ أول حساب موظف من النموذج التالي.
-            </p>
-          )}
-        </div>
-        {setRoleMut.isSuccess && <p className={successCls} role="status">{setRoleMut.data.noteAr}</p>}
-        {resetMfaMut.isSuccess && <p className={successCls} role="status">{resetMfaMut.data.noteAr}</p>}
-        {resetPwMut.isSuccess && <p className={successCls} role="status">{resetPwMut.data.noteAr}</p>}
-        <ErrorNote error={setRoleMut.error} />
-        <ErrorNote error={resetMfaMut.error} />
-      </section>
-
-      {can("staff.create") && (
-        <section className={cardCls} aria-label="إنشاء حساب موظف">
-          <h2 className="flex items-center gap-2 text-xl font-black">
-            <Plus size={21} /> إنشاء حساب موظف جديد
-          </h2>
-          <form noValidate className="mt-4 grid gap-3" onSubmit={(e) => {
-            e.preventDefault();
-            if (!form.name.trim() || !form.email.trim()) {
-              setFormError("اكتب اسم الموظف وبريده."); return;
-            }
-            if (form.password.length < 10) {
-              setFormError("كلمة المرور المؤقتة 10 أحرف على الأقل."); return;
-            }
-            setFormError(""); createMut.mutate();
-          }}>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label><span className={labelCls}>اسم الموظف</span>
-                <input {...FIELDS.adminCreateStaff.name} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className={inputCls} aria-label="اسم الموظف" /></label>
-              <label><span className={labelCls}>البريد الإلكتروني</span>
-                <input {...FIELDS.adminCreateStaff.email} type="email" dir="ltr" value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className={inputCls} aria-label="بريد الموظف" /></label>
-              <label><span className={labelCls}>الهاتف (اختياري)</span>
-                <input {...FIELDS.adminCreateStaff.phone} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className={inputCls} aria-label="هاتف الموظف" /></label>
-              <label><span className={labelCls}>كلمة مرور مؤقتة (يغيّرها عند أول دخول)</span>
-                <input {...FIELDS.adminCreateStaff.password} type="password" value={form.password}
-                  onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  className={inputCls} aria-label="كلمة مرور الموظف المؤقتة" /></label>
-              <label><span className={labelCls}>الدور</span>
-                <select value={form.role} aria-label="دور الموظف"
-                  onChange={(e) => {
-                    const role = e.target.value as typeof form.role;
-                    setForm({ ...form, role });
-                    setPerms(roleDefaults[role] ?? []);
-                  }}
-                  className={inputCls}>
-                  {ROLE_OPTIONS
-                    .filter(([id]) => id !== "super_admin" || status?.role === "super_admin")
-                    .map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-                </select></label>
-              <label><span className={labelCls}>سبب/ملاحظة التعيين</span>
-                <input {...FIELDS.adminCreateStaff.reason} value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })}
-                  className={inputCls} aria-label="سبب تعيين الموظف" /></label>
-            </div>
-            <label className="flex min-h-11 items-center gap-2.5 font-black">
-              <input type="checkbox" checked={form.custom}
-                onChange={(e) => {
-                  setForm({ ...form, custom: e.target.checked });
-                  if (e.target.checked && perms.length === 0) {
-                    setPerms(roleDefaults[form.role] ?? []);
-                  }
-                }}
-                className="h-6 w-6 accent-emerald-500" />
-              صلاحيات مخصصة لهذا الموظف (بدل صلاحيات دوره الافتراضية)
-            </label>
-            {form.custom && (
-              <PermissionMatrix modules={modules} actions={actions}
-                value={perms} onChange={setPerms} />
-            )}
-            {formError && <p className={warnCls} role="alert">{formError}</p>}
-            <button type="submit" disabled={createMut.isPending}
-              className={`${btnPrimary} justify-self-start`}>
-              إنشاء حساب الموظف
-            </button>
-            {createMut.isSuccess && <p className={successCls} role="status">{createMut.data.noteAr}</p>}
-            <ErrorNote error={createMut.error} />
-          </form>
-        </section>
-      )}
-    </div>
-  );
-}
-
-/* ================= الأمان والتدقيق ================= */
-function SecuritySection({ token, can, platformProps }: {
-  token?: string; can: (p: string) => boolean; platformProps: PlatformProps;
-}) {
-  const qc = useQueryClient();
-  const [search, setSearch] = useState("");
-  const sessionsQ = useQuery({
-    queryKey: ["admin-sessions", token ?? ""],
-    queryFn: () => api.adminSessions({ token }),
-  });
-  const auditQ = useQuery({
-    queryKey: ["admin-audit", token ?? "", search],
-    queryFn: () => api.adminAuditLog({ token, search, limit: 150 }),
-  });
-  const revokeMut = useMutation({
-    mutationFn: (sessionId: string) => api.adminRevokeSession({
-      token, sessionId, reason: "إنهاء عن بُعد من بوابة الإدارة",
-    }),
-    onSuccess: () => { void qc.invalidateQueries(); },
-  });
-  return (
-    <div className="grid gap-4 pt-5">
-      <section className={cardCls} aria-label="جلسات الإدارة والطلاب">
-        <h1 className="flex items-center gap-2 text-2xl font-black">
-          <ShieldCheck size={24} /> الأمان والجلسات والتدقيق
-          <span className="en text-base text-[var(--dim)]" dir="ltr">Security &amp; Audit</span>
-        </h1>
-        <p className="mt-1 font-bold leading-relaxed text-[var(--dim)]">
-          مصادقة إدارية مستقلة بـMFA، جلسات إدارة قصيرة منفصلة عن جلسات
-          الطلاب، حد لمحاولات الدخول، وتسجيل كل عملية حساسة بمسؤولها.
-        </p>
-        <h2 className="mt-5 font-black">الجلسات النشطة</h2>
-        <ErrorNote error={sessionsQ.error} />
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[760px] text-sm">
-            <thead><tr className="border-b-2 border-[var(--border)] text-[var(--dim)]">
-              <th className="p-2.5 text-start font-black">الحساب</th>
-              <th className="p-2.5 text-start font-black">النوع</th>
-              <th className="p-2.5 text-start font-black">الجهاز</th>
-              <th className="p-2.5 text-start font-black">بدأت / تنتهي</th>
-              <th className="p-2.5 text-start font-black">إجراء</th>
-            </tr></thead>
-            <tbody>
-              {(sessionsQ.data?.sessions ?? []).map((x) => (
-                <tr key={x.id} className="border-b border-[var(--border)] font-bold">
-                  <td className="p-2.5">
-                    {x.userName}
-                    <span className="en block text-xs text-[var(--dim)]" dir="ltr">{x.userEmail}</span>
-                  </td>
-                  <td className="p-2.5">
-                    {x.scope === "admin" ? "جلسة إدارة (MFA)" : "جلسة عامة"}
-                    {x.current ? " · جلستك الحالية" : ""}
-                  </td>
-                  <td className="p-2.5">{x.deviceLabel || "—"}</td>
-                  <td className="p-2.5 text-[var(--dim)]">
-                    {x.createdAt.slice(0, 16).replace("T", " ")} ← {x.expiresAt.slice(0, 16).replace("T", " ")}
-                  </td>
-                  <td className="p-2.5">
-                    {can("security.update") && !x.current && (
-                      <button type="button" disabled={revokeMut.isPending}
-                        onClick={() => revokeMut.mutate(x.id)} className={btnGhost}>
-                        إنهاء عن بُعد
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {revokeMut.isSuccess && <p className={successCls} role="status">{revokeMut.data.noteAr}</p>}
-        <ErrorNote error={revokeMut.error} />
-      </section>
-
-      <section className={cardCls} aria-label="سجل التدقيق والأمان">
-        <div className="flex flex-wrap items-center gap-3">
-          <h2 className="flex items-center gap-2 text-xl font-black">
-            <ScrollText size={21} /> سجل التدقيق وأحداث الأمان
-          </h2>
-          <label className="ms-auto w-full sm:w-72">
-            <span className="sr-only">بحث في سجل التدقيق</span>
-            <input {...FIELDS.adminAuditLog.search} value={search} onChange={(e) => setSearch(e.target.value)}
-              className={inputCls} placeholder="بحث بمسؤول أو عملية…" aria-label="بحث في سجل التدقيق" />
-          </label>
-        </div>
-        <ErrorNote error={auditQ.error} />
-        <div className="mt-3 grid gap-1.5">
-          {(auditQ.data?.entries ?? []).map((e, i) => (
-            <div key={i} className="rounded-xl bg-[var(--bg)] px-3.5 py-2.5 text-sm">
-              <p className="font-black">
-                {e.action}
-                <span className="text-[var(--dim)]"> · {e.actor} · {e.createdAt.slice(0, 16).replace("T", " ")}</span>
-                {e.severity !== "info" && (
-                  <span className="ms-2 rounded-full bg-[var(--amber-soft)] px-2 py-0.5 text-xs font-black">
-                    {e.severity}
-                  </span>
-                )}
-              </p>
-              {e.details && <p className="mt-0.5 break-words font-bold text-[var(--dim)]">{e.details}</p>}
-            </div>
-          ))}
-          {auditQ.data && auditQ.data.entries.length === 0 && (
-            <p className="py-6 text-center font-bold text-[var(--dim)]">لا سجلات مطابقة.</p>
-          )}
-        </div>
-      </section>
-      <SecurityAdmin token={token} platform={platformProps.platform} />
-    </div>
-  );
-}
-
-/* ================= إعدادات النظام ================= */
-function SystemSection({ token, can, status, platformProps }: {
-  token?: string; can: (p: string) => boolean; status?: Status;
-  platformProps: PlatformProps;
-}) {
-  const fullAdmin = status?.role === "super_admin" || status?.role === "admin";
-  return (
-    <div className="grid gap-4">
-      {fullAdmin ? (
-        <AdminPage {...platformProps} />
-      ) : (
-        <div className="grid gap-4 pt-5">
-          <section className={cardCls}>
-            <h1 className="flex items-center gap-2 text-2xl font-black">
-              <Settings size={24} /> إعدادات النظام
-              <span className="en text-base text-[var(--dim)]" dir="ltr">System Settings</span>
-            </h1>
-            <p className="mt-1 font-bold text-[var(--dim)]">
-              الإعدادات الظاهرة لك هي نطاق صلاحياتك فقط، وكل تغيير يُفرض
-              ويُدقق على الخادم.
-            </p>
-          </section>
-          <OverviewAdmin {...platformProps} />
-          {can("settings.update") && <AiServicesAdmin />}
-          {can("settings.update") && <WizardAdmin {...platformProps} />}
-        </div>
-      )}
-      <span className="hidden">{token}</span>
-    </div>
-  );
-}
-
-/* ============ BAASHMOHANDIS LAUNCH READINESS DASHBOARD ============ */
-const READINESS_BADGE: Record<string, string> = {
-  tested_complete: "bg-[var(--good-soft)] text-[var(--good)]",
-  ready: "bg-[var(--good-soft)] text-[var(--good)]",
-  complete_needs_test: "bg-[var(--sky-soft)]",
-  in_development: "bg-[var(--amber-soft)]",
-  content_incomplete: "bg-[var(--amber-soft)]",
-  external_setup: "bg-[#fee2e2] text-[#991b1b]",
-  broken: "bg-[#fee2e2] text-[#991b1b]",
-};
-function ReadinessSection({ token, can }: { token?: string; can: (p: string) => boolean }) {
-  const qc = useQueryClient();
-  const runMut = useMutation({
-    mutationFn: () => api.adminRunLaunchVerification({ token }),
-    onSuccess: () => { void qc.invalidateQueries({ queryKey: ["admin-launch-readiness"] }); },
-  });
+  const [saved, setSaved] = useState(false);
   const q = useQuery({
-    queryKey: ["admin-launch-readiness", token ?? ""],
-    queryFn: () => api.adminLaunchReadiness({ token }),
+    queryKey: ["support-contact"],
+    queryFn: () => api.getSupportContact({}),
+    staleTime: 60000,
   });
-  if (q.isPending) return <p className="py-10 text-center font-bold text-[var(--dim)]">جارٍ تدقيق الأنظمة والمحتوى وقاعدة البيانات…</p>;
-  if (!q.data) return <div className="pt-5"><ErrorNote error={q.error} /></div>;
-  const d = q.data;
+  useEffect(() => {
+    if (!q.data) return;
+    setPhone(q.data.phone ?? "");
+    setEmail(q.data.email ?? "");
+    setEmailVerificationRequired(q.data.emailVerificationRequired ?? false);
+  }, [q.data]);
+  const saveMut = useMutation({
+    mutationFn: () => api.adminSaveSupportContact({
+      phone: phone.trim(), email: email.trim(), emailVerificationRequired,
+    }),
+    onSuccess: () => {
+      setSaved(true);
+      void qc.invalidateQueries({ queryKey: ["support-contact"] });
+    },
+  });
+  const edit = (fn: () => void) => { fn(); setSaved(false); setFormError(""); };
   return (
-    <div className="grid gap-4 pt-5">
-      <div>
-        <h1 className="text-3xl font-black">جاهزية الإطلاق</h1>
-        <p className="en mt-0.5 font-black tracking-wide text-[var(--chalk)]" dir="ltr">
-          BAASHMOHANDIS LAUNCH READINESS DASHBOARD
+    <div className="grid max-w-2xl gap-4 pt-5">
+      <section className={cardCls} aria-label="بيانات الدعم">
+        <h1 className="flex items-center gap-2 text-2xl font-black">
+          <Settings size={24} /> الإعدادات
+        </h1>
+        <h2 className="mt-4 text-xl font-black">بيانات الدعم</h2>
+        <p className="mt-1 font-bold leading-relaxed text-[var(--dim)]">
+          اكتب رقم الدعم وبريد الدعم بنفسك هنا، وحيظهروا للطلاب في
+          المنصة عشان يتواصلوا معاك مباشرة.
         </p>
-        <p className="mt-1 font-bold text-[var(--dim)]">
-          حالة كل نظام محسوبة من المحتوى الفعلي وقاعدة البيانات وقت فتح اللوحة
-          ({new Date(d.generatedAt).toLocaleString("ar-SD")}) — لا لوحة خضراء شكلية.
-        </p>
-      </div>
-      <section className="rounded-[24px] border-2 border-[var(--chalk)] bg-[var(--amber-soft)] p-5" aria-label="الحالة العامة">
-        <p className="text-2xl font-black">{d.overall.statusAr}</p>
-        <p className="mt-2 font-bold leading-relaxed">{d.overall.summaryAr}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <button type="button" disabled={!can("security.view") || runMut.isPending}
-            onClick={() => runMut.mutate()} className={btnPrimary}>
-            {runMut.isPending ? "جارٍ تشغيل فحوص الإطلاق…" : "تشغيل فحوص الإطلاق الداخلية وتوثيقها"}
-          </button>
-          <p className="font-bold text-[var(--dim)]">
-            {d.lastVerification
-              ? `آخر فحص موثق: ${d.lastVerification.summary} · ${new Date(d.lastVerification.createdAt).toLocaleString("ar-SD")} · بواسطة ${d.lastVerification.actor}`
-              : "لا فحص إطلاق موثق بعد — شغّله الآن لحفظ أول نتيجة."}
-          </p>
-        </div>
-        {runMut.isSuccess && (
-          <p className={successCls} role="status">
-            اكتمل الفحص وحُفظ موثقًا: {runMut.data.summary} ({runMut.data.passed}/{runMut.data.total}).
-          </p>
+        {q.isPending && (
+          <p className="mt-3 font-bold text-[var(--dim)]" role="status">جارٍ تحميل بيانات الدعم الحالية…</p>
         )}
-        <ErrorNote error={runMut.error} />
-      </section>
-
-      <section aria-label="حالة الأنظمة">
-        <h2 className="mb-3 text-xl font-black">تقارير الأنظمة</h2>
-        <div className="grid gap-3.5 lg:grid-cols-2">
-          {d.systems.map((sys) => (
-            <article key={sys.id} className={cardCls}>
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <h3 className="text-lg font-black">{sys.titleAr}</h3>
-                  <p className="en text-sm font-bold text-[var(--dim)]" dir="ltr">{sys.titleEn}</p>
-                </div>
-                <span className={`rounded-full px-3 py-1 text-sm font-black ${READINESS_BADGE[sys.status] ?? "bg-[var(--bg)]"}`}>
-                  {sys.statusAr}
-                </span>
-              </div>
-              <ul className="mt-3 grid gap-1.5 font-bold leading-relaxed text-[var(--dim)]">
-                {sys.evidence.map((e) => <li key={e}>✓ {e}</li>)}
-              </ul>
-              {sys.blockers.length > 0 && (
-                <>
-                  <p className="mt-3 font-black text-[var(--coral)]">موانع الإطلاق</p>
-                  <ul className="mt-1 grid gap-1.5 font-bold leading-relaxed">
-                    {sys.blockers.map((b) => <li key={b}>• {b}</li>)}
-                  </ul>
-                </>
-              )}
-              {sys.nextSteps.length > 0 && (
-                <>
-                  <p className="mt-3 font-black">الخطوات التالية</p>
-                  <ul className="mt-1 grid gap-1.5 font-bold leading-relaxed text-[var(--dim)]">
-                    {sys.nextSteps.map((n) => <li key={n}>← {n}</li>)}
-                  </ul>
-                </>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={cardCls} aria-label="تغطية منهج الأساسيات">
-        <h2 className="text-xl font-black">تغطية Basic English Academy بالمهارات</h2>
-        <p className="mt-1 font-bold text-[var(--dim)]">
-          عدد الدروس لكل مهارة في كل مستوى بما فيه Pre-A1 المستقل المشمول مع A1.
-          صفر يعني فجوة منهجية يجب سدّها.
-        </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {d.basicCoverage.map((c) => (
-            <article key={c.level} className="rounded-2xl bg-[var(--bg)] p-4">
-              <p className="font-black"><span className="en" dir="ltr">{c.level}</span> · {c.lessons} درسًا · {c.units} وحدات</p>
-              <ul className="mt-2 grid gap-1 font-bold text-[var(--dim)]">
-                {c.skills.map((sk) => (
-                  <li key={sk.skill} className={sk.count === 0 ? "font-black text-[var(--coral)]" : undefined}>
-                    {sk.skillAr}: {sk.count}
-                  </li>
-                ))}
-              </ul>
-              {c.missingSkills.length > 0 && (
-                <p className="mt-2 font-black text-[var(--coral)]">ناقص: {c.missingSkills.join("، ")}</p>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="grid gap-3.5 sm:grid-cols-2" aria-label="تساهيل والعميقة">
-        <article className={cardCls}>
-          <h2 className="text-xl font-black">Tasahil Scientific Academy</h2>
-          <ul className="mt-2 grid gap-1.5 font-bold leading-relaxed text-[var(--dim)]">
-            <li>{d.tasahil.categories} تصنيفات · {d.tasahil.faculties} كلية · {d.tasahil.departments} قسمًا</li>
-            <li>{d.tasahil.specs} تخصصًا · {d.tasahil.subfields} فرعًا دقيقًا</li>
-            <li>{d.tasahil.publishedLessons} درسًا تأسيسيًا منشورًا · {d.tasahil.inPrepLessons} موضوعًا متقدمًا قيد الإعداد</li>
-            <li>{d.tasahil.richTerms} بطاقة مصطلح كاملة مراجعة يدويًا · {d.tasahil.libraryTerms} مصطلحًا مهنيًا</li>
-            <li>نموذج عمق أول: 12 درسًا مؤلفًا في الهندسة الطبية الحيوية</li>
-            <li className="font-black text-[var(--coral)]">بقية التخصصات: محتوى جزئي حتى تُكتب مقرراتها العميقة وتُراجع</li>
-          </ul>
-        </article>
-        <article className={cardCls}>
-          <h2 className="text-xl font-black">Deep English Academy</h2>
-          <ul className="mt-2 grid gap-1.5 font-bold leading-relaxed text-[var(--dim)]">
-            <li>{d.deep.areas} مجالًا · {d.deep.stages} مراحل · {d.deep.lessons} درسًا</li>
-            <li>6 أجزاء مميزة لكل مجال: فهم ومختبر ومشروع وعيادة أخطاء ومحاكاة ومشروع ختامي</li>
-            <li>مشاريع الطلاب بمراجعة بشرية في الإدارة الأكاديمية، وخصم الطالب السابق بسجل دراسة فعلي</li>
-          </ul>
-        </article>
-      </section>
-
-      <section className={cardCls} aria-label="فحوص السلامة">
-        <h2 className="text-xl font-black">فحوص سلامة منفذة الآن على البيانات</h2>
-        <ul className="mt-3 grid gap-2">
-          {d.checks.map((c) => (
-            <li key={c.nameAr} className="flex flex-wrap items-center gap-2 rounded-2xl bg-[var(--bg)] p-3.5 font-bold">
-              <span aria-hidden>{c.passed ? "✅" : "⚠️"}</span>
-              <span className="font-black">{c.nameAr}</span>
-              <span className="text-[var(--dim)]">— {c.detailAr}</span>
-            </li>
-          ))}
-        </ul>
+        <ErrorNote error={q.error} />
+        <form noValidate className="mt-4 grid gap-4" onSubmit={(e) => {
+          e.preventDefault();
+          const digits = phone.replace(/[^0-9]/g, "");
+          if (phone.trim() && digits.length < 7) {
+            setFormError("اكتب رقم دعم صحيح (7 أرقام على الأقل)."); return;
+          }
+          if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+            setFormError("اكتب بريد دعم صحيح، مثل support@example.com."); return;
+          }
+          setFormError(""); saveMut.mutate();
+        }}>
+          <label>
+            <span className={labelCls}>رقم الدعم</span>
+            <span className="relative block">
+              <Phone size={18} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[var(--dim)]" />
+              <input name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr"
+                value={phone} onChange={(e) => edit(() => setPhone(e.target.value))}
+                className={`${inputCls} ps-11`} aria-label="رقم الدعم"
+                placeholder="01xxxxxxxx" />
+            </span>
+          </label>
+          <label>
+            <span className={labelCls}>بريد الدعم</span>
+            <span className="relative block">
+              <Mail size={18} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[var(--dim)]" />
+              <input name="email" type="email" autoComplete="email" dir="ltr"
+                value={email} onChange={(e) => edit(() => setEmail(e.target.value))}
+                className={`${inputCls} ps-11`} aria-label="بريد الدعم"
+                placeholder="support@example.com" />
+            </span>
+          </label>
+          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-[var(--border)] p-4">
+            <input name="emailVerificationRequired" type="checkbox"
+              checked={emailVerificationRequired}
+              onChange={(e) => edit(() => setEmailVerificationRequired(e.target.checked))}
+              className="h-6 w-6 shrink-0 accent-emerald-500"
+              aria-label="طلب تأكيد البريد عند التسجيل" />
+            <span>
+              <span className="block font-black">طلب تأكيد البريد عند التسجيل</span>
+              <span className="mt-0.5 block text-sm font-bold leading-relaxed text-[var(--dim)]">
+                {emailVerificationRequired
+                  ? "مفعّل: الطالب يؤكد بريده برمز قبل إكمال التسجيل."
+                  : "مطفأ: الطالب يسجل ويدخل مباشرة دون رمز تأكيد (تجاوز مؤقت)."}
+              </span>
+            </span>
+          </label>
+          {formError && <p className={warnCls} role="alert">{formError}</p>}
+          <button type="submit"
+            disabled={saveMut.isPending || !can("settings.update")}
+            className={`${btnPrimary} min-h-[56px] w-full text-lg`}>
+            {saveMut.isPending ? "جارٍ الحفظ…" : "حفظ بيانات الدعم"}
+          </button>
+          {!can("settings.update") && (
+            <p className="font-bold text-[var(--dim)]">حسابك يقدر يعرض البيانات بس، الحفظ بصلاحية تعديل الإعدادات.</p>
+          )}
+          {saved && (
+            <p className={successCls} role="status">اتحفظت بيانات الدعم بنجاح ✓</p>
+          )}
+          <ErrorNote error={saveMut.error} />
+        </form>
       </section>
     </div>
   );

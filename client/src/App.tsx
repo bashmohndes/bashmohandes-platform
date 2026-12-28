@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { SafeAreaTopScrim } from "@hatch/space-sdk/client";
 import {
-  Bell, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight,
-  BadgeCheck, Flame, NotebookPen, ShieldCheck,
+  Bell, BookOpen, Check, ChevronLeft, ChevronRight,
+  Flame, NotebookPen, ShieldCheck,
   GraduationCap, Home, Layers, LifeBuoy, ListChecks, Lock, Menu, Mic, Play, RotateCcw, Shuffle,
   Search, Sparkles, Stethoscope, Trophy, UserRound, Volume2, Wallet, X
 } from "lucide-react";
@@ -11,7 +11,7 @@ import {
   ListenBtn, ProgressBar, QuizRunner, VoiceRecorder, seededShuffle, speak, todayStr, type QuizQ,
 } from "./ui";
 import {
-  WhatsAppChannelLink, accountStatusAr, levelName,
+  accountStatusAr, levelName,
   type AccountSection, type PageId, type Platform, type PlatformProps
 } from "./shared";
 import { api, type ApiResponse } from "./api";
@@ -24,7 +24,7 @@ import {
   HomeworkPage, KidsPage, PhonicsPage, TeacherPage, TermsPage,
 } from "./Platform";
 import { TasahilPage } from "./Tasahil";
-import { ConsentGate } from "./Support";
+import { ConsentGate, SupportContactCard } from "./Support";
 import { AcademyCards, BasicAcademyPage, DeepPage, ReferralsPage } from "./Academies";
 import { VerifyCertificatePage } from "./Certificates";
 import { CustomExamsPanel } from "./ExamsCustom";
@@ -199,6 +199,13 @@ export function App() {
   // الدروس لا تُطلب أصلًا قبل أن يستحقها الطالب (اشتراك مفعّل أو
   // معلم أو مالك): طالب التأكيد والدفع لا ينزّل حمولة دروس لن
   // يراها، ويبدأ الجلب تلقائيًا لحظة تفعيل اشتراكه.
+  // رقم/بريد الدعم وحالة إلزام تأكيد البريد من الخادم؛ تُشارك نفس
+  // نتيجة الاستعلام مع بطاقة الدعم في Support.tsx
+  const supportContactQ = useQuery({
+    queryKey: ["support-contact"],
+    queryFn: () => api.getSupportContact({}),
+    staleTime: 60000,
+  });
   const platformData = platformQ.data;
   const canFetchLessons = Boolean(token && platformData && (
     platformData.isOwner
@@ -230,7 +237,6 @@ export function App() {
   const [payLevel, setPayLevel] = useState<LevelId | undefined>(undefined);
   const [payNonce, setPayNonce] = useState(0);
   const [accountNonce, setAccountNonce] = useState(0);
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   useEffect(() => {
     if (!drawerOpen) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setDrawerOpen(false); };
@@ -282,12 +288,15 @@ export function App() {
   // من فُعّل سابقًا وانتهى يحتفظ بحسابه وتقدمه ويُوجَّه للتجديد.
   const checkoutGated = Boolean(platform.me) && platform.me?.role !== "teacher"
     && !platform.access.canEnterPlatform;
-  // تأكيد البريد برة المنصة مع التسجيل: حساب بريدو لسه ما تأكد ما بيدخل
-  // المنصة ولا لوحة حسابو ولا اختيار الكورس — تجيهو مباشرة صفحة «أدخل
-  // الرمز الذي أُرسل إلى بريدك الإلكتروني»، وبعد التوثيق ينتقل فورًا
-  // لاختيار الكورس والدفع.
-  const emailPending = Boolean(platform.me)
+  // تأكيد البريد خطوة مشروطة بإعداد الخادم: لا يُحبس الطالب في صفحة
+  // الرمز إلا عندما emailVerificationRequired=true فعلًا وبريده غير
+  // موثّق. عند إيقاف الإلزام (تجاوز مؤقت) يكمل مباشرة لاختيار الكورس
+  // والدفع، وأثناء انتظار رد الخادم أو فشله لا يُحبس أيضًا.
+  const emailUnverified = Boolean(platform.me)
     && platform.me?.emailVerificationStatus !== "verified";
+  const emailPending = emailUnverified
+    && supportContactQ.data?.emailVerificationRequired === true;
+  const emailGateLoading = emailUnverified && supportContactQ.isPending;
   // بلا جلسة طالب = الواجهة الخارجية فقط، حتى
   // لو كان المشاهد مالك المنصة (isOwner لا تصبح صحيحة إلا بعد ضغطه
   // زر دخول الإدارة ووصول بيانات الإدارة من الخادم)
@@ -338,7 +347,7 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [platformQ.data, platform.me, platform.isOwner, token]);
 
-  // أول ما يتوثق البريد (بالرمز أو يدويًا من الإدارة) والطالب واقف في
+  // أول ما يزول حاجز البريد (توثيق أو إيقاف الإلزام) والطالب واقف في
   // صفحة التأكيد: يدخل مباشرة لاختيار الكورس والدفع دون خطوات إضافية
   const wasEmailPendingRef = useRef<boolean | null>(null);
   useEffect(() => {
@@ -376,76 +385,54 @@ export function App() {
     return ordered.find((l) => !doneMap.get(l.id)?.completed) ?? LESSONS[0];
   }, [doneMap, state.placementLevel]);
 
+  // تنقل الطالب الأساسي زي المنصات الكبيرة: لوحتي، الأكاديميات
+  // والدورات، الأسعار والاشتراك، حسابي، الدعم — بلا تكرار ولا
+  // مجموعات قابلة للطي. التحقق من شهادة يبقى برابط QR وفي التذييل.
   const nav: { id: Page; label: string; icon: React.ReactNode }[] = [
-    { id: "home", label: isGuest ? "الرئيسية" : checkoutGated ? "إتمام الاشتراك" : canLearn ? "لوحة حسابي" : "حسابي وحالتي", icon: <Home size={16} /> },
-    { id: "academies", label: "الأكاديميات", icon: <GraduationCap size={16} /> },
-    ...(isGuest
-      ? [{ id: "fees" as Page, label: "الدورات والأسعار والعروض", icon: <Wallet size={16} /> }] : []),
-    { id: "account", label: checkoutGated ? "حالة اشتراكي" : platform.me ? "حسابي" : "دخول / إنشاء حساب", icon: <UserRound size={16} /> },
-    { id: "verify", label: "التحقق من شهادة · Verify Certificate", icon: <BadgeCheck size={16} /> },
-    { id: "about", label: "الدعم والشكاوى", icon: <LifeBuoy size={16} /> },
+    { id: "home", label: checkoutGated ? "إتمام الاشتراك" : canLearn ? "لوحتي" : "الرئيسية", icon: <Home size={16} /> },
+    { id: "academies", label: "الأكاديميات والدورات", icon: <GraduationCap size={16} /> },
+    { id: "fees", label: "الأسعار والاشتراك", icon: <Wallet size={16} /> },
+    { id: "account", label: platform.me ? "حسابي" : "دخول / إنشاء حساب", icon: <UserRound size={16} /> },
+    { id: "about", label: "الدعم", icon: <LifeBuoy size={16} /> },
     ...(platform.me?.role === "teacher"
       ? [{ id: "teacher" as Page, label: "لوحة المعلم", icon: <UsersIcon /> }] : []),
   ];
   const unreadCount = platform.notifications.filter((n) => !n.isRead).length;
   const navById = new Map(nav.map((n) => [n.id, n]));
-  const navGroups: { title: string; ids: Page[] }[] = [
-    { title: "المنصة", ids: ["home", "academies"] as Page[] },
-    { title: "حسابي", ids: ["fees", "account"] as Page[] },
-    { title: "التحقق والدعم", ids: ["verify", "about"] as Page[] },
-    ...(platform.me?.role === "teacher"
-      ? [{ title: "التدريس", ids: (["teacher"] as Page[]).filter((id) => navById.has(id)) }]
-      : []),
-  ].map((g) => ({ ...g, ids: g.ids.filter((id) => navById.has(id)) }))
-    .filter((g) => g.ids.length > 0);
   const pageTitle = page === "verify" ? "Verify Certificate · التحقق من صحة الشهادة"
     : page === "lesson" ? "درس تعليمي"
     : page === "basic" ? "أكاديمية الإنجليزية الأساسية"
     : page === "tasahil" ? "أكاديمية تساهيل العلمي"
     : page === "deep" ? "أكاديمية الإنجليزية العميقة"
-    : page === "fees" ? (isGuest ? "الدورات والأسعار والعروض" : "اشتراكي ومدفوعاتي")
+    : page === "fees" ? "الأسعار والاشتراك"
     : page === "levels" || page === "homework" || page === "phonics" || page === "kids"
       || page === "terms" || page === "vocab" || page === "grammar" || page === "quizzes"
       || page === "speaking" || page === "exams" || page === "academic" || page === "progress"
       ? "أكاديمية الإنجليزية الأساسية"
     : navById.get(page)?.label ?? "باشمهندس التعليمية";
+  const navActive = (id: Page) => page === id
+    || (id === "academies" && ["basic", "tasahil", "deep", "levels", "lesson",
+      "homework", "phonics", "kids", "terms", "vocab", "grammar", "quizzes",
+      "speaking", "exams", "academic", "progress"].includes(page))
+    || (id === "account" && page === "referrals");
   const renderNav = (_dark: boolean, onNavigate?: () => void) => (
-    <nav aria-label="أقسام المنصة" className="grid gap-4">
-      {navGroups.map((group) => {
-        const open = openGroups[group.title] ?? true;
+    <nav aria-label="أقسام المنصة" className="grid gap-0.5">
+      {nav.map((item) => {
+        const active = navActive(item.id);
         return (
-          <div key={group.title}>
-            <button type="button" aria-expanded={open}
-              onClick={() => setOpenGroups((g) => ({ ...g, [group.title]: !open }))}
-              className="flex w-full items-center justify-between rounded-xl px-3 py-1 text-xs font-black uppercase tracking-wide text-[var(--dim)]">
-              {group.title}
-              <ChevronDown size={15} className={`transition-transform ${open ? "" : "-rotate-90"}`} />
-            </button>
-            {open && (
-              <div className="mt-1 grid gap-0.5">
-                {group.ids.map((id) => {
-                  const item = navById.get(id);
-                  if (!item) return null;
-                  const active = page === id || (page === "lesson" && id === "levels");
-                  return (
-                    <button key={id} type="button" aria-current={active ? "page" : undefined}
-                      onClick={() => { if (id === "account") openAccount("dashboard"); else go(id); onNavigate?.(); }}
-                      className={`flex min-h-12 w-full items-center gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-start font-black transition active:translate-y-[2px] ${
-                        active
-                          ? "border-[var(--good)] bg-[var(--good-soft)] text-[var(--text)]"
-                          : "border-transparent text-[var(--dim)] hover:bg-[var(--bg)] hover:text-[var(--text)]"}`}>
-                      <span className={`shrink-0 ${active ? "text-[var(--good)]" : ""}`}>{item.icon}</span>
-                      <span className="flex-1">{item.label}</span>
-                      {id === "account" && unreadCount > 0 && (
-                        <span className="rounded-full bg-[var(--coral)] px-2 py-0.5 text-xs font-black text-white">{unreadCount}</span>
-                      )}
-                      {active && <ChevronLeft size={16} className="shrink-0" />}
-                    </button>
-                  );
-                })}
-              </div>
+          <button key={item.id} type="button" aria-current={active ? "page" : undefined}
+            onClick={() => { if (item.id === "account") openAccount("dashboard"); else go(item.id); onNavigate?.(); }}
+            className={`flex min-h-12 w-full items-center gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-start font-black transition active:translate-y-[2px] ${
+              active
+                ? "border-[var(--good)] bg-[var(--good-soft)] text-[var(--text)]"
+                : "border-transparent text-[var(--dim)] hover:bg-[var(--bg)] hover:text-[var(--text)]"}`}>
+            <span className={`shrink-0 ${active ? "text-[var(--good)]" : ""}`}>{item.icon}</span>
+            <span className="min-w-0 flex-1">{item.label}</span>
+            {item.id === "account" && unreadCount > 0 && (
+              <span className="rounded-full bg-[var(--coral)] px-2 py-0.5 text-xs font-black text-white">{unreadCount}</span>
             )}
-          </div>
+            {active && <ChevronLeft size={16} className="shrink-0" />}
+          </button>
         );
       })}
     </nav>
@@ -454,11 +441,11 @@ export function App() {
   const currentLesson = LESSONS.find((l) => l.id === lessonId) ?? LESSONS[0];
 
   const bottomNav: { id: Page; label: string; icon: React.ReactNode }[] = [
-    { id: "home", label: isGuest ? "الرئيسية" : checkoutGated ? "اشتراكي" : "لوحتي", icon: <Home size={20} /> },
+    { id: "home", label: checkoutGated ? "اشتراكي" : canLearn ? "لوحتي" : "الرئيسية", icon: <Home size={20} /> },
     { id: "academies", label: "الأكاديميات", icon: <GraduationCap size={20} /> },
-    ...(isGuest
-      ? [{ id: "fees" as Page, label: "الأسعار", icon: <Wallet size={20} /> }] : []),
-    { id: "account", label: checkoutGated ? "حالتي" : platform.me ? "حسابي" : "دخول", icon: <UserRound size={20} /> },
+    { id: "fees", label: "الأسعار", icon: <Wallet size={20} /> },
+    { id: "account", label: platform.me ? "حسابي" : "دخول", icon: <UserRound size={20} /> },
+    { id: "about", label: "الدعم", icon: <LifeBuoy size={20} /> },
   ];
 
   const allowedPages = new Set<Page>(nav.map((n) => n.id));
@@ -482,8 +469,8 @@ export function App() {
 
   /* ================= حاجز الدخول وإنشاء الحساب =================
      الحاجز لا يُزال إلا بعد إكمال جميع مراحل الإجراءات المطلوبة:
-     إنشاء الحساب أو تسجيل الدخول ← تأكيد البريد الإلكتروني ← اختيار
-     الكورس ← مراجعة الطلب ← الدفع ← اعتماد الإدارة ← تفعيل الاشتراك.
+     إنشاء الحساب ← اختيار الكورس ← الدفع ← اعتماد الإدارة ← الدراسة
+     (وتأكيد البريد فقط إن فعّله الخادم).
      قبل اكتمالها كلها لا هيكل منصة ولا قوائم ولا تصفح أكاديميات ولا
      لوحة حساب: شاشات مستقلة برة المنصة فقط، وكل خطوة محفوظة في الحساب
      فيرجع الطالب لنفس خطوته مهما خرج وعد. الاستثناء الوحيد صفحة
@@ -555,17 +542,31 @@ export function App() {
           <AuthPage key={authMode} {...platformProps} initialMode={authMode}
             onBack={() => { setEntryView("welcome"); window.scrollTo({ top: 0 }); }} />
           <p className="mx-auto max-w-xl pb-10 pt-2 text-center text-sm font-bold leading-relaxed text-[var(--dim)]">
-            بعد إنشاء الحساب وتأكيد بريدك واختيار كورسك والدفع واعتماد
-            الإدارة وتفعيل اشتراكك في تخصصك المحدد، تُفتح لك المنصة
-            كاملة من الداخل. قبل اكتمال الإجراءات يبقى حاجز الدخول
-            قائمًا وخطوتك محفوظة في حسابك.
+            إنشاء حساب ← اختيار الكورس ← الدفع ← اعتماد الإدارة ←
+            الدراسة. خطوتك محفوظة في حسابك، فتكمل من حيث توقفت.
           </p>
         </main>
       </div>
     );
   }
 
-  // حاجز تأكيد البريد: لا دورات ولا شراء ولا دفع ولا منصة قبل إدخال الرمز
+  // بريد غير موثّق وحالة الإلزام لم تصل بعد: تحميل قصير بدل حبس
+  // الطالب في صفحة الرمز أو وميض المنصة قبل معرفة الإعداد
+  if (emailGateLoading && platform.me) {
+    return (
+      <div dir="rtl" className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+        <SafeAreaTopScrim backgroundColor="var(--bg)" />
+        <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center px-5 py-10 pb-safe text-center">
+          <p className="flex items-center gap-2 font-bold text-[var(--dim)]" role="status">
+            <span className="inline-block h-5 w-5 shrink-0 animate-spin rounded-full border-[3px] border-[var(--border)] border-t-[var(--good)]" aria-hidden="true" />
+            جارٍ فتح حسابك…
+          </p>
+        </main>
+      </div>
+    );
+  }
+
+  // حاجز تأكيد البريد عند إلزامه فقط من الخادم
   if (emailPending && platform.me) {
     return (
       <div dir="rtl" className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
@@ -617,10 +618,7 @@ export function App() {
             )}
           </div>
         </div>
-        <div className="flex-1 px-3 py-3">{renderNav(false)}</div>
-        <div className="grid gap-2 p-4 pb-safe">
-          <WhatsAppChannelLink platform={platform} />
-        </div>
+        <div className="flex-1 px-3 py-3 pb-safe">{renderNav(false)}</div>
       </aside>
 
       {/* القائمة الجانبية — هاتف */}
@@ -637,10 +635,7 @@ export function App() {
               <button type="button" aria-label="إغلاق" onClick={() => setDrawerOpen(false)}
                 className="rounded-full border border-[var(--border)] p-2 active:scale-95 transition"><X size={19} /></button>
             </div>
-            <div className="flex-1 px-3 py-2">{renderNav(false, () => setDrawerOpen(false))}</div>
-            <div className="grid gap-2 p-4 pb-safe">
-              <WhatsAppChannelLink platform={platform} />
-            </div>
+            <div className="flex-1 px-3 py-2 pb-safe">{renderNav(false, () => setDrawerOpen(false))}</div>
           </div>
         </div>
       )}
@@ -670,11 +665,6 @@ export function App() {
               {unread > 0 && (
                 <span className="absolute -top-1.5 -end-1.5 rounded-full bg-[var(--coral)] px-1.5 py-0.5 text-[11px] font-black leading-none text-white">{unread}</span>
               )}
-            </button>
-            <button type="button" aria-label="الدعم والشكاوى" onClick={() => go("about")}
-              className="inline-flex min-h-11 items-center gap-2 rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 font-black shadow-[0_3px_0_var(--border)] transition active:translate-y-[2px] active:shadow-none">
-              <LifeBuoy size={18} />
-              <span className="hidden md:inline">الدعم والشكاوى</span>
             </button>
             <button type="button" onClick={() => openAccount("dashboard")}
               className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-[var(--board)] px-4 py-2.5 font-black text-white shadow-[0_3px_0_rgba(0,0,0,.28)] transition hover:brightness-110 active:translate-y-[2px] active:shadow-none">
@@ -720,7 +710,7 @@ export function App() {
                         <p className="font-black">رحلة تسجيلك محفوظة — أكمل من حيث توقفت</p>
                         <p className="text-sm leading-relaxed text-[var(--dim)]">
                           {platform.journey.step === "verify_email"
-                            ? "خطوتك الحالية: تأكيد بريدك الإلكتروني."
+                            ? "خطوتك الحالية: اختيار الكورس وإكمال الدفع."
                             : platform.journey.step === "profile"
                               ? "خطوتك الحالية: استكمال بياناتك الشخصية."
                               : platform.journey.step === "under_review"
@@ -819,8 +809,7 @@ export function App() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-5 text-sm font-bold text-[var(--dim)]">
           <span>باشمهندس التعليمية · Bashmohandes Educational Platform</span>
           <button type="button" onClick={() => go("verify")} className="underline">Verify Certificate · التحقق من شهادة</button>
-          <button type="button" onClick={() => go("about")} className="underline">الدعم والشكاوى</button>
-          <WhatsAppChannelLink platform={platform} className="font-black text-[#128c4b] underline" />
+          <button type="button" onClick={() => go("about")} className="underline">الدعم</button>
           <span className="ms-auto">الأساسيات · تساهيل العلمي · الإنجليزية العميقة</span>
         </div>
       </footer>
@@ -830,13 +819,13 @@ export function App() {
       <nav aria-label="التنقل الرئيسي" className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-[var(--border)] bg-[var(--surface)]/97 backdrop-blur pb-safe lg:hidden">
         <div className="grid" style={{ gridTemplateColumns: `repeat(${bottomNav.length}, minmax(0,1fr))` }}>
           {bottomNav.map((item) => {
-            const active = page === item.id || (page === "lesson" && item.id === "levels");
+            const active = navActive(item.id);
             return (
               <button key={item.id} type="button" aria-current={active ? "page" : undefined}
                 onClick={() => { if (item.id === "account") openAccount("dashboard"); else go(item.id); }}
-                className={`relative flex min-h-[60px] flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-black transition active:scale-95 ${active ? "text-[var(--good)]" : "text-[var(--dim)]"}`}>
-                <span className={`flex h-8 w-14 items-center justify-center rounded-full transition ${active ? "bg-[var(--good-soft)]" : ""}`}>{item.icon}</span>
-                {item.label}
+                className={`relative flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[11px] font-black leading-tight transition active:scale-95 ${active ? "text-[var(--good)]" : "text-[var(--dim)]"}`}>
+                <span className={`flex h-8 w-12 max-w-full items-center justify-center rounded-full transition ${active ? "bg-[var(--good-soft)]" : ""}`}>{item.icon}</span>
+                <span className="w-full truncate text-center">{item.label}</span>
                 {item.id === "account" && unread > 0 && (
                   <span className="absolute top-1 ms-8 rounded-full bg-[var(--coral)] px-1.5 py-0.5 text-[10px] font-black leading-none text-white">{unread}</span>
                 )}
@@ -853,7 +842,7 @@ export function App() {
    أول ما يظهر عند فتح الرابط، برة المنصة تمامًا: لا شريط علوي ولا
    قائمة جانبية ولا تنقل سفلي ولا أكاديميات ولا أسعار. زرّا تسجيل
    الدخول وإنشاء حساب جديد يقودان لنماذج برة المنصة أيضًا، وبعد
-   إنشاء الحساب تأكيد البريد، ثم اختيار الكورس والدفع، ثم انتظار
+   إنشاء الحساب، ثم اختيار الكورس والدفع، ثم انتظار
    اعتماد الإدارة وتفعيل الاشتراك في التخصص المحدد، وعندها فقط
    تُفتح المنصة من الداخل. مالك المنصة يبدأ من هنا مثل الطالب
    ويرى وحده زر دخول الإدارة الصريح. */
@@ -863,8 +852,6 @@ function ExternalWelcome(props: {
   onLogin: () => void; onRegister: () => void;
 }) {
   const [supportOpen, setSupportOpen] = useState(Boolean(props.initialSupportOpen));
-  const supportWhatsapp = props.platform.settings.supportWhatsapp;
-  const hasChannel = Boolean(props.platform.settings.whatsappChannelUrl);
   return (
     <div dir="rtl" className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <SafeAreaTopScrim backgroundColor="var(--bg)" />
@@ -918,32 +905,21 @@ function ExternalWelcome(props: {
         </div>
 
         <p className="mx-auto mt-6 max-w-md font-bold leading-relaxed text-white/80">
-          إنشاء الحساب ← تأكيد البريد الإلكتروني ← اختيار الكورس ودفع
-          الرسوم ← اعتماد الإدارة وتفعيل اشتراكك في تخصصك المحدد ←
-          دخول المنصة من الداخل.
+          إنشاء حساب ← اختيار الكورس ← الدفع ← اعتماد الإدارة ← الدراسة.
         </p>
         </section>
 
         <button type="button" aria-expanded={supportOpen}
           onClick={() => setSupportOpen(!supportOpen)}
           className="mt-5 inline-flex items-center gap-2 text-lg font-black text-[var(--text)] underline-offset-4 transition active:scale-95">
-          <LifeBuoy size={20} className="text-[var(--good)]" /> الدعم والشكاوى
+          <LifeBuoy size={20} className="text-[var(--good)]" /> الدعم
         </button>
         {supportOpen && (
-          <section aria-label="الدعم والشكاوى" className="mt-3 w-full rounded-[24px] border-2 border-[var(--border)] bg-[var(--surface)] p-5 text-start">
-            <p className="font-bold leading-relaxed text-[var(--dim)]">
-              للمساعدة في إنشاء الحساب أو تأكيد البريد أو الدفع، تواصل مع
-              إدارة المنصة عبر قناة الواتساب الرسمية
-              {supportWhatsapp
-                ? <> أو رقم دعم الواتساب: <b className="en text-[var(--text)]" dir="ltr">{supportWhatsapp}</b></>
-                : ""}.
-              وبعد إنشاء حسابك تجد قسم الدعم والشكاوى داخل حسابك لمتابعة طلبك.
+          <section aria-label="الدعم" className="mt-3 w-full text-start">
+            <SupportContactCard />
+            <p className="mt-3 text-center text-sm font-bold leading-relaxed text-[var(--dim)]">
+              وبعد إنشاء حسابك تجد قسم الدعم داخل حسابك لمتابعة طلبك.
             </p>
-            {hasChannel && (
-              <div className="mt-4">
-                <WhatsAppChannelLink platform={props.platform} />
-              </div>
-            )}
           </section>
         )}
 
@@ -996,7 +972,7 @@ function ExternalWelcome(props: {
           className="mt-8 w-full rounded-[24px] border-2 border-[var(--border)] bg-[var(--surface)] p-5 text-start sm:p-6">
           <h2 className="text-center text-2xl font-black">كيف يعمل الاشتراك؟</h2>
           <ol className="mt-4 grid gap-3 font-bold leading-relaxed">
-            <li className="flex items-start gap-3"><span className="bash-step-num" aria-hidden="true">1</span><span>أنشئ حسابك ببريدك الإلكتروني واختر كلمة مرور خاصة بحسابك في المنصة، ثم أكّد بريدك بالرمز الذي يصلك عليه.</span></li>
+            <li className="flex items-start gap-3"><span className="bash-step-num" aria-hidden="true">1</span><span>أنشئ حسابك ببريدك الإلكتروني واختر كلمة مرور خاصة بحسابك في المنصة.</span></li>
             <li className="flex items-start gap-3"><span className="bash-step-num" aria-hidden="true">2</span><span>اختر الأكاديمية والمستوى، وراجع طلبك والسعر النهائي قبل أي دفع.</span></li>
             <li className="flex items-start gap-3"><span className="bash-step-num" aria-hidden="true">3</span><span>ادفع الرسوم بالتحويل عبر البنك أو المحفظة المتاحة عندك، وأرفق صورة إشعار التحويل في حسابك.</span></li>
             <li className="flex items-start gap-3"><span className="bash-step-num" aria-hidden="true">4</span><span>تراجع إدارة المنصة إشعارك، وعند اعتماد الدفع يُفعَّل اشتراكك في تخصصك المحدد وتُفتح لك المنصة من الداخل.</span></li>
@@ -1154,7 +1130,7 @@ function GlobalSearch(props: {
     { label: "Deep English Academy — الإنجليزية العميقة", hint: "أكاديمية", page: "deep" as Page },
     { label: props.platform.me ? "اشتراكي ومدفوعاتي" : "الدورات والأسعار والعروض", hint: "قسم", page: "fees" as Page },
     { label: "حسابي", hint: "قسم", page: "account" as Page },
-    { label: "الدعم والشكاوى", hint: "قسم", page: "about" as Page },
+    { label: "الدعم", hint: "قسم", page: "about" as Page },
     ...(props.canLearn ? ([
       { label: "واجباتي الإلزامية", hint: "الأساسيات", page: "homework" },
       { label: "الأصوات والنطق Phonics", hint: "الأساسيات", page: "phonics" },
@@ -1358,7 +1334,10 @@ function StatusDashboard(props: PlatformProps) {
                 اختبار تحديد المستوى
               </button>
             )}
-            <WhatsAppChannelLink platform={platform} />
+            <button type="button" onClick={() => props.go("about")}
+              className="min-h-[56px] rounded-2xl border-2 border-white/50 px-6 py-3.5 font-black transition active:translate-y-[2px]">
+              الدعم
+            </button>
           </div>
         </div>
       </section>

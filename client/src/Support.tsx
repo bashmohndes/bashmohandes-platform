@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  Check, Download, LifeBuoy, Mail, MessageCircle, Plus, RefreshCw,
+  Check, Download, LifeBuoy, Mail, MessageCircle, Phone, Plus, RefreshCw,
   ScrollText, Search, Send, Trash2,
 } from "lucide-react";
 import { api, type ApiResponse } from "./api";
@@ -43,7 +43,6 @@ function downloadCsv(filename: string, header: string[], rows: (string | number)
 }
 
 /* ================= نوافذ ما بعد التسجيل: إقرار المحتوى ثم السياسات =================
-   بوت واتساب أُزيل من المنصة فلا نافذة موافقة رسائل واتساب بعد.
    الإقرار يُحفظ بنسخته وإصداره ولا يتكرر كل زيارة. */
 export function ConsentGate(props: { token?: string }) {
   const qc = useQueryClient();
@@ -280,7 +279,50 @@ function TicketCard(props: {
   );
 }
 
-/* ================= قسم الدعم والشكاوى للطالب ================= */
+/* ================= بطاقة تواصل الدعم للطالب =================
+   رقم الدعم وبريد الدعم فقط كما يرجعان من الخادم، قابلان للضغط،
+   ولا تظهر البطاقة أصلًا إن لم تُدخل قيم بعد. */
+export function SupportContactCard(props: { className?: string } = {}) {
+  const contactQ = useQuery({
+    queryKey: ["support-contact"],
+    queryFn: () => api.getSupportContact({}),
+    staleTime: 60000,
+  });
+  const phone = contactQ.data?.phone?.trim() ?? "";
+  const email = contactQ.data?.email?.trim() ?? "";
+  if (!phone && !email) return null;
+  const telHref = `tel:${phone.replace(/[^\d+]/g, "")}`;
+  const linkCls = "flex min-h-[56px] min-w-0 items-center gap-3 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg)] px-4 py-3 font-black transition active:translate-y-[2px]";
+  return (
+    <section className={`${cardCls} ${props.className ?? ""}`} aria-label="تواصل الدعم">
+      <h2 className="flex items-center gap-2 font-black">
+        <LifeBuoy size={18} className="shrink-0 text-[var(--accent)]" /> تواصل مع الدعم
+      </h2>
+      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+        {phone && (
+          <a href={telHref} className={linkCls} aria-label={`الاتصال برقم الدعم ${phone}`}>
+            <Phone size={20} className="shrink-0 text-[var(--good)]" />
+            <span className="min-w-0">
+              <span className="block text-sm font-bold text-[var(--dim)]">رقم الدعم</span>
+              <span dir="ltr" className="en block break-all">{phone}</span>
+            </span>
+          </a>
+        )}
+        {email && (
+          <a href={`mailto:${email}`} className={linkCls} aria-label={`مراسلة بريد الدعم ${email}`}>
+            <Mail size={20} className="shrink-0 text-[var(--good)]" />
+            <span className="min-w-0">
+              <span className="block text-sm font-bold text-[var(--dim)]">بريد الدعم</span>
+              <span dir="ltr" className="en block break-all">{email}</span>
+            </span>
+          </a>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ================= قسم الدعم للطالب ================= */
 export function SupportSection(props: { token?: string; onLogin?: () => void }) {
   const qc = useQueryClient();
   const [form, setForm] = useState({ typeId: "", subject: "", details: "" });
@@ -329,17 +371,12 @@ export function SupportSection(props: { token?: string; onLogin?: () => void }) 
   return (
     <div className="pt-5">
       <h1 className="flex items-center gap-2 text-2xl font-black">
-        <LifeBuoy size={26} className="text-[var(--accent)]" /> الدعم والشكاوى
+        <LifeBuoy size={26} className="text-[var(--accent)]" /> الدعم
       </h1>
       <p className="mt-1 leading-relaxed text-[var(--dim)]">
-        أرسل مشكلتك أو شكواك وستصل إدارة الدعم برقم مرجعي فريد، وتتابع حالتها وردودها هنا
-        داخل حسابك. إشعاراتك تصلك داخل المنصة وبالبريد الإلكتروني.
+        تواصل معنا مباشرة، أو أرسل طلبك من النموذج وتابع الرد هنا داخل حسابك.
       </p>
-      {center?.officialEmail && (
-        <p className="mt-2 font-bold">
-          البريد الرسمي للدعم: <span dir="ltr" className="en">{center.officialEmail}</span>
-        </p>
-      )}
+      <SupportContactCard className="mt-4" />
       {!props.token ? (
         <div className={`${cardCls} mt-4`}>
           <p className="font-black leading-relaxed">
@@ -381,14 +418,14 @@ export function SupportSection(props: { token?: string; onLogin?: () => void }) 
               className={inputCls} />
           </label>
           <label>
-            <span className={labelCls}>تفاصيل المشكلة أو الشكوى</span>
-            <textarea {...FIELDS.createSupportTicket.details} rows={6} value={form.details}
+            <span className={labelCls}>تفاصيل المشكلة</span>
+            <textarea {...FIELDS.createSupportTicket.details} rows={4} value={form.details}
               onChange={(e) => setForm({ ...form, details: e.target.value })}
-              placeholder="اشرح ما حدث بالتفصيل: متى بدأت المشكلة؟ ما الرسالة التي ظهرت لك؟ ما الخطوات التي جربتها؟"
+              placeholder="اشرح ما حدث باختصار…"
               className={inputCls} />
           </label>
           <label>
-            <span className={labelCls}>إرفاق صورة أو ملف عند الحاجة (اختياري، حتى 4.5 ميغابايت)</span>
+            <span className={labelCls}>مرفق اختياري (حتى 4.5 ميغابايت)</span>
             <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf,text/plain"
               aria-label="إرفاق صورة أو ملف مع طلب الدعم"
               onChange={(e) => onFile(e.target.files?.[0])} className={inputCls} />

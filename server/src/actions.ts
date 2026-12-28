@@ -230,6 +230,53 @@ async function verifyPassword(user: { salt: string; passwordHash: string }, pass
 
 type UserRow = typeof schema.users.$inferSelect;
 
+// ---------- تجاوز تأكيد البريد بقرار المالك (مؤقت وقابل للإعادة) ----------
+// إعداد platformSettings بالمفتاح email_verification_required: القيمة
+// "1" وحدها تعني أن تأكيد البريد مطلوب، وغياب المفتاح (الافتراضي) أو
+// أي قيمة أخرى يعني التجاوز مفعّلًا. عند التجاوز يُعامَل الحساب غير
+// المؤكد كموثّق في الذاكرة فقط أثناء الطلب، وتبقى حالته الحقيقية في
+// قاعدة البيانات pending كما هي؛ فإذا أعاد المالك التفعيل من الإعدادات
+// عاد الحاجز فورًا لمن لم يؤكد بريده فعلًا، دون فقدان اشتراك أو دفع.
+// العلامة التالية تميّز «موثّق بالتجاوز» عن «موثّق فعلًا» حتى لا تُبتلع
+// عملية توثيق حقيقية لاحقة، وحتى يبقى شرط البريد الموثّق مفروضًا على
+// موظفي بوابة الإدارة (عدا super_admin) مهما كان التجاوز مفعّلًا.
+const EMAIL_BYPASS_MARK = Symbol("emailVerificationBypassed");
+type BypassMarkedUser = UserRow & { [EMAIL_BYPASS_MARK]?: boolean };
+const isEmailBypassed = (user: UserRow) =>
+  (user as BypassMarkedUser)[EMAIL_BYPASS_MARK] === true;
+function markEmailBypassed(user: UserRow) {
+  (user as BypassMarkedUser)[EMAIL_BYPASS_MARK] = true;
+  user.emailVerificationStatus = "verified";
+}
+function clearEmailBypassMark(user: UserRow) {
+  delete (user as BypassMarkedUser)[EMAIL_BYPASS_MARK];
+}
+async function emailVerificationRequired(ctx: Ctx): Promise<boolean> {
+  return (await getSetting(ctx, "email_verification_required", "")) === "1";
+}
+// هل يجتاز هذا الصف حاجز البريد؟ موثّق فعلًا، أو التجاوز مفعّل بقرار
+// المالك. للصفوف المقروءة مباشرة من قاعدة البيانات (لا عبر الجلسة).
+async function effectiveEmailVerified(
+  ctx: Ctx, user: { emailVerificationStatus: string },
+): Promise<boolean> {
+  return user.emailVerificationStatus === "verified"
+    || !(await emailVerificationRequired(ctx));
+}
+// بيانات تواصل الدعم البسيطة: رقم الهاتف/واتساب والبريد الرسمي وحالة
+// إلزام تأكيد البريد، من إعدادات المنصة مع fallback لرقم واتساب الدعم
+// القديم إن لم يُحفظ رقم دعم صريح بعد.
+async function supportContact(ctx: Ctx) {
+  const m = await getSettingsMap(ctx, [
+    "support_phone", "support_official_email", "support_whatsapp",
+    "email_verification_required",
+  ]);
+  return {
+    phone: (m.support_phone ?? "").trim() || (m.support_whatsapp ?? "").trim(),
+    email: (m.support_official_email ?? "").trim(),
+    emailVerificationRequired: m.email_verification_required === "1",
+  };
+}
+
 async function userFromToken(ctx: Ctx, token?: string): Promise<UserRow | null> {
   if (!token) return null;
   const db = ctx.db<typeof schema>();
@@ -248,6 +295,12 @@ async function userFromToken(ctx: Ctx, token?: string): Promise<UserRow | null> 
     await db.update(schema.users).set({ emailVerificationStatus: "verified" })
       .where(eq(schema.users.id, user.id)).catch(() => undefined);
     user.emailVerificationStatus = "verified";
+  }
+  // تجاوز تأكيد البريد بقرار المالك: معاملة في الذاكرة فقط، وحالة قاعدة
+  // البيانات تبقى pending حتى يمكن إعادة إلزام التأكيد من الإعدادات.
+  if (user.emailVerificationStatus !== "verified"
+    && !(await emailVerificationRequired(ctx))) {
+    markEmailBypassed(user);
   }
   // آخر نشاط للجلسة (مخفف: تحديث واحد كل ساعة على الأكثر)
   if (!sess.lastSeenAt || Date.now() - sess.lastSeenAt.getTime() > 3600000) {
@@ -465,11 +518,18 @@ async function requirePermission(ctx: Ctx, token: string | undefined, permission
   const user = await userFromToken(ctx, token);
   if (!user) return deny(null, "", "حساب الجلسة غير موجود");
   if (user.status === "suspended") return deny(user, "", "حساب موقوف");
-  if (user.emailVerificationStatus !== "verified") {
-    return deny(user, "", "بريد غير موثّق");
-  }
   const row = await staffRowOf(ctx, user.id);
   const role = row ? canonicalRole(row.role) : "";
+  // شرط البريد الموثّق فعلًا على موظفي بوابة الإدارة يبقى كما هو ولا
+  // يلغيه تجاوز الطلاب؛ الاستثناء الوحيد super_admin (المالك) حتى لا
+  // يُحبس عن إدارة منصته وتعديل إعداداتها إن كان حسابه غير مؤكد البريد
+  // (مثلًا رُقّي من حساب طالب مسجل عادي). كلمة المرور وMFA والدور
+  // والصلاحية الدقيقة ما زالت كلها إلزامية له كما لغيره.
+  const reallyVerified = user.emailVerificationStatus === "verified"
+    && !isEmailBypassed(user);
+  if (!reallyVerified && role !== "super_admin") {
+    return deny(user, role, "بريد غير موثّق");
+  }
   const permissions = permissionsOfRow(row);
   if (!row || !permissions.includes(needed)) {
     return deny(user, role, `لا صلاحية ${needed}`);
@@ -1871,9 +1931,11 @@ async function reconcileJourney(ctx: Ctx, user: UserRow): Promise<JourneyRow | n
   if (!journey || journey.step === "complete") return journey;
   const db = ctx.db<typeof schema>();
   const patch: Partial<JourneyRow> = {};
-  // بوابة البريد أولًا دائمًا: أي خطوة دفع/اختيار سابقة لحساب غير موثّق
-  // تُرجع لصفحة الرمز مع حفظ طلب الدفع وحالته المالية كما هي دون حذف.
-  if (user.emailVerificationStatus !== "verified") {
+  // بوابة البريد أولًا دائمًا (ما لم يكن التجاوز مفعّلًا بقرار المالك):
+  // أي خطوة دفع/اختيار سابقة لحساب غير موثّق تُرجع لصفحة الرمز مع حفظ
+  // طلب الدفع وحالته المالية كما هي دون حذف. عند التجاوز تتقدم الرحلة
+  // لاختيار الكورس/حالة الدفع كأن البريد موثّق، دون تغيير حالته في DB.
+  if (!(await effectiveEmailVerified(ctx, user))) {
     if (journey.step !== "verify_email") patch.step = "verify_email";
   } else if (journey.paymentId) {
     const payment = (await db.select().from(schema.payments)
@@ -2158,7 +2220,9 @@ async function grantWelcomeCourse(ctx: Ctx, userId: string,
   return { subId, level, duration, expires, previewEnd };
 }
 
-async function activateDeferredApprovedPayments(ctx: Ctx, user: UserRow) {
+async function activateDeferredApprovedPayments(
+  ctx: Ctx, user: UserRow, via: "email" | "bypass" = "email",
+) {
   const db = ctx.db<typeof schema>();
   const payments = (await db.select().from(schema.payments)
     .where(eq(schema.payments.userId, user.id)))
@@ -2202,8 +2266,11 @@ async function activateDeferredApprovedPayments(ctx: Ctx, user: UserRow) {
       await db.update(schema.coupons).set({ status: "used" })
         .where(eq(schema.coupons.code, payment.couponCode));
     }
-    await notify(ctx, user.id, "فُعّل اشتراكك بعد تأكيد بريدك ✅",
-      "دفعتك السابقة المعتمدة محفوظة ولم تدفع مرة أخرى. بدأ اشتراكك من اليوم كيوم أول بعد تأكيد بريدك الإلكتروني، ويمكنك دخول المنصة الآن.",
+    await notify(ctx, user.id,
+      via === "bypass" ? "فُعّل اشتراكك ✅" : "فُعّل اشتراكك بعد تأكيد بريدك ✅",
+      via === "bypass"
+        ? "دفعتك السابقة المعتمدة محفوظة ولم تدفع مرة أخرى. بدأ اشتراكك من اليوم كيوم أول، ويمكنك دخول المنصة الآن."
+        : "دفعتك السابقة المعتمدة محفوظة ولم تدفع مرة أخرى. بدأ اشتراكك من اليوم كيوم أول بعد تأكيد بريدك الإلكتروني، ويمكنك دخول المنصة الآن.",
       "payment");
   }
   if (payments.some((x) => x.purpose !== "supplementary")) {
@@ -2211,12 +2278,19 @@ async function activateDeferredApprovedPayments(ctx: Ctx, user: UserRow) {
   }
 }
 
-// نقاط الإحالة: المدعو 30 والداعي 40 مرة واحدة عند تأكيد بريد المدعو
-async function awardReferralPoints(ctx: Ctx, user: UserRow) {
+// نقاط الإحالة: المدعو 30 والداعي 40 مرة واحدة عند تأكيد بريد المدعو،
+// أو عند تسجيله/دخوله أثناء تجاوز تأكيد البريد بقرار المالك حتى لا
+// تضيع النقاط ما دام التأكيد غير مطلوب. الحارس على سجل النقاط يمنع
+// التكرار والإشعار المكرر إن أكّد بريده فعلًا بعد التجاوز.
+async function awardReferralPoints(ctx: Ctx, user: UserRow, viaBypass = false) {
   const db = ctx.db<typeof schema>();
   const ref = (await db.select().from(schema.referrals)
     .where(eq(schema.referrals.referredUserId, user.id)))[0];
   if (!ref || ref.referrerId === user.id) return;
+  const already = (await db.select().from(schema.pointsLedger)
+    .where(eq(schema.pointsLedger.userId, user.id)))
+    .some((x) => x.refId === `ref-invitee:${ref.id}`);
+  if (already) return;
   await db.insert(schema.pointsLedger).values([
     { id: uid(), userId: user.id, points: 30, reason: "هدية الانضمام بكود إحالة", refId: `ref-invitee:${ref.id}` },
     { id: uid(), userId: ref.referrerId, points: 40, reason: "دعوة صديق أكّد بريده", refId: `ref-inviter:${ref.id}` },
@@ -2224,8 +2298,21 @@ async function awardReferralPoints(ctx: Ctx, user: UserRow) {
   await notify(ctx, user.id, "حصلت على 30 نقطة 🎁",
     "أهلاً بك! أضفنا 30 نقطة في محفظة نقاطك لأنك انضممت بكود إحالة. اجمع 150 نقطة واستبدلها بجواز استكشاف 7 أيام من صفحة إحالاتي ومكافآتي.", "referral");
   await notify(ctx, ref.referrerId, "حصلت على 40 نقطة 🎁",
-    "صديقك الذي دعوته أكّد بريده، فأضفنا 40 نقطة في محفظة نقاطك. اجمع 150 نقطة واستبدلها بجواز استكشاف 7 أيام.", "referral");
+    viaBypass
+      ? "صديقك الذي دعوته سجّل حسابه، فأضفنا 40 نقطة في محفظة نقاطك. اجمع 150 نقطة واستبدلها بجواز استكشاف 7 أيام."
+      : "صديقك الذي دعوته أكّد بريده، فأضفنا 40 نقطة في محفظة نقاطك. اجمع 150 نقطة واستبدلها بجواز استكشاف 7 أيام.",
+    "referral");
 }
+// آثار التجاوز على حساب قديم غير مؤكد: تفعيل أي دفعة معتمدة كانت
+// مؤجلة بانتظار تأكيد البريد (دون دفع ثانٍ، والمدة تبدأ يوم التفعيل)
+// ومنح نقاط الإحالة المستحقة. كلاهما idempotent، ويُستدعى عند تحميل
+// المنصة وفحص الحاجز/المحتوى حتى لا يبقى طالب معتمد محبوسًا.
+async function applyEmailBypassEffects(ctx: Ctx, user: UserRow) {
+  if (!isEmailBypassed(user)) return;
+  await activateDeferredApprovedPayments(ctx, user, "bypass");
+  await awardReferralPoints(ctx, user, true).catch(() => undefined);
+}
+
 async function pointsBalance(ctx: Ctx, userId: string) {
   const rows = await ctx.db<typeof schema>().select().from(schema.pointsLedger)
     .where(eq(schema.pointsLedger.userId, userId));
@@ -2236,7 +2323,9 @@ async function pointsBalance(ctx: Ctx, userId: string) {
 
 async function markEmailVerified(ctx: Ctx, user: UserRow, via: "otp" | "admin") {
   const db = ctx.db<typeof schema>();
-  if (user.emailVerificationStatus === "verified") {
+  // «موثّق بالتجاوز» ليس توثيقًا حقيقيًا: أكمل التوثيق الفعلي في قاعدة
+  // البيانات حتى يبقى الحساب موثّقًا إن أُعيد إلزام التأكيد لاحقًا.
+  if (user.emailVerificationStatus === "verified" && !isEmailBypassed(user)) {
     await reconcileJourney(ctx, user).catch(() => undefined);
     return;
   }
@@ -2245,6 +2334,7 @@ async function markEmailVerified(ctx: Ctx, user: UserRow, via: "otp" | "admin") 
   }).where(eq(schema.users.id, user.id));
   user.emailVerificationStatus = "verified";
   user.emailVerifiedAt = now();
+  clearEmailBypassMark(user);
   // إبطال كل رموز تأكيد البريد القائمة فور نجاح التوثيق
   const otps = (await db.select().from(schema.authOtps)
     .where(eq(schema.authOtps.userId, user.id)))
@@ -3189,10 +3279,14 @@ function subState(s: typeof schema.subscriptions.$inferSelect): string {
 }
 async function activeLevels(ctx: Ctx, userId: string): Promise<Set<string>> {
   // حساب غير موثّق البريد: لا مستويات مفعّلة مهما وُجد اشتراك قديم،
-  // فيُقفل المحتوى مركزيًا في كل الأكاديميات حتى تأكيد البريد.
+  // فيُقفل المحتوى مركزيًا في كل الأكاديميات حتى تأكيد البريد — إلا عند
+  // تجاوز التأكيد بقرار المالك، فتفتح المستويات المدفوعة المفعّلة فقط
+  // (حاجز الدفع قبل المحتوى باقٍ كما هو).
   const ownerRow = (await ctx.db<typeof schema>().select().from(schema.users)
     .where(eq(schema.users.id, userId)))[0];
-  if (ownerRow && ownerRow.emailVerificationStatus !== "verified") return new Set<string>();
+  if (ownerRow && !(await effectiveEmailVerified(ctx, ownerRow))) {
+    return new Set<string>();
+  }
   const subs = await ctx.db<typeof schema>().select().from(schema.subscriptions)
     .where(eq(schema.subscriptions.userId, userId));
   const out = new Set<string>();
@@ -3218,6 +3312,9 @@ type AccountStatus = "registered" | "pending_payment" | "pending_verification"
   | "active" | "expired" | "frozen" | "completed" | "suspended";
 async function accountAccess(ctx: Ctx, user: UserRow) {
   const db = ctx.db<typeof schema>();
+  // حالة البريد الفعالة: موثّق فعلًا أو تجاوز مفعّل بقرار المالك؛ تعمل
+  // أيضًا عندما يصل الصف مباشرة من قاعدة البيانات (قوائم الإدارة).
+  const emailOk = await effectiveEmailVerified(ctx, user);
   const [subs, payments, exams, journey] = await Promise.all([
     db.select().from(schema.subscriptions).where(eq(schema.subscriptions.userId, user.id)),
     db.select().from(schema.payments).where(eq(schema.payments.userId, user.id)),
@@ -3236,7 +3333,7 @@ async function accountAccess(ctx: Ctx, user: UserRow) {
   const pendingPayment = payments.some((p) => ["pending", "submitted", "under_review"].includes(p.status));
   let status: AccountStatus;
   if (user.status === "suspended") status = "suspended";
-  else if (user.emailVerificationStatus !== "verified") status = "pending_email_verification";
+  else if (!emailOk) status = "pending_email_verification";
   else if (current) status = "active";
   else if (pendingPayment) status = "pending_verification";
   else if (sorted.some((s) => s.status === "suspended")) status = "frozen";
@@ -3265,13 +3362,13 @@ async function accountAccess(ctx: Ctx, user: UserRow) {
   const everActivated = subs.length > 0
     || payments.some((x) => x.status === "approved" && x.purpose !== "supplementary");
   let journeyStatus: string;
-  if (user.emailVerificationStatus !== "verified") journeyStatus = "pending_email_verification";
+  if (!emailOk) journeyStatus = "pending_email_verification";
   else if (current) journeyStatus = "subscription_active";
   else if (latestPayment && ["submitted", "under_review", "pending"].includes(latestPayment.status)
     && journey?.step === "under_review") journeyStatus = "payment_under_review";
   else if (sorted.some((x) => subState(x) === "expired")) journeyStatus = "subscription_expired";
   else if (everActivated) journeyStatus = "payment_confirmed";
-  else if (user.emailVerificationStatus !== "verified") journeyStatus = "pending_email_verification";
+  else if (!emailOk) journeyStatus = "pending_email_verification";
   else if (!journey || journey.step === "verify_email" || journey.step === "profile") {
     journeyStatus = "email_verified";
   } else if (journey.step === "choose_course") journeyStatus = "course_selection_pending";
@@ -3285,14 +3382,15 @@ async function accountAccess(ctx: Ctx, user: UserRow) {
     journeyStatus,
     // الدخول الكامل للمنصة الداخلية ولوحة الحساب بعد تفعيل الاشتراك فقط؛
     // من فُعّل سابقًا وانتهى يحتفظ بحسابه وتقدمه ويُوجَّه للتجديد
-    // لا دخول منصة ولا مستويات مفعّلة قبل تأكيد البريد، حتى لو وُجد
-    // اشتراك/دفعة سابقة — تُستعاد فور التوثيق دون دفع جديد.
-    canEnterPlatform: user.emailVerificationStatus === "verified"
+    // لا دخول منصة ولا مستويات مفعّلة قبل تأكيد البريد (إلا بتجاوز
+    // المالك)، حتى لو وُجد اشتراك/دفعة سابقة — تُستعاد فور التوثيق
+    // أو التجاوز دون دفع جديد، وبعد اعتماد الدفع وتفعيل الاشتراك فقط.
+    canEnterPlatform: emailOk
       && (Boolean(current) || everActivated),
     everActivated,
-    activeLevels: user.emailVerificationStatus !== "verified" ? []
+    activeLevels: !emailOk ? []
       : expandContentLevels(active.map((s) => s.level)),
-    allAccess: user.emailVerificationStatus === "verified" && allAccess,
+    allAccess: emailOk && allAccess,
     currentLevel,
     activationDate: current ? current.startsAt.toISOString() : null,
     expirationDate: current ? current.expiresAt.toISOString() : null,
@@ -3323,6 +3421,7 @@ async function assertBarrierCleared(ctx: Ctx, token?: string): Promise<UserRow |
   if (user.status === "suspended") throw new Error("حسابك موقوف مؤقتًا. تواصل مع إدارة المنصة.");
   assertEmailVerified(user);
   if (user.role === "teacher") return user;
+  await applyEmailBypassEffects(ctx, user);
   const access = await accountAccess(ctx, user);
   if (!access.canEnterPlatform) throw new Error(BARRIER_NOT_CLEARED_MSG);
   return user;
@@ -3336,6 +3435,7 @@ async function requireActiveStudent(ctx: Ctx, token: string | undefined, level?:
   if (user.status === "suspended") throw new Error("حسابك موقوف مؤقتًا (Suspended). تواصل مع إدارة المنصة.");
   assertEmailVerified(user);
   if (user.role === "teacher") return user;
+  await applyEmailBypassEffects(ctx, user);
   const levels = await activeLevels(ctx, user.id);
   if ((level && !levels.has(level)) || (!level && levels.size === 0)) {
     // محاولة فتح محتوى مدفوع بلا اشتراك مفعّل فيه تُسجل في مراقبة الأمان
@@ -3912,6 +4012,10 @@ async function loadPlatform(
   const owner = Boolean(adminId)
     && (adminId!.role === "super_admin" || adminId!.role === "admin");
   const me = await userFromToken(ctx, token);
+  // حساب قديم غير مؤكد أثناء التجاوز: فعّل دفعته المعتمدة المؤجلة
+  // ونقاط إحالته قبل حساب الوصول، حتى يرى مستوياته المدفوعة مفتوحة
+  // من أول تحميل دون تأكيد بريد ودون دفع ثانٍ.
+  if (me) await applyEmailBypassEffects(ctx, me);
   // مهام خلفية مخنوقة: لا تعمل مع كل تحميل من كل طالب (انظر throttleDue)،
   // ولا تُنتظر أصلًا في مسار الدخول — إرسال بريد أو أتمتة انتهاء اشتراك
   // قد يستغرق ثوانيًا، وبيانات المنصة لا تعتمد عليها (حالة الاشتراك
@@ -5311,10 +5415,12 @@ async function finishLogin(ctx: Ctx, user: UserRow, rememberMe: boolean, deviceL
       "يمكنك رؤية حسابك وإشعاراتك وسجلك، لكن المحتوى التعليمي مقفل حتى تعيد الإدارة تفعيل حسابك.", "account");
   }
   ctx.invalidateQueries();
+  const emailPendingNote = user.emailVerificationStatus !== "verified"
+    && await emailVerificationRequired(ctx);
   return {
     token, platform: await loadPlatform(ctx, token, false),
     mfaRequired: false, maskedEmail: maskEmail(user.email),
-    noteAr: user.emailVerificationStatus !== "verified"
+    noteAr: emailPendingNote
       ? "EMAIL_VERIFICATION_REQUIRED: بريدك بانتظار التأكيد؛ أكمل إدخال رمز التحقق أولًا قبل اختيار الكورس أو الدفع أو دخول المنصة."
       : "",
   };
@@ -5400,8 +5506,12 @@ async function runLaunchChecks(ctx: Ctx): Promise<LaunchCheck[]> {
     .filter((u) => u.emailVerificationStatus !== "verified").map((u) => u.id));
   const activeForUnverified = subs.filter((s) =>
     ["active", "grace"].includes(subState(s)) && unverifiedIds.has(s.userId)).length;
-  add("لا اشتراك فعال لحساب غير موثق البريد", activeForUnverified === 0,
-    activeForUnverified ? `${activeForUnverified} اشتراكًا يحتاج مراجعة` : "حاجز البريد سليم في البيانات الحالية");
+  const emailRequiredNow = await emailVerificationRequired(ctx);
+  add("لا اشتراك فعال لحساب غير موثق البريد (إلا بتجاوز المالك)",
+    !emailRequiredNow || activeForUnverified === 0,
+    !emailRequiredNow
+      ? `تجاوز تأكيد البريد مفعّل بقرار المالك؛ ${activeForUnverified} اشتراكًا فعالًا لحسابات لم تؤكد بعد وحالتها في قاعدة البيانات كما هي`
+      : activeForUnverified ? `${activeForUnverified} اشتراكًا يحتاج مراجعة` : "حاجز البريد سليم في البيانات الحالية");
   const certKeys = new Map<string, number>();
   for (const c of certs.filter((x) => x.status === "valid")) {
     const k = `${c.userId}|${c.level}`;
@@ -5514,6 +5624,52 @@ export const Actions = {
     }),
     response: platformResponse,
     async handler(ctx, args) { return loadPlatform(ctx, args.token, args.ownerEntry); },
+  }),
+
+  // إعدادات دعم بسيطة للواجهة: رقم التواصل والبريد الرسمي وحالة إلزام
+  // تأكيد البريد. القراءة عامة (بيانات تواصل مقصود نشرها للطلاب
+  // والزوار)، والحفظ لإدارة بصلاحية settings.update فقط.
+  getSupportContact: defineAction({
+    description: "عام: يرجع رقم تواصل الدعم والبريد الرسمي وحالة إلزام تأكيد البريد من إعدادات المنصة (الرقم من support_phone أو support_whatsapp احتياطيًا).",
+    request: z.object({ token: tokenArg }),
+    response: z.object({
+      phone: z.string(), email: z.string(),
+      emailVerificationRequired: z.boolean(),
+    }),
+    async handler(ctx) { return supportContact(ctx); },
+  }),
+
+  adminSaveSupportContact: defineAction({
+    description: "إدارة (settings.update): يحفظ رقم تواصل الدعم والبريد الرسمي وإلزام تأكيد البريد؛ إيقاف الإلزام تجاوز مؤقت بقرار المالك لا يغير حالة بريد أي حساب في قاعدة البيانات، وإعادة تفعيله تعيد الحاجز لمن لم يؤكد. يرجع القيم المحفوظة.",
+    request: z.object({
+      token: tokenArg,
+      phone: z.string().trim().max(30).default(""),
+      email: z.string().trim().toLowerCase().max(160).default(""),
+      emailVerificationRequired: z.boolean(),
+    }),
+    response: z.object({
+      phone: z.string(), email: z.string(),
+      emailVerificationRequired: z.boolean(),
+    }),
+    async handler(ctx, args) {
+      const { actor } = await requirePermission(ctx, args.token, "settings.update");
+      if (args.phone && !validPhone(args.phone)) {
+        throw new Error("اكتب رقم تواصل صحيحًا (9 أرقام على الأقل بصيغة محلية أو دولية) أو اتركه فارغًا.");
+      }
+      if (args.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(args.email)) {
+        throw new Error("اكتب بريدًا رسميًا صحيح الصيغة أو اتركه فارغًا حتى يجهز.");
+      }
+      await Promise.all([
+        setSetting(ctx, "support_phone", args.phone),
+        setSetting(ctx, "support_official_email", args.email),
+        setSetting(ctx, "email_verification_required",
+          args.emailVerificationRequired ? "1" : "0"),
+      ]);
+      await audit(ctx, actor, "saveSupportContact",
+        `phone=${args.phone ? "set" : "empty"} email=${args.email ? "set" : "empty"} email_verification_required=${args.emailVerificationRequired ? "1" : "0"}`);
+      ctx.invalidateQueries();
+      return supportContact(ctx);
+    },
   }),
 
   completeLesson: defineAction({
@@ -5686,7 +5842,7 @@ export const Actions = {
   }),
 
   register: defineAction({
-    description: "ينشئ حسابًا جديدًا بحالة Pending Email Verification ويرسل رمز OTP مهشّمًا عبر مركز الإشعارات ويبدأ رحلة التسجيل المحفوظة وجلسة دخول محدودة بالرحلة.",
+    description: "ينشئ حسابًا جديدًا ويبدأ رحلة التسجيل المحفوظة؛ إن كان تأكيد البريد مطلوبًا من الإعدادات أرسل رمز OTP وبدأ من خطوة التأكيد، وإن كان التجاوز مفعّلًا بقرار المالك بدأ مباشرة من اختيار الكورس دون رمز، مع بقاء حالة البريد في قاعدة البيانات pending.",
     request: z.object({
       name: z.string().trim().min(2, "اكتب الاسم الكامل.").max(80),
       email: z.string().trim().toLowerCase().email("اكتب بريدًا إلكترونيًا صحيحًا.").max(120),
@@ -5833,8 +5989,13 @@ export const Actions = {
       const newUser = (await db.select().from(schema.users).where(eq(schema.users.id, id)))[0];
       const offerClaim = newUser ? await reconcileOfferClaim(ctx, newUser) : null;
       const offers = await offerSettings(ctx);
+      const emailRequired = await emailVerificationRequired(ctx);
       if (newUser) {
-        await ensureJourney(ctx, newUser, "verify_email");
+        await ensureJourney(ctx, newUser, emailRequired ? "verify_email" : "choose_course");
+        // نقاط الإحالة عند التجاوز فور التسجيل (لا تأكيد بريد منتظر)
+        if (!emailRequired && args.requestedRole === "student") {
+          await awardReferralPoints(ctx, newUser, true).catch(() => undefined);
+        }
         await db.insert(schema.studentProfiles).values({
           userId: id, country: args.country, whatsapp: args.phone,
         }).onConflictDoNothing();
@@ -5844,7 +6005,9 @@ export const Actions = {
       // المنصة والبريد، وعلى واتساب تلقائيًا بعد ربط البوت إن وافق الطالب
       // على رسائل واتساب برقمه المدخل عند التسجيل.
       const welcomeLines = [
-        `مرحبًا ${args.name}! تم إنشاء حسابك في باشمهندس التعليمية بحالة انتظار تأكيد البريد. أدخل رمز التحقق في صفحة «تأكيد بريدك الإلكتروني» لتوثيق حسابك، ثم اختر أكاديميتك وأكمل اشتراكك.`,
+        emailRequired
+          ? `مرحبًا ${args.name}! تم إنشاء حسابك في باشمهندس التعليمية بحالة انتظار تأكيد البريد. أدخل رمز التحقق في صفحة «تأكيد بريدك الإلكتروني» لتوثيق حسابك، ثم اختر أكاديميتك وأكمل اشتراكك.`
+          : `مرحبًا ${args.name}! تم إنشاء حسابك في باشمهندس التعليمية بنجاح. اختر أكاديميتك وكورسك الآن لإكمال اشتراكك.`,
       ];
       if (args.requestedRole === "student" && offers.enabled) {
         welcomeLines.push(offerClaim?.welcomeStatus === "eligible"
@@ -5861,7 +6024,7 @@ export const Actions = {
       // ويفشل الرمز بمهلة رغم نجاح اختبار الإدارة المنفرد. الترحيب بعد
       // حسم الرمز، ولا ادعاء إرسال بلا تأكيد Brevo.
       let issuedOtp: Awaited<ReturnType<typeof issueOtp>> | null = null;
-      if (newUser) {
+      if (newUser && emailRequired) {
         try { issuedOtp = await issueOtp(ctx, newUser, "email_verify"); }
         catch { issuedOtp = null; }
       }
@@ -5886,8 +6049,10 @@ export const Actions = {
         token, platform: await loadPlatform(ctx, token, false),
         mfaRequired: false,
         maskedEmail: issuedOtp?.maskedEmail ?? maskEmail(args.email),
-        noteAr: issuedOtp?.noteAr
-          ?? "أُنشئ حسابك بحالة انتظار تأكيد البريد، لكن تعذّر إصدار رمز التحقق الآن وسُجل ذلك لدى الإدارة. من صفحة «تأكيد بريدك الإلكتروني» اضغط إعادة إرسال الرمز أو اطلب التوثيق اليدوي.",
+        noteAr: !emailRequired
+          ? "مرحبًا بك في باشمهندس التعليمية 🎓 تم إنشاء حسابك بنجاح. اختر أكاديميتك وكورسك الآن لإكمال اشتراكك."
+          : issuedOtp?.noteAr
+            ?? "أُنشئ حسابك بحالة انتظار تأكيد البريد، لكن تعذّر إصدار رمز التحقق الآن وسُجل ذلك لدى الإدارة. من صفحة «تأكيد بريدك الإلكتروني» اضغط إعادة إرسال الرمز أو اطلب التوثيق اليدوي.",
       };
     },
   }),
@@ -6601,10 +6766,13 @@ export const Actions = {
       }
       // اعتماد دفعة حساب غير موثّق البريد: يُحفظ الاعتماد والمبلغ، ويؤجَّل
       // التفعيل وبدء عدّ المدة حتى تأكيد البريد — لا دخول ولا دفع ثانٍ.
+      // عند تجاوز التأكيد بقرار المالك لا تأجيل: يُفعَّل الاشتراك فورًا
+      // في المسار العادي أدناه وتبقى حالة البريد في DB كما هي.
       const payerRow = (await db.select().from(schema.users)
         .where(eq(schema.users.id, payment.userId)))[0];
       if (args.decision === "approved" && payerRow
-        && payerRow.emailVerificationStatus !== "verified") {
+        && payerRow.emailVerificationStatus !== "verified"
+        && await emailVerificationRequired(ctx)) {
         if (args.durationDays !== null) {
           await db.update(schema.payments)
             .set({ activationDurationDays: args.durationDays })
@@ -6799,7 +6967,7 @@ export const Actions = {
       if (args.action === "extend30" || args.action === "reactivate") {
         const subOwner = (await db.select().from(schema.users)
           .where(eq(schema.users.id, sub.userId)))[0];
-        if (subOwner && subOwner.emailVerificationStatus !== "verified") {
+        if (subOwner && !(await effectiveEmailVerified(ctx, subOwner))) {
           throw new Error("EMAIL_VERIFICATION_REQUIRED: بريد هذا الطالب غير موثّق بعد؛ لا تمديد ولا إعادة تفعيل قبل تأكيد بريده. وثّق بريده يدويًا بعد التحقق من هويته أو اطلب منه إدخال رمز التحقق.");
         }
       }
@@ -6877,7 +7045,7 @@ export const Actions = {
       if (args.role === "teacher") {
         const target0 = (await db.select().from(schema.users)
           .where(eq(schema.users.id, args.userId)))[0];
-        if (target0 && target0.emailVerificationStatus !== "verified") {
+        if (target0 && !(await effectiveEmailVerified(ctx, target0))) {
           throw new Error("EMAIL_VERIFICATION_REQUIRED: لا اعتماد معلم قبل تأكيد بريده الإلكتروني.");
         }
       }
@@ -10843,7 +11011,7 @@ export const Actions = {
     }),
     async handler(ctx, args) {
       const user = await requireUser(ctx, args.token);
-      if (user.emailVerificationStatus === "verified") {
+      if (user.emailVerificationStatus === "verified" && !isEmailBypassed(user)) {
         throw new Error("بريدك موثّق بالفعل.");
       }
       const issued = await issueOtp(ctx, user, "email_verify");
@@ -10861,7 +11029,9 @@ export const Actions = {
     response: platformResponse,
     async handler(ctx, args) {
       const user = await requireUser(ctx, args.token);
-      if (user.emailVerificationStatus === "verified") return loadPlatform(ctx, args.token);
+      if (user.emailVerificationStatus === "verified" && !isEmailBypassed(user)) {
+        return loadPlatform(ctx, args.token);
+      }
       await verifyOtpCode(ctx, user, "email_verify", args.code, true);
       await markEmailVerified(ctx, user, "otp");
       ctx.invalidateQueries();
@@ -10883,7 +11053,9 @@ export const Actions = {
     response: platformResponse,
     async handler(ctx, args) {
       const user = await requireUser(ctx, args.token);
-      if (user.emailVerificationStatus === "verified") return loadPlatform(ctx, args.token);
+      if (user.emailVerificationStatus === "verified" && !isEmailBypassed(user)) {
+        return loadPlatform(ctx, args.token);
+      }
       const journey = await ensureJourney(ctx, user, "verify_email");
       await patchJourney(ctx, user.id, { manualVerificationRequestedAt: now() });
       const brevo = await brevoConfig(ctx);
@@ -12735,13 +12907,15 @@ export const Actions = {
         throw new Error("هذا البريد أصبح مستخدمًا في حساب آخر. اختر بريدًا مختلفًا.");
       }
       const oldEmail = user.email;
-      const wasPending = user.emailVerificationStatus !== "verified";
+      const wasPending = isEmailBypassed(user)
+        || user.emailVerificationStatus !== "verified";
       await db.update(schema.users)
         .set({ email: pending, emailVerificationStatus: "verified", emailVerifiedAt: now() })
         .where(eq(schema.users.id, user.id));
       user.email = pending;
       user.emailVerificationStatus = "verified";
       user.emailVerifiedAt = now();
+      clearEmailBypassMark(user);
       if (wasPending) {
         // تغيير البريد برمز صحيح = توثيق: تفعيل مؤجل واستعادة الخطوة
         const verifyOtps = (await db.select().from(schema.authOtps)
@@ -12752,6 +12926,7 @@ export const Actions = {
             .where(eq(schema.authOtps.id, otp.id));
         }
         await ensureJourney(ctx, user, "choose_course");
+        await awardReferralPoints(ctx, user).catch(() => undefined);
         await activateDeferredApprovedPayments(ctx, user);
         await reconcileJourney(ctx, user);
       }
@@ -12846,7 +13021,8 @@ export const Actions = {
           id: user.id, name: user.name, email: user.email, phone: user.phone,
           role: user.role, country: user.country, track: user.track,
           level: user.level, status: user.status,
-          emailVerificationStatus: user.emailVerificationStatus,
+          emailVerificationStatus: isEmailBypassed(user)
+            ? "pending" : user.emailVerificationStatus,
           createdAt: user.createdAt.toISOString(),
         },
         profile,
@@ -14721,8 +14897,10 @@ export const Actions = {
       const check = user ? await verifyPassword(user, args.password)
         : { ok: false, needsUpgrade: false };
       const role = user ? await staffRoleOf(ctx, user.id) : null;
+      // super_admin (المالك) لا يُحبس ببريد غير مؤكد عن بوابته؛ بقية
+      // الموظفين يشترط لهم بريد موثّق فعلًا كما كان، والتجاوز للطلاب.
       if (!user || !check.ok || !role || user.status === "suspended"
-        || user.emailVerificationStatus !== "verified") {
+        || (user.emailVerificationStatus !== "verified" && role !== "super_admin")) {
         await recordAuthAttempt(ctx, "admin_login_fail", args.email, 15 * 60000);
         await logSecurityEvent(ctx, {
           userId: user?.id ?? "", actor: args.email, kind: "admin_login_failed",
@@ -14815,6 +14993,7 @@ export const Actions = {
       const role = user ? await staffRoleOf(ctx, user.id) : null;
       const ok = Boolean(user && role && user.mustChangePassword !== 1
         && user.status !== "suspended"
+        && (user.emailVerificationStatus === "verified" || role === "super_admin")
         && (await verifyPassword(user, args.password)).ok
         && (await verifyTotp(user.mfaSecret, args.code)));
       if (!ok || !user || !role) {
@@ -16532,7 +16711,7 @@ export const Actions = {
       const user = (await db.select().from(schema.users)
         .where(eq(schema.users.id, args.userId)))[0];
       if (!user) throw new Error("الطالب غير موجود.");
-      if (user.emailVerificationStatus !== "verified") {
+      if (!(await effectiveEmailVerified(ctx, user))) {
         throw new Error("EMAIL_VERIFICATION_REQUIRED: بريد هذا الطالب غير موثّق بعد؛ لا منح ولا تفعيل قبل تأكيد بريده.");
       }
       if (user.status === "suspended") {
