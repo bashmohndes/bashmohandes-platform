@@ -770,7 +770,21 @@ async function attemptEmailDelivery(ctx: Ctx, args: {
   status: string; error: string; providerRef: string; contact: string;
 } | null> {
   const cfg = known ?? await brevoConfig(ctx);
-  if (!cfg.configured || !cfg.brevo) return null;
+  if (!cfg.configured || !cfg.brevo) {
+    // تشخيص مؤكد للإدارة: لا مفتاح في بيئة Railway ولا في قاعدة البيانات،
+    // فلم تُحاول المنصة الإرسال أصلًا (queued_not_configured). يُسجل السبب
+    // هنا حتى يظهر في إعدادات Brevo بدل تخمين حجب IP أو رفض مستلم.
+    const error = "لا يوجد مفتاح Brevo في الخدمة: BREVO_API_KEY غير واصل لمتغيرات خدمة Railway (أو أُضيف ولم يُنشر Deploy)، ولا مفتاح محفوظ في إعدادات الإدارة. الحل الفوري: الصق مفتاح API يبدأ بـ xkeysib- في حقل مفتاح Brevo API هنا في الإدارة واضغط حفظ، أو ضع BREVO_API_KEY في Variables الخاصة بخدمة bashmohandes-platform نفسها في Railway ثم اضغط Deploy.";
+    console.error("[brevo] delivery skipped category=not_configured keySource=none");
+    try {
+      await Promise.all([
+        setSetting(ctx, "brevo_last_error_at", now().toISOString()),
+        setSetting(ctx, "brevo_last_error_category", "not_configured"),
+        setSetting(ctx, "brevo_last_error", error),
+      ]);
+    } catch { /* التشخيص لا يعطل التسجيل */ }
+    return null;
+  }
   if (cfg.keyKind === "smtp") {
     // مفتاح SMTP لا يعمل مع API أبدًا: فشل مشخص فورًا بدل محاولة
     // محكوم عليها بالرفض، والعلاج في رسالة الإدارة والسجل فقط.

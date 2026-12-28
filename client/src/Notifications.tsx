@@ -428,11 +428,13 @@ export function SmartNotificationsAdmin(props: PlatformProps) {
             )}
           </p>
         )}
-        {brevo && (brevo.keyKind === "smtp" || brevo.lastError) && (
+        {brevo && (!brevo.hasApiKey || brevo.keyKind === "smtp" || brevo.lastError) && (
           <p className={warnCls} role="status">
             تشخيص آخر فشل إرسال (للإدارة فقط)
             {brevo.lastErrorAt ? ` (${brevo.lastErrorAt.slice(0, 16).replace("T", " ")})` : ""}:{" "}
-            {brevo.keyKind === "smtp"
+            {!brevo.hasApiKey
+              ? "لا مفتاح Brevo واصل للخدمة: لا في متغيرات Railway المنشورة ولا محفوظ هنا، فالرمز لم يُرسل أصلًا. الحل الفوري: الصق مفتاح API يبدأ بـ xkeysib- في حقل «مفتاح Brevo API» تحت واضغط «حفظ إعدادات Brevo»، ثم «اختبار إرسال Brevo» لبريد الطالب، ثم يطلب الطالب رمزًا جديدًا. أو ضع BREVO_API_KEY في Variables الخاصة بخدمة bashmohandes-platform في Railway واضغط Deploy."
+              : brevo.keyKind === "smtp"
               ? "المفتاح المضبوط مفتاح SMTP يبدأ بـ xsmtpsib-، والمنصة تحتاج مفتاح API يبدأ بـ xkeysib- من Brevo ← SMTP & API ← API Keys."
               : brevo.lastErrorCategory === "ip_blocked"
                 ? "Brevo يحجب عنوان IP الخاص بخادم المنصة (عناوين IP المعتمدة). افتح Brevo ← الأمان ← عناوين IP المعتمدة وعطّل حجب العناوين غير المعروفة، لأن عنوان خادم Railway يتغير، ثم اطلب رمزًا جديدًا."
@@ -443,6 +445,16 @@ export function SmartNotificationsAdmin(props: PlatformProps) {
                     : brevo.lastError}
             {brevo.keySource === "env" ? " مصدر المفتاح: متغيرات Railway." : ""}
           </p>
+        )}
+        {brevo && (!brevo.hasApiKey || brevo.lastError) && (
+          <button type="button" className={btnGhost}
+            onClick={() => {
+              const text = `تشخيص Brevo: hasApiKey=${brevo.hasApiKey} keySource=${brevo.keySource} keyKind=${brevo.keyKind} category=${brevo.lastErrorCategory || "-"} at=${brevo.lastErrorAt || "-"} error=${brevo.lastError || "لا مفتاح واصل للخدمة"}`;
+              void navigator.clipboard?.writeText(text);
+              setCopied("brevo-diag");
+            }}>
+            <Copy size={17} /> {copied === "brevo-diag" ? "نُسخ التشخيص ✓" : "نسخ التشخيص"}
+          </button>
         )}
         {brevo?.lastTestSummary && (
           <p className={brevo.lastTestStatus === "success" ? successCls : warnCls} role="status">
