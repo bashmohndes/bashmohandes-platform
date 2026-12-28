@@ -3172,8 +3172,9 @@ async function ensureConfigs(ctx: Ctx) {
   for (const level of missing) {
     await db.insert(schema.levelConfigs).values({
       level, durationDays: DEFAULT_DURATIONS[level] ?? 30, graceDays: 0,
-      // سعر DEEP الأصلي الافتراضي 100,000 كما في مواصفة الإدارة، قابل للتعديل من الأسعار
-      feeSdg: level === "DEEP" ? 100000 : null,
+      // أسعار موثقة من إعدادات المالك السابقة، قابلة للتعديل من الأسعار.
+      // المستويات غير الموثقة تبقى بلا سعر حتى يضبطها المالك بنفسه.
+      feeSdg: ({ KIDS: 45000, A1: 40000, A2: 47000, B1: 52000, DEEP: 100000 } as Record<string, number>)[level] ?? null,
     }).onConflictDoNothing();
   }
   return db.select().from(schema.levelConfigs);
