@@ -413,8 +413,16 @@ function AdminLogin(props: {
   const [password, setPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [code, setCode] = useState("");
-  const [stage, setStage] = useState<"login" | "change_password" | "mfa_setup"
+  const [stage, setStage] = useState<"login" | "create_owner" | "change_password" | "mfa_setup"
     | "mfa_verify" | "owner_setup" | "owner_verify">("login");
+  const [ownerName, setOwnerName] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [setupDismissed, setSetupDismissed] = useState(false);
+  useEffect(() => {
+    if (props.status?.needsOwnerSetup && stage === "login" && !setupDismissed) {
+      setStage("create_owner");
+    }
+  }, [props.status?.needsOwnerSetup, stage, setupDismissed]);
   const [secret, setSecret] = useState("");
   const [otpauth, setOtpauth] = useState("");
   const [note, setNote] = useState("");
@@ -426,6 +434,15 @@ function AdminLogin(props: {
     onSuccess: (r) => {
       setNote(r.noteAr); setSecret(r.secret); setOtpauth(r.otpauth);
       setStage(r.stage as typeof stage);
+    },
+  });
+  const createOwnerMut = useMutation({
+    mutationFn: () => api.adminPortalCreateOwner({
+      name: ownerName.trim(), email, password, deviceLabel: label,
+    }),
+    onSuccess: (r) => {
+      setNote(r.noteAr); setSecret(r.secret); setOtpauth(r.otpauth);
+      setConfirmPassword(""); setStage("mfa_setup");
     },
   });
   const changeMut = useMutation({
@@ -484,6 +501,50 @@ function AdminLogin(props: {
           {note && <p className={successCls} role="status">{note}</p>}
           {formError && <p className={warnCls} role="alert">{formError}</p>}
 
+          {stage === "create_owner" && props.status?.needsOwnerSetup && (
+            <form noValidate onSubmit={(e) => {
+              e.preventDefault();
+              if (ownerName.trim().length < 2) { setFormError("اكتب اسم المالك."); return; }
+              if (!email.trim()) { setFormError("اكتب بريد المالك."); return; }
+              if (password.length < 10 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) {
+                setFormError("كلمة المرور 10 أحرف على الأقل وفيها حرف ورقم."); return;
+              }
+              if (password !== confirmPassword) { setFormError("كلمتا المرور غير متطابقتين."); return; }
+              setFormError(""); createOwnerMut.mutate();
+            }} className="grid gap-3" aria-label="إنشاء حساب المالك">
+              <div className="rounded-2xl border border-[#e8b93e] bg-[#14213a] p-4">
+                <p className="text-xl font-black text-[#e8b93e]">إنشاء حساب المالك</p>
+                <p className="mt-1 font-bold leading-relaxed text-[#a8b8c8]">
+                  دي أول مرة تُفتح فيها الإدارة وما في حساب مالك بعد. أنشئ حسابك
+                  هنا مرة واحدة، وبعدها حيختفي النموذج نهائيًا. لو بريدك مسجل
+                  كطالب، اكتب كلمة مرور حسابك الحالية.
+                </p>
+              </div>
+              <label><span className={labelCls}>اسم المالك</span>
+                <input {...FIELDS.adminPortalCreateOwner.name} autoComplete="name" value={ownerName}
+                  onChange={(e) => setOwnerName(e.target.value)} className={inputCls}
+                  aria-label="اسم المالك" /></label>
+              <label><span className={labelCls}>بريد المالك</span>
+                <input {...FIELDS.adminPortalCreateOwner.email} type="email" autoComplete="username" dir="ltr" value={email}
+                  onChange={(e) => setEmail(e.target.value)} className={inputCls}
+                  aria-label="بريد المالك" /></label>
+              <label><span className={labelCls}>كلمة المرور (10 أحرف على الأقل، حرف ورقم)</span>
+                <input {...FIELDS.adminPortalCreateOwner.password} type="password" autoComplete="new-password" value={password}
+                  onChange={(e) => setPassword(e.target.value)} className={inputCls}
+                  aria-label="كلمة مرور المالك" /></label>
+              <label><span className={labelCls}>تأكيد كلمة المرور</span>
+                <input type="password" autoComplete="new-password" value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)} className={inputCls}
+                  aria-label="تأكيد كلمة مرور المالك" /></label>
+              <button type="submit" disabled={createOwnerMut.isPending} className={`${btnPrimary} w-full`}>
+                <ShieldCheck size={18} /> {createOwnerMut.isPending ? "جارٍ إنشاء حساب المالك…" : "إنشاء حساب المالك وإعداد MFA"}
+              </button>
+              <ErrorNote error={createOwnerMut.error} />
+              <button type="button" onClick={() => { setSetupDismissed(true); setStage("login"); }}
+                className="font-black text-[#a8b8c8] underline">عندي حساب إدارة، تسجيل الدخول</button>
+            </form>
+          )}
+
           {stage === "login" && (
             <form noValidate onSubmit={(e) => {
               e.preventDefault();
@@ -504,6 +565,12 @@ function AdminLogin(props: {
                 <Lock size={18} /> {loginMut.isPending ? "جارٍ التحقق…" : "دخول بوابة الإدارة"}
               </button>
               <ErrorNote error={loginMut.error} />
+              {props.status?.needsOwnerSetup && (
+                <button type="button" onClick={() => { setSetupDismissed(false); setStage("create_owner"); }}
+                  className="min-h-11 rounded-2xl border-2 border-[#e8b93e] px-4 py-2 font-black text-[#e8b93e]">
+                  إنشاء حساب المالك
+                </button>
+              )}
             </form>
           )}
 
@@ -539,7 +606,7 @@ function AdminLogin(props: {
             </div>
           )}
 
-          {stage !== "login" && stage !== "change_password" && (
+          {stage !== "login" && stage !== "create_owner" && stage !== "change_password" && (
             <form noValidate onSubmit={(e) => {
               e.preventDefault();
               if (code.replace(/[^0-9]/g, "").length !== 6) {

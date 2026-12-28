@@ -406,6 +406,17 @@ function permissionsOfRow(row: { role: string; permissionsJson: string } | null)
 async function staffPermissionsOf(ctx: Ctx, userId: string): Promise<string[]> {
   return permissionsOfRow(await staffRowOf(ctx, userId));
 }
+// إعداد المالك الأول: متاح فقط ما دام لا يوجد أي طاقم نشط ولم تُحجز
+// عملية الإعداد. الحجز بمفتاح فريد في platformSettings يمنع سباق طلبين
+// متزامنين من إنشاء مالكين، وبعد الإنشاء يختفي النموذج نهائيًا.
+async function ownerSetupState(ctx: Ctx): Promise<{ needsSetup: boolean; hasStaff: boolean }> {
+  const db = ctx.db<typeof schema>();
+  const staff = await db.select({ userId: schema.staffRoles.userId })
+    .from(schema.staffRoles).where(eq(schema.staffRoles.active, 1)).limit(1);
+  const claim = await getSetting(ctx, "owner_setup_claimed", "");
+  return { hasStaff: staff.length > 0, needsSetup: staff.length === 0 && !claim };
+}
+
 async function hasPermission(ctx: Ctx, user: UserRow | null, permission: string): Promise<boolean> {
   if (isOwner(ctx)) return true;
   if (!user) return false;
@@ -14429,16 +14440,117 @@ export const Actions = {
       authenticated: z.boolean(), isOwnerViewer: z.boolean(),
       role: z.string(), roleAr: z.string(), name: z.string(), email: z.string(),
       permissions: z.array(z.string()), mustChangePassword: z.boolean(),
+      needsOwnerSetup: z.boolean(),
     }),
     async handler(ctx, args) {
       const id = await adminIdentityOf(ctx, args.token);
+      const setup = id ? { needsSetup: false } : await ownerSetupState(ctx);
       return {
         authenticated: Boolean(id), isOwnerViewer: isOwner(ctx),
+        needsOwnerSetup: setup.needsSetup,
         role: id?.role ?? "", roleAr: id ? STAFF_ROLE_AR[id.role] ?? id.role : "",
         name: id?.user?.name ?? (id ? "مالك المنصة" : ""),
         email: id?.user?.email ?? "",
         permissions: id?.permissions ?? [],
         mustChangePassword: id?.user?.mustChangePassword === 1,
+      };
+    },
+  }),
+
+  adminPortalCreateOwner: defineAction({
+    description: "بوابة الإدارة: إنشاء حساب المالك الأول مرة واحدة فقط عندما لا يوجد أي طاقم نشط، ثم إعداد MFA؛ يُرفض نهائيًا بعد الإعداد.",
+    request: z.object({
+      name: z.string().trim().min(2, "اكتب اسم المالك.").max(120),
+      email: z.string().trim().toLowerCase().email("اكتب بريدًا إلكترونيًا صحيحًا.").max(120),
+      password: z.string().min(10, "كلمة المرور 10 أحرف على الأقل.").max(200),
+      deviceLabel: z.string().trim().max(120).default(""),
+    }),
+    response: z.object({
+      stage: z.string(), secret: z.string(), otpauth: z.string(), noteAr: z.string(),
+    }),
+    async handler(ctx, args) {
+      await assertAuthRate(ctx, "owner_setup_fail", args.email, 5, 15 * 60000,
+        "محاولات إنشاء حساب مالك كثيرة. انتظر 15 دقيقة ثم حاول من جديد.");
+      await assertAuthRate(ctx, "owner_setup_fail", "owner-setup-global", 10, 60 * 60000,
+        "محاولات إنشاء حساب مالك كثيرة. انتظر ساعة ثم حاول من جديد.");
+      const fail = async (message: string, summary: string): Promise<never> => {
+        await recordAuthAttempt(ctx, "owner_setup_fail", args.email, 15 * 60000);
+        await recordAuthAttempt(ctx, "owner_setup_fail", "owner-setup-global", 60 * 60000);
+        await logSecurityEvent(ctx, {
+          actor: args.email, kind: "owner_setup_rejected", severity: "critical",
+          summary, details: args.deviceLabel.slice(0, 120),
+        });
+        throw new Error(message);
+      };
+      const before = await ownerSetupState(ctx);
+      if (!before.needsSetup) {
+        return fail("حساب المالك مُعدّ بالفعل. سجّل دخولك ببريدك وكلمة مرورك ورمز MFA.",
+          "محاولة إنشاء مالك إضافي بعد إعداد المنصة");
+      }
+      try { assertPasswordPolicy(args.password); } catch (e) {
+        return fail(e instanceof Error ? e.message : "كلمة المرور غير صالحة.",
+          "محاولة إنشاء مالك بكلمة مرور ضعيفة");
+      }
+      const db = ctx.db<typeof schema>();
+      const existing = (await db.select().from(schema.users)
+        .where(eq(schema.users.email, args.email)))[0];
+      if (existing && !(await verifyPassword(existing, args.password)).ok) {
+        return fail("هذا البريد مسجل بالفعل. اكتب كلمة مرور حسابك الحالية لترقيته إلى مالك، أو استخدم بريدًا آخر.",
+          "محاولة إعداد مالك ببريد موجود وكلمة مرور غير مطابقة");
+      }
+      // حجز ذري: طلب واحد فقط يفوز، والبقية تُرفض ولو تزامنت.
+      const claim = await db.insert(schema.platformSettings)
+        .values({ key: "owner_setup_claimed", value: `${args.email}:${Date.now()}` })
+        .onConflictDoNothing()
+        .returning({ key: schema.platformSettings.key });
+      if (!claim.length) {
+        return fail("حساب المالك مُعدّ بالفعل. سجّل دخولك ببريدك وكلمة مرورك ورمز MFA.",
+          "سباق إنشاء مالك: الحجز سبق هذا الطلب");
+      }
+      const secret = newTotpSecret();
+      let userId: string;
+      if (existing) {
+        userId = existing.id;
+        await db.update(schema.users).set({
+          name: args.name, role: "teacher", requestedRole: "teacher",
+          status: "active", emailVerificationStatus: "verified",
+          emailVerifiedAt: existing.emailVerifiedAt ?? now(),
+          mfaEnabled: 0, mfaRequired: 1, mfaSecret: secret,
+          mustChangePassword: 0,
+        }).where(eq(schema.users.id, userId));
+      } else {
+        userId = uid();
+        const salt = uid();
+        await db.insert(schema.users).values({
+          id: userId, name: args.name, email: args.email, phone: "",
+          passwordHash: await hashPassword(salt, args.password), salt,
+          role: "teacher", requestedRole: "teacher", ageGroup: "adult",
+          country: "السودان", track: "adults", level: "C2",
+          emailVerificationStatus: "verified", emailVerifiedAt: now(),
+          mfaEnabled: 0, mfaRequired: 1, mfaSecret: secret,
+          mustChangePassword: 0,
+        });
+      }
+      await db.insert(schema.staffRoles).values({
+        userId, role: "super_admin", active: 1, grantedBy: "owner-setup",
+        reason: "إنشاء حساب المالك الأول من بوابة الإدارة",
+        permissionsJson: "", createdAt: now(), updatedAt: now(),
+      }).onConflictDoUpdate({
+        target: schema.staffRoles.userId,
+        set: { role: "super_admin", active: 1, grantedBy: "owner-setup", updatedAt: now() },
+      });
+      await clearAuthAttempts(ctx, "owner_setup_fail", args.email);
+      await audit(ctx, args.email, "createOwnerAccount", "super_admin");
+      await logSecurityEvent(ctx, {
+        userId, actor: args.email, kind: "owner_account_created", severity: "critical",
+        summary: "أُنشئ حساب المالك الأول من بوابة الإدارة وبانتظار إعداد MFA",
+        details: args.deviceLabel.slice(0, 120),
+      });
+      ctx.invalidateQueries();
+      return {
+        stage: "mfa_setup", secret,
+        otpauth: `otpauth://totp/BAASHMOHANDIS%20ADMIN:${encodeURIComponent(args.email)}?secret=${secret}&issuer=BAASHMOHANDIS%20ADMIN&digits=6&period=30`,
+        noteAr: "أُنشئ حساب المالك. احفظ سر MFA في مكان آمن، أضفه إلى تطبيق مصادقة، ثم أدخل الرمز المكوّن من 6 أرقام لإتمام الدخول. لن يظهر نموذج إنشاء المالك مرة أخرى.",
       };
     },
   }),
