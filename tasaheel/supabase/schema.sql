@@ -71,7 +71,8 @@ create policy "own profile update" on profiles for update
 create or replace function public.guard_profile() returns trigger
 language plpgsql security definer set search_path=public as $$
 begin
-  if coalesce(current_setting('request.jwt.claim.role', true),'') <> 'service_role'
+  if auth.uid() is not null
+     and coalesce(current_setting('request.jwt.claim.role', true),'') <> 'service_role'
      and coalesce(current_setting('app.grading', true),'') <> '1'
      and not public.is_admin() then
     if new.role is distinct from old.role then raise exception 'role change forbidden'; end if;
@@ -348,3 +349,23 @@ begin
   insert into lesson_progress(user_id, lesson_id) values(auth.uid(), p_lesson_id)
   on conflict do nothing;
 end $$;
+
+-- ===== Supabase connect prep: auto-profile on signup + owner bootstrap =====
+alter table profiles add column if not exists phone text;
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path=public as $$
+begin
+  insert into public.profiles(id,name,phone,college,department,role)
+  values(new.id, new.raw_user_meta_data->>'name', new.raw_user_meta_data->>'phone',
+         new.raw_user_meta_data->>'college', new.raw_user_meta_data->>'department','student')
+  on conflict(id) do nothing;
+  return new;
+end $$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();
+-- Backfill profiles for accounts created before this trigger existed.
+insert into public.profiles(id,name,phone,college,department,role)
+select id, raw_user_meta_data->>'name', raw_user_meta_data->>'phone',
+       raw_user_meta_data->>'college', raw_user_meta_data->>'department','student'
+from auth.users on conflict(id) do nothing;

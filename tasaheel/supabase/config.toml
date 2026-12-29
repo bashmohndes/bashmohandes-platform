@@ -1,0 +1,8 @@
+# Supabase CLI (اختياري — النشر من لوحة Supabase بالمتصفح يكفي، شوف SUPABASE-SETUP-AR.md)
+project_id = "bashmohandes-tasaheel"
+
+[functions.grade-exam]
+verify_jwt = true
+
+[functions.approve-payment]
+verify_jwt = true
