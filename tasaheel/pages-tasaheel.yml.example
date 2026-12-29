@@ -1,0 +1,40 @@
+name: Deploy Tasaheel to GitHub Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [tasaheel-final]
+    paths: ["tasaheel/**", ".github/workflows/pages-tasaheel.yml"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-tasaheel
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare frontend only (no server data, no secrets)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          mkdir -p _site/src
+          cp tasaheel/index.html tasaheel/manifest.webmanifest tasaheel/sw.js tasaheel/icon.svg tasaheel/.nojekyll _site/
+          cp -r tasaheel/src/* _site/src/
+          python3 - <<'PY'
+          import os, json, pathlib
+          cfg={"supabaseUrl":os.environ.get("SUPABASE_URL",""),"supabaseAnonKey":os.environ.get("SUPABASE_ANON_KEY","")}
+          pathlib.Path("_site/src/config.js").write_text("window.BASHMOHANDIS_CONFIG = "+json.dumps(cfg)+";\n")
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
