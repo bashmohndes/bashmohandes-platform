@@ -1,0 +1,15 @@
+{
+ "name": "منصة باشمهندس التعليمية",
+ "short_name": "باشمهندس",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "dir": "rtl",
+ "lang": "ar",
+ "theme_color": "#0F766E",
+ "background_color": "#F6F8FA",
+ "icons": [
+  {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+  {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+ ]
+}

@@ -1,0 +1,279 @@
+{
+ "phase": 3,
+ "status_note": "المحتوى المولّد مسودة ولا يظهر للطلاب إلا بعد اعتماد المدير. Supabase غير مربوط فعلياً بعد.",
+ "basic_english": [
+  {
+   "code": "A0",
+   "title_ar": "الحروف والأصوات",
+   "status": "draft",
+   "lessons": [
+    {
+     "id": "A0-01",
+     "title_ar": "الحروف الكبيرة والصغيرة",
+     "status": "draft"
+    },
+    {
+     "id": "A0-02",
+     "title_ar": "الحروف المتحركة والساكنة",
+     "status": "draft"
+    },
+    {
+     "id": "A0-03",
+     "title_ar": "الأصوات المركبة ch sh th ph",
+     "status": "draft"
+    },
+    {
+     "id": "A0-04",
+     "title_ar": "الأرقام",
+     "status": "draft"
+    },
+    {
+     "id": "A0-05",
+     "title_ar": "التحية",
+     "status": "draft"
+    }
+   ]
+  },
+  {
+   "code": "A1",
+   "title_ar": "مبتدئ",
+   "status": "draft",
+   "lessons": [
+    {
+     "id": "A1-01",
+     "title_ar": "الضمائر",
+     "status": "draft"
+    },
+    {
+     "id": "A1-02",
+     "title_ar": "verb to be",
+     "status": "draft"
+    },
+    {
+     "id": "A1-03",
+     "title_ar": "a / an / the",
+     "status": "draft"
+    },
+    {
+     "id": "A1-04",
+     "title_ar": "المفرد والجمع",
+     "status": "draft"
+    },
+    {
+     "id": "A1-05",
+     "title_ar": "this / that",
+     "status": "draft"
+    },
+    {
+     "id": "A1-06",
+     "title_ar": "have got",
+     "status": "draft"
+    },
+    {
+     "id": "A1-07",
+     "title_ar": "المضارع البسيط",
+     "status": "draft"
+    },
+    {
+     "id": "A1-08",
+     "title_ar": "there is / are",
+     "status": "draft"
+    },
+    {
+     "id": "A1-09",
+     "title_ar": "حروف الجر",
+     "status": "draft"
+    },
+    {
+     "id": "A1-10",
+     "title_ar": "can",
+     "status": "draft"
+    },
+    {
+     "id": "A1-11",
+     "title_ar": "الوقت والتاريخ",
+     "status": "draft"
+    },
+    {
+     "id": "A1-12",
+     "title_ar": "صفات الملكية",
+     "status": "draft"
+    },
+    {
+     "id": "A1-13",
+     "title_ar": "الأمر",
+     "status": "draft"
+    },
+    {
+     "id": "A1-14",
+     "title_ar": "أدوات السؤال",
+     "status": "draft"
+    }
+   ]
+  },
+  {
+   "code": "A2",
+   "title_ar": "أساسي",
+   "status": "draft",
+   "lessons": [
+    {
+     "id": "A2-01",
+     "title_ar": "المضارع المستمر",
+     "status": "draft"
+    },
+    {
+     "id": "A2-02",
+     "title_ar": "الماضي البسيط",
+     "status": "draft"
+    },
+    {
+     "id": "A2-03",
+     "title_ar": "الأفعال الشاذة",
+     "status": "draft"
+    },
+    {
+     "id": "A2-04",
+     "title_ar": "going to / will",
+     "status": "draft"
+    },
+    {
+     "id": "A2-05",
+     "title_ar": "المقارنة والتفضيل",
+     "status": "draft"
+    },
+    {
+     "id": "A2-06",
+     "title_ar": "المعدود وغير المعدود",
+     "status": "draft"
+    },
+    {
+     "id": "A2-07",
+     "title_ar": "some / any / much / many",
+     "status": "draft"
+    },
+    {
+     "id": "A2-08",
+     "title_ar": "الظروف",
+     "status": "draft"
+    },
+    {
+     "id": "A2-09",
+     "title_ar": "must / should / have to",
+     "status": "draft"
+    }
+   ]
+  },
+  {
+   "code": "B1",
+   "title_ar": "متوسط",
+   "status": "draft",
+   "lessons": [
+    {
+     "id": "B1-01",
+     "title_ar": "المضارع التام",
+     "status": "draft"
+    },
+    {
+     "id": "B1-02",
+     "title_ar": "الماضي المستمر",
+     "status": "draft"
+    },
+    {
+     "id": "B1-03",
+     "title_ar": "الماضي التام",
+     "status": "draft"
+    },
+    {
+     "id": "B1-04",
+     "title_ar": "الشرط الأول والثاني",
+     "status": "draft"
+    },
+    {
+     "id": "B1-05",
+     "title_ar": "المبني للمجهول",
+     "status": "draft"
+    },
+    {
+     "id": "B1-06",
+     "title_ar": "أسماء الوصل",
+     "status": "draft"
+    },
+    {
+     "id": "B1-07",
+     "title_ar": "gerund / infinitive",
+     "status": "draft"
+    },
+    {
+     "id": "B1-08",
+     "title_ar": "الأفعال المركبة",
+     "status": "draft"
+    },
+    {
+     "id": "B1-09",
+     "title_ar": "أدوات الربط",
+     "status": "draft"
+    }
+   ]
+  },
+  {
+   "code": "B2",
+   "title_ar": "المحادثة",
+   "status": "draft",
+   "lessons": [
+    {
+     "id": "B2-01",
+     "title_ar": "الكلام المنقول",
+     "status": "draft"
+    },
+    {
+     "id": "B2-02",
+     "title_ar": "الشرط الثالث",
+     "status": "draft"
+    },
+    {
+     "id": "B2-03",
+     "title_ar": "التعريف بالنفس",
+     "status": "draft"
+    },
+    {
+     "id": "B2-04",
+     "title_ar": "إبداء الرأي والاعتراض بأدب",
+     "status": "draft"
+    },
+    {
+     "id": "B2-05",
+     "title_ar": "المقابلة الشخصية",
+     "status": "draft"
+    },
+    {
+     "id": "B2-06",
+     "title_ar": "العرض التقديمي",
+     "status": "draft"
+    },
+    {
+     "id": "B2-07",
+     "title_ar": "المكالمات",
+     "status": "draft"
+    },
+    {
+     "id": "B2-08",
+     "title_ar": "عند الطبيب وفي السفر",
+     "status": "draft"
+    },
+    {
+     "id": "B2-09",
+     "title_ar": "التعابير الاصطلاحية",
+     "status": "draft"
+    }
+   ]
+  }
+ ],
+ "filled_college": {
+  "name": "الطب والجراحة",
+  "status": "draft",
+  "terms_count": 61,
+  "note": "أول كلية ممتلئة بالمصطلحات في المرحلة 3، بانتظار اعتماد المدير قبل النشر للطلاب."
+ },
+ "colleges_total": 41,
+ "departments_total": 75
+}
