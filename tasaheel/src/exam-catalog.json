@@ -1,0 +1,36 @@
+{
+ "pass_mark": 70,
+ "note": "الامتحان يظهر بعد إكمال كل دروس المستوى المنشورة، والنجاح 70% يفتح المستوى التالي. الأسئلة مسودة ولا تُنشر إلا بعد اعتماد المدير، والإجابات على الخادم فقط.",
+ "exams": [
+  {
+   "id": "exam-A0",
+   "level": "A0",
+   "questions_count": 5,
+   "status": "draft"
+  },
+  {
+   "id": "exam-A1",
+   "level": "A1",
+   "questions_count": 5,
+   "status": "draft"
+  },
+  {
+   "id": "exam-A2",
+   "level": "A2",
+   "questions_count": 5,
+   "status": "draft"
+  },
+  {
+   "id": "exam-B1",
+   "level": "B1",
+   "questions_count": 5,
+   "status": "draft"
+  },
+  {
+   "id": "exam-B2",
+   "level": "B2",
+   "questions_count": 5,
+   "status": "draft"
+  }
+ ]
+}

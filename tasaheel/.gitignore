@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.apk
+signing/
+*.p12
+*.jks
+keystore.properties
+.env
+.env.*
+!.env.example
+data/english_data.json
+android/app/build/
