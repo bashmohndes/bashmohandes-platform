@@ -26,6 +26,12 @@ async function call(path,{method="POST",body,raw=false,extraHeaders={}}={}){
 const rpc=(fn,body)=>call("/rest/v1/rpc/"+fn,{body});
 const table=(t,q="")=>call("/rest/v1/"+t+q,{method:"GET"});
 export const mySubscription=()=>rpc("my_subscription",{});
+// سجل اشتراكاتي ومدفوعاتي — صفوف الطالب نفسه فقط (RLS في الخادم).
+export async function myPayments(){
+  const s=session(); if(!s?.user?.id) return [];
+  return table("subscriptions",
+    "?select=id,status,amount,reference,created_at,expires_at&user_id=eq."+s.user.id+"&order=id.desc&limit=20");
+}
 export async function submitReceipt({amount,method,reference,file}){
   const s=session(); if(!s?.user?.id) throw new Error("NOT_LOGGED_IN");
   const ext=(file.name.split(".").pop()||"jpg").toLowerCase();

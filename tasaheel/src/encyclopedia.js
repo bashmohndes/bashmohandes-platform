@@ -17,8 +17,15 @@ let refCtx={college:"",department:"",unlocked:false};
 export function setRefContext(c){refCtx={...refCtx,...c}}
 export function termUnlocked(t){return ctx.isAdmin()||refCtx.unlocked||(ctx.isUnlocked()&&t.college===ctx.myCollege())}
 export function initEncyclopedia(c){ctx={...ctx,...c};bind();}
-const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+// بيانات الطالب (مفضلة/ملاحظات/قوائم/سجل) مفصولة لكل حساب — لا اختلاط بين الطلاب.
+const uid=()=>session()?.user?.id||session()?.user?.email||"guest";
+const userKey=k=>k.startsWith("enc-pack-")||k==="enc-server-terms"?k:k+":"+uid();
+const store=(k,d)=>{try{
+ const uk=userKey(k);let v=localStorage.getItem(uk);
+ if(v==null&&uk!==k){const legacy=localStorage.getItem(k);
+  if(legacy!=null&&uid()!=="guest"){localStorage.setItem(uk,legacy);localStorage.removeItem(k);v=legacy;}}
+ return JSON.parse(v??JSON.stringify(d))}catch{return d}};
+const save=(k,v)=>localStorage.setItem(userKey(k),JSON.stringify(v));
 const termKey=t=>t.encyclopedia+"|"+(t.department||t.specialty||"")+"|"+t.en.toLowerCase();
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadPack(enc){
@@ -192,6 +199,8 @@ async function renderTermListCustom(title,terms){
 }
 async function openTerm(t){
  currentTerm=t;currentEnc=t.encyclopedia;
+ save("oloumak-last-activity",{kind:"term",key:termKey(t),title:t.en+" — "+t.ar,
+  sub:(t.college||"")+(t.department?" · "+t.department:""),at:Date.now()});
  ctx.go("enc-term");
  const key=termKey(t);const favs=store("enc-favs",[]);
  const notes=store("enc-notes",{});const lists=store("enc-lists",[]);
@@ -312,7 +321,9 @@ function renderQuiz(pool){
   const qs=[...all].sort(()=>Math.random()-.5).slice(0,Math.min(10,all.length));
   let i=0,score=0;
   const draw=()=>{
-   if(i>=qs.length){box.innerHTML=`<div class="card glass"><h3>🏁 نتيجتك: ${score} / ${qs.length}</h3>
+   if(i>=qs.length){const hist=store("oloumak-quiz-results",[]);
+     hist.unshift({score,total:qs.length,at:Date.now()});save("oloumak-quiz-results",hist.slice(0,20));
+     box.innerHTML=`<div class="card glass"><h3>🏁 نتيجتك: ${score} / ${qs.length}</h3>
      <button class="btn grad" type="button" id="encQuizAgain">اختبار جديد</button></div>`;
     $("#encQuizAgain").onclick=start;return}
    const t=qs[i];
@@ -584,3 +595,24 @@ export async function bulkImportTerms(file){
  serverTerms=null;
  return{ok,dup,bad,total:items.length};
 }
+
+/* ===== بحث شامل ومفضلة (2.8) — نتائج حقيقية، المعاينة للمقفل ===== */
+export async function searchTerms(q,limit=40){
+ q=String(q||"").trim();if(q.length<2)return[];
+ const all=await everyTerm();
+ return all.filter(t=>matches(t,q)).slice(0,limit).map(t=>({
+  key:termKey(t),en:t.en,ar:t.ar,abbr:t.abbr||"",type:t.type||"term",
+  college:t.college||"",department:t.department||"",unlocked:termUnlocked(t)}));
+}
+export async function openTermByKey(key){
+ const t=await findTerm(key);if(t)await openTerm(t);return Boolean(t);
+}
+export async function favoriteTerms(){
+ const favs=store("enc-favs",[]);if(!favs.length)return[];
+ const all=await everyTerm();
+ return all.filter(t=>favs.includes(termKey(t))).map(t=>({
+  key:termKey(t),en:t.en,ar:t.ar,type:t.type||"term",
+  college:t.college||"",department:t.department||""}));
+}
+export function lastActivity(){return store("oloumak-last-activity",null)}
+export function quizResults(){return store("oloumak-quiz-results",[])}

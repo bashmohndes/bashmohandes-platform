@@ -136,15 +136,15 @@ for (const s of reg.sources)
 
 // 4. Offline precache + versions.
 const sw = read("../sw.js");
-ok(sw.includes("oloumak-v9"), "sw: cache oloumak-v9");
+ok(sw.includes("oloumak-v10"), "sw: cache oloumak-v10");
 for (const a of ["src/encyclopedia.js", "src/encyclopedia-sources.json",
   "src/encyclopedia-medical.json", "src/encyclopedia-engineering.json",
   "src/encyclopedia-humanities.json"])
   ok(sw.includes(a), `sw: precaches ${a}`);
-ok(readJson("../package.json").version === "2.7.0", "package.json version 2.7.0");
+ok(readJson("../package.json").version === "2.8.0", "package.json version 2.7.0");
 const gradle = read("../android/app/build.gradle");
-ok(/versionCode 9\b/.test(gradle) && gradle.includes('versionName "2.7"'),
-  "gradle versionCode 9 / versionName 2.7");
+ok(/versionCode 10\b/.test(gradle) && gradle.includes('versionName "2.8"'),
+  "gradle versionCode 10 / versionName 2.8");
 ok(readJson("../capacitor.config.json").appName === "علومك", "capacitor appName علومك");
 
 // 5. Copy exception is scoped to encyclopedia term cards only.

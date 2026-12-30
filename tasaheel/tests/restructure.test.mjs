@@ -76,7 +76,7 @@ ok(index.includes("viewport-fit=cover"), "viewport-fit cover");
 const sql = read("../supabase/fix-oloumak-6.sql");
 ok(sql.includes("has_college_access"), "fix-6 college access function");
 ok(sql.includes("content_progress"), "fix-6 progress function");
-ok(read("../sw.js").includes("oloumak-v9"), "SW v9");
-ok(read("../android/app/build.gradle").includes("versionCode 9"), "versionCode 9");
+ok(read("../sw.js").includes("oloumak-v10"), "SW v10");
+ok(read("../android/app/build.gradle").includes("versionCode 10"), "versionCode 10");
 
 console.log(`restructure tests: ${n}/${n} passed, total items ${total}`);

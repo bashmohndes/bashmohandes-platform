@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>علومك — أكاديمية تساهيل | باشمهندس التعليمية</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#070B1E">
+<meta name="theme-color" content="#F2F7FF">
 <link rel="stylesheet" href="src/styles/tokens.css">
 <script>
 // Inside the native app the UI must always come from the installed APK,
@@ -36,7 +36,11 @@
 <header class="top"><div class="wrap top-in">
  <div class="brand"><img src="icon.svg" alt="" class="brand-icon">
   <div><h1>علومك</h1><div class="brand-sub">أكاديمية تساهيل · باشمهندس التعليمية</div></div></div>
- <button id="theme" class="icon-btn" type="button" aria-label="تبديل المظهر">☀️</button>
+ <div class="header-actions">
+  <button class="icon-btn" type="button" data-go="search" aria-label="البحث الشامل"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+  <button class="icon-btn" type="button" data-go="notifications" aria-label="الإشعارات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="unread-badge" id="notifBadge" hidden></span></button>
+  <button id="theme" class="icon-btn" type="button" aria-label="تبديل المظهر"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+ </div>
 </div></header>
 <main class="wrap">
 
@@ -56,17 +60,29 @@
   <div class="stat glass"><b id="statDepts">299</b><span>قسماً</span></div>
   <div class="stat glass"><b>10%</b><span>محتوى مجاني</span></div>
  </div>
+ <div id="homeContinue"></div>
+ <div class="shortcut-grid" aria-label="اختصارات سريعة">
+  <button class="shortcut glass" type="button" data-go="academy"><svg viewBox="0 0 24 24"><path d="M3 10 12 5l9 5-9 5-9-5Z"/><path d="M7 12.5V17c0 1.5 10 1.5 10 0v-4.5"/></svg>الأكاديمية</button>
+  <button class="shortcut glass" type="button" data-go="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>بحث شامل</button>
+  <button class="shortcut glass" type="button" data-go="favorites"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.8L12 3Z"/></svg>المفضلة</button>
+  <button class="shortcut glass" type="button" data-go="progress"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg>تقدمي</button>
+ </div>
+ <div id="homeNotifs"></div>
  <div class="card glass wisdom"><span class="badge">💡 حكمة اليوم</span>
   <p lang="en" id="wisdomEn"></p><p id="wisdomAr" class="muted"></p></div>
  <h3>🏫 الكليات — مراجع كل كلية داخل أقسامها</h3>
  <div class="cat-grid" id="homeColleges"></div>
+ <div class="section-head"><h3>بحث سريع</h3><button class="link-btn" type="button" data-go="search">مركز البحث الشامل</button></div>
  <label class="search-label">ابحث في الكليات والأقسام
   <input id="q" type="search" placeholder="مثال: الطب أو الهندسة…" autocomplete="off"></label>
  <div id="searchResults" aria-live="polite"></div>
 </section>
 
 <section class="screen" id="screen-academy">
- <h2 class="screen-title">🎓 أكاديمية تساهيل</h2>
+ <h2 class="screen-title">أكاديمية تساهيل</h2>
+ <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+ <input id="academyQ" type="search" placeholder="ابحث عن كلية، قسم، تخصص، مصطلح أو مرجع…" autocomplete="off" aria-label="بحث الأكاديمية"></div>
+ <div id="academySearchResults" aria-live="polite"></div>
  <div class="tabs" role="tablist">
   <button type="button" role="tab" data-tab="paid" aria-selected="true">المدفوعة 🔒</button>
   <button type="button" role="tab" data-tab="free" aria-selected="false">المجانية</button>
@@ -104,15 +120,36 @@
  <h2 class="screen-title">📝 اختبار المصطلحات</h2>
  <div id="encQuiz"></div>
 </section>
+<section class="screen" id="screen-search">
+ <button class="back" type="button" data-go="home">→ الرئيسية</button>
+ <h2 class="screen-title">مركز البحث الشامل</h2>
+ <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+ <input id="globalQ" type="search" placeholder="درس، كلية، قسم، مصطلح، قانون، تعريف…" autocomplete="off" aria-label="البحث الشامل"></div>
+ <div id="globalResults" aria-live="polite"><p class="muted">اكتب كلمتين على الأقل بالعربية أو الإنجليزية أو اختصاراً مثل ECG.</p></div>
+</section>
+<section class="screen" id="screen-favorites">
+ <button class="back" type="button" data-go="home">→ الرئيسية</button>
+ <h2 class="screen-title">المفضلة وآخر نشاط</h2>
+ <div id="favoritesBox" aria-live="polite"></div>
+</section>
+<section class="screen" id="screen-notifications">
+ <button class="back" type="button" data-go="home">→ الرئيسية</button>
+ <div class="section-head"><h2 class="screen-title">الإشعارات</h2>
+ <button class="link-btn" type="button" id="notifReadAll">تعليم الكل كمقروء</button></div>
+ <div id="notificationsBox" aria-live="polite"></div>
+</section>
 <section class="screen" id="screen-progress">
- <h2 class="screen-title">📈 تقدمي</h2>
+ <h2 class="screen-title">تقدمي</h2>
  <div class="card glass"><div class="row"><h3>نسبة التقدم</h3><b id="progressPct">0%</b></div>
   <div class="progress"><i id="progressBar"></i></div>
   <p class="muted" id="progressNote">لا تقدم مسجل بعد — ابدأ أول درس بعد اعتماد المحتوى.</p></div>
- <div class="card glass"><h3>📝 الامتحانات والدرجات</h3>
+ <div class="card glass"><h3>الامتحانات والدرجات</h3>
   <p class="muted">النجاح 70% يفتح المستوى التالي، والتصحيح على الخادم.</p>
   <div id="examList"></div><div id="examArea" aria-live="polite"></div></div>
- <div class="card glass"><h3>🏅 الشهادات</h3><p class="muted">لا شهادات بعد — شهادتك تظهر هنا بعد إكمال مستوى.</p></div>
+ <div class="dash-grid" id="progressDash"></div>
+ <div class="card glass"><h3>الواجبات</h3><div id="assignmentsBox"><p class="muted">لا واجبات مسجلة في حسابك حالياً.</p></div></div>
+ <div class="card glass"><h3>نتائج اختبارات المصطلحات</h3><div id="quizResultsBox"><p class="muted">لا نتائج بعد — جرّب اختبار قسم من مراجع كليتك.</p></div></div>
+ <div class="card glass"><h3>الشهادات</h3><p class="muted">لا شهادات بعد — شهادتك تظهر هنا بعد إكمال مستوى واعتمادها.</p></div>
 </section>
 
 <section class="screen" id="screen-payment">
@@ -248,6 +285,8 @@
    <div><h3 id="profileName">طالب علومك</h3><p class="muted" id="profileState"></p>
    <p class="muted" id="profileCollege"></p></div>
   </div>
+  <div class="card glass"><h3>بيانات الحساب والاشتراك</h3><div class="detail-list" id="accountDetails"></div></div>
+  <div class="card glass"><h3>سجل الاشتراكات والمدفوعات</h3><div id="paymentHistory"><p class="muted">يظهر سجلك هنا بعد تسجيل الدخول.</p></div></div>
   <div class="card glass subscription-status-card" id="accountSubCard" hidden>
    <h3 id="accountSubTitle">حالة اشتراكك</h3>
    <p id="accountSubText" aria-live="polite"></p>
@@ -255,8 +294,16 @@
   <button class="btn grad" type="button" data-go="payment" id="accountPayBtn">💳 اشتراكي والدفع</button><p id="accountPaySpace"></p>
   <button class="btn secondary" type="button" data-go="chat" id="myChatBtn" hidden>💬 رسائلي مع المدير <span class="unread-badge" id="chatBadge" hidden></span></button><p id="myChatSpace" hidden></p>
   <button class="btn ghost" type="button" data-go="admin" id="adminBtn" hidden>🛡️ لوحة المدير</button><p id="adminBtnSpace" hidden></p>
-  <button class="btn secondary" id="logout" type="button">تسجيل الخروج</button><p></p>
-  <button class="btn danger" id="deleteAccount" type="button">حذف الحساب</button>
+  <div class="menu-list" aria-label="إعدادات الحساب">
+   <button class="menu-item glass" type="button" id="settingsBtn"><b>إعدادات الحساب</b><span class="muted">المظهر والتفضيلات</span></button>
+   <button class="menu-item glass" type="button" id="logout"><b>تسجيل الخروج</b></button>
+   <button class="menu-item glass danger-item" type="button" id="deleteAccount"><b>حذف الحساب</b></button>
+  </div>
+  <div class="card glass" id="settingsBox" hidden>
+   <h3>إعدادات الحساب</h3>
+   <p class="muted">المظهر الحالي يُحفظ على جهازك ويُستعاد عند فتح البرنامج.</p>
+   <button class="btn secondary" type="button" id="settingsTheme">تبديل الوضع الليلي / النهاري</button>
+  </div>
   <p id="accountMsg" aria-live="polite"></p>
  </div>
 </section>
@@ -292,14 +339,14 @@
 </section>
 </main>
 <nav class="bottom" aria-label="التنقل الرئيسي">
- <button type="button" data-go="home"><span class="nav-ico">🏠</span>الرئيسية</button>
- <button type="button" data-go="academy"><span class="nav-ico">🎓</span>الأكاديمية</button>
- <button type="button" data-go="progress"><span class="nav-ico">📈</span>تقدمي</button>
- <button type="button" data-go="account"><span class="nav-ico">👤</span>حسابي</button>
+ <button type="button" data-go="home"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>الرئيسية</button>
+ <button type="button" data-go="academy"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5-9-5Z"/><path d="M7 12.5V17c0 1.5 10 1.5 10 0v-4.5"/></svg></span>الأكاديمية</button>
+ <button type="button" data-go="progress"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></span>تقدمي</button>
+ <button type="button" data-go="account"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>حسابي</button>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="src/config.js"></script>
 <script type="module" src="src/app.js"></script>
 </body></html>
 
-<!-- college references 2.7 -->
+<!-- oloumak ui 2.8 -->
