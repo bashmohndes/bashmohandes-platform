@@ -572,4 +572,9 @@ load().catch(()=>{$("#searchResults").append(el("p","muted","تعذر تحميل
 renderExams().catch(()=>{});
 restoreSession().then(()=>refreshUserState()).catch(()=>{});
 updateWaLink();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+// PWA service worker only on the website. In the native app the inline
+// script in index.html unregisters any SW and clears caches so the UI
+// always matches the installed APK version.
+if(!window.__OLOUMAK_NATIVE__&&"serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(reg=>reg.update()).catch(()=>{});
+}
