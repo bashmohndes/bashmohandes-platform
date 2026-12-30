@@ -8,7 +8,7 @@ import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
   startPaymentChat, ensureMyConversation, listConversations, conversationMessages,
   sendChatMessage, chatUnreadCount, collegeCourses, courseLessons, getLesson, updateMyCollege }
   from "./services/payments.js";
-import {initEncyclopedia,renderEncHome,renderEncAdmin} from "./encyclopedia.js";
+import {initEncyclopedia,renderEncAdmin,renderDepartmentRefs,renderCollegeSearch,contentCounts} from "./encyclopedia.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const BANKAK_ACCOUNT="9843209", OWNER_PHONE="0115366414", OWNER_WA="249115366414";
 let profile=null, subscription=null, currentPrice=PRICE_SDG;
@@ -111,7 +111,6 @@ function go(name){
   if(name==="payment")renderSubscription();
   if(name==="admin")renderAdmin(currentAdminTab);
   if(name==="chat")renderChat();
-  if(name==="encyclopedia")renderEncHome();
 }
 $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 
@@ -413,14 +412,17 @@ function collegeLocked(c,tab){
   if(profile?.role==="admin")return false;
   return !(isApprovedSub()&&c.name===myCollegeName());
 }
+function collegeUnlocked(c){return profile?.role==="admin"||(isApprovedSub()&&c.name===myCollegeName())}
 function collegeButton(c,tab){
   const lock=collegeLocked(c,tab);
   const mine=c.name===myCollegeName()&&tab==="paid";
   const b=el("button","college-card glass");b.type="button";
-  const left=el("span");left.append(el("b",null,c.name+(lock?" 🔒":mine?" ✅":"")),
+  const left=el("span");left.append(el("b",null,(c.icon||"🎓")+" "+c.name+(lock?" 🔒":mine?" ✅":"")),
+    el("div","muted",c.desc||""),
     el("div","muted",mine&&!lock
-      ?"كليتك — كل أقسامها مفتوحة لك ("+c.departments.length+" قسماً)"
-      :c.departments.length?c.departments.length+" قسماً":"هيكل جاهز — المصطلحات بانتظار دورها"));
+      ?"مشترك — كل أقسامها ومراجعها مفتوحة لك ("+c.departments.length+" قسماً)"
+      :c.departments.length?c.departments.length+" قسماً · معاينة مجانية، والشرح الكامل باشتراك الكلية":"هيكل جاهز — المحتوى بانتظار دوره"),
+    el("span","chip small",lock?"اشترك لفتح الكلية":"ادخل الكلية"));
   b.append(left,el("span","muted","‹"));
   b.onclick=()=>openCollege(c,tab);
   return b;
@@ -454,8 +456,10 @@ async function openDepartment(c,dept,tab){
   const back=el("button","back","→ رجوع إلى "+c.name);back.type="button";
   back.onclick=()=>openCollege(c,tab);
   card.append(back,el("h2","screen-title","📚 "+dept),
-    el("p","muted",c.name+" · كل دروس هذا القسم مفتوحة لك"));
-  const area=el("div");area.append(el("p","notice","جارٍ تحميل دروس القسم…"));
+    el("p","muted",c.name+(collegeUnlocked(c)?" · كل دروس ومراجع هذا القسم مفتوحة لك":" · معاينة مجانية — الشرح الكامل باشتراك الكلية")));
+  const refs=el("div");card.append(refs);
+  renderDepartmentRefs(refs,c.name,dept,collegeUnlocked(c)).catch(()=>{});
+  const area=el("div");area.append(el("h3",null,"🎓 دروس القسم"),el("p","notice","جارٍ تحميل دروس القسم…"));
   card.append(area);box.append(card);go("college");
   try{
     const courses=await collegeCourses(c.name);
@@ -506,16 +510,15 @@ function openCollege(c,tab){
     card.append(el("p","notice","هذه كليتك التي اخترتها عند التسجيل. كل أقسامها تفتح تلقائياً بعد الدفع وقبول المدير اشتراكك."));
   if(CATALOG&&c.name===CATALOG.filled_college.name)
     card.append(el("span","badge","أول كلية ممتلئة بالمصطلحات: "+CATALOG.filled_college.terms_count+" مصطلحاً"));
-  card.append(el("h3",null,"الأقسام"+(lock?" 🔒":" — مفتوحة")));
+  const searchBox=el("div","card glass");card.append(searchBox);
+  renderCollegeSearch(searchBox,c.name,collegeUnlocked(c)).catch(()=>{});
+  card.append(el("h3",null,"الأقسام والتخصصات"+(lock?" — معاينة مجانية 🔒":" — مفتوحة كلها ✅")));
   if(c.departments.length){
-    const wrap=el("div");
+    const wrap=el("div","dept-grid");
     c.departments.forEach(d=>{
-      if(lock){wrap.append(el("span","dept-chip",d+" 🔒"));}
-      else{
-        const chip=el("button","dept-chip dept-open",d+" 📖");chip.type="button";
-        chip.onclick=()=>openDepartment(c,d,tab);
-        wrap.append(chip);
-      }
+      const chip=el("button","dept-chip dept-open",d+(lock?" 🔒":" 📖"));chip.type="button";
+      chip.onclick=()=>openDepartment(c,d,tab);
+      wrap.append(chip);
     });
     card.append(wrap);
   }else card.append(el("p","muted","هيكل الكلية جاهز — أقسامها تظهر هنا عند إضافتها."));
@@ -609,6 +612,17 @@ $$("[data-tab]").forEach(b=>b.onclick=()=>{
 });
 async function load(){
   STRUCTURE=await (await fetch("src/structure.json")).json();
+  {const nc=STRUCTURE.reduce((a,c)=>a+c.colleges.length,0);
+   const nd=STRUCTURE.reduce((a,c)=>a+c.colleges.reduce((x,y)=>x+y.departments.length,0),0);
+   const sc=$("#statColleges"),sd=$("#statDepts");
+   if(sc)sc.textContent=nc;if(sd)sd.textContent=nd;
+   const home=$("#homeColleges");
+   if(home){home.innerHTML="";STRUCTURE.forEach(cat=>{
+     const b=el("button","cat-card glass");b.type="button";
+     b.append(el("span","cat-ico",CAT_ICONS[cat.category]||"🎓"),el("b",null,cat.category),
+       el("span",null,cat.colleges.length+" كلية — مراجعها داخل أقسامها"));
+     b.onclick=()=>{go("academy");openCategory(cat,"paid")};
+     home.append(b);});}}
   WISDOMS=await (await fetch("src/wisdoms.json")).json();
   CATALOG=await (await fetch("src/content-catalog.json")).json();
   const day=Math.floor(Date.now()/86400000)%WISDOMS.length;
@@ -1318,7 +1332,7 @@ async function renderAdminThread(conv){
   };
 }
 
-initEncyclopedia({go,toast,friendly,isAdmin:()=>profile?.role==="admin"});
+initEncyclopedia({go,toast,friendly,isAdmin:()=>profile?.role==="admin",isUnlocked:()=>isApprovedSub(),myCollege:()=>myCollegeName(),goPayment:()=>go("payment")});
 /* ===== بدء التشغيل ===== */
 go("home");
 load().catch(()=>{$("#searchResults").append(el("p","muted","تعذر تحميل هيكل الكليات."));});

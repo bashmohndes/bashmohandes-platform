@@ -44,7 +44,7 @@
  <div class="hero glass">
   <span class="chip" id="subChip">اشتراك شهري 35,000 جنيه</span>
   <h2 id="welcome">أهلاً بك في علومك ✨</h2>
-  <p class="hero-p">إنجليزي جامعي متخصص لكليتك — مصطلحات، دروس وامتحانات، خطوة بخطوة.</p>
+  <p class="hero-p">منظومة أكاديمية متكاملة: كل كلية بمراجعها ومصطلحاتها وقوانينها داخل أقسامها — اشتراك واحد يفتح كليتك كلها.</p>
   <div class="hero-actions">
    <button class="btn grad" type="button" data-go="academy">ابدأ التعلم</button>
    <button class="btn ghost" type="button" data-go="payment" id="heroPayBtn">فعّل اشتراكك</button>
@@ -52,16 +52,14 @@
  </div>
  <div class="stats">
   <div class="stat glass"><b id="statLevel">—</b><span>مستواك</span></div>
-  <div class="stat glass"><b>41</b><span>كلية</span></div>
-  <div class="stat glass"><b>75</b><span>قسماً</span></div>
+  <div class="stat glass"><b id="statColleges">46</b><span>كلية</span></div>
+  <div class="stat glass"><b id="statDepts">299</b><span>قسماً</span></div>
   <div class="stat glass"><b>10%</b><span>محتوى مجاني</span></div>
  </div>
- <button type="button" class="enc-home-entry glass" data-go-enc>
-  <span class="enc-ico">📚</span><span><b>الموسوعات العلمية المجانية</b>
-  <span class="muted">طبية · هندسية · أدبية وإدارية — مجاناً لكل حساب مسجل</span></span>
-  <span class="chip">مجاني</span></button>
  <div class="card glass wisdom"><span class="badge">💡 حكمة اليوم</span>
   <p lang="en" id="wisdomEn"></p><p id="wisdomAr" class="muted"></p></div>
+ <h3>🏫 الكليات — مراجع كل كلية داخل أقسامها</h3>
+ <div class="cat-grid" id="homeColleges"></div>
  <label class="search-label">ابحث في الكليات والأقسام
   <input id="q" type="search" placeholder="مثال: الطب أو الهندسة…" autocomplete="off"></label>
  <div id="searchResults" aria-live="polite"></div>
@@ -74,10 +72,6 @@
   <button type="button" role="tab" data-tab="free" aria-selected="false">المجانية</button>
   <button type="button" role="tab" data-tab="wisdom" aria-selected="false">الحِكَم</button>
  </div>
- <button type="button" class="enc-home-entry glass" data-go-enc>
-  <span class="enc-ico">📚</span><span><b>الموسوعات العلمية المجانية</b>
-  <span class="muted">مراجع مصطلحات طبية وهندسية وأدبية — دون اشتراك</span></span>
-  <span class="chip">مجاني</span></button>
  <div id="tab-paid"></div><div id="tab-free" hidden></div><div id="tab-wisdom" hidden></div>
 </section>
 
@@ -92,13 +86,8 @@
 </section>
 
 
-<section class="screen" id="screen-encyclopedia">
- <button class="back" type="button" data-go="home">→ الرئيسية</button>
- <h2 class="screen-title">📚 الموسوعات العلمية المجانية</h2>
- <div id="encHome"></div>
-</section>
 <section class="screen" id="screen-enc-specialties">
- <button class="back" type="button" id="encSpecsBack">→ الموسوعات</button>
+ <button class="back" type="button" id="encSpecsBack">→ رجوع</button>
  <h2 class="screen-title" id="encSpecsTitle"></h2>
  <div id="encSpecs"></div>
 </section>
@@ -111,7 +100,7 @@
  <div id="encTerm"></div>
 </section>
 <section class="screen" id="screen-enc-quiz">
- <button class="back" type="button" id="encQuizBack">→ الموسوعات</button>
+ <button class="back" type="button" id="encQuizBack">→ رجوع</button>
  <h2 class="screen-title">📝 اختبار المصطلحات</h2>
  <div id="encQuiz"></div>
 </section>
@@ -297,7 +286,7 @@
   <button type="button" data-admin="content" aria-selected="false">المحتوى</button>
   <button type="button" data-admin="exams" aria-selected="false">الامتحانات</button>
   <button type="button" data-admin="price" aria-selected="false">السعر والحكم</button>
-  <button type="button" data-admin="encyclopedia" aria-selected="false">الموسوعات</button>
+  <button type="button" data-admin="encyclopedia" aria-selected="false">المراجع والمحتوى</button>
  </div>
  <div id="adminArea" aria-live="polite"></div>
 </section>
@@ -313,4 +302,4 @@
 <script type="module" src="src/app.js"></script>
 </body></html>
 
-<!-- encyclopedias 2.6 -->
+<!-- college references 2.7 -->

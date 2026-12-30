@@ -1,22 +1,25 @@
-// الموسوعات العلمية المجانية — علومك (المرحلة 1)
-// محتوى أصلي مدمج (حزم JSON كسولة التحميل) + مصطلحات الخادم من لوحة المالك.
-// مجانية لكل حساب مسجل دون اشتراك. النسخ/المشاركة مسموحان هنا فقط.
+// مراجع الكليات والأقسام — علومك (إعادة هيكلة 2.7)
+// المحتوى موزع داخل الكليات والأقسام؛ اشتراك الكلية يفتح كل أقسامها ومراجعها.
+// المعاينة المجانية: عناوين المصطلحات وترجمتها؛ الشرح الكامل للمشترك في الكلية.
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const cfg=()=>window.BASHMOHANDIS_CONFIG||{};
 const session=()=>{try{return JSON.parse(localStorage.getItem("session")||"null")}catch{return null}};
 export const ENCS={
- medical:{name:"الموسوعة الطبية",en:"Medical Encyclopedia",ico:"🩺",file:"src/encyclopedia-medical.json",
+ medical:{name:"مراجع الكليات الطبية والصحية",en:"Medical & Health Colleges References",ico:"🩺",file:"src/encyclopedia-medical.json",
   note:"مرجع تعليمي للمصطلحات الطبية — ليس بديلاً عن الطبيب أو التشخيص، ولا يقدم جرعات أو توصيات علاجية شخصية."},
- engineering:{name:"الموسوعة الهندسية",en:"Engineering Encyclopedia",ico:"⚙️",file:"src/encyclopedia-engineering.json",
+ engineering:{name:"مراجع الكليات الهندسية",en:"Engineering Colleges References",ico:"⚙️",file:"src/encyclopedia-engineering.json",
   note:"قوانين ومعادلات تعليمية مع الرموز والوحدات وشروط التطبيق — التصميمات الحساسة تحتاج مراجعة مهندس مختص قبل التنفيذ."},
- humanities:{name:"الموسوعة الأدبية والإدارية والاقتصادية",en:"Humanities, Law, Business & Social Sciences",ico:"⚖️",file:"src/encyclopedia-humanities.json",
+ humanities:{name:"مراجع الكليات الأدبية والإدارية",en:"Humanities, Law & Business References",ico:"⚖️",file:"src/encyclopedia-humanities.json",
   note:"معلومات تعليمية؛ القوانين تختلف بين الدول والاختصاصات القضائية، فتحقق دائماً من قانون بلدك وتاريخ آخر مراجعة."}};
 let packs={},serverTerms=null,sourcesData=null,currentEnc=null,currentSpec=null,currentTerm=null,letterFilter="";
-let ctx={go:()=>{},toast:()=>{},friendly:e=>String(e),isAdmin:()=>false};
+let ctx={go:()=>{},toast:()=>{},friendly:e=>String(e),isAdmin:()=>false,isUnlocked:()=>false,myCollege:()=>"",goPayment:()=>{}};
+let refCtx={college:"",department:"",unlocked:false};
+export function setRefContext(c){refCtx={...refCtx,...c}}
+export function termUnlocked(t){return ctx.isAdmin()||refCtx.unlocked||(ctx.isUnlocked()&&t.college===ctx.myCollege())}
 export function initEncyclopedia(c){ctx={...ctx,...c};bind();}
 const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const termKey=t=>t.encyclopedia+"|"+t.en.toLowerCase();
+const termKey=t=>t.encyclopedia+"|"+(t.department||t.specialty||"")+"|"+t.en.toLowerCase();
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadPack(enc){
  if(packs[enc])return packs[enc];
@@ -71,7 +74,7 @@ async function findTerm(key){
  return null;
 }
 /* ===== الشاشة الرئيسية للموسوعات ===== */
-export async function renderEncHome(){
+export async function renderEncHome(){ctx.go("academy");return;/* أُلغيت الموسوعات المستقلة 2.7 — المراجع داخل الكليات */
  const box=$("#encHome");if(!box)return;
  // الموسوعات مجانية لكل حساب مسجل — الضيف يسجل دخوله أولاً (بلا اشتراك).
  if(!session()?.access_token){
@@ -204,18 +207,19 @@ async function openTerm(t){
     <button type="button" class="icon-btn" id="encFavBtn" aria-label="المفضلة">${favs.includes(key)?"⭐":"☆"}</button></div>
    <p class="enc-ar-big">${esc(t.ar)}</p>
    <div class="chip-row">
-    <span class="chip">${ENCS[t.encyclopedia].name}</span>
+    <span class="chip">${esc(t.college||ENCS[t.encyclopedia].name)}</span>${t.department?`<span class="chip">${esc(t.department)}</span>`:""}
     <span class="chip" lang="en" dir="ltr">${esc(t.specialty)}</span>
     ${t.subfield?`<span class="chip" lang="en" dir="ltr">${esc(t.subfield)}</span>`:""}
     ${t.abbr?`<span class="chip" lang="en" dir="ltr">${esc(t.abbr)}</span>`:""}
     <span class="chip">${{basic:"أساسي",intermediate:"متوسط",advanced:"متقدم"}[t.level]||esc(t.level||"")}</span>
    </div>
-   ${row("النطق IPA",t.ipa,true)}${row("النطق المبسط",t.pron,true)}
-   ${row("التعريف العلمي",t.def_en,true)}${row("الشرح بالعربية",t.exp_ar)}
-   ${t.formula?`<div class="enc-row"><span class="muted">القانون / المعادلة</span>
+   ${termUnlocked(t)?`${row("النطق IPA",t.ipa,true)}${row("النطق المبسط",t.pron,true)}`:""}
+   ${termUnlocked(t)?row("التعريف العلمي",t.def_en,true)+row("الشرح بالعربية",t.exp_ar)
+     :`<div class="notice">🔒 هذه معاينة مجانية (العنوان والترجمة). الشرح الكامل والأمثلة والقوانين تفتح باشتراكك في <b>${esc(t.college||"كليتك")}</b> — اشتراك واحد يفتح كل أقسام الكلية ومراجعها دون رسوم إضافية.
+       <br><button class="btn grad" type="button" id="encUnlockBtn">فعّل اشتراك الكلية</button></div>`}
+   ${termUnlocked(t)&&t.formula?`<div class="enc-row"><span class="muted">القانون / المعادلة</span>
      <p class="enc-formula" lang="en" dir="ltr">${esc(t.formula)}</p></div>`:""}
-   ${row("مثال تطبيقي",t.ex_en,true)}${row("ترجمة المثال",t.ex_ar)}
-   ${listRow("مرادفات Synonyms",t.syn)}${listRow("مضادات Antonyms",t.ant)}
+   ${termUnlocked(t)?row("مثال تطبيقي",t.ex_en,true)+row("ترجمة المثال",t.ex_ar)+listRow("مرادفات Synonyms",t.syn)+listRow("مضادات Antonyms",t.ant):""}
    <div class="enc-actions">
     <button class="btn small grad" type="button" id="encCopyBtn">📋 نسخ المصطلح وتعريفه</button>
     <button class="btn small secondary" type="button" id="encShareBtn">🔗 مشاركة</button>
@@ -239,12 +243,13 @@ async function openTerm(t){
    <div class="enc-term-list">${related.map(termCard).join("")}</div></div>`:""}
   <div id="encCompare"></div>`;
  bindTermCards($("#encTerm"));
+ const ub=$("#encUnlockBtn");if(ub)ub.onclick=()=>ctx.goPayment();
  $("#encFavBtn").onclick=()=>{
   let f=store("enc-favs",[]);
   f=f.includes(key)?f.filter(x=>x!==key):[...f,key];save("enc-favs",f);
   $("#encFavBtn").textContent=f.includes(key)?"⭐":"☆";
   ctx.toast(f.includes(key)?"أُضيف إلى المفضلة ⭐":"أُزيل من المفضلة");};
- const text=`${t.en} — ${t.ar}\n${t.def_en||""}\n${t.exp_ar||""}\n— موسوعات علومك المجانية`;
+ const text=termUnlocked(t)?`${t.en} — ${t.ar}\n${t.def_en||""}\n${t.exp_ar||""}\n— مراجع علومك`:`${t.en} — ${t.ar}\n— علومك`;
  $("#encCopyBtn").onclick=async()=>{
   try{await navigator.clipboard.writeText(text);ctx.toast("تم النسخ 📋")}
   catch{ctx.toast("تعذّر النسخ في هذا المتصفح")}};
@@ -331,7 +336,7 @@ function renderQuiz(pool){
   <button class="btn grad" type="button" id="encQuizStart">ابدأ الاختبار</button></div>`;
  $("#encQuizStart").onclick=start;
 }
-/* ===== لوحة المالك: الموسوعات ===== */
+/* ===== لوحة المالك: مراجع الكليات ===== */
 async function api(path,opts={}){
  const s=session();
  const r=await fetch(cfg().supabaseUrl.replace(/\/$/,"")+path,{method:opts.method||"GET",
@@ -344,7 +349,7 @@ async function api(path,opts={}){
 }
 export async function renderEncAdmin(box){
  if(!ctx.isAdmin()){box.innerHTML=`<p class="muted">هذا القسم للمدير فقط.</p>`;return}
- box.innerHTML=`<p class="muted">جارٍ تحميل إدارة الموسوعات…</p>`;
+ box.innerHTML=`<p class="muted">جارٍ تحميل إدارة مراجع الكليات…</p>`;
  let counts={},total=0;
  for(const e of Object.keys(ENCS)){try{counts[e]=(await allTerms(e)).length;total+=counts[e]}catch{counts[e]=0}}
  let serverAll=[],changelog=[];
@@ -354,17 +359,25 @@ export async function renderEncAdmin(box){
  if(!sourcesData){try{sourcesData=await (await fetch("src/encyclopedia-sources.json")).json()}catch{sourcesData={sources:[]}}}
  const pending=serverAll.filter(t=>t.status==="pending");
  box.innerHTML=`
-  <div class="card glass"><h3>📚 الموسوعات المجانية — إحصاءات</h3>
+  <div class="card glass"><h3>📚 مراجع الكليات والأقسام — إحصاءات</h3>
    <p>الإجمالي المنشور: <b>${total.toLocaleString("ar")}</b> مصطلحاً
-   (طبية ${counts.medical||0} · هندسية ${counts.engineering||0} · أدبية/إدارية ${counts.humanities||0})</p>
+   (طبية ${counts.medical||0} · هندسية ${counts.engineering||0} · أدبية/إدارية ${counts.humanities||0}) — موزعة داخل الكليات والأقسام</p>
    <p class="muted">مصطلحات الخادم: ${serverAll.length} · بانتظار الاعتماد: ${pending.length}</p>
    <p class="muted small">إن ظهرت أصفار للخادم، شغّل ملف fix-oloumak-5.sql في Supabase مرة واحدة.</p></div>
+  <div id="encDashboard"></div>
+  <div class="card glass"><h3>📥 استيراد جماعي للمحتوى (JSON)</h3>
+   <p class="muted small">ملف عناصر منظمة (en, ar, college, department, def_en, exp_ar…). تُفحص التكرارات والتراخيص (تُرفض NC/ND) وتدخل بحالة «بانتظار الاعتماد» — لا نشر تلقائي.</p>
+   <label class="btn small grad enc-import">اختيار ملف الاستيراد
+    <input type="file" id="encBulk" accept="application/json" hidden></label>
+   <p class="msg" id="encBulkMsg" aria-live="polite"></p></div>
   <form id="encAdminForm" class="card glass">
    <h3>➕ إضافة / تعديل مصطلح (ينشر بعد اعتمادك)</h3>
    <input type="hidden" name="id">
    <label>الموسوعة<select name="encyclopedia">
     ${Object.entries(ENCS).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join("")}</select></label>
-   <label>التخصص (English)<input name="specialty" required dir="ltr"></label>
+   <label>الكلية<input name="college" required placeholder="مثال: الهندسة الطبية الحيوية"></label>
+   <label>القسم<input name="department" required placeholder="مثال: الأجهزة الطبية"></label>
+   <label>التخصص (English)<input name="specialty" dir="ltr"></label>
    <label>المصطلح English<input name="en" required dir="ltr"></label>
    <label>الترجمة العربية<input name="ar" required></label>
    <label>الاختصار<input name="abbr" dir="ltr"></label>
@@ -406,10 +419,19 @@ export async function renderEncAdmin(box){
    ${changelog.length?`<h4>سجل التحديثات</h4>${changelog.map(c=>
      `<p class="muted small">${esc(c.version||"")} — ${esc(c.note||"")} (${esc((c.created_at||"").slice(0,10))})</p>`).join("")}`:""}
   </div>`;
+ try{const st=await (await fetch("src/structure.json")).json();
+  $("#encDashboard").innerHTML=await renderProgressDashboard(st);}catch{}
+ const bulk=$("#encBulk");if(bulk)bulk.addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  $("#encBulkMsg").textContent="جارٍ الفحص والاستيراد…";
+  try{const r=await bulkImportTerms(f);
+   $("#encBulkMsg").textContent=`اكتمل: أُضيف ${r.ok} بانتظار الاعتماد · تكرار ${r.dup} · مرفوض/ناقص ${r.bad} من ${r.total}`;
+   renderEncAdmin(box);
+  }catch(err){$("#encBulkMsg").textContent=ctx.friendly(err)}});
  const msg=(t,ok)=>{const m=$("#encAdminForm .msg");m.textContent=t;m.className="msg "+(ok?"ok":"err")};
  $("#encAdminForm").addEventListener("submit",async e=>{
   e.preventDefault();const fd=new FormData(e.target);
-  const body={encyclopedia:fd.get("encyclopedia"),specialty:fd.get("specialty"),
+  const body={encyclopedia:fd.get("encyclopedia"),specialty:fd.get("specialty")||fd.get("department"),college:fd.get("college"),department:fd.get("department"),
    en:fd.get("en"),ar:fd.get("ar"),abbr:fd.get("abbr")||null,def_en:fd.get("def_en")||null,
    exp_ar:fd.get("exp_ar")||null,ex_en:fd.get("ex_en")||null,ex_ar:fd.get("ex_ar")||null,
    status:fd.get("status"),verification:fd.get("status")==="published"?"reviewed":"pending",
@@ -456,4 +478,109 @@ function bind(){
   if(currentSpec&&currentEnc)openSpec(currentSpec);
   else{ctx.go("encyclopedia");renderEncHome()}};
  const qb=$("#encQuizBack");if(qb)qb.onclick=()=>{ctx.go("encyclopedia");renderEncHome()};
+}
+
+/* ===== مراجع الكلية والقسم (2.7) ===== */
+export async function collegeTerms(college){
+ const all=await everyTerm();
+ return all.filter(t=>t.college===college);
+}
+export async function contentCounts(){
+ const all=await everyTerm();const perCollege={},perDept={};
+ all.forEach(t=>{perCollege[t.college]=(perCollege[t.college]||0)+1;
+  const k=t.college+"|"+t.department;perDept[k]=(perDept[k]||0)+1;});
+ return{total:all.length,perCollege,perDept,
+  reviewed:all.filter(t=>t.verification==="reviewed").length,
+  pending:all.filter(t=>t.verification!=="reviewed").length};
+}
+const TYPE_AR={term:"المصطلحات",definition:"التعريفات",concept:"المفاهيم",law:"القوانين والمعادلات",
+ application:"التطبيقات",comparison:"المقارنات",abbreviation:"الاختصارات"};
+export async function renderDepartmentRefs(box,college,dept,unlocked){
+ setRefContext({college,department:dept,unlocked});
+ box.innerHTML=`<p class="muted">جارٍ تحميل مراجع القسم…</p>`;
+ let terms=[];try{terms=(await collegeTerms(college)).filter(t=>t.department===dept)}
+ catch{box.innerHTML=`<p class="msg err">تعذّر تحميل مراجع القسم الآن.</p>`;return}
+ if(!terms.length){box.innerHTML=`<p class="notice">مراجع هذا القسم تُبنى الآن وتظهر هنا تلقائياً عند نشرها. الهدف 700 عنصر علمي لكل قسم.</p>`;return}
+ const types=[...new Set(terms.map(t=>t.type||"term"))];
+ let active="all",q="";
+ const draw=()=>{
+  const shown=terms.filter(t=>(active==="all"||(t.type||"term")===active)&&matches(t,q));
+  box.innerHTML=`
+   <div class="row"><h3>📖 مراجع ${esc(dept)}</h3><span class="chip">${terms.length} عنصراً · الهدف 700</span></div>
+   ${unlocked?`<p class="notice ok">✅ كل مراجع كليتك مفتوحة باشتراكك — دون رسوم إضافية لأي قسم.</p>`
+    :`<p class="notice">🔒 معاينة مجانية للعناوين والترجمة. الشرح الكامل يفتح باشتراكك في ${esc(college)}.</p>`}
+   <label class="search-label">ابحث داخل القسم (عربي / إنجليزي / اختصار)
+    <input type="search" class="ref-q" placeholder="مثال: ECG أو قلب…" autocomplete="off" value="${esc(q)}"></label>
+   <div class="chip-row"><button type="button" class="chip ${active==="all"?"on":""}" data-ref-type="all">الكل (${terms.length})</button>
+   ${types.map(ty=>`<button type="button" class="chip ${active===ty?"on":""}" data-ref-type="${ty}">${TYPE_AR[ty]||ty} (${terms.filter(t=>(t.type||"term")===ty).length})</button>`).join("")}</div>
+   <div class="enc-term-list">${shown.slice(0,200).map(termCard).join("")||`<p class="muted">لا نتائج.</p>`}</div>
+   ${shown.length>200?`<p class="muted small">عُرضت أول 200 نتيجة — ضيّق البحث.</p>`:""}
+   <div class="enc-actions"><button class="btn small grad" type="button" data-ref-quiz>📝 اختبار القسم</button>
+   <button class="btn small secondary" type="button" data-ref-favs>⭐ المفضلة</button></div>`;
+  box.querySelector(".ref-q").addEventListener("input",e=>{q=e.target.value.trim();
+   const pos=e.target.selectionStart;draw();const inp=box.querySelector(".ref-q");
+   inp.focus();inp.setSelectionRange(pos,pos);});
+  box.querySelectorAll("[data-ref-type]").forEach(b=>b.onclick=()=>{active=b.dataset.refType;draw()});
+  box.querySelector("[data-ref-quiz]").onclick=()=>renderQuiz(terms);
+  box.querySelector("[data-ref-favs]").onclick=async()=>{
+   const all=await everyTerm();
+   renderTermListCustom("⭐ مصطلحاتي المفضلة",all.filter(t=>store("enc-favs",[]).includes(termKey(t))));};
+  bindTermCards(box);
+ };
+ draw();
+}
+export async function renderCollegeSearch(box,college,unlocked){
+ setRefContext({college,department:"",unlocked});
+ box.innerHTML=`<label class="search-label">🔎 ابحث في مراجع ${esc(college)} كلها
+  <input type="search" class="ref-q" placeholder="مصطلح، قانون، اختصار، ترجمة…" autocomplete="off"></label>
+  <div class="ref-results" aria-live="polite"><p class="muted small">النتائج تظهر مع قسمها وسياقها العلمي.</p></div>`;
+ let terms=[];try{terms=await collegeTerms(college)}catch{}
+ box.querySelector(".ref-q").addEventListener("input",e=>{
+  const q=e.target.value.trim();const out=box.querySelector(".ref-results");
+  if(q.length<2){out.innerHTML=`<p class="muted small">${terms.length} عنصراً علمياً في هذه الكلية · الهدف 700 لكل قسم.</p>`;return}
+  const res=terms.filter(t=>matches(t,q)).slice(0,50);
+  out.innerHTML=res.length?res.map(t=>termCard(t).replace("</button>",
+   `<span class="chip small">${esc(t.department||"")}</span></button>`)).join("")
+   :`<p class="muted">لا نتائج لـ «${esc(q)}» في هذه الكلية.</p>`;
+  bindTermCards(out);
+ });
+}
+/* لوحة متابعة الهدف 700 + استيراد جماعي — تُحقن في إدارة المراجع */
+export async function renderProgressDashboard(structure){
+ const counts=await contentCounts();const TARGET=700;
+ let rows="";
+ structure.forEach(cat=>cat.colleges.forEach(c=>{
+  const n=counts.perCollege[c.name]||0;const pct=Math.min(100,Math.round(n/TARGET*100));
+  rows+=`<div class="enc-admin-row"><span><b>${esc(c.name)}</b>
+   <span class="chip small">${n} / ${TARGET} · ${pct}%</span>
+   <span class="muted small">النقص ${Math.max(0,TARGET-n)}</span>
+   <span class="progress"><i style="width:${pct}%"></i></span>
+   <details><summary class="muted small">الأقسام (${c.departments.length})</summary>
+   ${c.departments.map(d=>{const dn=counts.perDept[c.name+"|"+d]||0;
+     return `<div class="muted small">${esc(d)}: ${dn} / ${TARGET} (${Math.min(100,Math.round(dn/TARGET*100))}%) · النقص ${Math.max(0,TARGET-dn)}</div>`}).join("")}
+   </details></span></div>`;}));
+ return `<div class="card glass"><h3>🎯 متابعة اكتمال المحتوى — الهدف 700 عنصر لكل كلية وقسم</h3>
+  <p>الإجمالي الحالي: <b>${counts.total.toLocaleString("ar")}</b> عنصراً · تمت مراجعته ${counts.reviewed} · بانتظار المراجعة ${counts.pending}</p>
+  <p class="muted small">الأرقام فعلية من قاعدة المحتوى المدمجة ومصطلحات الخادم المنشورة — لا تُعتبر كلية مكتملة قبل بلوغ الهدف ومراجعته.</p>
+  ${rows}</div>`;
+}
+export async function bulkImportTerms(file){
+ const data=JSON.parse(await file.text());
+ const items=Array.isArray(data)?data:(data.terms||[]);
+ const existing=new Set((await everyTerm()).map(t=>t.en.toLowerCase()+"|"+(t.department||"")));
+ let ok=0,dup=0,bad=0;
+ for(const t of items){
+  if(!t.en||!t.ar||!t.college||!t.department){bad++;continue}
+  if(existing.has(t.en.toLowerCase()+"|"+t.department)){dup++;continue}
+  if(t.license&&/NC|ND|NonCommercial|NoDerivatives/i.test(t.license)){bad++;continue}
+  await api("/rest/v1/encyclopedia_terms",{method:"POST",body:{
+   encyclopedia:t.encyclopedia||"medical",specialty:t.department,en:t.en,ar:t.ar,
+   abbr:t.abbr||null,def_en:t.def_en||null,exp_ar:t.exp_ar||null,ex_en:t.ex_en||null,
+   ex_ar:t.ex_ar||null,college:t.college,department:t.department,type:t.type||"term",
+   status:"pending",verification:"pending",source:t.source||"استيراد المالك",
+   license:t.license||"Original content © OLOUMAK"}});
+  ok++;
+ }
+ serverTerms=null;
+ return{ok,dup,bad,total:items.length};
 }

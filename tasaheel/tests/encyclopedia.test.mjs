@@ -66,9 +66,10 @@ for (const enc of ENCS) {
     const k = `${t.en.toLowerCase()}|${t.specialty.toLowerCase()}`;
     ok(!seenEnSpec.has(k), `${enc}: no duplicate en+specialty (${k})`);
     seenEnSpec.add(k);
-    // termKey in the UI is encyclopedia|en, so en must be unique per encyclopedia.
-    ok(!seenEn.has(t.en.toLowerCase()), `${enc}: no duplicate en (${t.en})`);
-    seenEn.add(t.en.toLowerCase());
+    // Shared terms may appear in multiple departments (2.7); key is enc|dept|en.
+    const dk = `${(t.department||"")}|${t.en.toLowerCase()}`;
+    ok(!seenEn.has(dk), `${enc}: no duplicate en+department (${dk})`);
+    seenEn.add(dk);
     bySpec[t.specialty] = (bySpec[t.specialty] || 0) + 1;
   }
   const specs = Object.keys(bySpec);
@@ -135,15 +136,15 @@ for (const s of reg.sources)
 
 // 4. Offline precache + versions.
 const sw = read("../sw.js");
-ok(sw.includes("oloumak-v8"), "sw: cache oloumak-v8");
+ok(sw.includes("oloumak-v9"), "sw: cache oloumak-v9");
 for (const a of ["src/encyclopedia.js", "src/encyclopedia-sources.json",
   "src/encyclopedia-medical.json", "src/encyclopedia-engineering.json",
   "src/encyclopedia-humanities.json"])
   ok(sw.includes(a), `sw: precaches ${a}`);
-ok(readJson("../package.json").version === "2.6.0", "package.json version 2.6.0");
+ok(readJson("../package.json").version === "2.7.0", "package.json version 2.7.0");
 const gradle = read("../android/app/build.gradle");
-ok(/versionCode 8\b/.test(gradle) && gradle.includes('versionName "2.6"'),
-  "gradle versionCode 8 / versionName 2.6");
+ok(/versionCode 9\b/.test(gradle) && gradle.includes('versionName "2.7"'),
+  "gradle versionCode 9 / versionName 2.7");
 ok(readJson("../capacitor.config.json").appName === "علومك", "capacitor appName علومك");
 
 // 5. Copy exception is scoped to encyclopedia term cards only.
