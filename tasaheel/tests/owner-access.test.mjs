@@ -121,9 +121,27 @@ ok(sql.includes("log_owner_attempt") && sql.includes("security definer"), "fix-7
 ok(sql.includes("denied_not_admin") && sql.includes("idle_timeout"), "fix-7 result whitelist");
 
 // Versions
-ok(read("../sw.js").includes("oloumak-v12"), "SW v12");
+ok(read("../sw.js").includes("oloumak-v13"), "SW v13");
 ok(read("../sw.js").includes("src/owner-access.js"), "SW precaches owner-access");
 const gradle = read("../android/app/build.gradle");
-ok(/versionCode 12\b/.test(gradle) && gradle.includes('versionName "3.0"'), "version 3.0/12");
+ok(/versionCode 13\b/.test(gradle) && gradle.includes('versionName "3.1"'), "version 3.1/13");
 
 console.log(`owner-access tests: ${n}/${n} passed`);
+
+// 3.1 fix scenarios A-D: explicit outcomes, never silent after biometric
+import { ownerFlowOutcome, OWNER_FLOW_MESSAGES } from "../src/owner-access.js";
+const t0 = 2_000_000;
+ok(ownerFlowOutcome({biometric:"passed",biometricPassedAt:t0,now:t0,loggedIn:true,serverRole:"admin",serverError:null})==="open","A biometric+admin opens center");
+ok(ownerFlowOutcome({biometric:"failed",biometricPassedAt:null,now:t0,loggedIn:true,serverRole:"admin",serverError:null})==="deny-biometric","B biometric fail stays normal");
+ok(ownerFlowOutcome({biometric:"passed",biometricPassedAt:t0,now:t0,loggedIn:true,serverRole:"student",serverError:null})==="not-admin","C biometric ok but not owner denied with message");
+ok(ownerFlowOutcome({biometric:"passed",biometricPassedAt:t0,now:t0,loggedIn:true,serverRole:null,serverError:"network"})==="server-error","D server unreachable error+retry");
+ok(ownerFlowOutcome({biometric:"passed",biometricPassedAt:t0,now:t0,loggedIn:true,serverRole:null,serverError:"auth"})==="login","expired session routes to login");
+ok(ownerFlowOutcome({biometric:"passed",biometricPassedAt:t0,now:t0,loggedIn:false,serverRole:null,serverError:null})==="login","logged out routes to login");
+ok(OWNER_FLOW_MESSAGES["not-admin"].includes("ليس حساب المالك"),"not-admin Arabic message");
+ok(OWNER_FLOW_MESSAGES["server-error"].includes("أعد المحاولة"),"server-error retry message");
+const appSrc = read("../src/app.js");
+ok(appSrc.includes("verifyOwnerRole") && appSrc.includes("refreshSession"),"role verify refreshes expired token");
+ok(appSrc.includes("ownerRetryBanner") && appSrc.includes("إعادة المحاولة"),"retry banner wired");
+ok(appSrc.includes('$("#screen-admin").classList.contains("active")'),"panel open verified, not assumed");
+ok(!appSrc.includes("صمت كامل"),"silent denial removed");
+console.log("owner-access tests:", n);

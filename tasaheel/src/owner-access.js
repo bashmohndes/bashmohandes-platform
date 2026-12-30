@@ -83,6 +83,29 @@ export function ownerAccessDecision({ biometric, biometricPassedAt, now, loggedI
   return "open";
 }
 
+// Full flow outcome (3.1 fix): every terminal state is explicit — the UI
+// must never silently stay put after a successful biometric. Distinguishes
+// not-admin (clear message), server error (message + retry), login needed,
+// and open. serverError: null | "network" | "auth" | "server".
+export function ownerFlowOutcome({ biometric, biometricPassedAt, now, loggedIn, serverRole, serverError }) {
+  if (biometric === "failed") return "deny-biometric";
+  const fresh = biometric === "passed" &&
+    typeof biometricPassedAt === "number" &&
+    now - biometricPassedAt <= OWNER_BIOMETRIC_WINDOW_MS;
+  if (biometric === "passed" && !fresh) return "gesture-again";
+  if (!loggedIn || serverError === "auth") return "login";
+  if (serverError) return "server-error";
+  if (serverRole !== "admin") return "not-admin";
+  return "open";
+}
+
+export const OWNER_FLOW_MESSAGES = {
+  "not-admin": "نجحت البصمة، لكن الحساب الحالي ليس حساب المالك. سجّل الدخول بحساب المالك ثم أعد الحركة السرية.",
+  "server-error": "نجحت البصمة، لكن تعذّر التحقق من صلاحية المالك من الخادم. تحقق من الاتصال ثم أعد المحاولة.",
+  "login": "نجحت البصمة. سجّل الدخول بحساب المالك وسيُفتح مركز الإدارة مباشرة.",
+  "panel-failed": "تم التحقق من صلاحية المالك، لكن تعذّر فتح مركز الإدارة. أعد المحاولة."
+};
+
 // Idle session guard for the open panel.
 export function createIdleGuard(opts = {}) {
   const idleMs = opts.idleMs ?? OWNER_IDLE_MS;

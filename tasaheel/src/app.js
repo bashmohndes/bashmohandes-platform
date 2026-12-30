@@ -9,7 +9,7 @@ import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
   sendChatMessage, chatUnreadCount, collegeCourses, courseLessons, getLesson, updateMyCollege, myPayments,
   myProfile, logOwnerAttempt, ownerAccessLog }
   from "./services/payments.js";
-import {createGestureDetector,createIdleGuard,ownerAccessDecision,biometricMessage,OWNER_GESTURE} from "./owner-access.js";
+import {createGestureDetector,createIdleGuard,ownerAccessDecision,ownerFlowOutcome,OWNER_FLOW_MESSAGES,biometricMessage,OWNER_GESTURE} from "./owner-access.js";
 import {initEncyclopedia,renderEncAdmin,renderDepartmentRefs,renderCollegeSearch,contentCounts,searchTerms,openTermByKey,favoriteTerms,lastActivity,quizResults} from "./encyclopedia.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const BANKAK_ACCOUNT="9843209", OWNER_PHONE="0115366414", OWNER_WA="249115366414";
@@ -146,8 +146,15 @@ async function enterWithSession(session,okText){
   if(pendingOwnerAccess&&profile?.role==="admin"&&
      ownerAccessDecision({biometric:ownerBiometricState,biometricPassedAt:ownerBiometricPassedAt,
        now:Date.now(),loggedIn:true,serverRole:profile.role})==="open"){
-    pendingOwnerAccess=false;openOwnerPanel("login-hop");return;
+    pendingOwnerAccess=false;
+    if(!openOwnerPanel("login-hop"))
+      ownerRetryBanner(OWNER_FLOW_MESSAGES["panel-failed"],()=>finishOwnerAccess("login-hop",ownerBiometricState));
+    return;
   }
+  if(pendingOwnerAccess&&profile?.role!=="admin")
+    toast(OWNER_FLOW_MESSAGES["not-admin"]);
+  else if(pendingOwnerAccess&&profile?.role==="admin")
+    toast("انتهت مهلة البصمة. أعد الحركة السرية لفتح مركز الإدارة.");
   pendingOwnerAccess=false;
   if(profile?.role==="admin"||["approved","pending"].includes(sub?.status))go("home");
   else go("payment");
@@ -1063,8 +1070,9 @@ function logOwner(result,method){
   try{logOwnerAttempt(result,method).catch(()=>{});}catch{/* صامت */}
 }
 function openOwnerPanel(method){
-  logOwner("opened",method);
   go("admin");
+  if(!$("#screen-admin").classList.contains("active"))return false;
+  logOwner("opened",method);
   ownerIdle.start(Date.now());
   clearInterval(ownerIdleTimer);
   ownerIdleTimer=setInterval(()=>{
@@ -1078,11 +1086,106 @@ function openOwnerPanel(method){
       go("account");toast("أُغلقت لوحة المالك لعدم النشاط. أعد الحركة السرية للدخول.");
     }
   },15000);
+  return true;
 }
 ["pointerdown","keydown","touchstart"].forEach(ev=>
   document.addEventListener(ev,()=>{
     if($("#screen-admin").classList.contains("active"))ownerIdle.activity(Date.now());
   },{passive:true}));
+// شريط إعادة محاولة يظهر فقط عند فشل التحقق/الفتح — لا صمت بعد البصمة.
+function ownerRetryBanner(message,retryFn,extraLabel,extraFn){
+  document.querySelector("#ownerRetry")?.remove();
+  const bar=document.createElement("div");bar.id="ownerRetry";
+  bar.setAttribute("role","alert");
+  bar.style.cssText="position:fixed;inset-inline:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:9999;background:var(--card,#fff);color:var(--ink,#10203a);border:1px solid var(--line,#d7e3f5);border-radius:18px;padding:14px;box-shadow:0 18px 44px rgba(16,32,58,.25);display:grid;gap:10px";
+  const p=document.createElement("p");p.textContent=message;p.style.margin="0";bar.append(p);
+  const row=document.createElement("div");row.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
+  const retry=document.createElement("button");retry.type="button";retry.className="btn grad";
+  retry.textContent="إعادة المحاولة";
+  retry.onclick=()=>{bar.remove();retryFn();};row.append(retry);
+  if(extraLabel&&extraFn){
+    const extra=document.createElement("button");extra.type="button";extra.className="btn ghost";
+    extra.textContent=extraLabel;
+    extra.onclick=()=>{bar.remove();extraFn();};row.append(extra);
+  }
+  const close=document.createElement("button");close.type="button";close.className="btn ghost";
+  close.textContent="إغلاق";close.onclick=()=>bar.remove();row.append(close);
+  bar.append(row);document.body.append(bar);
+  setTimeout(()=>bar.remove(),30000);
+}
+// تحقق الدور من الخادم مع تجديد الجلسة عند انتهاء الرمز (السبب الأرجح
+// لعدم الانتقال في 3.0: رمز منتهٍ أو حساب غير المالك كان يُرفض بصمت).
+// يرجع {role} أو {error:"auth"|"network"|"server"} — لا ابتلاع صامت.
+async function verifyOwnerRole(){
+  let session=getSession();
+  if(!session?.access_token)return {error:"auth"};
+  const expired=session.expires_at&&session.expires_at*1000<Date.now();
+  if(expired&&session.refresh_token&&configured()){
+    try{session=await refreshSession(session.refresh_token);saveSession(session);}
+    catch{return {error:"auth"};}
+  }
+  if(!session.user?.id&&configured()){
+    try{session={...session,user:await getUser(session.access_token)};saveSession(session);}
+    catch(err){return {error:err?.message==="NETWORK"?"network":"auth"};}
+  }
+  try{
+    const fresh=await myProfile();
+    if(fresh){profile={...(profile||{}),...fresh};updateAdminVisibility();return {role:fresh.role||null};}
+    return {role:null}; // لا صف ملف: ليس مالكاً مؤكداً
+  }catch(err){
+    if(err?.status===401&&session.refresh_token&&configured()){
+      try{
+        const renewed=await refreshSession(session.refresh_token);saveSession(renewed);
+        const fresh=await myProfile();
+        if(fresh){profile={...(profile||{}),...fresh};updateAdminVisibility();return {role:fresh.role||null};}
+        return {role:null};
+      }catch(e2){return {error:e2?.message==="NETWORK"?"network":"auth"};}
+    }
+    return {error:err?.message==="NETWORK"?"network":"server"};
+  }
+}
+async function finishOwnerAccess(method,biometric){
+  const loggedIn=Boolean(getSession()?.access_token);
+  let serverRole=null,serverError=null;
+  if(loggedIn){
+    const v=await verifyOwnerRole();
+    serverRole=v.role??null;serverError=v.error||null;
+  }
+  const outcome=ownerFlowOutcome({biometric,biometricPassedAt:ownerBiometricPassedAt,
+    now:Date.now(),loggedIn,serverRole,serverError});
+  if(outcome==="open"){
+    if(openOwnerPanel(method))return;
+    ownerRetryBanner(OWNER_FLOW_MESSAGES["panel-failed"],
+      ()=>finishOwnerAccess(method,biometric));
+    return;
+  }
+  if(outcome==="login"){
+    pendingOwnerAccess=true;
+    logOwner("login_required",method);
+    toast(OWNER_FLOW_MESSAGES.login);
+    go("account");
+    return;
+  }
+  if(outcome==="server-error"){
+    logOwner("denied_not_admin",method+":server_error");
+    ownerRetryBanner(OWNER_FLOW_MESSAGES["server-error"],
+      ()=>finishOwnerAccess(method,biometric));
+    return;
+  }
+  if(outcome==="not-admin"){
+    logOwner("denied_not_admin",method);
+    ownerRetryBanner(OWNER_FLOW_MESSAGES["not-admin"],
+      ()=>finishOwnerAccess(method,biometric),
+      "تبديل الحساب",async()=>{
+        pendingOwnerAccess=true;
+        localStorage.removeItem("session");profile=null;subscription=null;
+        updateAdminVisibility();await refreshUserState();go("account");
+      });
+    return;
+  }
+  if(outcome==="gesture-again"){toast("أعد الحركة السرية للمتابعة.");return;}
+  toast(biometricMessage("failed"));
+}
 async function onOwnerGesture(method){
   const brand=$(".brand");
   brand?.classList.add("owner-glow");
@@ -1094,10 +1197,10 @@ async function onOwnerGesture(method){
     try{
       const avail=await plugin.isAvailable();
       if(avail?.available){
-        await plugin.authenticate({title:"علومك",subtitle:"تحقق من الهوية للمتابعة"});
+        const res=await plugin.authenticate({title:"علومك",subtitle:"تحقق من الهوية للمتابعة"});
+        if(res&&res.success===false)throw Object.assign(new Error("failed"),{code:"failed"});
         biometric="passed";ownerBiometricPassedAt=Date.now();
       }else{
-        // لا بصمة/رمز قفل على الجهاز: لا نافذة مزيفة، ويبقى تحقق الخادم هو البوابة.
         toast(biometricMessage(avail?.code));
       }
     }catch(err){
@@ -1108,27 +1211,7 @@ async function onOwnerGesture(method){
     }
   }
   ownerBiometricState=biometric;
-  // تحقق جديد من الخادم الآن — لا نعتمد على دور محفوظ محلياً.
-  let serverRole=null;
-  const loggedIn=Boolean(getSession()?.access_token);
-  if(loggedIn){
-    try{
-      const fresh=await myProfile();
-      if(fresh){profile={...profile,...fresh};serverRole=fresh.role;updateAdminVisibility();}
-    }catch{/* تعذّر التحقق: لا فتح */}
-  }
-  const decision=ownerAccessDecision({biometric,biometricPassedAt:ownerBiometricPassedAt,
-    now:Date.now(),loggedIn,serverRole});
-  if(decision==="open"){openOwnerPanel(method);return;}
-  if(decision==="login"){
-    pendingOwnerAccess=true;
-    logOwner("login_required",method);
-    go("account"); // صفحة الدخول العادية، بلا أي إشارة للوحة إدارة
-    return;
-  }
-  if(decision==="gesture-again"){toast("أعد الحركة السرية للمتابعة.");return;}
-  // طالب أو دور غير مدير: صمت كامل، وتسجيل للمحاولة.
-  logOwner("denied_not_admin",method);
+  await finishOwnerAccess(method,biometric);
 }
 (function wireOwnerGesture(){
   const brand=$(".brand");if(!brand)return;
