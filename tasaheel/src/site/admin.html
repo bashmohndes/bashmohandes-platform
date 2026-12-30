@@ -10,7 +10,21 @@
 :root{color-scheme:dark;--bg:#080a26;--card:rgb(30 34 92/.62);--ink:#f2fbfc;--mute:#9bb8c2;--line:rgb(110 190 255/.28);--mint:#3df5e0}
 *{box-sizing:border-box;margin:0}
 body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg) radial-gradient(ellipse at 85% 0,#4a22a0,transparent 55%),radial-gradient(ellipse at 0 30%,#0a6f86,transparent 50%);background-attachment:fixed;color:var(--ink);line-height:1.8;padding:16px}
-main{max-width:860px;margin:auto}
+main{max-width:760px;margin:auto;padding-bottom:env(safe-area-inset-bottom)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;position:sticky;top:8px;z-index:5;background:rgb(8 10 38/.92);backdrop-filter:blur(10px);padding:8px;border:1px solid var(--line);border-radius:16px;margin-bottom:14px}
+.tabs button{flex:1;font:600 1rem inherit;font-family:inherit;background:none;color:var(--mute);border:0;border-radius:12px;padding:12px 4px;min-height:52px;cursor:pointer;transition:.2s}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,#3df5e0,#27b9d6);color:#04202a}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{font:600 .9rem inherit;font-family:inherit;background:none;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{color:#04202a;background:var(--mint);border-color:var(--mint)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item .acts{display:flex;gap:6px;flex-shrink:0}.item .btn{margin:0;padding:8px 14px}
+details.adv{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}details.adv summary{cursor:pointer;color:var(--mint);font-weight:600;padding:6px 0}
+.savebar{position:sticky;bottom:8px;display:flex;gap:8px;background:rgb(8 10 38/.92);backdrop-filter:blur(10px);padding:8px;border:1px solid var(--line);border-radius:16px}
+.savebar .btn{flex:1;margin:0;min-height:52px;font-size:1.05rem}
+input,textarea,select{min-height:52px;font-size:1rem}
+@media(max-width:480px){body{padding:12px}.panel{padding:14px}.item{align-items:flex-start;flex-direction:column}.item .acts{width:100%}.item .acts .btn{flex:1}}
 h1{font-size:clamp(1.6rem,6vw,2.4rem)}h2{margin:24px 0 10px}p{color:var(--mute)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
 .btn{display:inline-block;font:600 1rem inherit;font-family:inherit;background:linear-gradient(135deg,#3df5e0,#27b9d6);color:#04202a;border:1px solid var(--mint);border-radius:14px 4px;padding:9px 20px;margin:8px 0 0 8px;cursor:pointer;min-height:44px}
@@ -28,7 +42,6 @@ label{display:block;color:var(--mute);font-size:.9rem}
 <body>
 <main>
 <h1>لوحة إدارة باشمهندس</h1>
-<p>دخول المالك فقط. لا يوجد تسجيل حسابات جديدة هنا.</p>
 
 <section id="loginBox" class="panel">
   <h2>تسجيل الدخول</h2>
@@ -41,14 +54,18 @@ label{display:block;color:var(--mute);font-size:.9rem}
 </section>
 
 <section id="panel" hidden>
-  <div class="panel">
-    <p>مسجل كـ <b id="who" dir="ltr"></b></p>
-    <a class="btn alt" href="index.html">فتح الموقع</a>
-    <button class="btn alt" id="logoutBtn">تسجيل الخروج</button>
-    <p class="msg" id="msg" role="status"></p>
+  <div class="panel topbar">
+    <span>مسجل كـ <b id="who" dir="ltr"></b></span>
+    <span><a class="btn alt" href="index.html">الموقع</a><button class="btn alt" id="logoutBtn">خروج</button></span>
   </div>
+  <p class="msg" id="msg" role="status"></p>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="itemsTab" aria-selected="true">العناصر</button>
+    <button role="tab" data-tab="formTab" aria-selected="false">إضافة / تعديل</button>
+    <button role="tab" data-tab="textsTab" aria-selected="false">النصوص والتطبيق</button>
+  </nav>
 
-  <div class="panel">
+  <div class="panel" id="formTab" hidden>
     <h2 id="formTitle">إضافة عنصر</h2>
     <form id="itemForm">
       <input type="hidden" id="f_id">
@@ -62,18 +79,21 @@ label{display:block;color:var(--mute);font-size:.9rem}
         </select></label>
       <label>العنوان<input id="f_title" required></label>
       <label>النص / الوصف<textarea id="f_body" rows="4"></textarea></label>
-      <label>رابط خارجي (اختياري)<input id="f_url" type="url" dir="ltr" placeholder="https://"></label>
-      <label>رابط صورة (اختياري)<input id="f_image" type="url" dir="ltr" placeholder="https://"></label>
-      <label>رابط ملف PDF/APK (اختياري)<input id="f_file" type="url" dir="ltr" placeholder="https://"></label>
+      <label><input id="f_published" type="checkbox" checked style="width:auto;min-height:auto"> منشور</label>
+      <details class="adv"><summary>روابط ورفع ملفات (اختياري)</summary>
+      <label>رابط خارجي<input id="f_url" type="url" dir="ltr" placeholder="https://"></label>
+      <label>رابط صورة<input id="f_image" type="url" dir="ltr" placeholder="https://"></label>
+      <label>رابط ملف PDF/APK<input id="f_file" type="url" dir="ltr" placeholder="https://"></label>
       <label>رفع صورة أو PDF أو APK<input id="f_upload" type="file" accept="image/*,.pdf,.apk"></label>
       <label>الترتيب<input id="f_sort" type="number" value="0"></label>
-      <label><input id="f_published" type="checkbox" checked style="width:auto"> منشور</label>
-      <button class="btn" id="saveBtn">حفظ</button>
+      </details>
+      <div class="savebar"><button class="btn" id="saveBtn">حفظ</button>
       <button class="btn alt" type="button" id="resetBtn">جديد</button>
+      <button class="btn danger" type="button" id="deleteBtn" hidden>حذف</button></div>
     </form>
   </div>
 
-  <div class="panel">
+  <div class="panel" id="textsTab" hidden>
     <h2>نصوص الموقع والتطبيق</h2>
     <form id="textsForm">
       <label>عنوان الواجهة<input id="t_hero_title"></label>
@@ -84,12 +104,12 @@ label{display:block;color:var(--mute);font-size:.9rem}
       <label>إصدار التطبيق<input id="t_app_version"></label>
       <label>حجم التطبيق<input id="t_app_size"></label>
       <label>تاريخ التحديث<input id="t_app_date"></label>
-      <button class="btn">حفظ النصوص</button>
+      <div class="savebar"><button class="btn">حفظ النصوص</button></div>
     </form>
   </div>
 
-  <div class="panel">
-    <h2>العناصر</h2>
+  <div class="panel" id="itemsTab">
+    <div class="chips" id="filterChips"></div>
     <div id="items"></div>
   </div>
 </section>
@@ -167,19 +187,33 @@ async function uploadFile(file) {
   return cfg.supabaseUrl + "/storage/v1/object/public/site-files/" + encodeURIComponent(path);
 }
 var typeNames = { device: "جهاز", article: "مقال", literary: "نص أدبي", project: "مشروع", link: "رابط" };
-var allItems = [];
+var allItems = [], filterType = "";
+function showTab(id) {
+  ["itemsTab", "formTab", "textsTab"].forEach(function (t) { $(t).hidden = t !== id; });
+  document.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"); });
+}
+document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { showTab(b.dataset.tab); }; });
+$("filterChips").innerHTML = '<button data-f="" aria-pressed="true">الكل</button>' + Object.keys(typeNames).map(function (k) {
+  return '<button data-f="' + k + '" aria-pressed="false">' + typeNames[k] + "</button>";
+}).join("");
+document.querySelectorAll("[data-f]").forEach(function (b) { b.onclick = function () {
+  filterType = b.dataset.f;
+  document.querySelectorAll("[data-f]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  renderItems();
+}; });
 async function loadItems() {
   allItems = await api("/rest/v1/site_items?select=*&order=sort.asc,created_at.desc") || [];
-  $("items").innerHTML = allItems.length ? allItems.map(function (i) {
-    return '<div class="item"><b>' + esc(i.title) + '</b> <small>' + esc(typeNames[i.type] || i.type) + " · " + (i.published ? "منشور" : "غير منشور") + "</small>" +
-      (i.body ? "<p>" + esc(i.body) + "</p>" : "") +
-      '<button class="btn alt" data-edit="' + i.id + '">تعديل</button>' +
-      '<button class="btn alt" data-toggle="' + i.id + '">' + (i.published ? "إلغاء النشر" : "نشر") + "</button>" +
-      '<button class="btn danger" data-del="' + i.id + '">حذف</button></div>';
-  }).join("") : "<p>لا توجد عناصر بعد. المحتوى الأصلي في الموقع يعمل كما هو.</p>";
+  renderItems();
+}
+function renderItems() {
+  var list = filterType ? allItems.filter(function (i) { return i.type === filterType; }) : allItems;
+  $("items").innerHTML = list.length ? list.map(function (i) {
+    return '<div class="item"><span><b>' + esc(i.title) + '</b> <small>' + esc(typeNames[i.type] || i.type) + " · " + (i.published ? "منشور" : "غير منشور") + "</small></span>" +
+      '<span class="acts"><button class="btn alt" data-edit="' + i.id + '">تعديل</button>' +
+      '<button class="btn alt" data-toggle="' + i.id + '">' + (i.published ? "إخفاء" : "نشر") + "</button></span></div>";
+  }).join("") : "<p>لا توجد عناصر هنا بعد.</p>";
   document.querySelectorAll("[data-edit]").forEach(function (b) { b.onclick = function () { editItem(b.dataset.edit); }; });
   document.querySelectorAll("[data-toggle]").forEach(function (b) { b.onclick = function () { toggleItem(b.dataset.toggle); }; });
-  document.querySelectorAll("[data-del]").forEach(function (b) { b.onclick = function () { deleteItem(b.dataset.del); }; });
 }
 function editItem(id) {
   var i = allItems.find(function (x) { return String(x.id) === String(id); }); if (!i) return;
@@ -187,7 +221,7 @@ function editItem(id) {
   $("f_body").value = i.body || ""; $("f_url").value = i.url || "";
   $("f_image").value = i.image_url || ""; $("f_file").value = i.file_url || "";
   $("f_sort").value = i.sort || 0; $("f_published").checked = !!i.published;
-  $("formTitle").textContent = "تعديل عنصر"; scrollTo(0, 0);
+  $("formTitle").textContent = "تعديل عنصر"; $("deleteBtn").hidden = false; showTab("formTab"); scrollTo(0, 0);
 }
 async function toggleItem(id) {
   var i = allItems.find(function (x) { return String(x.id) === String(id); }); if (!i) return;
@@ -203,7 +237,8 @@ async function deleteItem(id) {
     $("msg").textContent = "تم الحذف."; await loadItems();
   } catch (e) { $("msg").textContent = e.message; }
 }
-$("resetBtn").onclick = function () { $("itemForm").reset(); $("f_id").value = ""; $("f_published").checked = true; $("formTitle").textContent = "إضافة عنصر"; };
+$("resetBtn").onclick = function () { $("itemForm").reset(); $("f_id").value = ""; $("f_published").checked = true; $("deleteBtn").hidden = true; $("formTitle").textContent = "إضافة عنصر"; };
+$("deleteBtn").onclick = function () { if ($("f_id").value) deleteItem($("f_id").value).then(function () { $("resetBtn").click(); showTab("itemsTab"); }); };
 $("itemForm").onsubmit = async function (e) {
   e.preventDefault(); $("saveBtn").disabled = true;
   try {
@@ -223,7 +258,7 @@ $("itemForm").onsubmit = async function (e) {
     } else {
       await api("/rest/v1/site_items", { method: "POST", headers: authHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(row) });
     }
-    $("msg").textContent = "تم الحفظ."; $("resetBtn").click(); await loadItems();
+    $("msg").textContent = "تم الحفظ."; $("resetBtn").click(); await loadItems(); showTab("itemsTab");
   } catch (err) { $("msg").textContent = err.message; }
   finally { $("saveBtn").disabled = false; }
 };

@@ -149,7 +149,7 @@ nav a:hover,nav a:active,nav summary:hover,nav a[aria-current]{background:rgb(61
 <div data-v="pubs" hidden><h2>المنشورات</h2><div class="grid"><a class="card" href="#articles"><h3>كيف يعمل جهاز ECG؟</h3><p>منشور هندسي</p></a><a class="card" href="#articles"><h3>الفرق بين CT وMRI</h3><p>منشور هندسي</p></a></div></div>
 <div data-v="about" hidden><h2>من أنا؟ | About Me</h2><!-- عدّل التعريف هنا --><div class="panel"><p>طالب هندسة طبية حيوية، شغوف بالأجهزة الطبية والابتكار والبرمجة والذكاء الاصطناعي. أفكر بعقل المهندس، وأكتب الروايات والخواطر والشعر، فأجمع بين دقة العلم وسعة الخيال.</p></div></div>
 </main>
-<footer>باشمهندس © 2026<br><a href="admin.html" style="font-size:.85rem;opacity:.75">دخول المالك</a></footer>
+<footer>باشمهندس © 2026</footer>
 <script>
 // عند توفر التطبيق: ضع رابط APK وبياناته هنا
 const APP={url:"",version:"",size:"",date:"",notes:""};
@@ -180,5 +180,20 @@ if(APP.url){$("dl").disabled=false;$("dl").onclick=()=>location.href=APP.url}
 $("f").onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText($("n").value+": "+$("m").value);$("ok").textContent="تم النسخ. الصقها في إحدى قنواتنا."}catch{$("ok").textContent="تعذر النسخ. انسخ النص يدوياً."}};
 </script>
 <script src="site-config.js"></script><script src="site-dynamic.js" defer></script>
+<script>
+/* Hidden owner access: long-press logo 3s or 5 rapid taps. No visible hint. */
+(function(){var logo=document.querySelector(".logo");if(!logo)return;
+logo.style.webkitTouchCallout="none";logo.style.userSelect="none";logo.style.webkitUserSelect="none";logo.style.touchAction="manipulation";
+var taps=[],timer=null,longPressed=false;
+function go(){location.href="admin.html";}
+logo.addEventListener("contextmenu",function(e){e.preventDefault();});
+logo.addEventListener("pointerdown",function(){longPressed=false;clearTimeout(timer);timer=setTimeout(function(){longPressed=true;if(navigator.vibrate)navigator.vibrate(30);go();},3000);});
+["pointerup","pointerleave","pointercancel"].forEach(function(ev){logo.addEventListener(ev,function(){clearTimeout(timer);});});
+logo.addEventListener("click",function(e){
+ if(longPressed){e.preventDefault();return;}
+ var now=Date.now();taps=taps.filter(function(t){return now-t<2500;});taps.push(now);
+ if(taps.length>=5){e.preventDefault();taps=[];if(navigator.vibrate)navigator.vibrate(30);go();}
+});})();
+</script>
 </body>
 </html>
