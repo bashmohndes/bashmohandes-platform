@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة إدارة باشمهندس</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080a26;--card:rgb(30 34 92/.62);--ink:#f2fbfc;--mute:#9bb8c2;--line:rgb(110 190 255/.28);--mint:#3df5e0}
+*{box-sizing:border-box;margin:0}
+body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg) radial-gradient(ellipse at 85% 0,#4a22a0,transparent 55%),radial-gradient(ellipse at 0 30%,#0a6f86,transparent 50%);background-attachment:fixed;color:var(--ink);line-height:1.8;padding:16px}
+main{max-width:860px;margin:auto}
+h1{font-size:clamp(1.6rem,6vw,2.4rem)}h2{margin:24px 0 10px}p{color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.btn{display:inline-block;font:600 1rem inherit;font-family:inherit;background:linear-gradient(135deg,#3df5e0,#27b9d6);color:#04202a;border:1px solid var(--mint);border-radius:14px 4px;padding:9px 20px;margin:8px 0 0 8px;cursor:pointer;min-height:44px}
+.btn.alt{background:none;color:var(--ink)}.btn.danger{background:none;color:#ff8fa3;border-color:#ff8fa3}
+.btn:disabled{opacity:.5}
+input,textarea,select{font:inherit;width:100%;background:#141844;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+label{display:block;color:var(--mute);font-size:.9rem}
+.item{border-bottom:1px solid var(--line);padding:10px 0}
+.item small{color:var(--mint)}
+.msg{min-height:1.6em;color:var(--mint)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffc94d;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>لوحة إدارة باشمهندس</h1>
+<p>دخول المالك فقط. لا يوجد تسجيل حسابات جديدة هنا.</p>
+
+<section id="loginBox" class="panel">
+  <h2>تسجيل الدخول</h2>
+  <form id="loginForm">
+    <label>البريد الإلكتروني<input id="email" type="email" required autocomplete="username" dir="ltr"></label>
+    <label>كلمة المرور<input id="password" type="password" required autocomplete="current-password" dir="ltr"></label>
+    <button class="btn" id="loginBtn">دخول</button>
+    <p class="msg" id="loginMsg" role="status"></p>
+  </form>
+</section>
+
+<section id="panel" hidden>
+  <div class="panel">
+    <p>مسجل كـ <b id="who" dir="ltr"></b></p>
+    <a class="btn alt" href="index.html">فتح الموقع</a>
+    <button class="btn alt" id="logoutBtn">تسجيل الخروج</button>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+
+  <div class="panel">
+    <h2 id="formTitle">إضافة عنصر</h2>
+    <form id="itemForm">
+      <input type="hidden" id="f_id">
+      <label>النوع
+        <select id="f_type">
+          <option value="device">جهاز</option>
+          <option value="article">مقال</option>
+          <option value="literary">نص أدبي</option>
+          <option value="project">مشروع</option>
+          <option value="link">رابط</option>
+        </select></label>
+      <label>العنوان<input id="f_title" required></label>
+      <label>النص / الوصف<textarea id="f_body" rows="4"></textarea></label>
+      <label>رابط خارجي (اختياري)<input id="f_url" type="url" dir="ltr" placeholder="https://"></label>
+      <label>رابط صورة (اختياري)<input id="f_image" type="url" dir="ltr" placeholder="https://"></label>
+      <label>رابط ملف PDF/APK (اختياري)<input id="f_file" type="url" dir="ltr" placeholder="https://"></label>
+      <label>رفع صورة أو PDF أو APK<input id="f_upload" type="file" accept="image/*,.pdf,.apk"></label>
+      <label>الترتيب<input id="f_sort" type="number" value="0"></label>
+      <label><input id="f_published" type="checkbox" checked style="width:auto"> منشور</label>
+      <button class="btn" id="saveBtn">حفظ</button>
+      <button class="btn alt" type="button" id="resetBtn">جديد</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>نصوص الموقع والتطبيق</h2>
+    <form id="textsForm">
+      <label>عنوان الواجهة<input id="t_hero_title"></label>
+      <label>نص الواجهة<textarea id="t_hero_text" rows="2"></textarea></label>
+      <label>نص «من أنا؟»<textarea id="t_about_text" rows="3"></textarea></label>
+      <label>رابط تحميل APK<input id="t_app_url" type="url" dir="ltr" placeholder="https://"></label>
+      <label>رفع APK<input id="t_app_upload" type="file" accept=".apk"></label>
+      <label>إصدار التطبيق<input id="t_app_version"></label>
+      <label>حجم التطبيق<input id="t_app_size"></label>
+      <label>تاريخ التحديث<input id="t_app_date"></label>
+      <button class="btn">حفظ النصوص</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>العناصر</h2>
+    <div id="items"></div>
+  </div>
+</section>
+</main>
+<script src="site-config.js"></script>
+<script>
+var cfg = window.BASHMOHANDES_SITE || {};
+var session = null;
+try { session = JSON.parse(localStorage.getItem("bashmohandes_site_session") || "null"); } catch (e) {}
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function isOwner(user) { return !!user && String(user.email || "").toLowerCase() === String(cfg.ownerEmail || "").toLowerCase(); }
+function authHeaders(extra) {
+  var h = { apikey: cfg.supabasePublishableKey, "Content-Type": "application/json" };
+  if (session && session.access_token) h.Authorization = "Bearer " + session.access_token;
+  return Object.assign(h, extra || {});
+}
+async function api(path, opts) {
+  var r = await fetch(cfg.supabaseUrl + path, Object.assign({ headers: authHeaders() }, opts || {}));
+  var text = await r.text();
+  var data = null; try { data = text ? JSON.parse(text) : null; } catch (e) {}
+  if (!r.ok) throw new Error((data && (data.message || data.error_description || data.error)) || ("خطأ " + r.status));
+  return data;
+}
+async function refreshIfNeeded() {
+  if (!session || !session.refresh_token) return;
+  if (session.expires_at && session.expires_at * 1000 > Date.now() + 60000) return;
+  var data = await api("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: JSON.stringify({ refresh_token: session.refresh_token }) });
+  session = data; localStorage.setItem("bashmohandes_site_session", JSON.stringify(session));
+}
+async function enterPanel() {
+  await refreshIfNeeded();
+  var user = await api("/auth/v1/user");
+  if (!isOwner(user)) {
+    session = null; localStorage.removeItem("bashmohandes_site_session");
+    $("loginMsg").textContent = "هذا الحساب ليس حساب المالك، ولا يملك صلاحية الإدارة.";
+    $("loginBox").hidden = false; $("panel").hidden = true;
+    return;
+  }
+  $("who").textContent = user.email;
+  $("loginBox").hidden = true; $("panel").hidden = false;
+  await loadItems(); await loadTexts();
+}
+$("loginForm").onsubmit = async function (e) {
+  e.preventDefault();
+  $("loginBtn").disabled = true; $("loginMsg").textContent = "جارٍ التحقق…";
+  try {
+    var data = await api("/auth/v1/token?grant_type=password", {
+      method: "POST",
+      body: JSON.stringify({ email: $("email").value.trim(), password: $("password").value })
+    });
+    $("password").value = "";
+    if (!isOwner(data.user)) { $("loginMsg").textContent = "هذا الحساب ليس حساب المالك، ولا يملك صلاحية الإدارة."; return; }
+    session = data; localStorage.setItem("bashmohandes_site_session", JSON.stringify(session));
+    $("loginMsg").textContent = "";
+    await enterPanel();
+  } catch (err) {
+    $("loginMsg").textContent = "تعذر الدخول. تأكد من البريد وكلمة المرور.";
+  } finally { $("loginBtn").disabled = false; }
+};
+$("logoutBtn").onclick = async function () {
+  try { await api("/auth/v1/logout", { method: "POST" }); } catch (e) {}
+  session = null; localStorage.removeItem("bashmohandes_site_session");
+  $("panel").hidden = true; $("loginBox").hidden = false;
+};
+async function uploadFile(file) {
+  var safe = file.name.replace(/[^\w.\-]+/g, "_");
+  var path = Date.now() + "-" + safe;
+  var r = await fetch(cfg.supabaseUrl + "/storage/v1/object/site-files/" + encodeURIComponent(path), {
+    method: "POST",
+    headers: { apikey: cfg.supabasePublishableKey, Authorization: "Bearer " + session.access_token, "Content-Type": file.type || "application/octet-stream", "x-upsert": "false" },
+    body: file
+  });
+  if (!r.ok) throw new Error("فشل رفع الملف (" + r.status + "). تأكد من تشغيل ملف SQL وإنشاء مخزن site-files.");
+  return cfg.supabaseUrl + "/storage/v1/object/public/site-files/" + encodeURIComponent(path);
+}
+var typeNames = { device: "جهاز", article: "مقال", literary: "نص أدبي", project: "مشروع", link: "رابط" };
+var allItems = [];
+async function loadItems() {
+  allItems = await api("/rest/v1/site_items?select=*&order=sort.asc,created_at.desc") || [];
+  $("items").innerHTML = allItems.length ? allItems.map(function (i) {
+    return '<div class="item"><b>' + esc(i.title) + '</b> <small>' + esc(typeNames[i.type] || i.type) + " · " + (i.published ? "منشور" : "غير منشور") + "</small>" +
+      (i.body ? "<p>" + esc(i.body) + "</p>" : "") +
+      '<button class="btn alt" data-edit="' + i.id + '">تعديل</button>' +
+      '<button class="btn alt" data-toggle="' + i.id + '">' + (i.published ? "إلغاء النشر" : "نشر") + "</button>" +
+      '<button class="btn danger" data-del="' + i.id + '">حذف</button></div>';
+  }).join("") : "<p>لا توجد عناصر بعد. المحتوى الأصلي في الموقع يعمل كما هو.</p>";
+  document.querySelectorAll("[data-edit]").forEach(function (b) { b.onclick = function () { editItem(b.dataset.edit); }; });
+  document.querySelectorAll("[data-toggle]").forEach(function (b) { b.onclick = function () { toggleItem(b.dataset.toggle); }; });
+  document.querySelectorAll("[data-del]").forEach(function (b) { b.onclick = function () { deleteItem(b.dataset.del); }; });
+}
+function editItem(id) {
+  var i = allItems.find(function (x) { return String(x.id) === String(id); }); if (!i) return;
+  $("f_id").value = i.id; $("f_type").value = i.type; $("f_title").value = i.title || "";
+  $("f_body").value = i.body || ""; $("f_url").value = i.url || "";
+  $("f_image").value = i.image_url || ""; $("f_file").value = i.file_url || "";
+  $("f_sort").value = i.sort || 0; $("f_published").checked = !!i.published;
+  $("formTitle").textContent = "تعديل عنصر"; scrollTo(0, 0);
+}
+async function toggleItem(id) {
+  var i = allItems.find(function (x) { return String(x.id) === String(id); }); if (!i) return;
+  try {
+    await api("/rest/v1/site_items?id=eq." + encodeURIComponent(id), { method: "PATCH", headers: authHeaders({ Prefer: "return=minimal" }), body: JSON.stringify({ published: !i.published }) });
+    $("msg").textContent = "تم التحديث."; await loadItems();
+  } catch (e) { $("msg").textContent = e.message; }
+}
+async function deleteItem(id) {
+  if (!confirm("حذف هذا العنصر نهائياً؟")) return;
+  try {
+    await api("/rest/v1/site_items?id=eq." + encodeURIComponent(id), { method: "DELETE", headers: authHeaders({ Prefer: "return=minimal" }) });
+    $("msg").textContent = "تم الحذف."; await loadItems();
+  } catch (e) { $("msg").textContent = e.message; }
+}
+$("resetBtn").onclick = function () { $("itemForm").reset(); $("f_id").value = ""; $("f_published").checked = true; $("formTitle").textContent = "إضافة عنصر"; };
+$("itemForm").onsubmit = async function (e) {
+  e.preventDefault(); $("saveBtn").disabled = true;
+  try {
+    var file = $("f_upload").files[0];
+    if (file) {
+      var url = await uploadFile(file);
+      if (/^image\//.test(file.type)) $("f_image").value = url; else $("f_file").value = url;
+    }
+    var row = {
+      type: $("f_type").value, title: $("f_title").value.trim(), body: $("f_body").value.trim(),
+      url: $("f_url").value.trim() || null, image_url: $("f_image").value.trim() || null,
+      file_url: $("f_file").value.trim() || null, sort: Number($("f_sort").value || 0),
+      published: $("f_published").checked, updated_at: new Date().toISOString()
+    };
+    if ($("f_id").value) {
+      await api("/rest/v1/site_items?id=eq." + encodeURIComponent($("f_id").value), { method: "PATCH", headers: authHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(row) });
+    } else {
+      await api("/rest/v1/site_items", { method: "POST", headers: authHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(row) });
+    }
+    $("msg").textContent = "تم الحفظ."; $("resetBtn").click(); await loadItems();
+  } catch (err) { $("msg").textContent = err.message; }
+  finally { $("saveBtn").disabled = false; }
+};
+var textKeys = ["hero_title", "hero_text", "about_text", "app_url", "app_version", "app_size", "app_date"];
+async function loadTexts() {
+  var rows = await api("/rest/v1/site_texts?select=key,value") || [];
+  rows.forEach(function (r) { var el = $("t_" + r.key); if (el) el.value = r.value || ""; });
+}
+$("textsForm").onsubmit = async function (e) {
+  e.preventDefault();
+  try {
+    var apk = $("t_app_upload").files[0];
+    if (apk) $("t_app_url").value = await uploadFile(apk);
+    var rows = textKeys.map(function (k) { return { key: k, value: $("t_" + k).value.trim(), updated_at: new Date().toISOString() }; })
+      .filter(function (r) { return r.value; });
+    if (rows.length) {
+      await api("/rest/v1/site_texts?on_conflict=key", {
+        method: "POST",
+        headers: authHeaders({ Prefer: "resolution=merge-duplicates,return=minimal" }),
+        body: JSON.stringify(rows)
+      });
+    }
+    $("msg").textContent = "تم حفظ النصوص.";
+  } catch (err) { $("msg").textContent = err.message; }
+};
+if (session && session.access_token) {
+  enterPanel().catch(function () {
+    session = null; localStorage.removeItem("bashmohandes_site_session");
+    $("loginBox").hidden = false; $("panel").hidden = true;
+  });
+}
+</script>
+</body>
+</html>
