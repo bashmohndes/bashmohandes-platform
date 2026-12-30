@@ -36,7 +36,17 @@ export async function submitReceipt({amount,method,reference,file}){
 export const getLesson=id=>rpc("get_lesson",{p_lesson_id:id});
 export const contentShare=()=>rpc("content_share",{});
 export const adminStudents=()=>table("profiles","?select=id,name,role,college,department,level,created_at&order=created_at.desc");
-export const adminPayments=()=>table("subscriptions","?select=*&order=created_at.desc");
+export async function adminPayments(){
+  try{ return await table("subscriptions","?select=*&order=created_at.desc"); }
+  catch{ return table("subscriptions","?select=*&order=id.desc"); }
+}
+export const adminProfileNames=()=>table("profiles","?select=id,name");
+export async function receiptSignedUrl(path){
+  if(!path) return null;
+  const d=await call("/storage/v1/object/sign/receipts/"+path,{body:{expiresIn:3600}});
+  const rel=d.signedURL||d.signedUrl;
+  return rel?cfg().supabaseUrl.replace(/\/$/,"")+"/storage/v1"+rel:null;
+}
 export const decidePayment=(id,approve,note)=>
   call("/functions/v1/approve-payment",{body:{payment_id:id,approve,note:note||null}});
 export const adminContent=()=>table("courses","?select=id,college,department,title,level,is_free,status&order=id");

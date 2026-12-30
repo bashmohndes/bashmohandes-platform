@@ -108,10 +108,12 @@
    <button class="btn small grad" type="button" data-copy="9843209">نسخ</button></div>
   <div class="copy-row"><div><span class="muted">رقم الهاتف / واتساب</span><b class="copy-val" dir="ltr">0115366414</b></div>
    <button class="btn small grad" type="button" data-copy="0115366414">نسخ</button></div>
-  <p class="muted">حوّل مبلغ <b>35,000 جنيه</b> بالضبط، واحتفظ بصورة إشعار التحويل.</p>
+  <p class="muted">حوّل مبلغ <b class="price-val">35,000 جنيه</b> بالضبط، واحتفظ بصورة إشعار التحويل.</p>
+  <p class="warn-box">⚠️ تنبيه: لا تُقبل أي تحويلة ناقصة عن سعر الاشتراك (<b class="price-val">35,000 جنيه</b>). أي مبلغ يُحوَّل ناقصاً لا يُفعِّل الاشتراك، والمنصة غير مسؤولة عنه.</p>
  </div>
- <form id="form-subscribe" class="card glass">
+ <form id="form-subscribe" class="card glass" novalidate>
   <h3>٢) ارفع إشعار التحويل</h3>
+  <label>المبلغ المحوَّل بالجنيه<input name="amount" type="number" inputmode="numeric" min="1" step="1" required placeholder="35000" autocomplete="off"></label>
   <label>رقم العملية / المرجع<input name="reference" required placeholder="رقم العملية من إشعار بنكك" autocomplete="off"></label>
   <label>صورة إشعار التحويل<input name="receipt" type="file" accept="image/*" required></label>
   <img id="receiptPreview" alt="معاينة الإشعار" hidden>
@@ -132,28 +134,45 @@
 <section class="screen" id="screen-account">
  <h2 class="screen-title">👤 حسابي</h2>
  <div id="authBox">
+  <div class="auth-hero glass">
+   <img src="icon.svg" alt="" class="auth-icon">
+   <h3>أهلاً بك في علومك 🎓</h3>
+   <p class="muted">سجّل دخولك أو أنشئ حسابك، وابدأ رحلتك في الإنجليزي الجامعي المتخصص.</p>
+  </div>
   <div class="tabs" role="tablist">
-   <button type="button" data-auth="login" aria-selected="true">تسجيل الدخول</button>
-   <button type="button" data-auth="register" aria-selected="false">إنشاء حساب</button>
+   <button type="button" data-auth="login" aria-selected="true">🔑 تسجيل الدخول</button>
+   <button type="button" data-auth="register" aria-selected="false">✨ إنشاء حساب</button>
    <button type="button" data-auth="reset" aria-selected="false">استعادة كلمة المرور</button>
   </div>
-  <form id="form-login" class="card glass">
-   <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
-   <label>كلمة المرور<input name="password" type="password" required autocomplete="current-password"></label>
-   <button class="btn grad" type="submit">دخول</button><p class="msg" aria-live="polite"></p>
+  <form id="form-login" class="card glass auth-form" novalidate>
+   <label class="field"><span class="field-label">📧 البريد الإلكتروني</span>
+    <input name="email" type="email" required autocomplete="email" placeholder="example@mail.com" dir="ltr"></label>
+   <label class="field"><span class="field-label">🔒 كلمة المرور</span>
+    <span class="pw-wrap"><input name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+    <button class="pw-toggle" type="button" aria-label="إظهار كلمة المرور">👁️</button></span></label>
+   <button class="btn grad" type="submit">دخول إلى علومك 🚀</button><p class="msg" aria-live="polite"></p>
   </form>
-  <form id="form-register" class="card glass" hidden>
-   <label>الاسم الكامل<input name="name" required autocomplete="name"></label>
-   <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
-   <label>رقم الهاتف<input name="phone" type="tel" autocomplete="tel" placeholder="اختياري"></label>
-   <label>كلمة المرور<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل"></label>
-   <label>الكلية<select name="college" id="collegeSelect" required></select></label>
-   <label>القسم<select name="department" id="departmentSelect"></select></label>
+  <form id="form-register" class="card glass auth-form" hidden novalidate>
+   <label class="field"><span class="field-label">👤 الاسم الكامل</span>
+    <input name="name" required autocomplete="name" placeholder="اسمك كما سيظهر في حسابك"></label>
+   <label class="field"><span class="field-label">📧 البريد الإلكتروني</span>
+    <input name="email" type="email" required autocomplete="email" placeholder="example@mail.com" dir="ltr"></label>
+   <label class="field"><span class="field-label">📱 رقم الهاتف</span>
+    <input name="phone" type="tel" autocomplete="tel" placeholder="اختياري" dir="ltr"></label>
+   <label class="field"><span class="field-label">🔒 كلمة المرور</span>
+    <span class="pw-wrap"><input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل مع أرقام">
+    <button class="pw-toggle" type="button" aria-label="إظهار كلمة المرور">👁️</button></span></label>
+   <label class="field"><span class="field-label">🏫 الكلية</span>
+    <select name="college" id="collegeSelect" required></select></label>
+   <label class="field"><span class="field-label">📚 القسم</span>
+    <select name="department" id="departmentSelect"></select></label>
    <label class="check"><input name="terms" type="checkbox" required> أوافق على الشروط والأحكام</label>
-   <button class="btn grad" type="submit">إنشاء الحساب</button><p class="msg" aria-live="polite"></p>
+   <button class="btn grad" type="submit">إنشاء حسابي ✨</button><p class="msg" aria-live="polite"></p>
+   <p class="muted small">بعد إنشاء الحساب سيصلك رابط تأكيد في بريدك — ادوسه وستدخل مباشرة إلى صفحة تفعيل الاشتراك دون تسجيل دخول إضافي.</p>
   </form>
-  <form id="form-reset" class="card glass" hidden>
-   <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
+  <form id="form-reset" class="card glass auth-form" hidden novalidate>
+   <label class="field"><span class="field-label">📧 البريد الإلكتروني</span>
+    <input name="email" type="email" required autocomplete="email" placeholder="example@mail.com" dir="ltr"></label>
    <button class="btn grad" type="submit">إرسال رابط الاستعادة</button><p class="msg" aria-live="polite"></p>
   </form>
  </div>
@@ -164,7 +183,7 @@
    <p class="muted" id="profileCollege"></p></div>
   </div>
   <button class="btn grad" type="button" data-go="payment">💳 اشتراكي والدفع</button><p></p>
-  <button class="btn ghost" type="button" data-go="admin">🛡️ لوحة المدير</button><p></p>
+  <button class="btn ghost" type="button" data-go="admin" id="adminBtn" hidden>🛡️ لوحة المدير</button><p id="adminBtnSpace" hidden></p>
   <button class="btn secondary" id="logout" type="button">تسجيل الخروج</button><p></p>
   <button class="btn danger" id="deleteAccount" type="button">حذف الحساب</button>
   <p id="accountMsg" aria-live="polite"></p>
@@ -174,7 +193,6 @@
 <section class="screen" id="screen-admin">
  <button class="back" type="button" data-go="account">→ حسابي</button>
  <h2 class="screen-title">🛡️ لوحة المدير</h2>
- <p class="notice">للمدير فقط — الخادم يتحقق من الدور في كل طلب.</p>
  <div class="tabs wrap-tabs" role="tablist">
   <button type="button" data-admin="students" aria-selected="true">الطلاب</button>
   <button type="button" data-admin="payments" aria-selected="false">المدفوعات</button>

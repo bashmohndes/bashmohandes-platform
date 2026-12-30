@@ -155,3 +155,34 @@ nav.bottom button[aria-current="page"]{color:#fff;background:var(--grad);
 fieldset{border:1.5px solid var(--line);border-radius:14px;margin:12px 0}
 legend{font-weight:800;padding:0 8px}
 @media (max-width:380px){.stats{grid-template-columns:repeat(2,1fr)}.hero-actions{flex-direction:column}}
+
+/* ===== علومك 2.2: دخول/إنشاء حساب + تحذير الدفع + بطاقة مراجعة المدير ===== */
+.auth-hero{text-align:center;padding:20px 16px 8px;margin-top:6px;position:relative;overflow:hidden}
+.auth-hero::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--grad)}
+.auth-icon{width:72px;height:72px;border-radius:20px;box-shadow:0 12px 30px rgba(139,92,246,.55)}
+.auth-hero h3{font-size:1.25rem;font-weight:900;margin-top:8px}
+.auth-form{padding:18px 16px}
+.field{display:block;margin-top:12px}
+.field-label{display:block;font-weight:800;margin-bottom:2px}
+.field input,.field select{margin-top:4px}
+.field.invalid input,.field.invalid select{border-color:var(--danger);box-shadow:0 0 0 3px rgba(244,63,94,.22)}
+.field-err{display:none;color:var(--danger);font-weight:700;font-size:.86rem;margin-top:3px}
+.field.invalid .field-err{display:block}
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{padding-inline-end:52px}
+.pw-toggle{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);
+ width:42px;height:42px;border:0;border-radius:12px;background:rgba(127,140,220,.16);
+ font-size:1.05rem;cursor:pointer}
+.auth-form .btn{margin-top:16px}
+.btn.loading{opacity:.75;pointer-events:none}
+.btn.loading::after{content:"";width:18px;height:18px;margin-inline-start:10px;border-radius:50%;
+ border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.warn-box{border:1.5px solid var(--danger);background:rgba(244,63,94,.1);color:var(--ink);
+ border-radius:14px;padding:12px 14px;font-weight:700;margin-top:12px}
+.pay-lines{margin:10px 0}
+.pay-lines p{margin:6px 0;font-size:1.02rem}
+.pay-lines b{color:var(--muted);font-weight:800}
+.admin-receipt{max-width:100%;max-height:320px;border-radius:14px;margin:8px 0;display:block}
+
+[hidden]{display:none!important}

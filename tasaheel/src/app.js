@@ -1,8 +1,9 @@
-import { configured, signIn, signUp, resetPassword, refreshSession } from "./services/auth.js";
+import { configured, signIn, signUp, resetPassword, refreshSession, getUser } from "./services/auth.js";
 import { examsConfigured, getExamQuestions, submitExam } from "./services/exams.js";
 import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
   ensureProfile, submitReceipt,
-  adminStudents, adminPayments, decidePayment, adminContent, setCourseStatus,
+  adminStudents, adminPayments, adminProfileNames, receiptSignedUrl,
+  decidePayment, adminContent, setCourseStatus,
   setCourseFree, adminExams, setExamStatus, getSettings, setPrice, addWisdom }
   from "./services/payments.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -49,7 +50,7 @@ function friendly(err){
   if(/weak_password|Password should/i.test(m))return "كلمة المرور ضعيفة. اختر 8 أحرف على الأقل مع أرقام.";
   if(/invalid.*email|Unable to validate email/i.test(m))return "اكتب بريداً إلكترونياً صحيحاً.";
   if(/pending/i.test(m))return "عندك طلب دفع قيد مراجعة المدير بالفعل.";
-  if(/amount/i.test(m))return "المبلغ يجب أن يكون 35,000 جنيه بالضبط.";
+  if(/amount/i.test(m))return "المبلغ المحوَّل ناقص أو غير مطابق لسعر الاشتراك — التحويلة الناقصة غير مقبولة والمنصة غير مسؤولة عنها.";
   if(/PGRST202|PGRST205|Could not find/i.test(m))
     return "تعذّر إتمام الطلب الآن. أرسل الإشعار واتساب وسنفعّل حسابك بعد المراجعة.";
   if(/admin|permission|42501/i.test(m))return "هذا القسم للمدير فقط.";
@@ -76,6 +77,8 @@ themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme!=="light");
 const NAV_SCREENS={home:"home",academy:"academy",colleges:"academy",college:"academy",
   progress:"progress",account:"account",payment:"account",admin:"account"};
 function go(name){
+  // لوحة المدير لا تظهر إلا للمدير (دور مؤكد من الخادم)
+  if(name==="admin"&&profile?.role!=="admin")name="account";
   $$(".screen").forEach(s=>s.classList.toggle("active",s.id==="screen-"+name));
   $$("nav.bottom button").forEach(b=>{
     if(b.dataset.go===NAV_SCREENS[name])b.setAttribute("aria-current","page");
@@ -90,19 +93,32 @@ $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 /* ===== الجلسة ===== */
 function getSession(){try{return JSON.parse(localStorage.getItem("session")||"null")}catch{return null}}
 function saveSession(r){if(r?.access_token)localStorage.setItem("session",JSON.stringify(r));}
-// رابط تأكيد البريد يرجع بالجلسة في العنوان
+// رابط تأكيد البريد: دخول مباشر بلا نموذج إضافي — نجلب بيانات المستخدم
+// برمز الدخول، ثم نوجّه لصفحة الدفع إن لم يوجد اشتراك نشط، وإلا للرئيسية.
+let hashEntry=false;
+async function enterWithSession(session,okText){
+  if(session?.access_token&&!session.user){
+    try{ session={...session,user:await getUser(session.access_token)}; }catch{/* يُستكمل لاحقاً */}
+  }
+  saveSession(session);
+  if(okText)toast(okText);
+  await refreshUserState();
+  const sub=await renderSubscription();
+  if(!sub||sub.status!=="approved")go("payment");else go("home");
+}
 (function captureHashSession(){
   if(!location.hash.includes("access_token="))return;
   const p=new URLSearchParams(location.hash.slice(1));
   const access_token=p.get("access_token");
-  if(access_token){
-    const prev=getSession()||{};
-    saveSession({...prev,access_token,refresh_token:p.get("refresh_token")||prev.refresh_token,
-      expires_at:Math.floor(Date.now()/1000)+Number(p.get("expires_in")||3600)});
-    history.replaceState(null,"",location.pathname+location.search);
-    toast("تم تأكيد بريدك ✅ أكمل تفعيل اشتراكك");
-    setTimeout(()=>go("payment"),600);
-  }
+  if(!access_token)return;
+  hashEntry=true;
+  const prev=getSession()||{};
+  const session={...prev,access_token,
+    refresh_token:p.get("refresh_token")||prev.refresh_token,
+    expires_at:Math.floor(Date.now()/1000)+Number(p.get("expires_in")||3600)};
+  history.replaceState(null,"",location.pathname+location.search);
+  saveSession(session);
+  enterWithSession(session,"تم تأكيد بريدك ✅ دخلت مباشرة").catch(()=>go("account"));
 })();
 async function restoreSession(){
   const s=getSession();
@@ -111,15 +127,27 @@ async function restoreSession(){
     try{const r=await refreshSession(s.refresh_token);saveSession(r);return r;}
     catch{localStorage.removeItem("session");return null;}
   }
+  if(s.access_token&&!s.user&&configured()){
+    try{const user=await getUser(s.access_token);
+      const full={...s,user};saveSession(full);return full;}
+    catch{/* تبقى الجلسة، وتُستكمل البيانات عند أول طلب ناجح */}
+  }
   return s;
 }
-let profile=null, subscription=null;
+let profile=null, subscription=null, currentPrice=PRICE_SDG;
+function updateAdminVisibility(){
+  const isAdmin=profile?.role==="admin";
+  const btn=$("#adminBtn"),sp=$("#adminBtnSpace");
+  if(btn)btn.hidden=!isAdmin;
+  if(sp)sp.hidden=!isAdmin;
+  if(!isAdmin&&$("#screen-admin").classList.contains("active"))go("account");
+}
 async function refreshUserState(){
   const s=getSession();
   const loggedIn=Boolean(s?.access_token);
   $("#authBox").hidden=loggedIn;
   $("#profileBox").hidden=!loggedIn;
-  if(!loggedIn){profile=null;subscription=null;updateSubChip();return;}
+  if(!loggedIn){profile=null;subscription=null;updateAdminVisibility();updateSubChip();return;}
   const meta=s.user?.user_metadata||{};
   const name=meta.name||profile?.name||"طالب علومك";
   $("#profileName").textContent=name;
@@ -134,6 +162,7 @@ async function refreshUserState(){
       $("#statLevel").textContent=profile.level||"A1";
     }
   }catch{/* الملف يُستكمل لاحقاً، لا رسالة خام */}
+  updateAdminVisibility();
   await renderSubscription();
 }
 function subStatusText(s){
@@ -168,6 +197,10 @@ async function renderSubscription(){
   }
   try{ subscription=await mySubscription(); }
   catch{ try{ subscription=await mySubscriptionDirect(); }catch{ subscription=null; } }
+  const price=Number(subscription?.price)||
+    Number((await getSettings().catch(()=>[]))[0]?.value?.monthly_price)||PRICE_SDG;
+  if(price>0){currentPrice=price;
+    $$(".price-val").forEach(e=>e.textContent=price.toLocaleString("en-US")+" جنيه");}
   if(el)el.textContent=subStatusText(subscription);
   updateSubChip();
   return subscription;
@@ -175,14 +208,16 @@ async function renderSubscription(){
 function updateWaLink(){
   const s=getSession(),meta=s?.user?.user_metadata||{};
   const ref=$('#form-subscribe [name="reference"]')?.value?.trim();
+  const amt=$('#form-subscribe [name="amount"]')?.value?.trim();
   const lines=["السلام عليكم، أنا "+(meta.name||profile?.name||"طالب في علومك"),
-    "حوّلت اشتراك علومك 35,000 جنيه إلى حساب بنكك "+BANKAK_ACCOUNT,
+    "حوّلت اشتراك علومك "+(amt||currentPrice.toLocaleString("en-US"))+" جنيه إلى حساب بنكك "+BANKAK_ACCOUNT,
     s?.user?.email?"بريدي: "+s.user.email:null,
     ref?"رقم العملية: "+ref:null,
     "سأرفق صورة إشعار التحويل هنا للتفعيل."].filter(Boolean);
   $("#waBtn").href="https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(lines.join("\n"));
 }
 $('#form-subscribe [name="reference"]').addEventListener("input",updateWaLink);
+$('#form-subscribe [name="amount"]').addEventListener("input",updateWaLink);
 
 /* ===== نسخ رقم الحساب والهاتف فقط ===== */
 $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
@@ -322,48 +357,97 @@ function setMsg(form,text,ok){
   const msg=form.querySelector(".msg");
   msg.className="msg "+(ok?"ok":"error");msg.textContent=text;
 }
+function setLoading(form,on,label){
+  const btn=form.querySelector('button[type="submit"]');
+  if(!btn)return;
+  if(on){btn.dataset.label=btn.textContent;btn.textContent=label;btn.disabled=true;btn.classList.add("loading");}
+  else{btn.textContent=btn.dataset.label||btn.textContent;btn.disabled=false;btn.classList.remove("loading");}
+}
+function fieldError(input,text){
+  const field=input.closest(".field")||input.parentElement;
+  field.classList.add("invalid");
+  let err=field.querySelector(".field-err");
+  if(!err){err=el("small","field-err");field.append(err);}
+  err.textContent=text;input.focus();
+  return false;
+}
+function clearFieldErrors(form){
+  form.querySelectorAll(".field.invalid").forEach(f=>f.classList.remove("invalid"));
+}
+$$(".auth-form input,.auth-form select").forEach(inp=>
+  inp.addEventListener("input",()=>inp.closest(".field")?.classList.remove("invalid")));
+$$(".pw-toggle").forEach(b=>b.onclick=()=>{
+  const input=b.parentElement.querySelector("input");
+  const show=input.type==="password";
+  input.type=show?"text":"password";
+  b.textContent=show?"🙈":"👁️";
+  b.setAttribute("aria-label",show?"إخفاء كلمة المرور":"إظهار كلمة المرور");
+});
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function validateAuth(form,{register=false}={}){
+  clearFieldErrors(form);
+  const email=form.querySelector('[name="email"]');
+  if(register){
+    const name=form.querySelector('[name="name"]');
+    if(!name.value.trim())return fieldError(name,"اكتب اسمك الكامل.");
+  }
+  if(!EMAIL_RE.test(email.value.trim()))return fieldError(email,"اكتب بريداً إلكترونياً صحيحاً.");
+  const pw=form.querySelector('[name="password"]');
+  if(pw){
+    if(!pw.value)return fieldError(pw,"اكتب كلمة المرور.");
+    if(register&&pw.value.length<8)
+      return fieldError(pw,"كلمة المرور 8 أحرف على الأقل، ويفضل مع أرقام.");
+  }
+  if(register&&!form.querySelector('[name="terms"]').checked){
+    setMsg(form,"وافق على الشروط والأحكام أولاً.",false);return false;
+  }
+  return true;
+}
 async function afterAuth(session,form,okText){
-  if(session?.access_token)saveSession(session);
   setMsg(form,okText,true);
-  await refreshUserState();
-  const sub=await renderSubscription();
-  // صفحة الدفع مباشرة بعد إنشاء الحساب / الدخول بلا اشتراك نشط
-  if(!sub||sub.status!=="approved")go("payment");else go("home");
+  await enterWithSession(session,null);
 }
 $("#form-login").onsubmit=async e=>{
-  e.preventDefault();const fd=new FormData(e.target);
-  setMsg(e.target,"جارٍ تسجيل الدخول…",true);
+  e.preventDefault();const form=e.target,fd=new FormData(form);
+  if(!validateAuth(form))return;
+  setLoading(form,true,"جارٍ تسجيل الدخول…");setMsg(form,"",true);
   try{
     const r=await signIn(fd.get("email").trim(),fd.get("password"));
-    await afterAuth(r,e.target,"تم تسجيل الدخول ✅");
-  }catch(err){setMsg(e.target,friendly(err),false);}
+    await afterAuth(r,form,"تم تسجيل الدخول ✅");
+  }catch(err){setMsg(form,friendly(err),false);}
+  finally{setLoading(form,false);}
 };
 $("#form-register").onsubmit=async e=>{
-  e.preventDefault();const fd=new FormData(e.target);
-  setMsg(e.target,"جارٍ إنشاء حسابك…",true);
+  e.preventDefault();const form=e.target,fd=new FormData(form);
+  if(!validateAuth(form,{register:true}))return;
+  setLoading(form,true,"جارٍ إنشاء حسابك…");setMsg(form,"",true);
   try{
     const r=await signUp(fd.get("email").trim(),fd.get("password"),
       {name:fd.get("name").trim(),phone:fd.get("phone"),college:fd.get("college"),
        department:fd.get("department")});
     if(r?.access_token){
-      await afterAuth(r,e.target,"تم إنشاء الحساب ✅");
+      await afterAuth(r,form,"تم إنشاء الحساب ✅ أكمل تفعيل اشتراكك");
+    }else if(r?.user&&Array.isArray(r.user.identities)&&r.user.identities.length===0){
+      setMsg(form,"هذا البريد مسجل من قبل. سجّل دخولك مباشرة.",false);
     }else{
-      setMsg(e.target,"تم إنشاء حسابك ✅ افتح بريدك وادوس رابط التأكيد، ثم سجّل دخولك لتفعيل الاشتراك.",true);
-      toast("تحقق من بريدك لتأكيد الحساب 📧");
-      go("payment");
+      setMsg(form,"تم إنشاء حسابك ✅ افتح بريدك وادوس رابط التأكيد — وستدخل مباشرة إلى صفحة تفعيل الاشتراك دون تسجيل دخول إضافي.",true);
+      toast("تحقق من بريدك وادوس رابط التأكيد 📧");
     }
-  }catch(err){setMsg(e.target,friendly(err),false);}
+  }catch(err){setMsg(form,friendly(err),false);}
+  finally{setLoading(form,false);}
 };
 $("#form-reset").onsubmit=async e=>{
-  e.preventDefault();const fd=new FormData(e.target);
-  setMsg(e.target,"جارٍ الإرسال…",true);
+  e.preventDefault();const form=e.target,fd=new FormData(form);
+  if(!validateAuth(form))return;
+  setLoading(form,true,"جارٍ الإرسال…");setMsg(form,"",true);
   try{
     await resetPassword(fd.get("email").trim());
-    setMsg(e.target,"إن كان البريد مسجلاً، سيصلك رابط الاستعادة. تحقق من بريدك.",true);
-  }catch(err){setMsg(e.target,friendly(err),false);}
+    setMsg(form,"إن كان البريد مسجلاً، سيصلك رابط الاستعادة. تحقق من بريدك.",true);
+  }catch(err){setMsg(form,friendly(err),false);}
+  finally{setLoading(form,false);}
 };
 $("#logout").onclick=async()=>{
-  localStorage.removeItem("session");profile=null;subscription=null;
+  localStorage.removeItem("session");profile=null;subscription=null;updateAdminVisibility();
   $("#welcome").textContent="أهلاً بك في علومك ✨";$("#statLevel").textContent="—";
   await refreshUserState();go("account");toast("تم تسجيل الخروج");
 };
@@ -401,17 +485,42 @@ async function checkReceiptFile(file){
   return true;
 }
 $('#form-subscribe [name="receipt"]').addEventListener("change",e=>checkReceiptFile(e.target.files[0]));
+function parseAmount(v){
+  const digits=String(v??"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[^0-9]/g,"");
+  return digits?Number(digits):NaN;
+}
 $("#form-subscribe").onsubmit=async e=>{
   e.preventDefault();const fd=new FormData(e.target),file=fd.get("receipt");
+  const amount=parseAmount(fd.get("amount"));
+  if(!Number.isFinite(amount)||amount<=0){
+    setMsg(e.target,"اكتب المبلغ المحوَّل بالجنيه أولاً.",false);
+    e.target.querySelector('[name="amount"]').focus();return;
+  }
+  if(amount<currentPrice){
+    setMsg(e.target,"⚠️ المبلغ المحوَّل ("+amount.toLocaleString("en-US")+
+      " جنيه) ناقص عن سعر الاشتراك ("+currentPrice.toLocaleString("en-US")+
+      " جنيه). التحويلة الناقصة غير مقبولة ولا تُفعِّل الاشتراك، والمنصة غير مسؤولة عن أي مبلغ يُحوَّل ناقصاً.",false);
+    e.target.querySelector('[name="amount"]').focus();return;
+  }
+  if(amount>currentPrice){
+    setMsg(e.target,"المبلغ أكبر من سعر الاشتراك ("+currentPrice.toLocaleString("en-US")+
+      " جنيه). حوّل السعر بالضبط ثم ارفع الإشعار.",false);
+    e.target.querySelector('[name="amount"]').focus();return;
+  }
+  if(!String(fd.get("reference")||"").trim()){
+    setMsg(e.target,"اكتب رقم العملية من إشعار بنكك.",false);
+    e.target.querySelector('[name="reference"]').focus();return;
+  }
   if(!getSession()?.access_token){
     setMsg(e.target,"أنشئ حسابك أو سجّل دخولك أولاً، ثم ارفع الإشعار.",false);
     go("account");return;
   }
   if(!(await checkReceiptFile(file)))return;
-  setMsg(e.target,"جارٍ رفع الإشعار…",true);
+  setLoading(e.target,true,"جارٍ رفع الإشعار…");setMsg(e.target,"",true);
   try{
     await ensureProfile().catch(()=>null);
-    await submitReceipt({amount:PRICE_SDG,method:"بنكك",
+    await submitReceipt({amount,method:"بنكك",
       reference:fd.get("reference").trim(),file});
     if(receiptHash){
       const seen=JSON.parse(localStorage.getItem("receiptHashes")||"[]");
@@ -423,7 +532,7 @@ $("#form-subscribe").onsubmit=async e=>{
   }catch(err){
     setMsg(e.target,friendly(err)+" يمكنك إرسال الإشعار واتساب من الزر أسفل الصفحة.",false);
     updateWaLink();
-  }
+  }finally{setLoading(e.target,false);}
 };
 
 /* ===== الامتحانات ===== */
@@ -500,7 +609,11 @@ function adminCard(title,lines,buttons=[]){
 }
 async function renderAdmin(tab){
   currentAdminTab=tab;
-  if(!getSession()?.access_token){adminMsg("سجّل دخولك بحساب المدير أولاً.");return;}
+  if(!getSession()?.access_token||profile?.role!=="admin"){
+    // الطالب لا يرى اللوحة أصلاً — رجوع صامت لحسابه
+    if($("#screen-admin").classList.contains("active"))go("account");
+    return;
+  }
   const box=adminMsg("جارٍ التحميل من الخادم…");
   try{
     if(tab==="students"){
@@ -512,14 +625,48 @@ async function renderAdmin(tab){
     }else if(tab==="payments"){
       const rows=await adminPayments();box.innerHTML="";
       if(!rows.length)adminMsg("لا طلبات دفع بعد.");
-      rows.forEach(r=>box.append(adminCard("دفعة #"+r.id+" — "+r.status,
-        ["المبلغ: "+r.amount+" جنيه · الطريقة: "+(r.payment_method||"—")+
-         " · المرجع: "+(r.reference||"—"),
-         "الإشعار: "+(r.receipt_url||"—"),
-         r.expires_at?"ينتهي: "+new Date(r.expires_at).toLocaleDateString("ar-SD"):""],
-        r.status==="pending"
-          ?[["قبول وتفعيل شهر",()=>decidePayment(r.id,true)],
-            ["رفض",()=>decidePayment(r.id,false)]]:[])));
+      const names={};
+      try{(await adminProfileNames()).forEach(r=>names[r.id]=r.name);}catch{/* الاسم يُعرض غير مسجل */}
+      const statusAr={pending:"قيد المراجعة",approved:"مقبولة ✅",
+        rejected:"مرفوضة",expired:"منتهية"};
+      for(const r of rows){
+        const card=el("section","card glass");
+        card.append(el("h3",null,"طلب اشتراك #"+r.id+" — "+(statusAr[r.status]||r.status)));
+        const lines=el("div","pay-lines");
+        const line=(label,value)=>{
+          const p=el("p");p.append(el("b",null,label+" : "),document.createTextNode(value));
+          lines.append(p);
+        };
+        line("الاسم",names[r.user_id]||"غير مسجل");
+        line("التاريخ",r.created_at
+          ?new Date(r.created_at).toLocaleString("ar-SD",
+             {dateStyle:"medium",timeStyle:"short"})
+          :"غير مسجل");
+        line("المبلغ المحول",(r.amount??"غير مسجل")+" جنيه");
+        line("رقم العملية",r.reference||"غير مسجل");
+        card.append(lines);
+        if(r.receipt_url){
+          const img=el("img","admin-receipt");img.alt="صورة إشعار التحويل";img.hidden=true;
+          const link=el("a","btn small ghost","عرض صورة الإشعار");
+          link.target="_blank";link.rel="noopener";link.hidden=true;
+          card.append(img,link);
+          receiptSignedUrl(r.receipt_url).then(url=>{
+            if(!url)return;
+            img.src=url;img.hidden=false;link.href=url;link.hidden=false;
+          }).catch(()=>{/* يبقى الطلب قابلاً للمراجعة من بياناته */});
+        }
+        if(r.status==="pending"){
+          [["قبول وتفعيل شهر",()=>decidePayment(r.id,true)],
+           ["رفض",()=>decidePayment(r.id,false)]].forEach(([label,fn])=>{
+            const b=el("button","btn small grad",label);b.type="button";b.style.margin="4px";
+            b.onclick=async()=>{b.disabled=true;
+              try{await fn();adminMsg("تم ✅ حدّث التبويب لعرض الحالة الجديدة.");}
+              catch(err){adminMsg(friendly(err),true);}};
+            card.append(b);
+          });
+        }
+        box.append(card);
+      }
     }else if(tab==="content"){
       const rows=await adminContent();box.innerHTML="";
       if(!rows.length)adminMsg("لا كورسات في قاعدة البيانات بعد — ازرع المحتوى واعتمده من هنا.");
