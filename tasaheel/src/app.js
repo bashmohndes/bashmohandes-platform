@@ -11,6 +11,7 @@ import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
   from "./services/payments.js";
 import {createGestureDetector,createIdleGuard,ownerAccessDecision,ownerFlowOutcome,OWNER_FLOW_MESSAGES,biometricMessage,OWNER_GESTURE} from "./owner-access.js";
 import {initEncyclopedia,renderEncAdmin,renderDepartmentRefs,renderCollegeSearch,contentCounts,searchTerms,openTermByKey,favoriteTerms,lastActivity,quizResults} from "./encyclopedia.js";
+import {initCurriculum,renderCollegeCurriculum,renderCurriculumAdmin} from "./curriculum.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const BANKAK_ACCOUNT="9843209", OWNER_PHONE="0115366414", OWNER_WA="249115366414";
 let profile=null, subscription=null, currentPrice=PRICE_SDG;
@@ -440,12 +441,17 @@ function myCollegeName(){
 }
 // الكلية المختارة عند التسجيل تفتح كل أقسامها تلقائياً بعد اعتماد الاشتراك،
 // وبقية الكليات المدفوعة تبقى مقفلة (والمنع الفعلي من الخادم RLS/get_lesson).
+function subscribedCollegeName(){
+  // الاشتراك مربوط بكليته على الخادم (fix-oloumak-8)؛ تغيير كلية الملف
+  // بعد القبول لا يفتح كلية أخرى. الاحتياطي للاشتراكات القديمة: كلية الملف.
+  return normalizedSubscription(subscription)?.college||myCollegeName();
+}
 function collegeLocked(c,tab){
   if(tab!=="paid")return false;
   if(profile?.role==="admin")return false;
-  return !(isApprovedSub()&&c.name===myCollegeName());
+  return !(isApprovedSub()&&c.name===subscribedCollegeName());
 }
-function collegeUnlocked(c){return profile?.role==="admin"||(isApprovedSub()&&c.name===myCollegeName())}
+function collegeUnlocked(c){return profile?.role==="admin"||(isApprovedSub()&&c.name===subscribedCollegeName())}
 function collegeButton(c,tab){
   const lock=collegeLocked(c,tab);
   const mine=c.name===myCollegeName()&&tab==="paid";
@@ -564,6 +570,8 @@ function openCollege(c,tab){
     card.append(el("p","notice","هذه كليتك التي اخترتها عند التسجيل. كل أقسامها تفتح تلقائياً بعد الدفع وقبول المدير اشتراكك."));
   if(CATALOG&&c.name===CATALOG.filled_college.name)
     card.append(el("span","badge","أول كلية ممتلئة بالمصطلحات: "+CATALOG.filled_college.terms_count+" مصطلحاً"));
+  const currBox=el("div");card.append(currBox);
+  renderCollegeCurriculum(currBox,c).catch(()=>{currBox.innerHTML="";});
   const searchBox=el("div","card glass");card.append(searchBox);
   renderCollegeSearch(searchBox,c.name,collegeUnlocked(c)).catch(()=>{});
   card.append(el("h3",null,"الأقسام والتخصصات"+(lock?" — معاينة مجانية 🔒":" — مفتوحة كلها ✅")));
@@ -1329,6 +1337,8 @@ async function renderAdmin(tab){
       await renderOwnerSecurity(box);
     }else if(tab==="encyclopedia"){
       await renderEncAdmin(box);
+    }else if(tab==="curriculum"){
+      await renderCurriculumAdmin(box);
     }else if(tab==="chats"){
       await renderAdminChats(box);
     }else if(tab==="students"){
@@ -1970,6 +1980,11 @@ function renderProgress(){
 }
 
 initEncyclopedia({go,toast,friendly,isAdmin:()=>profile?.role==="admin",isUnlocked:()=>isApprovedSub(),myCollege:()=>myCollegeName(),goPayment:()=>go("payment")});
+initCurriculum({go,toast,userData,saveUserData,isAdmin:()=>profile?.role==="admin",
+  isUnlockedCollege:name=>collegeUnlocked({name}),goPayment:()=>go("payment"),
+  structure:()=>STRUCTURE,
+  openDepartment:(collegeName,dept)=>{const f=findCollege(collegeName);
+    if(f)openDepartment(f.college,dept,"paid");}});
 /* ===== بدء التشغيل ===== */
 go("home");
 load().catch(()=>{$("#searchResults").append(el("p","muted","تعذر تحميل هيكل الكليات."));});

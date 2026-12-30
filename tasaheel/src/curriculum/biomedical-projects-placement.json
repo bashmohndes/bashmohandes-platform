@@ -1,0 +1,934 @@
+{
+  "projects": [
+    {
+      "id": "bme-beyond-project-01",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "أجهزة المراقبة الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "title_en": "Educational Patient Monitor System Design",
+      "title_ar": "تصميم تعليمي لنظام جهاز مراقبة مريض",
+      "level": "Advanced",
+      "objective_en": "Design, on paper or in simulation, an educational patient monitor covering sensing, signal conditioning, processing, alarms, display, power, and safety.",
+      "objective_ar": "تصميم جهاز مراقبة مريض تعليمي على الورق أو بالمحاكاة يشمل الاستشعار وتهيئة الإشارة والمعالجة والإنذارات والعرض والتغذية والسلامة.",
+      "instructions_en": [
+        "Define intended educational use, users, measured parameters, and explicit non-clinical limits.",
+        "Draw a block diagram from sensors to display and alarms, labelling signals and units.",
+        "Specify each block: input range, sampling, filtering, power needs, and failure behaviour.",
+        "Design alarm logic with thresholds, delays, priorities, and a false-alarm reduction idea.",
+        "Complete a risk table: hazard, cause, harm, control, and verification test.",
+        "Write a test plan using simulators or recorded data only, with pass criteria.",
+        "Present the design, limitations, and what certified development would additionally require."
+      ],
+      "help_ar": "ابدأ بالمخطط الكتلي قبل أي تفاصيل، واجعل كل قرار مبرراً برقم أو سبب. ركّز على سلامة الإنذارات وسلوك الجهاز عند فشل حساس أو انقطاع التغذية، ولا تدّعِ أن التصميم صالح للاستخدام السريري.",
+      "deliverables": [
+        "Block diagram with labelled signals and units",
+        "Specification table for every block",
+        "Alarm logic table",
+        "Risk management table",
+        "Simulator-only test plan with pass criteria",
+        "Short presentation or report in English with Arabic summary"
+      ],
+      "rubric": [
+        {
+          "criterion_en": "System architecture and signal chain",
+          "criterion_ar": "معمارية النظام وسلسلة الإشارة",
+          "weight": 25,
+          "descriptor_ar": "مخطط كامل من الحساس إلى العرض مع إشارات ووحدات صحيحة."
+        },
+        {
+          "criterion_en": "Specifications and engineering justification",
+          "criterion_ar": "المواصفات والتبرير الهندسي",
+          "weight": 20,
+          "descriptor_ar": "أرقام مبررة للمدى وأخذ العينات والترشيح والتغذية."
+        },
+        {
+          "criterion_en": "Alarm design and usability",
+          "criterion_ar": "تصميم الإنذارات وقابلية الاستخدام",
+          "weight": 20,
+          "descriptor_ar": "عتبات وأولويات وتقليل إنذارات كاذبة بوضوح."
+        },
+        {
+          "criterion_en": "Risk management and safety",
+          "criterion_ar": "إدارة المخاطر والسلامة",
+          "weight": 20,
+          "descriptor_ar": "أخطار وضوابط واختبارات تحقق واقعية."
+        },
+        {
+          "criterion_en": "Test plan, documentation and presentation",
+          "criterion_ar": "خطة الاختبار والتوثيق والعرض",
+          "weight": 15,
+          "descriptor_ar": "اختبارات بمحاكاة فقط ومعايير نجاح وعرض منظم."
+        }
+      ],
+      "safety_ar": "مشروع تعليمي تصميمي فقط: ليس تدريباً معتمداً ولا يخوّل بناء أو استخدام جهاز موصول بمريض. تُستخدم المحاكاة والبيانات المسجلة فقط، وأي جهاز حقيقي يحتاج تطويراً واعتماداً تنظيمياً كاملاً.",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "language": "en+ar",
+      "unit": "Medical Device Design Project",
+      "prerequisites": []
+    },
+    {
+      "id": "bme-beyond-project-02",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "المعايرة والصيانة",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "title_en": "Preventive Maintenance and Calibration Plan for a Virtual Device Fleet",
+      "title_ar": "خطة صيانة وقائية ومعايرة تعليمية لأسطول أجهزة افتراضي",
+      "level": "Advanced",
+      "objective_en": "Build a complete educational maintenance and calibration plan for a fictional fleet, with risk priorities, schedules, indicators, and escalation rules.",
+      "objective_ar": "بناء خطة صيانة ومعايرة تعليمية كاملة لأسطول افتراضي مع أولويات مخاطر وجداول ومؤشرات وقواعد تصعيد.",
+      "instructions_en": [
+        "Create a virtual fleet of at least 24 devices across three clinical areas with unique IDs.",
+        "Classify each device by clinical risk and justify the classification.",
+        "Assign preventive maintenance tasks and intervals, noting tools, parts, and staff skills.",
+        "Add calibration or performance-verification tasks with reference standards and tolerances.",
+        "Build a 12-week schedule that avoids overloading any single week or area.",
+        "Define indicators and targets: on-time completion, overdue, downtime, repeat faults.",
+        "Write escalation, quarantine, and replacement-planning rules for failed or overdue devices."
+      ],
+      "help_ar": "اجعل الأسطول افتراضياً بالكامل وصرّح بذلك. رتّب الأولويات بالمخاطر السريرية لا بعدد الأجهزة، ووازن عبء العمل عبر الأسابيع، واربط كل مؤشر بقرار إداري واضح عند تجاوز هدفه.",
+      "deliverables": [
+        "Asset register for the virtual fleet",
+        "Risk classification with justification",
+        "Maintenance and calibration task matrix",
+        "12-week schedule",
+        "Indicator dashboard design with targets",
+        "Escalation, quarantine and replacement rules"
+      ],
+      "rubric": [
+        {
+          "criterion_en": "Asset register and traceability",
+          "criterion_ar": "سجل الأصول والتتبع",
+          "weight": 20,
+          "descriptor_ar": "هويات فريدة ومواقع وحالات وسجلات مكتملة."
+        },
+        {
+          "criterion_en": "Risk-based prioritisation",
+          "criterion_ar": "الأولويات القائمة على المخاطر",
+          "weight": 20,
+          "descriptor_ar": "تصنيف مخاطر مبرر ينعكس على الجدولة."
+        },
+        {
+          "criterion_en": "Maintenance and calibration tasks",
+          "criterion_ar": "مهام الصيانة والمعايرة",
+          "weight": 25,
+          "descriptor_ar": "مهام وفترات ومراجع وحدود سماح واقعية."
+        },
+        {
+          "criterion_en": "Schedule feasibility and workload balance",
+          "criterion_ar": "جدوى الجدول وتوازن العبء",
+          "weight": 15,
+          "descriptor_ar": "توزيع متوازن عبر 12 أسبوعاً والمناطق."
+        },
+        {
+          "criterion_en": "Indicators, escalation and documentation",
+          "criterion_ar": "المؤشرات والتصعيد والتوثيق",
+          "weight": 20,
+          "descriptor_ar": "مؤشرات بأهداف وقواعد تصعيد وعزل واضحة."
+        }
+      ],
+      "safety_ar": "مشروع تعليمي على أسطول افتراضي فقط: ليس تدريباً معتمداً ولا يخوّل صيانة أو معايرة جهاز حقيقي موصول بمريض. العمل الحقيقي يتطلب تأهيلاً ووثائق الشركة المصنعة وإجراءات معتمدة وإشرافاً مؤسسياً.",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "language": "en+ar",
+      "unit": "Device Management Project",
+      "prerequisites": []
+    }
+  ],
+  "placement": {
+    "english": [
+      {
+        "id": "place-eng-01",
+        "axis": "english",
+        "skill": "grammar",
+        "level_band": "foundation",
+        "type": "mcq",
+        "question_en": "The monitor ___ on the bedside table.",
+        "question_ar": "جهاز المراقبة ___ على الطاولة بجانب السرير.",
+        "options": [
+          "is",
+          "are",
+          "be",
+          "were yesterday"
+        ],
+        "answer": "is",
+        "tolerance": null,
+        "explanation_ar": "الفاعل مفرد في الحاضر فيُستخدم is.",
+        "review_lesson_ids": [
+          "bme-eng-01"
+        ],
+        "tag": "grammar"
+      },
+      {
+        "id": "place-eng-02",
+        "axis": "english",
+        "skill": "vocabulary",
+        "level_band": "foundation",
+        "type": "mcq",
+        "question_en": "Which word means a device that measures body temperature?",
+        "question_ar": "أي كلمة تعني جهازاً يقيس حرارة الجسم؟",
+        "options": [
+          "thermometer",
+          "ventilator",
+          "stretcher",
+          "syringe"
+        ],
+        "answer": "thermometer",
+        "tolerance": null,
+        "explanation_ar": "thermometer هو مقياس الحرارة.",
+        "review_lesson_ids": [
+          "bme-eng-01"
+        ],
+        "tag": "vocabulary"
+      },
+      {
+        "id": "place-eng-03",
+        "axis": "english",
+        "skill": "grammar",
+        "level_band": "foundation",
+        "type": "fill_blank",
+        "question_en": "Yesterday, the engineer ___ the faulty cable. (replace)",
+        "question_ar": "بالأمس ___ المهندس الكابل المعطوب.",
+        "options": [],
+        "answer": "replaced",
+        "tolerance": null,
+        "explanation_ar": "الماضي البسيط من replace هو replaced.",
+        "review_lesson_ids": [
+          "bme-eng-02"
+        ],
+        "tag": "grammar"
+      },
+      {
+        "id": "place-eng-04",
+        "axis": "english",
+        "skill": "reading",
+        "level_band": "foundation",
+        "type": "reading",
+        "question_en": "Label: 'Keep dry. Store between 5 and 25 degrees Celsius.' What must you avoid?",
+        "question_ar": "ملصق: يُحفظ جافاً بين 5 و25 درجة مئوية. ما الذي يجب تجنبه؟",
+        "options": [
+          "Water and extreme temperatures",
+          "Reading the label",
+          "Using a shelf",
+          "Checking the date"
+        ],
+        "answer": "Water and extreme temperatures",
+        "tolerance": null,
+        "explanation_ar": "التعليمات تطلب الجفاف ومدى حرارة محدداً.",
+        "review_lesson_ids": [
+          "bme-eng-02"
+        ],
+        "tag": "reading"
+      },
+      {
+        "id": "place-eng-05",
+        "axis": "english",
+        "skill": "vocabulary",
+        "level_band": "intermediate",
+        "type": "mcq",
+        "question_en": "A device that is 'overdue' for maintenance is ___ .",
+        "question_ar": "الجهاز المتأخر عن الصيانة يكون ___ .",
+        "options": [
+          "past its due date",
+          "newly purchased",
+          "fully charged",
+          "sterile"
+        ],
+        "answer": "past its due date",
+        "tolerance": null,
+        "explanation_ar": "overdue تعني تجاوز تاريخ الاستحقاق.",
+        "review_lesson_ids": [
+          "bme-beyond-02"
+        ],
+        "tag": "vocabulary"
+      },
+      {
+        "id": "place-eng-06",
+        "axis": "english",
+        "skill": "grammar",
+        "level_band": "intermediate",
+        "type": "mcq",
+        "question_en": "The alarm ___ before the nurse entered the room.",
+        "question_ar": "انطلق الإنذار قبل دخول الممرضة الغرفة.",
+        "options": [
+          "had sounded",
+          "sound",
+          "sounds tomorrow",
+          "sounding yesterday always"
+        ],
+        "answer": "had sounded",
+        "tolerance": null,
+        "explanation_ar": "الماضي التام يعبّر عن حدث قبل حدث ماضٍ آخر.",
+        "review_lesson_ids": [
+          "bme-eng-03"
+        ],
+        "tag": "grammar"
+      },
+      {
+        "id": "place-eng-07",
+        "axis": "english",
+        "skill": "reading",
+        "level_band": "intermediate",
+        "type": "reading",
+        "question_en": "Note: 'Do not use if the packaging is damaged.' A torn sterile pack should be ___ .",
+        "question_ar": "ملاحظة: لا تستخدم إذا تضررت العبوة. العبوة المعقمة الممزقة يجب أن ___ .",
+        "options": [
+          "rejected",
+          "used quickly",
+          "taped and used",
+          "given to another patient"
+        ],
+        "answer": "rejected",
+        "tolerance": null,
+        "explanation_ar": "تلف العبوة يلغي ضمان التعقيم فيُرفض المنتج.",
+        "review_lesson_ids": [
+          "bme-eng-03"
+        ],
+        "tag": "reading"
+      },
+      {
+        "id": "place-eng-08",
+        "axis": "english",
+        "skill": "writing-professional",
+        "level_band": "intermediate",
+        "type": "mcq",
+        "question_en": "Which sentence is most professional for a service report?",
+        "question_ar": "أي جملة هي الأكثر مهنية لتقرير خدمة؟",
+        "options": [
+          "Inspection found a loose connector; the device passed testing after reseating it.",
+          "The thing was broken but now it is fine maybe.",
+          "I fixed it, trust me.",
+          "Device bad, cable bad, all bad."
+        ],
+        "answer": "Inspection found a loose connector; the device passed testing after reseating it.",
+        "tolerance": null,
+        "explanation_ar": "الجملة المهنية تذكر الملاحظة والإجراء ونتيجة الاختبار.",
+        "review_lesson_ids": [
+          "bme-beyond-01"
+        ],
+        "tag": "writing-professional"
+      },
+      {
+        "id": "place-eng-09",
+        "axis": "english",
+        "skill": "grammar",
+        "level_band": "advanced",
+        "type": "mcq",
+        "question_en": "Had the leakage test been performed earlier, the fault ___ detected sooner.",
+        "question_ar": "لو أُجري اختبار التسرب مبكراً لكان العطل ___ أبكر.",
+        "options": [
+          "would have been",
+          "will be",
+          "is being",
+          "has yesterday"
+        ],
+        "answer": "would have been",
+        "tolerance": null,
+        "explanation_ar": "الشرط الثالث: would have been + التصريف الثالث.",
+        "review_lesson_ids": [
+          "bme-beyond-03"
+        ],
+        "tag": "grammar"
+      },
+      {
+        "id": "place-eng-10",
+        "axis": "english",
+        "skill": "vocabulary",
+        "level_band": "advanced",
+        "type": "mcq",
+        "question_en": "'Traceability' of a calibration means the result can be ___ .",
+        "question_ar": "تتبع المعايرة يعني أن النتيجة يمكن ___ .",
+        "options": [
+          "linked through references to a national or international standard",
+          "kept secret",
+          "repeated without records",
+          "guessed from experience"
+        ],
+        "answer": "linked through references to a national or international standard",
+        "tolerance": null,
+        "explanation_ar": "التتبع سلسلة مراجع موثقة حتى معيار أعلى.",
+        "review_lesson_ids": [
+          "bme-beyond-03"
+        ],
+        "tag": "vocabulary"
+      },
+      {
+        "id": "place-eng-11",
+        "axis": "english",
+        "skill": "reading",
+        "level_band": "advanced",
+        "type": "reading",
+        "question_en": "Abstract: 'Sensitivity was 92% but specificity only 61%, causing many false alarms.' The main weakness is ___ .",
+        "question_ar": "ملخص: الحساسية 92% لكن النوعية 61% فقط مما سبب إنذارات كاذبة كثيرة. الضعف الرئيس هو ___ .",
+        "options": [
+          "many false positives",
+          "missing true cases",
+          "slow display",
+          "high cost"
+        ],
+        "answer": "many false positives",
+        "tolerance": null,
+        "explanation_ar": "النوعية المنخفضة تعني إيجابيات كاذبة وإنذارات زائفة.",
+        "review_lesson_ids": [
+          "bme-beyond-04"
+        ],
+        "tag": "reading"
+      },
+      {
+        "id": "place-eng-12",
+        "axis": "english",
+        "skill": "writing-professional",
+        "level_band": "advanced",
+        "type": "mcq",
+        "question_en": "Which email opening best escalates an overdue ventilator service?",
+        "question_ar": "أي افتتاحية بريد تصعّد خدمة جهاز تنفس متأخرة بأفضل شكل؟",
+        "options": [
+          "I am writing to escalate the overdue preventive maintenance of ventilator VEN-003, due on 10 May, and request an urgent access decision.",
+          "Hey, ventilator thing is late again.",
+          "Someone should maybe look at machines sometime.",
+          "Urgent urgent urgent, reply now."
+        ],
+        "answer": "I am writing to escalate the overdue preventive maintenance of ventilator VEN-003, due on 10 May, and request an urgent access decision.",
+        "tolerance": null,
+        "explanation_ar": "التصعيد المهني يحدد الجهاز والتاريخ والقرار المطلوب.",
+        "review_lesson_ids": [
+          "bme-beyond-02"
+        ],
+        "tag": "writing-professional"
+      },
+      {
+        "id": "place-eng-13",
+        "axis": "english",
+        "skill": "grammar",
+        "level_band": "advanced",
+        "type": "fill_blank",
+        "question_en": "The results suggest that the new alarm algorithm ___ false alarms without reducing sensitivity. (reduce)",
+        "question_ar": "تشير النتائج إلى أن خوارزمية الإنذار الجديدة ___ الإنذارات الكاذبة دون خفض الحساسية.",
+        "options": [],
+        "answer": "reduces",
+        "tolerance": null,
+        "explanation_ar": "الفاعل algorithm مفرد فيأخذ reduces.",
+        "review_lesson_ids": [
+          "bme-beyond-04"
+        ],
+        "tag": "grammar"
+      },
+      {
+        "id": "place-eng-14",
+        "axis": "english",
+        "skill": "writing-professional",
+        "level_band": "advanced",
+        "type": "true_false",
+        "question_en": "A professional report should state evidence and test results, not only opinions.",
+        "question_ar": "التقرير المهني يجب أن يذكر الأدلة ونتائج الاختبار لا الآراء فقط.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "tolerance": null,
+        "explanation_ar": "الأدلة والقياسات أساس التقرير المهني الموثوق.",
+        "review_lesson_ids": [
+          "bme-beyond-01"
+        ],
+        "tag": "writing-professional"
+      }
+    ],
+    "specialty": [
+      {
+        "id": "place-spec-01",
+        "axis": "specialty",
+        "skill": "signals",
+        "level_band": "foundation",
+        "type": "mcq",
+        "question_en": "What does ECG measure?",
+        "question_ar": "ماذا يقيس تخطيط القلب؟",
+        "options": [
+          "Electrical activity of the heart",
+          "Blood glucose",
+          "Lung volume",
+          "Bone density"
+        ],
+        "answer": "Electrical activity of the heart",
+        "tolerance": null,
+        "explanation_ar": "ECG يسجل النشاط الكهربائي للقلب.",
+        "review_lesson_ids": [
+          "bme-spec-01"
+        ],
+        "tag": "signals"
+      },
+      {
+        "id": "place-spec-02",
+        "axis": "specialty",
+        "skill": "sensors",
+        "level_band": "foundation",
+        "type": "mcq",
+        "question_en": "A thermistor changes ___ with temperature.",
+        "question_ar": "الثرمستور يغيّر ___ مع الحرارة.",
+        "options": [
+          "resistance",
+          "colour only",
+          "weight",
+          "shape permanently"
+        ],
+        "answer": "resistance",
+        "tolerance": null,
+        "explanation_ar": "مقاومة الثرمستور تتغير مع درجة الحرارة.",
+        "review_lesson_ids": [
+          "bme-spec-01"
+        ],
+        "tag": "sensors"
+      },
+      {
+        "id": "place-spec-03",
+        "axis": "specialty",
+        "skill": "imaging",
+        "level_band": "foundation",
+        "type": "true_false",
+        "question_en": "Ultrasound imaging uses high-frequency sound waves.",
+        "question_ar": "التصوير بالموجات فوق الصوتية يستخدم موجات صوتية عالية التردد.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "tolerance": null,
+        "explanation_ar": "الألتراساوند يعتمد على صدى موجات صوتية عالية التردد.",
+        "review_lesson_ids": [
+          "bme-spec-02"
+        ],
+        "tag": "imaging"
+      },
+      {
+        "id": "place-spec-04",
+        "axis": "specialty",
+        "skill": "safety",
+        "level_band": "foundation",
+        "type": "mcq",
+        "question_en": "Why is protective earth important?",
+        "question_ar": "لماذا التأريض الواقي مهم؟",
+        "options": [
+          "It carries fault current and reduces shock risk",
+          "It improves screen brightness",
+          "It stores patient data",
+          "It cools the device"
+        ],
+        "answer": "It carries fault current and reduces shock risk",
+        "tolerance": null,
+        "explanation_ar": "التأريض الواقي يمرر تيار العطل ويقلل خطر الصدمة.",
+        "review_lesson_ids": [
+          "bme-spec-03"
+        ],
+        "tag": "safety"
+      },
+      {
+        "id": "place-spec-05",
+        "axis": "specialty",
+        "skill": "signals",
+        "level_band": "intermediate",
+        "type": "calculation",
+        "question_en": "Heart rate is 75 beats per minute. What is the period of one beat in seconds?",
+        "question_ar": "معدل القلب 75 نبضة في الدقيقة، ما زمن النبضة الواحدة بالثواني؟",
+        "options": [],
+        "answer": 0.8,
+        "tolerance": 0.05,
+        "explanation_ar": "60/75 = 0.8 ثانية.",
+        "review_lesson_ids": [
+          "bme-spec-01"
+        ],
+        "tag": "signals"
+      },
+      {
+        "id": "place-spec-06",
+        "axis": "specialty",
+        "skill": "sensors",
+        "level_band": "intermediate",
+        "type": "mcq",
+        "question_en": "Pulse oximetry mainly estimates oxygen saturation using ___ .",
+        "question_ar": "قياس التأكسج النبضي يقدّر تشبع الأكسجين أساساً باستخدام ___ .",
+        "options": [
+          "light absorption at two wavelengths",
+          "X-ray attenuation",
+          "magnetic resonance",
+          "sound reflection only"
+        ],
+        "answer": "light absorption at two wavelengths",
+        "tolerance": null,
+        "explanation_ar": "يقارن امتصاص الضوء عند طولين موجيين.",
+        "review_lesson_ids": [
+          "bme-spec-02"
+        ],
+        "tag": "sensors"
+      },
+      {
+        "id": "place-spec-07",
+        "axis": "specialty",
+        "skill": "imaging",
+        "level_band": "intermediate",
+        "type": "mcq",
+        "question_en": "In CT, the image is reconstructed from ___ .",
+        "question_ar": "في التصوير المقطعي تُبنى الصورة من ___ .",
+        "options": [
+          "X-ray attenuation measurements at many angles",
+          "reflected ultrasound echoes",
+          "radiofrequency signals in a magnet",
+          "visible light photographs"
+        ],
+        "answer": "X-ray attenuation measurements at many angles",
+        "tolerance": null,
+        "explanation_ar": "CT يجمع قياسات توهين الأشعة من زوايا كثيرة.",
+        "review_lesson_ids": [
+          "bme-spec-02"
+        ],
+        "tag": "imaging"
+      },
+      {
+        "id": "place-spec-08",
+        "axis": "specialty",
+        "skill": "calibration",
+        "level_band": "intermediate",
+        "type": "calculation",
+        "question_en": "A pressure device reads 104 mmHg against a 100 mmHg reference. Percent error?",
+        "question_ar": "يقرأ جهاز ضغط 104 مقابل مرجع 100، ما نسبة الخطأ؟",
+        "options": [],
+        "answer": 4,
+        "tolerance": 0.1,
+        "explanation_ar": "(104-100)/100×100 = +4%.",
+        "review_lesson_ids": [
+          "bme-beyond-03"
+        ],
+        "tag": "calibration"
+      },
+      {
+        "id": "place-spec-09",
+        "axis": "specialty",
+        "skill": "maintenance",
+        "level_band": "intermediate",
+        "type": "mcq",
+        "question_en": "The best first step in troubleshooting a reported fault is to ___ .",
+        "question_ar": "أفضل خطوة أولى في تتبع عطل مُبلَّغ هي ___ .",
+        "options": [
+          "record the symptom, model, settings and error codes",
+          "replace the main board",
+          "open the device immediately",
+          "restart repeatedly"
+        ],
+        "answer": "record the symptom, model, settings and error codes",
+        "tolerance": null,
+        "explanation_ar": "توثيق العرض والأدلة يسبق أي استبدال.",
+        "review_lesson_ids": [
+          "bme-beyond-01"
+        ],
+        "tag": "maintenance"
+      },
+      {
+        "id": "place-spec-10",
+        "axis": "specialty",
+        "skill": "safety",
+        "level_band": "advanced",
+        "type": "mcq",
+        "question_en": "A device fails its leakage current limit. The correct action is to ___ .",
+        "question_ar": "جهاز فشل في حد تيار التسرب، الإجراء الصحيح هو ___ .",
+        "options": [
+          "quarantine it pending repair and full retest",
+          "return it if the display works",
+          "raise the limit",
+          "use it only at night"
+        ],
+        "answer": "quarantine it pending repair and full retest",
+        "tolerance": null,
+        "explanation_ar": "فشل السلامة يفرض العزل والإصلاح وإعادة الاختبار.",
+        "review_lesson_ids": [
+          "bme-beyond-03"
+        ],
+        "tag": "safety"
+      },
+      {
+        "id": "place-spec-11",
+        "axis": "specialty",
+        "skill": "signals",
+        "level_band": "advanced",
+        "type": "calculation",
+        "question_en": "A signal sampled at 500 Hz can represent frequencies below what Nyquist limit in Hz?",
+        "question_ar": "إشارة مأخوذة عيناتها عند 500 هرتز تمثل ترددات أقل من أي حد نايكويست بالهرتز؟",
+        "options": [],
+        "answer": 250,
+        "tolerance": 1,
+        "explanation_ar": "حد نايكويست نصف تردد أخذ العينات: 250 هرتز.",
+        "review_lesson_ids": [
+          "bme-spec-04"
+        ],
+        "tag": "signals"
+      },
+      {
+        "id": "place-spec-12",
+        "axis": "specialty",
+        "skill": "maintenance",
+        "level_band": "advanced",
+        "type": "reading",
+        "question_en": "Fleet data: repeat faults on one pump model doubled after a new cleaning chemical was introduced. The best next step is to ___ .",
+        "question_ar": "بيانات أسطول: تضاعفت أعطال طراز مضخة بعد إدخال مادة تنظيف جديدة. أفضل خطوة تالية هي ___ .",
+        "options": [
+          "investigate chemical compatibility and review the trend with users",
+          "ignore the trend",
+          "replace all pumps immediately",
+          "stop recording faults"
+        ],
+        "answer": "investigate chemical compatibility and review the trend with users",
+        "tolerance": null,
+        "explanation_ar": "الاتجاه الزمني يشير لسبب محتمل يجب التحقيق فيه.",
+        "review_lesson_ids": [
+          "bme-beyond-02"
+        ],
+        "tag": "maintenance"
+      },
+      {
+        "id": "place-spec-13",
+        "axis": "specialty",
+        "skill": "calibration",
+        "level_band": "advanced",
+        "type": "true_false",
+        "question_en": "Calibration without a traceable reference still proves measurement accuracy.",
+        "question_ar": "المعايرة دون مرجع قابل للتتبع تثبت دقة القياس مع ذلك.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "tolerance": null,
+        "explanation_ar": "دون مرجع قابل للتتبع لا إثبات للدقة.",
+        "review_lesson_ids": [
+          "bme-beyond-03"
+        ],
+        "tag": "calibration"
+      },
+      {
+        "id": "place-spec-14",
+        "axis": "specialty",
+        "skill": "safety",
+        "level_band": "advanced",
+        "type": "fill_blank",
+        "question_en": "Routine checks that detect performance drift over time are called quality ___.",
+        "question_ar": "الفحوص الروتينية التي تكتشف انحراف الأداء عبر الزمن تسمى ضبط ___.",
+        "options": [],
+        "answer": "control",
+        "tolerance": null,
+        "explanation_ar": "المصطلح الكامل quality control.",
+        "review_lesson_ids": [
+          "bme-beyond-03"
+        ],
+        "tag": "safety"
+      }
+    ]
+  },
+  "references": [
+    {
+      "id": "ref-bme-01",
+      "title": "Medical devices",
+      "author_or_org": "World Health Organization (WHO)",
+      "publisher": "WHO",
+      "year": null,
+      "url": "https://www.who.int/health-topics/medical-devices",
+      "license": "تحقق من ترخيص المصدر",
+      "license_note_ar": "تحقق من ترخيص المصدر وشروط إعادة الاستخدام قبل نسخ أي نص أو صورة؛ شرح علومك أصلي ولا ينقل نص المصدر.",
+      "linked_lesson_ids": [
+        "bme-beyond-02",
+        "bme-beyond-04"
+      ],
+      "college": "الهندسة الطبية الحيوية",
+      "department": "الأجهزة الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "level": "Intermediate",
+      "status": "Published",
+      "reviewed_at": "2026-12-31",
+      "content_version": "1.0",
+      "source": "مرجع خارجي مفتوح/مؤسسي — شرح علومك أصلي"
+    },
+    {
+      "id": "ref-bme-02",
+      "title": "Medical Devices",
+      "author_or_org": "U.S. Food and Drug Administration (FDA)",
+      "publisher": "FDA",
+      "year": null,
+      "url": "https://www.fda.gov/medical-devices",
+      "license": "تحقق من ترخيص المصدر",
+      "license_note_ar": "تحقق من ترخيص المصدر وشروط إعادة الاستخدام قبل نسخ أي نص أو صورة؛ شرح علومك أصلي ولا ينقل نص المصدر.",
+      "linked_lesson_ids": [
+        "bme-beyond-04"
+      ],
+      "college": "الهندسة الطبية الحيوية",
+      "department": "الأجهزة الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "level": "Intermediate",
+      "status": "Published",
+      "reviewed_at": "2026-12-31",
+      "content_version": "1.0",
+      "source": "مرجع خارجي مفتوح/مؤسسي — شرح علومك أصلي"
+    },
+    {
+      "id": "ref-bme-03",
+      "title": "National Institute of Biomedical Imaging and Bioengineering (NIBIB)",
+      "author_or_org": "National Institutes of Health (NIH)",
+      "publisher": "NIBIB",
+      "year": null,
+      "url": "https://www.nibib.nih.gov/",
+      "license": "تحقق من ترخيص المصدر",
+      "license_note_ar": "تحقق من ترخيص المصدر وشروط إعادة الاستخدام قبل نسخ أي نص أو صورة؛ شرح علومك أصلي ولا ينقل نص المصدر.",
+      "linked_lesson_ids": [
+        "bme-beyond-04"
+      ],
+      "college": "الهندسة الطبية الحيوية",
+      "department": "الأجهزة الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "level": "Intermediate",
+      "status": "Published",
+      "reviewed_at": "2026-12-31",
+      "content_version": "1.0",
+      "source": "مرجع خارجي مفتوح/مؤسسي — شرح علومك أصلي"
+    },
+    {
+      "id": "ref-bme-04",
+      "title": "Anatomy and Physiology",
+      "author_or_org": "OpenStax",
+      "publisher": "OpenStax, Rice University",
+      "year": null,
+      "url": "https://openstax.org/details/books/anatomy-and-physiology",
+      "license": "CC BY 4.0 (تحقق من ترخيص المصدر)",
+      "license_note_ar": "تحقق من ترخيص المصدر وشروط إعادة الاستخدام قبل نسخ أي نص أو صورة؛ شرح علومك أصلي ولا ينقل نص المصدر.",
+      "linked_lesson_ids": [
+        "bme-beyond-04"
+      ],
+      "college": "الهندسة الطبية الحيوية",
+      "department": "الأجهزة الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "level": "Intermediate",
+      "status": "Published",
+      "reviewed_at": "2026-12-31",
+      "content_version": "1.0",
+      "source": "مرجع خارجي مفتوح/مؤسسي — شرح علومك أصلي"
+    },
+    {
+      "id": "ref-bme-05",
+      "title": "MIT OpenCourseWare",
+      "author_or_org": "Massachusetts Institute of Technology",
+      "publisher": "MIT",
+      "year": null,
+      "url": "https://ocw.mit.edu/",
+      "license": "تحقق من ترخيص المصدر لكل مقرر",
+      "license_note_ar": "تحقق من ترخيص المصدر وشروط إعادة الاستخدام قبل نسخ أي نص أو صورة؛ شرح علومك أصلي ولا ينقل نص المصدر.",
+      "linked_lesson_ids": [
+        "bme-beyond-01",
+        "bme-beyond-04"
+      ],
+      "college": "الهندسة الطبية الحيوية",
+      "department": "الإلكترونيات الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "level": "Intermediate",
+      "status": "Published",
+      "reviewed_at": "2026-12-31",
+      "content_version": "1.0",
+      "source": "مرجع خارجي مفتوح/مؤسسي — شرح علومك أصلي"
+    },
+    {
+      "id": "ref-bme-06",
+      "title": "Medical devices: information for users and patients",
+      "author_or_org": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+      "publisher": "GOV.UK",
+      "year": null,
+      "url": "https://www.gov.uk/topic/medicines-medical-devices-blood/medical-devices-regulation-safety",
+      "license": "تحقق من ترخيص المصدر (Open Government Licence عادة)",
+      "license_note_ar": "تحقق من ترخيص المصدر وشروط إعادة الاستخدام قبل نسخ أي نص أو صورة؛ شرح علومك أصلي ولا ينقل نص المصدر.",
+      "linked_lesson_ids": [
+        "bme-beyond-02",
+        "bme-beyond-03"
+      ],
+      "college": "الهندسة الطبية الحيوية",
+      "department": "السلامة الكهربائية الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "level": "Intermediate",
+      "status": "Published",
+      "reviewed_at": "2026-12-31",
+      "content_version": "1.0",
+      "source": "مرجع خارجي مفتوح/مؤسسي — شرح علومك أصلي"
+    },
+    {
+      "id": "ref-bme-07",
+      "title": "International Electrotechnical Commission (IEC)",
+      "author_or_org": "IEC",
+      "publisher": "IEC",
+      "year": null,
+      "url": "https://iec.ch/",
+      "license": "تحقق من ترخيص المصدر؛ نصوص المعايير غالباً مدفوعة",
+      "license_note_ar": "تحقق من ترخيص المصدر وشروط إعادة الاستخدام قبل نسخ أي نص أو صورة؛ شرح علومك أصلي ولا ينقل نص المصدر.",
+      "linked_lesson_ids": [
+        "bme-beyond-03",
+        "bme-beyond-04"
+      ],
+      "college": "الهندسة الطبية الحيوية",
+      "department": "السلامة الكهربائية الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "level": "Intermediate",
+      "status": "Published",
+      "reviewed_at": "2026-12-31",
+      "content_version": "1.0",
+      "source": "مرجع خارجي مفتوح/مؤسسي — شرح علومك أصلي"
+    },
+    {
+      "id": "ref-bme-08",
+      "title": "National Institute for Occupational Safety and Health (NIOSH)",
+      "author_or_org": "Centers for Disease Control and Prevention (CDC)",
+      "publisher": "CDC/NIOSH",
+      "year": null,
+      "url": "https://www.cdc.gov/niosh/",
+      "license": "تحقق من ترخيص المصدر",
+      "license_note_ar": "تحقق من ترخيص المصدر وشروط إعادة الاستخدام قبل نسخ أي نص أو صورة؛ شرح علومك أصلي ولا ينقل نص المصدر.",
+      "linked_lesson_ids": [
+        "bme-beyond-03"
+      ],
+      "college": "الهندسة الطبية الحيوية",
+      "department": "السلامة الكهربائية الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "level": "Intermediate",
+      "status": "Published",
+      "reviewed_at": "2026-12-31",
+      "content_version": "1.0",
+      "source": "مرجع خارجي مفتوح/مؤسسي — شرح علومك أصلي"
+    },
+    {
+      "id": "ref-bme-09",
+      "title": "NHS conditions, treatments and services information",
+      "author_or_org": "National Health Service (NHS)",
+      "publisher": "NHS",
+      "year": null,
+      "url": "https://www.nhs.uk/",
+      "license": "تحقق من ترخيص المصدر",
+      "license_note_ar": "تحقق من ترخيص المصدر وشروط إعادة الاستخدام قبل نسخ أي نص أو صورة؛ شرح علومك أصلي ولا ينقل نص المصدر.",
+      "linked_lesson_ids": [
+        "bme-beyond-02"
+      ],
+      "college": "الهندسة الطبية الحيوية",
+      "department": "الأجهزة الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "level": "Intermediate",
+      "status": "Published",
+      "reviewed_at": "2026-12-31",
+      "content_version": "1.0",
+      "source": "مرجع خارجي مفتوح/مؤسسي — شرح علومك أصلي"
+    }
+  ]
+}

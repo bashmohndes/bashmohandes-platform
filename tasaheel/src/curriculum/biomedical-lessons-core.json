@@ -1,0 +1,2098 @@
+{
+  "lessons": [
+    {
+      "id": "bme-eng-01",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "الأجهزة الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "english",
+      "unit": "التواصل المهني / Professional Communication",
+      "level": "Elementary",
+      "title_en": "Introducing and Describing a Medical Device",
+      "title_ar": "التعريف بالجهاز الطبي ووصفه",
+      "objective_en": "Introduce a medical device, describe its parts and function, and state its basic specifications clearly.",
+      "objective_ar": "التعريف بجهاز طبي ووصف أجزائه ووظيفته وذكر مواصفاته الأساسية بوضوح.",
+      "prerequisites": [],
+      "duration_min": 45,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "A clear device introduction answers four questions: What is it? What does it measure or do? Who uses it? What are its main parts? For example: 'This is a patient monitor. It measures heart rate, blood pressure, and oxygen saturation. The screen shows the values, and the alarm warns the staff when a value is outside the set limits.' Short, ordered sentences help nurses, doctors, and engineers understand the same device without confusion. A learner can practise this structure with a thermometer, an oximeter, and a blood-pressure monitor, changing only the function, parts, and specifications each time.",
+        "arabic_explanation": "عند التعريف بجهاز طبي نبدأ بالاسم ثم الوظيفة ثم المستخدم ثم الأجزاء الرئيسة. مثال: هذا جهاز مراقبة مريض، يقيس نبض القلب وضغط الدم وتشبع الأكسجين. تعرض الشاشة القيم، وينبه الإنذار الطاقم عند خروج قيمة عن الحدود المضبوطة. الترتيب المنطقي والجمل القصيرة يجعلان الوصف مفهوماً للممرض والطبيب والمهندس، ويمنعان الخلط بين وظيفة الجهاز ومواصفاته أو ملحقاته. ويمكن للمتعلم التدرب على هذا التركيب مع ميزان حرارة وجهاز أكسجين وجهاز ضغط، مغيراً الوظيفة والأجزاء والمواصفات فقط في كل مرة، حتى يصبح الوصف عادة مهنية ثابتة.",
+        "vocabulary": [
+          {
+            "term_en": "patient monitor",
+            "term_ar": "جهاز مراقبة المريض",
+            "definition_en": "A device that continuously measures and displays vital signs.",
+            "explanation_ar": "جهاز يقيس العلامات الحيوية ويعرضها باستمرار.",
+            "pronunciation": "/ˈpeɪʃnt ˈmɒnɪtə/",
+            "context_en": "The patient monitor is beside the bed.",
+            "related": [
+              "screen",
+              "alarm",
+              "vital signs"
+            ],
+            "example_en": "The patient monitor displays heart rate and SpO2.",
+            "term_ref": "Patient Monitor"
+          },
+          {
+            "term_en": "specification",
+            "term_ar": "مواصفة",
+            "definition_en": "A stated technical detail such as range, accuracy, or power supply.",
+            "explanation_ar": "تفصيل فني معلن مثل المدى أو الدقة أو مصدر الطاقة.",
+            "pronunciation": "/ˌspesɪfɪˈkeɪʃn/",
+            "context_en": "Check the specification before you compare two models.",
+            "related": [
+              "range",
+              "accuracy",
+              "model"
+            ],
+            "example_en": "The specification gives a temperature range of 0 to 50 degrees Celsius.",
+            "term_ref": null
+          },
+          {
+            "term_en": "accessory",
+            "term_ar": "ملحق",
+            "definition_en": "An extra part used with a device, such as a cable or probe.",
+            "explanation_ar": "جزء إضافي يستخدم مع الجهاز مثل الكابل أو المجس.",
+            "pronunciation": "/əkˈsesəri/",
+            "context_en": "Keep every accessory with its device.",
+            "related": [
+              "cable",
+              "probe",
+              "cuff"
+            ],
+            "example_en": "The blood-pressure cuff is an accessory of the monitor.",
+            "term_ref": null
+          },
+          {
+            "term_en": "display",
+            "term_ar": "شاشة عرض / يعرض",
+            "definition_en": "A screen, or to show information on a screen.",
+            "explanation_ar": "شاشة، أو إظهار المعلومات على شاشة.",
+            "pronunciation": "/dɪˈspleɪ/",
+            "context_en": "The display is bright and easy to read.",
+            "related": [
+              "screen",
+              "value",
+              "waveform"
+            ],
+            "example_en": "The display shows a green ECG waveform.",
+            "term_ref": null
+          },
+          {
+            "term_en": "alarm limit",
+            "term_ar": "حد الإنذار",
+            "definition_en": "A preset value that triggers a warning when it is crossed.",
+            "explanation_ar": "قيمة مضبوطة مسبقاً تطلق تحذيراً عند تجاوزها.",
+            "pronunciation": "/əˈlɑːm ˈlɪmɪt/",
+            "context_en": "Set the alarm limit for each patient carefully.",
+            "related": [
+              "warning",
+              "threshold",
+              "alert"
+            ],
+            "example_en": "If heart rate passes the alarm limit, the monitor sounds an alarm.",
+            "term_ref": null
+          }
+        ],
+        "scientific_content": {
+          "en": "A good description separates function, parts, and specifications. Function uses present simple verbs: measures, displays, records, and warns. Parts are named with location phrases: on the front panel, at the back, and beside the screen. Specifications need numbers and units, for example a 12.1-inch display, a heart-rate range of 15 to 300 beats per minute, and a rechargeable battery. Avoid vague words such as 'very good' or 'powerful'. Instead, give a checkable fact. When you do not know a value, say 'I will check the manual' rather than guessing. This habit protects patients and builds trust in the engineering team. Finally, close with one safety or care note, such as cleaning the cuff between patients or charging the battery after use, and ask whether the listener has any question before you finish the introduction.",
+          "ar": "افصل في الوصف بين الوظيفة والأجزاء والمواصفات. استخدم المضارع البسيط للوظيفة: يقيس ويعرض ويسجل وينبه. اذكر مكان الجزء بعبارات مثل في اللوحة الأمامية أو بجانب الشاشة. المواصفات تحتاج أرقاماً ووحدات، مثل شاشة 12.1 بوصة ومدى نبض من 15 إلى 300 نبضة في الدقيقة وبطارية قابلة للشحن. تجنب كلمات غامضة مثل جيد جداً، وقدم حقيقة قابلة للتحقق، وإذا لم تعرف قيمة فقل سأتحقق من الدليل بدل التخمين. واختم بملاحظة سلامة أو عناية واحدة، مثل تنظيف كفة الضغط بين المرضى أو شحن البطارية بعد الاستخدام، واسأل المستمع إن كان لديه سؤال قبل إنهاء التعريف، فذلك يجعل الوصف كاملاً ومهنياً وآمناً في الوقت نفسه دائماً.",
+          "equations": []
+        },
+        "language_practice": [
+          {
+            "skill": "grammar",
+            "prompt_en": "Complete: The monitor ___ heart rate and SpO2. (measure)",
+            "prompt_ar": "أكمل بالفعل الصحيح.",
+            "answer_en": "measures",
+            "explanation_ar": "مع الفاعل المفرد في المضارع البسيط نضيف s إلى الفعل."
+          },
+          {
+            "skill": "sentence",
+            "prompt_en": "Write one sentence describing where the screen is.",
+            "prompt_ar": "اكتب جملة تصف مكان الشاشة.",
+            "answer_en": "The screen is on the front panel of the monitor.",
+            "explanation_ar": "استخدم عبارة مكان واضحة مثل on the front panel."
+          },
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Choose the best word: A cable and a probe are ___.",
+            "prompt_ar": "اختر الكلمة المناسبة.",
+            "answer_en": "accessories",
+            "explanation_ar": "الكابل والمجس ملحقات تستخدم مع الجهاز."
+          },
+          {
+            "skill": "speaking",
+            "prompt_en": "Introduce a pulse oximeter in three sentences.",
+            "prompt_ar": "عرّف بجهاز قياس الأكسجين في ثلاث جمل.",
+            "answer_en": "This is a pulse oximeter. It measures oxygen saturation and pulse rate. The sensor is placed on the finger.",
+            "explanation_ar": "اذكر الاسم ثم الوظيفة ثم مكان الحساس."
+          },
+          {
+            "skill": "writing",
+            "prompt_en": "Write a two-line description of a thermometer with one specification.",
+            "prompt_ar": "اكتب وصفاً من سطرين لميزان حرارة مع مواصفة واحدة.",
+            "answer_en": "This is a digital thermometer. It measures body temperature from 32 to 42 degrees Celsius.",
+            "explanation_ar": "المواصفة الجيدة تحمل رقماً ووحدة."
+          }
+        ],
+        "practical_application": {
+          "en": "In pairs, choose a training device or a picture of one. Student A introduces it in one minute while Student B listens and writes the function, two parts, and one specification. Then change roles with a different device. Do not open or move any device connected to a patient; this is a classroom speaking activity only.",
+          "ar": "في ثنائيات اختر جهاز تدريب أو صورة جهاز. يعرّف الطالب الأول بالجهاز في دقيقة، ويكتب الثاني الوظيفة وجزأين ومواصفة واحدة، ثم يتبادلان الأدوار. لا تفتح أو تحرك أي جهاز موصول بمريض؛ هذا نشاط تحدث تعليمي فقط.",
+          "steps": [
+            "Name the device.",
+            "State its main function.",
+            "Point to two parts.",
+            "Give one specification with a unit.",
+            "Invite one question."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Why are numbers and units important in a device description?",
+            "question_ar": "لماذا تهم الأرقام والوحدات في وصف الجهاز؟",
+            "hint_ar": "فكر في مقارنة جهازين أو طلب قطعة بديلة."
+          },
+          {
+            "question_en": "What should you say when you do not know a specification?",
+            "question_ar": "ماذا تقول عندما لا تعرف مواصفة؟",
+            "hint_ar": "الأمانة أفضل من التخمين."
+          },
+          {
+            "question_en": "How does a clear introduction help the nursing team?",
+            "question_ar": "كيف يساعد التعريف الواضح فريق التمريض؟",
+            "hint_ar": "اربط الوضوح بسرعة الاستخدام والإنذارات."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-eng-01-q1",
+            "type": "mcq",
+            "skill": "language",
+            "tag": "grammar-present",
+            "question_en": "The monitor ___ blood pressure every fifteen minutes.",
+            "question_ar": "يقيس جهاز المراقبة ضغط الدم كل خمس عشرة دقيقة.",
+            "options": [
+              "measure",
+              "measures",
+              "measuring",
+              "measured"
+            ],
+            "answer": "measures",
+            "explanation_ar": "الفاعل مفرد، لذلك نستخدم measures في المضارع البسيط."
+          },
+          {
+            "id": "bme-eng-01-q2",
+            "type": "true_false",
+            "skill": "both",
+            "tag": "device-description",
+            "question_en": "A specification should include a number and a unit when possible.",
+            "question_ar": "ينبغي أن تتضمن المواصفة رقماً ووحدة عند الإمكان.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "True",
+            "explanation_ar": "الأرقام والوحدات تجعل المواصفة قابلة للتحقق والمقارنة."
+          },
+          {
+            "id": "bme-eng-01-q3",
+            "type": "fill_blank",
+            "skill": "language",
+            "tag": "vocabulary-device",
+            "question_en": "A probe and a cable are examples of device ___.",
+            "question_ar": "المجس والكابل مثالان على ___ الجهاز.",
+            "options": [],
+            "answer": "accessories",
+            "explanation_ar": "الملحقات أجزاء إضافية تستخدم مع الجهاز."
+          },
+          {
+            "id": "bme-eng-01-q4",
+            "type": "matching",
+            "skill": "both",
+            "tag": "vocabulary-device",
+            "question_en": "Match each term with its meaning.",
+            "question_ar": "طابق كل مصطلح مع معناه.",
+            "options": [],
+            "answer": "display-screen; alarm limit-warning value; specification-technical detail",
+            "explanation_ar": "الشاشة تعرض المعلومات، وحد الإنذار يطلق التحذير، والمواصفة تفصيل فني.",
+            "pairs": [
+              {
+                "left": "display",
+                "right": "screen"
+              },
+              {
+                "left": "alarm limit",
+                "right": "warning value"
+              },
+              {
+                "left": "specification",
+                "right": "technical detail"
+              }
+            ]
+          },
+          {
+            "id": "bme-eng-01-q5",
+            "type": "reading",
+            "skill": "both",
+            "tag": "reading-device",
+            "question_en": "Read: 'The oximeter measures SpO2 from 70 to 100 percent.' What is the measurement range?",
+            "question_ar": "اقرأ النص: ما مدى القياس؟",
+            "options": [
+              "0 to 50 percent",
+              "70 to 100 percent",
+              "15 to 300 percent",
+              "32 to 42 percent"
+            ],
+            "answer": "70 to 100 percent",
+            "explanation_ar": "المدى مذكور مباشرة في الجملة مع وحدة النسبة المئوية."
+          }
+        ],
+        "homework": {
+          "en": "Choose a device picture and write a six-sentence introduction: name, function, user, two parts, one specification, and one safety note. Read it aloud and record yourself if possible.",
+          "ar": "اختر صورة جهاز واكتب تعريفاً من ست جمل: الاسم والوظيفة والمستخدم وجزآن ومواصفة وملاحظة سلامة، ثم اقرأه بصوت عالٍ.",
+          "deliverable_ar": "نص مكتوب من ست جمل مع تسجيل صوتي اختياري."
+        }
+      }
+    },
+    {
+      "id": "bme-eng-02",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "السلامة الكهربائية الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "english",
+      "unit": "التواصل المهني / Professional Communication",
+      "level": "Elementary",
+      "title_en": "Reading Safety Instructions",
+      "title_ar": "قراءة تعليمات السلامة",
+      "objective_en": "Read warning labels and safety instructions, identify prohibitions, and explain required actions.",
+      "objective_ar": "قراءة ملصقات التحذير وتعليمات السلامة وتمييز الممنوعات وشرح الإجراءات المطلوبة.",
+      "prerequisites": [
+        "bme-eng-01"
+      ],
+      "duration_min": 45,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "Safety instructions use strong, direct language. 'Warning' means a serious risk, 'caution' means take care to avoid damage or minor injury, and 'do not' shows a prohibition. For example: 'Do not use the device if the cable is damaged. Disconnect the power before cleaning. Keep liquids away from the vents.' A biomedical engineer must read the whole instruction, not only the first line, before touching any equipment in a ward or laboratory.",
+        "arabic_explanation": "تستخدم تعليمات السلامة لغة قوية ومباشرة. كلمة Warning تعني خطراً جدياً، وCaution تعني انتبه لتجنب تلف أو إصابة بسيطة، وDo not تعني المنع. مثال: لا تستخدم الجهاز إذا كان الكابل تالفاً، وافصل الطاقة قبل التنظيف، وأبعد السوائل عن فتحات التهوية. يجب على المهندس قراءة التعليمات كاملة لا السطر الأول فقط قبل لمس أي جهاز في القسم أو المختبر، لأن خطوة صغيرة قد تمنع حادثاً كبيراً.",
+        "vocabulary": [
+          {
+            "term_en": "warning",
+            "term_ar": "تحذير",
+            "definition_en": "A notice about a serious risk of injury or damage.",
+            "explanation_ar": "تنبيه عن خطر جدي للإصابة أو التلف.",
+            "pronunciation": "/ˈwɔːnɪŋ/",
+            "context_en": "Read the warning label first.",
+            "related": [
+              "risk",
+              "danger",
+              "caution"
+            ],
+            "example_en": "The warning says: do not open the cover.",
+            "term_ref": "Preventive Maintenance"
+          },
+          {
+            "term_en": "disconnect",
+            "term_ar": "يفصل",
+            "definition_en": "To separate a device from its power source or another part.",
+            "explanation_ar": "فصل الجهاز عن مصدر الطاقة أو عن جزء آخر.",
+            "pronunciation": "/ˌdɪskəˈnekt/",
+            "context_en": "Disconnect the power before cleaning.",
+            "related": [
+              "unplug",
+              "remove",
+              "isolate"
+            ],
+            "example_en": "Disconnect the charger before you move the monitor.",
+            "term_ref": null
+          },
+          {
+            "term_en": "damaged",
+            "term_ar": "تالف",
+            "definition_en": "Broken or harmed so that safe use is not certain.",
+            "explanation_ar": "مكسور أو متضرر بحيث لا يكون الاستخدام آمناً بالتأكيد.",
+            "pronunciation": "/ˈdæmɪdʒd/",
+            "context_en": "A damaged cable must not be used.",
+            "related": [
+              "broken",
+              "faulty",
+              "unsafe"
+            ],
+            "example_en": "The damaged insulation exposes the wire.",
+            "term_ref": null
+          },
+          {
+            "term_en": "prohibition",
+            "term_ar": "منع / حظر",
+            "definition_en": "An instruction that something must not be done.",
+            "explanation_ar": "تعليمات بأن شيئاً ما يجب ألا يُفعل.",
+            "pronunciation": "/ˌprəʊhɪˈbɪʃn/",
+            "context_en": "'Do not immerse' is a prohibition.",
+            "related": [
+              "ban",
+              "forbidden",
+              "must not"
+            ],
+            "example_en": "The prohibition protects the electronics from water.",
+            "term_ref": null
+          },
+          {
+            "term_en": "vent",
+            "term_ar": "فتحة تهوية",
+            "definition_en": "An opening that lets air move in or out for cooling.",
+            "explanation_ar": "فتحة تسمح بحركة الهواء للدخول أو الخروج للتبريد.",
+            "pronunciation": "/vent/",
+            "context_en": "Keep the vents clear.",
+            "related": [
+              "airflow",
+              "cooling",
+              "opening"
+            ],
+            "example_en": "Dust blocked the vent and the device became hot.",
+            "term_ref": null
+          }
+        ],
+        "scientific_content": {
+          "en": "Safety English often uses imperatives: 'Check the cable', 'Wear gloves', and 'Keep the area dry'. Negative imperatives begin with 'Do not' or 'Never': 'Never bypass a fuse'. Modal verbs add obligation: 'must' is a requirement, 'must not' is forbidden, and 'should' is a strong recommendation. Symbols support the words: a lightning sign warns about electric shock, and a crossed-out water drop means keep dry. If an instruction is unclear, stop and ask a supervisor or check the manufacturer's manual. Never guess with mains-powered equipment, and never open a device that is connected to a patient. In training, practise on pictures, labels, and disconnected teaching models only. Practise reading labels aloud in pairs: one learner reads the instruction, the other repeats the required action and the prohibited action in their own words, and then they swap roles with a new label from the set provided.",
+          "ar": "تستخدم إنجليزية السلامة صيغة الأمر غالباً: افحص الكابل، والبس القفازات، وحافظ على جفاف المكان. يبدأ النهي بـ Do not أو Never مثل لا تتجاوز المصهر أبداً. الفعل must يعني إلزاماً، وmust not يعني منعاً، وshould توصية قوية. تدعم الرموز الكلمات؛ فعلامة البرق تحذر من الصدمة الكهربائية وقطرة الماء المشطوبة تعني الإبعاد عن الماء. إذا لم تكن التعليمات واضحة فتوقف واسأل المشرف أو راجع دليل الشركة، ولا تخمن مع أجهزة تعمل بالكهرباء، ولا تفتح جهازاً موصولاً بمريض. تدرب على الصور والملصقات ونماذج تعليمية مفصولة فقط.",
+          "equations": []
+        },
+        "language_practice": [
+          {
+            "skill": "grammar",
+            "prompt_en": "Rewrite as a prohibition: Use a damaged cable.",
+            "prompt_ar": "أعد الصياغة كمنع.",
+            "answer_en": "Do not use a damaged cable.",
+            "explanation_ar": "نبدأ المنع بـ Do not ثم الفعل الأساسي."
+          },
+          {
+            "skill": "reading",
+            "prompt_en": "Read: 'Caution: Keep liquids away from the vents.' What must you do?",
+            "prompt_ar": "اقرأ التحذير: ماذا يجب أن تفعل؟",
+            "answer_en": "Keep liquids away from the vents.",
+            "explanation_ar": "السوائل قرب فتحات التهوية قد تدخل الجهاز وتتلفه."
+          },
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Which word means separate from power?",
+            "prompt_ar": "ما الكلمة التي تعني الفصل عن الطاقة؟",
+            "answer_en": "disconnect",
+            "explanation_ar": "Disconnect تعني فصل الجهاز عن مصدر الطاقة."
+          },
+          {
+            "skill": "listening",
+            "prompt_en": "Listen to your teacher read three instructions and write the prohibited action.",
+            "prompt_ar": "استمع إلى ثلاث تعليمات واكتب الفعل الممنوع.",
+            "answer_en": "Model answer: Do not open the cover.",
+            "explanation_ar": "ركز على Do not وNever لتمييز المنع."
+          },
+          {
+            "skill": "speaking",
+            "prompt_en": "Explain one warning label to a partner in simple English.",
+            "prompt_ar": "اشرح ملصق تحذير لزميلك بإنجليزية بسيطة.",
+            "answer_en": "This label means you must not use water on the device.",
+            "explanation_ar": "ابدأ بـ This label means ثم اذكر الإجراء."
+          }
+        ],
+        "practical_application": {
+          "en": "Work with printed safety labels or photographs. For each label, underline the signal word, circle the prohibited action, and write the safe action in your own words. Present one label to the class. This activity uses paper materials only; do not practise on live hospital equipment.",
+          "ar": "اعمل على ملصقات سلامة مطبوعة أو صور. في كل ملصق ضع خطاً تحت كلمة التنبيه ودائرة حول الفعل الممنوع، واكتب الإجراء الآمن بكلماتك، ثم اعرض ملصقاً واحداً على الفصل. النشاط ورقي فقط ولا يمارس على أجهزة مستشفى عاملة.",
+          "steps": [
+            "Find the signal word.",
+            "Identify the hazard.",
+            "Circle the prohibited action.",
+            "Write the safe action.",
+            "Explain it to a partner."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Why is 'must not' stronger than 'should not'?",
+            "question_ar": "لماذا must not أقوى من should not؟",
+            "hint_ar": "قارن بين المنع والتوصية."
+          },
+          {
+            "question_en": "What do you do when a safety instruction is unclear?",
+            "question_ar": "ماذا تفعل عندما تكون تعليمات السلامة غير واضحة؟",
+            "hint_ar": "التوقف والسؤال إجراء آمن."
+          },
+          {
+            "question_en": "Why do labels use both symbols and words?",
+            "question_ar": "لماذا تستخدم الملصقات الرموز والكلمات معاً؟",
+            "hint_ar": "فكر في اختلاف اللغات وسرعة الفهم."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-eng-02-q1",
+            "type": "mcq",
+            "skill": "language",
+            "tag": "grammar-imperative",
+            "question_en": "Choose the correct prohibition: ___ the cover while the device is on.",
+            "question_ar": "اختر المنع الصحيح.",
+            "options": [
+              "Do not opens",
+              "Do not open",
+              "Not open do",
+              "Opens not"
+            ],
+            "answer": "Do not open",
+            "explanation_ar": "النهي يبدأ بـ Do not ثم الفعل الأساسي open."
+          },
+          {
+            "id": "bme-eng-02-q2",
+            "type": "true_false",
+            "skill": "both",
+            "tag": "safety-labels",
+            "question_en": "'Caution' usually signals a lower level of risk than 'Warning'.",
+            "question_ar": "تشير Caution عادة إلى خطر أقل من Warning.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "True",
+            "explanation_ar": "Warning لخطر جدي، وCaution لانتباه لتجنب تلف أو إصابة بسيطة."
+          },
+          {
+            "id": "bme-eng-02-q3",
+            "type": "fill_blank",
+            "skill": "language",
+            "tag": "vocabulary-safety",
+            "question_en": "___ the power before cleaning the device.",
+            "question_ar": "___ الطاقة قبل تنظيف الجهاز.",
+            "options": [],
+            "answer": "Disconnect",
+            "explanation_ar": "فصل الطاقة قبل التنظيف إجراء سلامة أساسي."
+          },
+          {
+            "id": "bme-eng-02-q4",
+            "type": "reading",
+            "skill": "both",
+            "tag": "reading-safety",
+            "question_en": "Label: 'Never bypass a fuse. Replace it only with the same rating.' What is forbidden?",
+            "question_ar": "الملصق: ما الفعل الممنوع؟",
+            "options": [
+              "Replacing a fuse",
+              "Bypassing a fuse",
+              "Reading the label",
+              "Using the same rating"
+            ],
+            "answer": "Bypassing a fuse",
+            "explanation_ar": "كلمة Never تبين المنع: تجاوز المصهر."
+          },
+          {
+            "id": "bme-eng-02-q5",
+            "type": "matching",
+            "skill": "both",
+            "tag": "safety-symbols",
+            "question_en": "Match each phrase with its meaning.",
+            "question_ar": "طابق كل عبارة مع معناها.",
+            "options": [],
+            "answer": "must-required; must not-forbidden; should-recommended",
+            "explanation_ar": "must إلزام، وmust not منع، وshould توصية.",
+            "pairs": [
+              {
+                "left": "must",
+                "right": "required"
+              },
+              {
+                "left": "must not",
+                "right": "forbidden"
+              },
+              {
+                "left": "should",
+                "right": "recommended"
+              }
+            ]
+          }
+        ],
+        "homework": {
+          "en": "Find three safety labels in a manual or photograph them without touching hospital equipment. Copy each instruction, translate it, and write the safe action.",
+          "ar": "ابحث عن ثلاثة ملصقات سلامة في دليل أو صورها دون لمس أجهزة المستشفى، وانسخ كل تعليمات وترجمها واكتب الإجراء الآمن.",
+          "deliverable_ar": "جدول بثلاثة ملصقات: النص والترجمة والإجراء الآمن."
+        }
+      }
+    },
+    {
+      "id": "bme-eng-03",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "المعايرة والصيانة",
+      "specialty": "Biomedical Engineering",
+      "track": "english",
+      "unit": "التواصل المهني / Professional Communication",
+      "level": "Pre-Intermediate",
+      "title_en": "Writing a Fault Report",
+      "title_ar": "كتابة تقرير عطل",
+      "objective_en": "Write a clear fault report with symptoms, checks performed, actions taken, and recommendations.",
+      "objective_ar": "كتابة تقرير عطل واضح يشمل الأعراض والفحوصات المنفذة والإجراءات والتوصيات.",
+      "prerequisites": [
+        "bme-eng-02"
+      ],
+      "duration_min": 50,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "A fault report is a short technical story. It states where the device is, what the user observed, when the problem started, what the engineer checked, and what happened next. For example: 'On 12 May, the monitor in Ward 3 switched off twice. The battery indicator was red. I replaced the battery with a charged one and tested the monitor for thirty minutes. It worked normally. I recommend a full battery check during preventive maintenance.' Facts, times, and results make the report useful.",
+        "arabic_explanation": "تقرير العطل قصة فنية قصيرة يذكر مكان الجهاز وما لاحظه المستخدم ومتى بدأت المشكلة وما فحصه المهندس وما حدث بعد ذلك. مثال: في 12 مايو انطفأ جهاز المراقبة في القسم 3 مرتين وكان مؤشر البطارية أحمر، فاستبدلت البطارية بأخرى مشحونة واختبرت الجهاز ثلاثين دقيقة فعمل طبيعياً، وأوصي بفحص كامل للبطارية في الصيانة الوقائية. الحقائق والأوقات والنتائج تجعل التقرير مفيداً لمن يقرأه بعدك.",
+        "vocabulary": [
+          {
+            "term_en": "fault",
+            "term_ar": "عطل",
+            "definition_en": "A defect that stops a device working correctly.",
+            "explanation_ar": "خلل يمنع الجهاز من العمل بصورة صحيحة.",
+            "pronunciation": "/fɔːlt/",
+            "context_en": "Report every fault, even if it disappears.",
+            "related": [
+              "defect",
+              "failure",
+              "error"
+            ],
+            "example_en": "The fault appeared only when the battery was low.",
+            "term_ref": null
+          },
+          {
+            "term_en": "symptom",
+            "term_ar": "عرض / علامة عطل",
+            "definition_en": "An observable sign of a problem, such as noise or a blank screen.",
+            "explanation_ar": "علامة ملحوظة لمشكلة مثل صوت أو شاشة فارغة.",
+            "pronunciation": "/ˈsɪmptəm/",
+            "context_en": "Describe the symptom, not your guess.",
+            "related": [
+              "sign",
+              "observation",
+              "indication"
+            ],
+            "example_en": "A blank screen was the first symptom.",
+            "term_ref": null
+          },
+          {
+            "term_en": "intermittent",
+            "term_ar": "متقطع",
+            "definition_en": "Happening sometimes, not continuously.",
+            "explanation_ar": "يحدث أحياناً وليس باستمرار.",
+            "pronunciation": "/ˌɪntəˈmɪtənt/",
+            "context_en": "Intermittent faults are hard to reproduce.",
+            "related": [
+              "occasional",
+              "irregular",
+              "unstable"
+            ],
+            "example_en": "The alarm was intermittent during the night shift.",
+            "term_ref": null
+          },
+          {
+            "term_en": "recommendation",
+            "term_ar": "توصية",
+            "definition_en": "A suggested next action based on evidence.",
+            "explanation_ar": "إجراء مقترح تالٍ بناء على دليل.",
+            "pronunciation": "/ˌrekəmenˈdeɪʃn/",
+            "context_en": "End the report with a clear recommendation.",
+            "related": [
+              "suggestion",
+              "advice",
+              "action"
+            ],
+            "example_en": "My recommendation is to replace the worn cable.",
+            "term_ref": "Preventive Maintenance"
+          },
+          {
+            "term_en": "out of service",
+            "term_ar": "خارج الخدمة",
+            "definition_en": "Not available for use because of a fault or maintenance.",
+            "explanation_ar": "غير متاح للاستخدام بسبب عطل أو صيانة.",
+            "pronunciation": "/aʊt ɒv ˈsɜːvɪs/",
+            "context_en": "Tag the device as out of service.",
+            "related": [
+              "unavailable",
+              "withdrawn",
+              "tagged"
+            ],
+            "example_en": "The pump is out of service until the test is complete.",
+            "term_ref": null
+          }
+        ],
+        "scientific_content": {
+          "en": "Use past simple for completed actions: 'I checked the cable', 'The screen went blank', and 'We replaced the battery'. Separate observation from opinion: 'The connector was loose' is an observation; 'the nurse damaged it' is an accusation without evidence. A complete report includes device name and asset number, location, date and time, reporter, symptoms, basic checks, action taken, test result, current status, and recommendation. If the device is unsafe, remove it from use according to local policy, label it clearly, and inform the responsible staff. Never write 'repaired' unless a defined test was performed and passed; write exactly what was tested, for how long, and with what result. A short report written immediately after the event is far more reliable than a long report written from memory days later, so record times, readings, and names of witnesses while the details are still fresh and checkable by the team.",
+          "ar": "استخدم الماضي البسيط للإجراءات المكتملة: فحصت الكابل، وأصبحت الشاشة فارغة، واستبدلنا البطارية. افصل الملاحظة عن الرأي؛ فقول الموصل كان مرتخياً ملاحظة، أما اتهام شخص بإتلافه فلا دليل عليه. يشمل التقرير الكامل اسم الجهاز ورقم الأصل والمكان والتاريخ والوقت والمبلغ والأعراض والفحوصات الأساسية والإجراء ونتيجة الاختبار والحالة الحالية والتوصية. إذا كان الجهاز غير آمن فأخرجه من الاستخدام وفق سياسة المكان وضع ملصقاً واضحاً وأبلغ المسؤولين. لا تكتب تم الإصلاح إلا بعد اختبار محدد ناجح، واذكر ما اختبرته ومدته ونتيجته بدقة. وتقرير قصير يكتب فوراً بعد الحدث أوثق من تقرير طويل يكتب من الذاكرة بعد أيام، فسجل الأوقات والقراءات وأسماء الشهود بينما التفاصيل ما تزال حاضرة وقابلة للتحقق من الفريق.",
+          "equations": []
+        },
+        "language_practice": [
+          {
+            "skill": "grammar",
+            "prompt_en": "Put in past simple: The screen (go) blank and the alarm (stop).",
+            "prompt_ar": "ضع الفعلين في الماضي البسيط.",
+            "answer_en": "The screen went blank and the alarm stopped.",
+            "explanation_ar": "go تصبح went، وstop تصبح stopped مع مضاعفة الحرف الأخير."
+          },
+          {
+            "skill": "writing",
+            "prompt_en": "Write the first two lines of a fault report for a noisy suction unit.",
+            "prompt_ar": "اكتب أول سطرين من تقرير عطل لوحدة شفط صاخبة.",
+            "answer_en": "Device: suction unit, Ward 2. On 3 June at 09:10, staff reported a loud rattling noise during use.",
+            "explanation_ar": "ابدأ بالجهاز والمكان والوقت والعرض."
+          },
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Which word describes a fault that appears and disappears?",
+            "prompt_ar": "ما الكلمة التي تصف عطلاً يظهر ويختفي؟",
+            "answer_en": "intermittent",
+            "explanation_ar": "Intermittent تعني متقطعاً يحدث أحياناً."
+          },
+          {
+            "skill": "sentence",
+            "prompt_en": "Rewrite as an observation, not an accusation: 'The nurse broke the connector.'",
+            "prompt_ar": "أعد الصياغة كملاحظة لا اتهام.",
+            "answer_en": "The connector was found cracked during inspection.",
+            "explanation_ar": "صف ما وجدته دون اتهام شخص بلا دليل."
+          },
+          {
+            "skill": "reading",
+            "prompt_en": "Report: 'Tested for 30 minutes on mains and battery. No shutdown.' What is the result?",
+            "prompt_ar": "ما نتيجة الاختبار في التقرير؟",
+            "answer_en": "The device did not shut down during the 30-minute test.",
+            "explanation_ar": "النتيجة مذكورة صراحة: لم ينطفئ الجهاز."
+          }
+        ],
+        "practical_application": {
+          "en": "Use a fictional case card. In groups, write a fault report of 90 to 120 words, then exchange reports and check them against a list: device, place, time, symptom, checks, action, test, status, recommendation. Underline any opinion that is presented as fact.",
+          "ar": "استخدم بطاقة حالة افتراضية. اكتب في مجموعات تقرير عطل من 90 إلى 120 كلمة، ثم تبادل التقارير وافحصها بقائمة: الجهاز والمكان والوقت والعرض والفحوصات والإجراء والاختبار والحالة والتوصية، وضع خطاً تحت أي رأي قدم كحقيقة.",
+          "steps": [
+            "Read the case card.",
+            "List the facts in time order.",
+            "Write the report in past simple.",
+            "Add test result and status.",
+            "End with a recommendation."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Why must a report separate observation from opinion?",
+            "question_ar": "لماذا يجب فصل الملاحظة عن الرأي في التقرير؟",
+            "hint_ar": "فكر في العدالة واتخاذ القرار."
+          },
+          {
+            "question_en": "When is it correct to write 'repaired'?",
+            "question_ar": "متى يصح كتابة تم الإصلاح؟",
+            "hint_ar": "اربط الكلمة باختبار ناجح محدد."
+          },
+          {
+            "question_en": "Why is the asset number important?",
+            "question_ar": "لماذا يهم رقم الأصل؟",
+            "hint_ar": "يميز جهازاً بعينه عن أجهزة مشابهة."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-eng-03-q1",
+            "type": "mcq",
+            "skill": "language",
+            "tag": "grammar-past",
+            "question_en": "Yesterday the monitor ___ off twice.",
+            "question_ar": "انطفأ جهاز المراقبة مرتين أمس.",
+            "options": [
+              "switch",
+              "switches",
+              "switched",
+              "switching"
+            ],
+            "answer": "switched",
+            "explanation_ar": "Yesterday تدل على الماضي البسيط switched."
+          },
+          {
+            "id": "bme-eng-03-q2",
+            "type": "fill_blank",
+            "skill": "both",
+            "tag": "vocabulary-fault",
+            "question_en": "A fault that appears and disappears is called ___.",
+            "question_ar": "يسمى العطل الذي يظهر ويختفي ___.",
+            "options": [],
+            "answer": "intermittent",
+            "explanation_ar": "Intermittent تعني متقطعاً."
+          },
+          {
+            "id": "bme-eng-03-q3",
+            "type": "true_false",
+            "skill": "both",
+            "tag": "fault-report",
+            "question_en": "'The connector was loose' is an observation.",
+            "question_ar": "قول الموصل كان مرتخياً ملاحظة.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "True",
+            "explanation_ar": "الجملة تصف حالة ملحوظة دون اتهام أو تخمين."
+          },
+          {
+            "id": "bme-eng-03-q4",
+            "type": "reading",
+            "skill": "both",
+            "tag": "reading-report",
+            "question_en": "Report: 'Pump tagged out of service. Awaiting a replacement valve.' Can staff use the pump?",
+            "question_ar": "هل يمكن للطاقم استخدام المضخة؟",
+            "options": [
+              "Yes, normally",
+              "No, it is out of service awaiting a part",
+              "Only at night",
+              "Only with water"
+            ],
+            "answer": "No, it is out of service awaiting a part",
+            "explanation_ar": "الملصق يعني إخراجها من الخدمة حتى استبدال الصمام والاختبار."
+          },
+          {
+            "id": "bme-eng-03-q5",
+            "type": "matching",
+            "skill": "language",
+            "tag": "report-sections",
+            "question_en": "Match each report section with its content.",
+            "question_ar": "طابق كل قسم في التقرير مع محتواه.",
+            "options": [],
+            "answer": "symptom-blank screen; action-replaced battery; recommendation-check during maintenance",
+            "explanation_ar": "العرض ما لوحظ، والإجراء ما فعل، والتوصية الخطوة التالية.",
+            "pairs": [
+              {
+                "left": "symptom",
+                "right": "blank screen"
+              },
+              {
+                "left": "action",
+                "right": "replaced battery"
+              },
+              {
+                "left": "recommendation",
+                "right": "check during maintenance"
+              }
+            ]
+          }
+        ],
+        "homework": {
+          "en": "Write a fault report for an invented case: a pulse oximeter that loses its signal when the cable moves. Include all nine report elements in 90 to 120 words.",
+          "ar": "اكتب تقرير عطل لحالة افتراضية: جهاز أكسجين يفقد إشارته عند تحرك الكابل، شاملاً عناصر التقرير التسعة في 90 إلى 120 كلمة.",
+          "deliverable_ar": "تقرير مكتوب من 90 إلى 120 كلمة بعناصره التسعة."
+        }
+      }
+    },
+    {
+      "id": "bme-eng-04",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "معالجة الإشارات الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "english",
+      "unit": "التواصل المهني / Professional Communication",
+      "level": "Intermediate",
+      "title_en": "Presenting and Discussing Results",
+      "title_ar": "عرض تقديمي ومناقشة النتائج",
+      "objective_en": "Present measurement results with graphs, compare values, state conclusions, and answer questions.",
+      "objective_ar": "عرض نتائج القياسات بالرسوم ومقارنة القيم وذكر الاستنتاجات والإجابة عن الأسئلة.",
+      "prerequisites": [
+        "bme-eng-03"
+      ],
+      "duration_min": 55,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "A good results presentation tells a story with numbers. Start with the aim: 'We tested whether the new filter reduced noise in the ECG signal.' Then show the method briefly, present the graph, and highlight the key change: 'Noise fell from 0.40 to 0.12 millivolts, a reduction of seventy percent.' Finish with a conclusion and a limitation: 'The filter worked well at rest, but we have not tested it during patient movement yet.' Honest limits make results believable.",
+        "arabic_explanation": "العرض الجيد للنتائج يحكي قصة بالأرقام. ابدأ بالهدف: اختبرنا ما إذا كان المرشح الجديد يقلل الضوضاء في إشارة تخطيط القلب. ثم اعرض الطريقة باختصار والرسم البياني وأبرز التغير الأساسي: انخفضت الضوضاء من 0.40 إلى 0.12 ملي فولت، أي بنسبة سبعين بالمئة. اختم باستنتاج وحدّ للدراسة: عمل المرشح جيداً وقت الراحة لكننا لم نختبره أثناء حركة المريض بعد. ذكر الحدود بصدق يجعل النتائج جديرة بالثقة.",
+        "vocabulary": [
+          {
+            "term_en": "result",
+            "term_ar": "نتيجة",
+            "definition_en": "An outcome obtained from a test or measurement.",
+            "explanation_ar": "حصيلة يتم الحصول عليها من اختبار أو قياس.",
+            "pronunciation": "/rɪˈzʌlt/",
+            "context_en": "Present the result before your opinion.",
+            "related": [
+              "outcome",
+              "finding",
+              "value"
+            ],
+            "example_en": "The result shows a clear reduction in noise.",
+            "term_ref": null
+          },
+          {
+            "term_en": "trend",
+            "term_ar": "اتجاه",
+            "definition_en": "The general direction of change in data over time.",
+            "explanation_ar": "الاتجاه العام لتغير البيانات عبر الزمن.",
+            "pronunciation": "/trend/",
+            "context_en": "The trend is downward after minute five.",
+            "related": [
+              "pattern",
+              "direction",
+              "change"
+            ],
+            "example_en": "The temperature trend stayed stable for two hours.",
+            "term_ref": null
+          },
+          {
+            "term_en": "average",
+            "term_ar": "متوسط",
+            "definition_en": "The sum of values divided by the number of values.",
+            "explanation_ar": "مجموع القيم مقسوماً على عددها.",
+            "pronunciation": "/ˈævərɪdʒ/",
+            "context_en": "Report the average and the range.",
+            "related": [
+              "mean",
+              "typical",
+              "central"
+            ],
+            "example_en": "The average heart rate was 72 beats per minute.",
+            "term_ref": null
+          },
+          {
+            "term_en": "limitation",
+            "term_ar": "حدّ / قيد",
+            "definition_en": "A weakness or boundary of a study or method.",
+            "explanation_ar": "نقطة ضعف أو حد لدراسة أو طريقة.",
+            "pronunciation": "/ˌlɪmɪˈteɪʃn/",
+            "context_en": "State one limitation honestly.",
+            "related": [
+              "weakness",
+              "boundary",
+              "constraint"
+            ],
+            "example_en": "A limitation is the small number of recordings.",
+            "term_ref": null
+          },
+          {
+            "term_en": "conclude",
+            "term_ar": "يستنتج / يختم",
+            "definition_en": "To decide something from evidence, or to finish a presentation.",
+            "explanation_ar": "اتخاذ قرار بناء على دليل أو إنهاء عرض.",
+            "pronunciation": "/kənˈkluːd/",
+            "context_en": "We conclude that the filter is effective.",
+            "related": [
+              "infer",
+              "summarise",
+              "finish"
+            ],
+            "example_en": "From these data, we conclude that calibration improved accuracy.",
+            "term_ref": "Calibration"
+          }
+        ],
+        "scientific_content": {
+          "en": "Comparisons need precise language: 'higher than', 'lower than', 'similar to', and 'twice as large as'. Percentages must name their base: a fall from 0.40 to 0.12 millivolts is a 70 percent reduction relative to the starting value. Graphs need a title, labelled axes with units, and a legend if more than one line is shown. When answering questions, repeat the question briefly, answer with evidence, and admit what you do not know: 'We did not measure that, so I cannot claim it.' Avoid claiming that a classroom signal test proves clinical benefit; engineering performance and patient outcome are different claims requiring different evidence. Keep slides uncluttered: one message per slide, large readable numbers, and no paragraph text that the audience must read while you are speaking, because listeners cannot read dense text and follow your explanation at the same time.",
+          "ar": "تحتاج المقارنات لغة دقيقة: أعلى من، وأقل من، ومشابه لـ، وضعف حجم. يجب أن تذكر النسب المئوية أساسها؛ فالانخفاض من 0.40 إلى 0.12 ملي فولت هو خفض بنسبة 70 بالمئة نسبة إلى القيمة الابتدائية. تحتاج الرسوم عنواناً ومحاور معنونة بالوحدات ومفتاحاً عند وجود أكثر من خط. عند الإجابة عن الأسئلة كرر السؤال باختصار وأجب بدليل واعترف بما لا تعرفه: لم نقس ذلك فلا أستطيع ادعاءه. تجنب ادعاء أن اختبار إشارة تعليمي يثبت فائدة سريرية؛ فالأداء الهندسي ونتيجة المريض ادعاءان مختلفان يحتاجان دليلين مختلفين.",
+          "equations": [
+            {
+              "formula": "Percentage change = ((new - old) / old) x 100",
+              "meaning_ar": "نسبة التغير تساوي الفرق بين الجديد والقديم مقسوماً على القديم مضروباً في مئة.",
+              "example": "((0.12 - 0.40) / 0.40) x 100 = -70%, a 70% reduction."
+            }
+          ]
+        },
+        "language_practice": [
+          {
+            "skill": "grammar",
+            "prompt_en": "Complete: Noise was ___ after filtering than before. (low)",
+            "prompt_ar": "أكمل بصيغة المقارنة.",
+            "answer_en": "lower",
+            "explanation_ar": "نستخدم lower than للمقارنة بين حالتين."
+          },
+          {
+            "skill": "sentence",
+            "prompt_en": "Write a sentence reporting an average with its unit.",
+            "prompt_ar": "اكتب جملة تذكر متوسطاً مع وحدته.",
+            "answer_en": "The average SpO2 reading was 97 percent.",
+            "explanation_ar": "المتوسط يحتاج قيمة ووحدة وسياقاً."
+          },
+          {
+            "skill": "speaking",
+            "prompt_en": "Introduce a graph in two sentences.",
+            "prompt_ar": "قدّم رسماً بيانياً في جملتين.",
+            "answer_en": "This graph shows heart rate over ten minutes. The trend is stable, with a small rise at minute six.",
+            "explanation_ar": "اذكر ما يعرضه الرسم ثم الاتجاه العام."
+          },
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Which word means a weakness of a study?",
+            "prompt_ar": "ما الكلمة التي تعني نقطة ضعف في دراسة؟",
+            "answer_en": "limitation",
+            "explanation_ar": "Limitation هي حد أو قيد يضعف تعميم النتيجة."
+          },
+          {
+            "skill": "writing",
+            "prompt_en": "Write a conclusion sentence for a filter test.",
+            "prompt_ar": "اكتب جملة استنتاج لاختبار مرشح.",
+            "answer_en": "We conclude that the filter reduced noise by 70 percent at rest.",
+            "explanation_ar": "الاستنتاج يرتبط بالدليل ويذكر شرط القياس."
+          }
+        ],
+        "practical_application": {
+          "en": "Prepare a three-slide mini-presentation from supplied classroom data: aim and method, graph with units, conclusion and limitation. Present in three minutes and answer two questions from classmates. Use simulated or recorded teaching data only, not identifiable patient data.",
+          "ar": "جهّز عرضاً مصغراً من ثلاث شرائح من بيانات تعليمية معطاة: الهدف والطريقة، ورسم بالوحدات، واستنتاج وحدّ للدراسة. اعرض في ثلاث دقائق وأجب عن سؤالين. استخدم بيانات محاكاة أو تعليمية فقط لا بيانات مرضى معرفة.",
+          "steps": [
+            "State the aim.",
+            "Describe the method briefly.",
+            "Show the graph and key values.",
+            "Give the conclusion and limitation.",
+            "Answer questions with evidence."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Why must a percentage name its starting value?",
+            "question_ar": "لماذا يجب أن تذكر النسبة المئوية قيمتها الابتدائية؟",
+            "hint_ar": "النسبة بلا أساس قد تضلل القارئ."
+          },
+          {
+            "question_en": "What makes a graph easy to trust?",
+            "question_ar": "ما الذي يجعل الرسم البياني جديراً بالثقة؟",
+            "hint_ar": "فكر في العنوان والمحاور والوحدات."
+          },
+          {
+            "question_en": "Why is engineering performance different from patient benefit?",
+            "question_ar": "لماذا يختلف الأداء الهندسي عن فائدة المريض؟",
+            "hint_ar": "كل ادعاء يحتاج نوع دليل مختلفاً."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-eng-04-q1",
+            "type": "calculation",
+            "skill": "both",
+            "tag": "percentage-change",
+            "question_en": "Noise falls from 0.50 mV to 0.20 mV. What is the percentage reduction? Give the number only.",
+            "question_ar": "تنخفض الضوضاء من 0.50 إلى 0.20 ملي فولت. ما نسبة الخفض؟ اكتب الرقم فقط.",
+            "options": [],
+            "answer": 60,
+            "explanation_ar": "الخفض 0.30 مقسوماً على الأساس 0.50 يساوي 0.6 أي 60 بالمئة.",
+            "tolerance": 0.5
+          },
+          {
+            "id": "bme-eng-04-q2",
+            "type": "mcq",
+            "skill": "language",
+            "tag": "grammar-comparative",
+            "question_en": "The filtered signal is ___ than the raw signal.",
+            "question_ar": "الإشارة المرشحة ___ من الإشارة الخام.",
+            "options": [
+              "clean",
+              "cleaner",
+              "cleanest",
+              "more cleanest"
+            ],
+            "answer": "cleaner",
+            "explanation_ar": "صيغة المقارنة من clean هي cleaner وتتبعها than."
+          },
+          {
+            "id": "bme-eng-04-q3",
+            "type": "true_false",
+            "skill": "both",
+            "tag": "results-claims",
+            "question_en": "A classroom filter test alone proves clinical benefit for patients.",
+            "question_ar": "اختبار مرشح تعليمي وحده يثبت فائدة سريرية للمرضى.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "False",
+            "explanation_ar": "الأداء الهندسي لا يثبت وحده نتيجة سريرية؛ يلزم دليل سريري مناسب."
+          },
+          {
+            "id": "bme-eng-04-q4",
+            "type": "fill_blank",
+            "skill": "language",
+            "tag": "vocabulary-results",
+            "question_en": "A weakness of a study is called a ___.",
+            "question_ar": "تسمى نقطة ضعف الدراسة ___.",
+            "options": [],
+            "answer": "limitation",
+            "explanation_ar": "Limitation تعني حداً أو قيداً للدراسة."
+          },
+          {
+            "id": "bme-eng-04-q5",
+            "type": "reading",
+            "skill": "both",
+            "tag": "reading-graph",
+            "question_en": "Graph title: 'Heart rate (bpm) over 10 minutes'. What is the unit of the vertical axis?",
+            "question_ar": "عنوان الرسم: ما وحدة المحور الرأسي؟",
+            "options": [
+              "minutes",
+              "bpm (beats per minute)",
+              "millivolts",
+              "percent"
+            ],
+            "answer": "bpm (beats per minute)",
+            "explanation_ar": "الوحدة مذكورة بين القوسين في العنوان."
+          }
+        ],
+        "homework": {
+          "en": "Use the supplied data table to draw one labelled graph and write a 120-word results summary with one comparison, one percentage, a conclusion, and a limitation.",
+          "ar": "استخدم جدول البيانات المعطى لرسم رسم معنون وكتابة ملخص نتائج من 120 كلمة فيه مقارنة ونسبة مئوية واستنتاج وحدّ للدراسة.",
+          "deliverable_ar": "رسم بياني معنون وملخص نتائج مكتوب."
+        }
+      }
+    },
+    {
+      "id": "bme-spec-01",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "أجهزة تخطيط القلب",
+      "specialty": "Biomedical Engineering",
+      "track": "specialty",
+      "unit": "الإشارات الحيوية / Biosignals",
+      "level": "Intermediate",
+      "title_en": "Biosignals and the ECG",
+      "title_ar": "الإشارات الحيوية وتخطيط القلب الكهربائي",
+      "objective_en": "Explain biosignal origin, describe ECG waves and intervals, and calculate heart rate from an RR interval.",
+      "objective_ar": "شرح منشأ الإشارات الحيوية ووصف موجات تخطيط القلب وفتراته وحساب نبض القلب من فترة RR.",
+      "prerequisites": [],
+      "duration_min": 60,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "A biosignal is a measurable signal produced by the body, such as electrical activity from the heart, pressure in an artery, or light absorbed by blood. The electrocardiogram, or ECG, records the heart's electrical activity from electrodes on the skin. Each beat produces a pattern: a small P wave, a sharp QRS complex, and a rounded T wave. Engineers must record this tiny signal, often about one millivolt, without adding noise that hides the true waveform.",
+        "arabic_explanation": "الإشارة الحيوية إشارة قابلة للقياس ينتجها الجسم، مثل النشاط الكهربائي للقلب أو ضغط الشريان أو امتصاص الدم للضوء. يسجل تخطيط القلب الكهربائي نشاط القلب من أقطاب على الجلد. تنتج كل نبضة نمطاً: موجة P صغيرة ومركب QRS حاد وموجة T مستديرة. يجب على المهندس تسجيل هذه الإشارة الصغيرة، نحو ملي فولت واحد غالباً، دون إضافة ضوضاء تخفي شكل الموجة الحقيقي أو تغير توقيت أجزائها.",
+        "vocabulary": [
+          {
+            "term_en": "biosignal",
+            "term_ar": "إشارة حيوية",
+            "definition_en": "A measurable signal generated by a living body.",
+            "explanation_ar": "إشارة قابلة للقياس يولدها جسم حي.",
+            "pronunciation": "/ˈbaɪəʊˌsɪɡnəl/",
+            "context_en": "The ECG is an electrical biosignal.",
+            "related": [
+              "ECG",
+              "EEG",
+              "EMG"
+            ],
+            "example_en": "Respiration rate is derived from a biosignal.",
+            "term_ref": "Electrocardiograph"
+          },
+          {
+            "term_en": "electrode",
+            "term_ar": "قطب / إلكترود",
+            "definition_en": "A conductor that picks up or delivers electrical signals at the skin.",
+            "explanation_ar": "موصل يلتقط الإشارات الكهربائية من الجلد أو يوصلها إليه.",
+            "pronunciation": "/ɪˈlektrəʊd/",
+            "context_en": "Clean the skin before placing the electrode.",
+            "related": [
+              "lead",
+              "contact",
+              "gel"
+            ],
+            "example_en": "A loose electrode causes a noisy ECG trace.",
+            "term_ref": null
+          },
+          {
+            "term_en": "QRS complex",
+            "term_ar": "مركب QRS",
+            "definition_en": "The sharp ECG deflection linked to ventricular depolarisation.",
+            "explanation_ar": "الانحراف الحاد في تخطيط القلب المرتبط بإزالة استقطاب البطينين.",
+            "pronunciation": "/kjuː ɑː es ˈkɒmpleks/",
+            "context_en": "Measure heart rate between two QRS complexes.",
+            "related": [
+              "P wave",
+              "T wave",
+              "RR interval"
+            ],
+            "example_en": "The QRS complex is the tallest part of a typical beat.",
+            "term_ref": null
+          },
+          {
+            "term_en": "RR interval",
+            "term_ar": "فترة RR",
+            "definition_en": "The time between two consecutive R peaks.",
+            "explanation_ar": "الزمن بين قمتي R متتاليتين.",
+            "pronunciation": "/ɑː ɑː ˈɪntəvəl/",
+            "context_en": "A shorter RR interval means a faster heart rate.",
+            "related": [
+              "heart rate",
+              "beat",
+              "rhythm"
+            ],
+            "example_en": "An RR interval of 0.8 seconds gives 75 beats per minute.",
+            "term_ref": null
+          },
+          {
+            "term_en": "artefact",
+            "term_ar": "تشويش / أثر مصطنع",
+            "definition_en": "An unwanted signal that is not the physiological signal of interest.",
+            "explanation_ar": "إشارة غير مرغوبة ليست الإشارة الفسيولوجية المقصودة.",
+            "pronunciation": "/ˈɑːtɪfækt/",
+            "context_en": "Muscle movement creates artefact.",
+            "related": [
+              "noise",
+              "interference",
+              "baseline wander"
+            ],
+            "example_en": "Shivering added artefact to the ECG recording.",
+            "term_ref": null
+          }
+        ],
+        "scientific_content": {
+          "en": "The P wave reflects atrial depolarisation, the QRS complex ventricular depolarisation, and the T wave ventricular repolarisation. This lesson teaches signal recognition only; it does not teach diagnosis. At standard recording speed, 25 millimetres per second, each small square is 1 millimetre or 0.04 seconds. Heart rate can be estimated from the RR interval: rate in beats per minute equals 60 divided by the RR interval in seconds. Signal quality depends on skin preparation, electrode contact, cable condition, and patient movement. Mains interference appears as a regular 50 or 60 hertz ripple, while baseline wander is a slow drift often linked to breathing or movement. An engineer checks the recording chain before blaming the heart or the monitor. Always note the lead used and the recording speed on the strip, because the same heart can produce different waveform shapes in different leads, and speed changes the measured width of every interval on paper.",
+          "ar": "تعكس موجة P إزالة استقطاب الأذينين، ومركب QRS إزالة استقطاب البطينين، وموجة T إعادة استقطاب البطينين. هذا الدرس لتعرف الإشارة فقط ولا يعلم التشخيص. عند سرعة التسجيل القياسية 25 مليمتراً في الثانية يساوي كل مربع صغير مليمتراً واحداً أو 0.04 ثانية. يحسب نبض القلب من فترة RR بقسمة 60 على الفترة بالثواني. تعتمد جودة الإشارة على تحضير الجلد وتماس القطب وحالة الكابل وحركة المريض. يظهر تداخل الكهرباء تموجاً منتظماً عند 50 أو 60 هرتز، بينما انحراف خط الأساس انجراف بطيء يرتبط غالباً بالتنفس أو الحركة. يفحص المهندس سلسلة التسجيل قبل اتهام القلب أو الجهاز.",
+          "equations": [
+            {
+              "formula": "Heart rate (bpm) = 60 / RR interval (s)",
+              "meaning_ar": "نبض القلب بالنبضة في الدقيقة يساوي 60 مقسومة على فترة RR بالثواني.",
+              "example": "RR = 0.75 s, so heart rate = 60 / 0.75 = 80 bpm."
+            }
+          ]
+        },
+        "language_practice": [
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Which wave follows the QRS complex?",
+            "prompt_ar": "ما الموجة التي تلي مركب QRS؟",
+            "answer_en": "The T wave follows the QRS complex.",
+            "explanation_ar": "ترتيب النمط المعتاد: P ثم QRS ثم T."
+          },
+          {
+            "skill": "grammar",
+            "prompt_en": "Complete: A loose electrode ___ artefact. (cause)",
+            "prompt_ar": "أكمل بالفعل الصحيح.",
+            "answer_en": "causes",
+            "explanation_ar": "الفاعل مفرد في المضارع البسيط فيأخذ causes."
+          },
+          {
+            "skill": "reading",
+            "prompt_en": "Read: 'The trace shows a regular 50 Hz ripple.' What is the likely source?",
+            "prompt_ar": "ما المصدر المرجح للتموج المنتظم؟",
+            "answer_en": "Mains interference",
+            "explanation_ar": "التموج المنتظم عند تردد الكهرباء يدل غالباً على تداخل الشبكة."
+          },
+          {
+            "skill": "sentence",
+            "prompt_en": "Write a sentence comparing RR interval and heart rate.",
+            "prompt_ar": "اكتب جملة تقارن فترة RR بنبض القلب.",
+            "answer_en": "A shorter RR interval means a higher heart rate.",
+            "explanation_ar": "العلاقة عكسية: فترة أقصر تعني نبضاً أسرع."
+          },
+          {
+            "skill": "speaking",
+            "prompt_en": "Explain P, QRS, and T in three short sentences.",
+            "prompt_ar": "اشرح P وQRS وT في ثلاث جمل قصيرة.",
+            "answer_en": "The P wave reflects atrial depolarisation. The QRS complex reflects ventricular depolarisation. The T wave reflects ventricular repolarisation.",
+            "explanation_ar": "اربط كل موجة بحدثها الكهربائي دون تشخيص."
+          }
+        ],
+        "practical_application": {
+          "en": "Using a printed or simulated ECG strip, mark P, QRS, and T on three beats, measure two RR intervals with a ruler, and calculate heart rate. Compare your result with the simulator setting and discuss any difference. Use teaching material only.",
+          "ar": "باستخدام شريط تخطيط مطبوع أو محاكاة، حدد P وQRS وT في ثلاث نبضات، وقس فترتي RR بالمسطرة، واحسب نبض القلب، وقارن النتيجة بضبط المحاكي وناقش أي فرق. استخدم مواد تعليمية فقط.",
+          "steps": [
+            "Identify three beats.",
+            "Mark P, QRS, and T.",
+            "Measure the RR interval.",
+            "Calculate heart rate.",
+            "Compare with the simulator."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Why is skin preparation important before electrode placement?",
+            "question_ar": "لماذا يهم تحضير الجلد قبل وضع القطب؟",
+            "hint_ar": "فكر في التماس والمقاومة والضوضاء."
+          },
+          {
+            "question_en": "How can you distinguish mains interference from baseline wander?",
+            "question_ar": "كيف تميز تداخل الكهرباء من انحراف خط الأساس؟",
+            "hint_ar": "قارن التردد وسرعة التغير."
+          },
+          {
+            "question_en": "Why should an engineer check the recording chain first?",
+            "question_ar": "لماذا يفحص المهندس سلسلة التسجيل أولاً؟",
+            "hint_ar": "كثير من التشويش يأتي من القطب أو الكابل لا من القلب."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-spec-01-q1",
+            "type": "calculation",
+            "skill": "science",
+            "tag": "ecg-basics",
+            "question_en": "The RR interval is 0.6 seconds. Calculate heart rate in bpm.",
+            "question_ar": "فترة RR تساوي 0.6 ثانية. احسب نبض القلب.",
+            "options": [],
+            "answer": 100,
+            "explanation_ar": "60 مقسومة على 0.6 تساوي 100 نبضة في الدقيقة.",
+            "tolerance": 1
+          },
+          {
+            "id": "bme-spec-01-q2",
+            "type": "mcq",
+            "skill": "science",
+            "tag": "ecg-waves",
+            "question_en": "Which part of the ECG reflects ventricular depolarisation?",
+            "question_ar": "أي جزء يعكس إزالة استقطاب البطينين؟",
+            "options": [
+              "P wave",
+              "QRS complex",
+              "T wave",
+              "Baseline"
+            ],
+            "answer": "QRS complex",
+            "explanation_ar": "مركب QRS يرتبط بإزالة استقطاب البطينين."
+          },
+          {
+            "id": "bme-spec-01-q3",
+            "type": "true_false",
+            "skill": "both",
+            "tag": "ecg-artefact",
+            "question_en": "Muscle movement can add artefact to an ECG recording.",
+            "question_ar": "حركة العضلات قد تضيف تشويشاً إلى تسجيل تخطيط القلب.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "True",
+            "explanation_ar": "نشاط العضلات إشارة كهربائية غير مرغوبة تتداخل مع التخطيط."
+          },
+          {
+            "id": "bme-spec-01-q4",
+            "type": "matching",
+            "skill": "science",
+            "tag": "ecg-waves",
+            "question_en": "Match each ECG part with its electrical event.",
+            "question_ar": "طابق كل جزء مع حدثه الكهربائي.",
+            "options": [],
+            "answer": "P-atrial depolarisation; QRS-ventricular depolarisation; T-ventricular repolarisation",
+            "explanation_ar": "P للأذينين، وQRS لإزالة استقطاب البطينين، وT لإعادة استقطابهما.",
+            "pairs": [
+              {
+                "left": "P wave",
+                "right": "atrial depolarisation"
+              },
+              {
+                "left": "QRS complex",
+                "right": "ventricular depolarisation"
+              },
+              {
+                "left": "T wave",
+                "right": "ventricular repolarisation"
+              }
+            ]
+          },
+          {
+            "id": "bme-spec-01-q5",
+            "type": "fill_blank",
+            "skill": "both",
+            "tag": "ecg-basics",
+            "question_en": "At 25 mm/s, one small square of 1 mm represents ___ seconds.",
+            "question_ar": "عند 25 مم/ث يمثل المربع الصغير ___ ثانية.",
+            "options": [],
+            "answer": "0.04",
+            "explanation_ar": "1 مليمتر مقسوماً على 25 مليمتراً في الثانية يساوي 0.04 ثانية."
+          }
+        ],
+        "homework": {
+          "en": "Measure RR intervals on a supplied teaching strip, calculate three heart rates, and write five sentences explaining one artefact you can see or imagine and its likely source.",
+          "ar": "قس فترات RR في شريط تعليمي معطى واحسب ثلاثة معدلات نبض واكتب خمس جمل تشرح تشويشاً واحداً ومصدره المرجح.",
+          "deliverable_ar": "قياسات وحسابات وشرح مكتوب من خمس جمل."
+        }
+      }
+    },
+    {
+      "id": "bme-spec-02",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "الإلكترونيات الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "specialty",
+      "unit": "الإلكترونيات الطبية / Medical Electronics",
+      "level": "Upper-Intermediate",
+      "title_en": "Sensors, Amplifiers, and Filtering",
+      "title_ar": "الحساسات والمكبرات والترشيح",
+      "objective_en": "Explain sensor transduction, amplifier gain, common-mode rejection, and basic filter selection.",
+      "objective_ar": "شرح تحويل الحساسات وكسب المكبر ورفض النمط المشترك واختيار المرشحات الأساسية.",
+      "prerequisites": [
+        "bme-spec-01"
+      ],
+      "duration_min": 65,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "Every measurement chain begins with a sensor that converts a physical quantity into an electrical signal. A thermistor changes resistance with temperature, a photodiode produces current from light, and an ECG electrode picks up tiny voltages from the skin. These signals are often too small or too noisy for direct display, so amplifiers increase their size and filters remove unwanted frequencies. Good design preserves the wanted signal while rejecting interference, without distorting timing or shape.",
+        "arabic_explanation": "تبدأ كل سلسلة قياس بحساس يحول كمية فيزيائية إلى إشارة كهربائية. يغير الثرمستور مقاومته مع الحرارة، وينتج الثنائي الضوئي تياراً من الضوء، ويلتقط قطب تخطيط القلب جهوداً صغيرة من الجلد. غالباً تكون هذه الإشارات أصغر أو أكثر ضوضاء من أن تعرض مباشرة، فتكبرها المكبرات وتزيل المرشحات الترددات غير المرغوبة. التصميم الجيد يحفظ الإشارة المطلوبة ويرفض التداخل دون تشويه التوقيت أو الشكل.",
+        "vocabulary": [
+          {
+            "term_en": "sensor",
+            "term_ar": "حساس",
+            "definition_en": "A device that converts a physical quantity into an electrical signal.",
+            "explanation_ar": "جهاز يحول كمية فيزيائية إلى إشارة كهربائية.",
+            "pronunciation": "/ˈsensə/",
+            "context_en": "The sensor must suit the quantity being measured.",
+            "related": [
+              "transducer",
+              "probe",
+              "detector"
+            ],
+            "example_en": "A pressure sensor converts pressure into voltage.",
+            "term_ref": "Sensor"
+          },
+          {
+            "term_en": "gain",
+            "term_ar": "كسب",
+            "definition_en": "The ratio of output signal size to input signal size.",
+            "explanation_ar": "نسبة حجم إشارة الخرج إلى حجم إشارة الدخل.",
+            "pronunciation": "/ɡeɪn/",
+            "context_en": "Too much gain can saturate the amplifier.",
+            "related": [
+              "amplification",
+              "output",
+              "input"
+            ],
+            "example_en": "A gain of 1000 turns 1 mV into 1 V.",
+            "term_ref": null
+          },
+          {
+            "term_en": "filter",
+            "term_ar": "مرشح",
+            "definition_en": "A circuit or algorithm that passes some frequencies and reduces others.",
+            "explanation_ar": "دائرة أو خوارزمية تمرر ترددات وتقلل أخرى.",
+            "pronunciation": "/ˈfɪltə/",
+            "context_en": "Choose the filter for the signal band.",
+            "related": [
+              "low-pass",
+              "high-pass",
+              "notch"
+            ],
+            "example_en": "A low-pass filter reduces high-frequency noise.",
+            "term_ref": null
+          },
+          {
+            "term_en": "cut-off frequency",
+            "term_ar": "تردد القطع",
+            "definition_en": "The frequency at which filter output power falls to half, about -3 dB.",
+            "explanation_ar": "التردد الذي تنخفض عنده قدرة خرج المرشح إلى النصف، نحو -3 ديسيبل.",
+            "pronunciation": "/ˈkʌt ɒf ˈfriːkwənsi/",
+            "context_en": "Set the cut-off above the wanted signal band.",
+            "related": [
+              "bandwidth",
+              "-3 dB",
+              "roll-off"
+            ],
+            "example_en": "A 40 Hz cut-off removes much muscle noise but may smooth sharp peaks.",
+            "term_ref": null
+          },
+          {
+            "term_en": "common-mode rejection",
+            "term_ar": "رفض النمط المشترك",
+            "definition_en": "An amplifier's ability to reject signals common to both inputs.",
+            "explanation_ar": "قدرة المكبر على رفض الإشارات المشتركة بين المدخلين.",
+            "pronunciation": "/ˈkɒmən məʊd rɪˈdʒekʃn/",
+            "context_en": "High common-mode rejection reduces mains interference.",
+            "related": [
+              "CMRR",
+              "differential",
+              "interference"
+            ],
+            "example_en": "The instrumentation amplifier rejects common-mode mains hum.",
+            "term_ref": null
+          }
+        ],
+        "scientific_content": {
+          "en": "Gain is output divided by input. If a 2 millivolt ECG signal must become 2 volts for an analogue-to-digital converter, the required gain is 1000. Excess gain saturates the amplifier and clips peaks, destroying information. A differential instrumentation amplifier amplifies the difference between two electrodes while rejecting common-mode interference picked up equally by both leads; this ability is expressed as CMRR in decibels. Filters are chosen by frequency: a high-pass filter reduces slow baseline wander, a low-pass filter reduces muscle and radio-frequency noise, and a notch filter targets mains frequency. Every filter also affects the wanted signal, so cut-off choice is a trade-off between cleanliness and waveform fidelity, verified with test signals before any clinical use. Document the chosen gain, filter settings, and test results in the design record so another engineer can reproduce the measurement chain and understand why each value was selected during development and testing.",
+          "ar": "الكسب هو الخرج مقسوماً على الدخل. إذا وجب تحويل إشارة تخطيط 2 ملي فولت إلى 2 فولت لمحول تناظري رقمي فالكسب المطلوب 1000. الكسب الزائد يشبع المكبر ويقص القمم فيدمر المعلومات. يكبر مكبر الأجهزة التفاضلي الفرق بين قطبين ويرفض تداخل النمط المشترك الذي تلتقطه الأسلاك بالتساوي، وتقاس هذه القدرة بـ CMRR بالديسيبل. تختار المرشحات بالتردد: مرشح التمرير العالي يقلل انحراف خط الأساس البطيء، ومرشح التمرير المنخفض يقلل ضوضاء العضلات والترددات الراديوية، ومرشح الشق يستهدف تردد الكهرباء. كل مرشح يؤثر أيضاً في الإشارة المطلوبة، فاختيار تردد القطع موازنة بين النظافة ودقة الشكل تتحقق بإشارات اختبار قبل أي استخدام سريري.",
+          "equations": [
+            {
+              "formula": "Gain = Vout / Vin",
+              "meaning_ar": "الكسب يساوي جهد الخرج مقسوماً على جهد الدخل.",
+              "example": "Vout = 2 V and Vin = 0.002 V, so gain = 1000."
+            },
+            {
+              "formula": "Gain (dB) = 20 log10(Vout / Vin)",
+              "meaning_ar": "الكسب بالديسيبل يساوي عشرين في لوغاريتم نسبة الخرج إلى الدخل.",
+              "example": "A voltage gain of 1000 equals 60 dB."
+            }
+          ]
+        },
+        "language_practice": [
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Which filter reduces slow baseline wander?",
+            "prompt_ar": "أي مرشح يقلل انحراف خط الأساس البطيء؟",
+            "answer_en": "A high-pass filter reduces slow baseline wander.",
+            "explanation_ar": "الانحراف البطيء تردد منخفض فيزيله مرشح التمرير العالي."
+          },
+          {
+            "skill": "grammar",
+            "prompt_en": "Complete: If gain is too high, the amplifier ___ saturate. (will/must not)",
+            "prompt_ar": "أكمل بالفعل المساعد المناسب.",
+            "answer_en": "will",
+            "explanation_ar": "هذه نتيجة متوقعة للكسب الزائد: التشبع."
+          },
+          {
+            "skill": "reading",
+            "prompt_en": "Read: 'The peaks are clipped at the supply rails.' What is the likely cause?",
+            "prompt_ar": "ما السبب المرجح لقص القمم؟",
+            "answer_en": "Excessive gain causing saturation",
+            "explanation_ar": "قص القمم عند حدود التغذية علامة تشبع المكبر."
+          },
+          {
+            "skill": "sentence",
+            "prompt_en": "Write a sentence explaining CMRR simply.",
+            "prompt_ar": "اكتب جملة تشرح CMRR ببساطة.",
+            "answer_en": "CMRR shows how well an amplifier rejects interference common to both inputs.",
+            "explanation_ar": "اشرح الوظيفة دون معادلات في الجملة الأولى."
+          },
+          {
+            "skill": "writing",
+            "prompt_en": "Write two sentences choosing a filter for mains hum.",
+            "prompt_ar": "اكتب جملتين لاختيار مرشح لطنين الكهرباء.",
+            "answer_en": "I would use a notch filter at the mains frequency. I would then check that the ECG shape is not distorted.",
+            "explanation_ar": "اذكر الاختيار وخطوة التحقق من الشكل."
+          }
+        ],
+        "practical_application": {
+          "en": "In a simulation or bench exercise with a signal generator, pass a 1 mV test waveform through gains of 100, 500, and 1000, record output size and clipping, then apply low-pass cut-offs and compare waveform shape. Bench signals only; never connect experimental circuits to a person.",
+          "ar": "في محاكاة أو تمرين مختبري بمولد إشارة، مرر موجة اختبار 1 ملي فولت عبر كسب 100 و500 و1000، وسجل حجم الخرج والقص، ثم طبق ترددات قطع لمرشح تمرير منخفض وقارن شكل الموجة. إشارات مختبرية فقط ولا توصل دوائر تجريبية بشخص أبداً.",
+          "steps": [
+            "Set a 1 mV test signal.",
+            "Try three gain values.",
+            "Note clipping and output size.",
+            "Apply two filter cut-offs.",
+            "Compare shape and noise."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Why can a very clean trace still be misleading?",
+            "question_ar": "لماذا قد يكون التخطيط النظيف جداً مضللاً؟",
+            "hint_ar": "الترشيح الزائد قد يغير شكل الموجة."
+          },
+          {
+            "question_en": "Why is CMRR important for ECG leads?",
+            "question_ar": "لماذا يهم CMRR لأسلاك تخطيط القلب؟",
+            "hint_ar": "التداخل المشترك يصل إلى السلكين معاً."
+          },
+          {
+            "question_en": "How do you choose gain for an ADC input range?",
+            "question_ar": "كيف تختار الكسب لمدى دخل المحول؟",
+            "hint_ar": "وازن بين استغلال المدى وتجنب التشبع."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-spec-02-q1",
+            "type": "calculation",
+            "skill": "science",
+            "tag": "amplifier-gain",
+            "question_en": "Input is 0.5 mV and required output is 1 V. Calculate the gain.",
+            "question_ar": "الدخل 0.5 ملي فولت والخرج المطلوب 1 فولت. احسب الكسب.",
+            "options": [],
+            "answer": 2000,
+            "explanation_ar": "1 فولت مقسوماً على 0.0005 فولت يساوي 2000.",
+            "tolerance": 10
+          },
+          {
+            "id": "bme-spec-02-q2",
+            "type": "mcq",
+            "skill": "science",
+            "tag": "filter-selection",
+            "question_en": "Which filter best targets 50 Hz mains hum?",
+            "question_ar": "أي مرشح يستهدف طنين 50 هرتز؟",
+            "options": [
+              "High-pass filter",
+              "Notch filter",
+              "All-pass filter",
+              "Integrator"
+            ],
+            "answer": "Notch filter",
+            "explanation_ar": "مرشح الشق يقلل نطاقاً ضيقاً حول تردد الكهرباء."
+          },
+          {
+            "id": "bme-spec-02-q3",
+            "type": "true_false",
+            "skill": "science",
+            "tag": "amplifier-saturation",
+            "question_en": "Increasing gain always improves a measurement.",
+            "question_ar": "زيادة الكسب تحسن القياس دائماً.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "False",
+            "explanation_ar": "الكسب الزائد يسبب التشبع وقص القمم وتدمير المعلومات."
+          },
+          {
+            "id": "bme-spec-02-q4",
+            "type": "fill_blank",
+            "skill": "both",
+            "tag": "sensor-basics",
+            "question_en": "A device that converts a physical quantity into an electrical signal is a ___.",
+            "question_ar": "الجهاز الذي يحول كمية فيزيائية إلى إشارة كهربائية هو ___.",
+            "options": [],
+            "answer": "sensor",
+            "explanation_ar": "الحساس هو بداية سلسلة القياس."
+          },
+          {
+            "id": "bme-spec-02-q5",
+            "type": "matching",
+            "skill": "science",
+            "tag": "filter-selection",
+            "question_en": "Match each problem with a suitable filter.",
+            "question_ar": "طابق كل مشكلة مع مرشح مناسب.",
+            "options": [],
+            "answer": "baseline wander-high-pass; muscle noise-low-pass; mains hum-notch",
+            "explanation_ar": "لكل تداخل نطاق ترددي يعالجه مرشح مناسب.",
+            "pairs": [
+              {
+                "left": "baseline wander",
+                "right": "high-pass filter"
+              },
+              {
+                "left": "muscle noise",
+                "right": "low-pass filter"
+              },
+              {
+                "left": "mains hum",
+                "right": "notch filter"
+              }
+            ]
+          }
+        ],
+        "homework": {
+          "en": "Design a measurement chain on paper for a temperature sensor: sensor, amplifier gain calculation, filter choice, and one test to prove the output is not saturated.",
+          "ar": "صمم على الورق سلسلة قياس لحساس حرارة: الحساس وحساب الكسب واختيار المرشح واختباراً واحداً لإثبات عدم تشبع الخرج.",
+          "deliverable_ar": "مخطط سلسلة قياس مع حسابات واختبار تحقق."
+        }
+      }
+    },
+    {
+      "id": "bme-spec-03",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "أجهزة التصوير الطبي",
+      "specialty": "Biomedical Engineering",
+      "track": "specialty",
+      "unit": "التصوير الطبي / Medical Imaging",
+      "level": "Upper-Intermediate",
+      "title_en": "Medical Imaging and Ultrasound",
+      "title_ar": "التصوير الطبي والموجات فوق الصوتية",
+      "objective_en": "Compare major imaging modalities and explain ultrasound pulse-echo imaging, resolution, and artefacts.",
+      "objective_ar": "مقارنة وسائل التصوير الرئيسة وشرح تصوير الموجات فوق الصوتية بالنبضة والصدى والدقة والتشويشات.",
+      "prerequisites": [
+        "bme-spec-02"
+      ],
+      "duration_min": 65,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "Medical imaging lets clinicians see inside the body without surgery. X-ray and CT use ionising radiation and show dense structures well. MRI uses strong magnets and radio waves and gives excellent soft-tissue contrast. Ultrasound uses high-frequency sound, is portable, and shows movement in real time, but image quality depends greatly on the operator and on a clear acoustic path. A biomedical engineer supports all modalities through safety checks, quality control, and understanding how each image is formed.",
+        "arabic_explanation": "يتيح التصوير الطبي رؤية داخل الجسم دون جراحة. تستخدم الأشعة السينية والتصوير المقطعي إشعاعاً مؤيناً وتظهران البنى الكثيفة جيداً. يستخدم الرنين المغناطيسي مغناطيسات قوية وموجات راديوية ويعطي تبايناً ممتازاً للأنسجة الرخوة. تستخدم الموجات فوق الصوتية صوتاً عالي التردد، وهي محمولة وتظهر الحركة لحظياً، لكن جودة صورتها تعتمد كثيراً على المشغل وعلى مسار صوتي واضح. يدعم المهندس الطبي كل الوسائل بفحوصات السلامة وضبط الجودة وفهم كيفية تكوين كل صورة.",
+        "vocabulary": [
+          {
+            "term_en": "modality",
+            "term_ar": "وسيلة تصوير",
+            "definition_en": "A type of imaging technology such as CT, MRI, or ultrasound.",
+            "explanation_ar": "نوع من تقنيات التصوير مثل المقطعي أو الرنين أو الموجات فوق الصوتية.",
+            "pronunciation": "/məʊˈdæləti/",
+            "context_en": "Choose the modality for the clinical question.",
+            "related": [
+              "CT",
+              "MRI",
+              "ultrasound"
+            ],
+            "example_en": "Ultrasound is the modality used for real-time guidance.",
+            "term_ref": "Ultrasound imaging"
+          },
+          {
+            "term_en": "transducer",
+            "term_ar": "محول / مجس",
+            "definition_en": "A device that converts electrical energy to sound and sound back to electrical signals.",
+            "explanation_ar": "جهاز يحول الطاقة الكهربائية إلى صوت والصوت إلى إشارات كهربائية.",
+            "pronunciation": "/trænzˈdjuːsə/",
+            "context_en": "The transducer sends pulses and receives echoes.",
+            "related": [
+              "probe",
+              "crystal",
+              "beam"
+            ],
+            "example_en": "A curved transducer is used for abdominal scanning.",
+            "term_ref": "Sensor"
+          },
+          {
+            "term_en": "echo",
+            "term_ar": "صدى",
+            "definition_en": "Sound reflected from a boundary between tissues.",
+            "explanation_ar": "صوت منعكس من حد بين الأنسجة.",
+            "pronunciation": "/ˈekəʊ/",
+            "context_en": "Strong echoes appear bright on the image.",
+            "related": [
+              "reflection",
+              "boundary",
+              "return"
+            ],
+            "example_en": "The echo return time gives the depth of the boundary.",
+            "term_ref": null
+          },
+          {
+            "term_en": "resolution",
+            "term_ar": "الدقة المكانية",
+            "definition_en": "The ability to distinguish two close structures as separate.",
+            "explanation_ar": "القدرة على تمييز بنيتين متقاربتين كبنيتين منفصلتين.",
+            "pronunciation": "/ˌrezəˈluːʃn/",
+            "context_en": "Higher frequency improves resolution but reduces penetration.",
+            "related": [
+              "detail",
+              "penetration",
+              "frequency"
+            ],
+            "example_en": "Axial resolution improves with a shorter pulse.",
+            "term_ref": null
+          },
+          {
+            "term_en": "acoustic window",
+            "term_ar": "نافذة صوتية",
+            "definition_en": "A path through tissue that lets ultrasound reach the target clearly.",
+            "explanation_ar": "مسار عبر الأنسجة يسمح للموجات بالوصول الواضح إلى الهدف.",
+            "pronunciation": "/əˈkuːstɪk ˈwɪndəʊ/",
+            "context_en": "Gas blocks the acoustic window.",
+            "related": [
+              "path",
+              "gel",
+              "contact"
+            ],
+            "example_en": "Gel removes air and improves the acoustic window.",
+            "term_ref": null
+          }
+        ],
+        "scientific_content": {
+          "en": "Ultrasound imaging uses the pulse-echo principle. The transducer emits a short pulse, then listens. Echoes return from tissue boundaries; the delay indicates depth and the echo strength controls brightness. Depth equals sound speed multiplied by echo time, divided by two because the pulse travels to the target and back. In soft tissue the assumed speed is about 1540 metres per second. Higher frequency gives finer detail but is absorbed faster, so deep structures need lower frequency. Air and bone reflect strongly and can shadow deeper tissue, while coupling gel removes air between probe and skin. Engineers check probe integrity, image uniformity with phantoms, and measurement accuracy, and they never adjust clinical settings beyond their authorised role. Record probe model, frequency, preset, and phantom identity in the quality log, because results are only comparable over time when the test conditions are known and repeated in the same way each visit.",
+          "ar": "يستخدم تصوير الموجات فوق الصوتية مبدأ النبضة والصدى. يرسل المجس نبضة قصيرة ثم يستمع. تعود الأصداء من حدود الأنسجة؛ ويدل التأخير على العمق وتتحكم قوة الصدى في السطوع. العمق يساوي سرعة الصوت مضروبة في زمن الصدى مقسومة على اثنين لأن النبضة تذهب إلى الهدف وتعود. السرعة المفترضة في الأنسجة الرخوة نحو 1540 متراً في الثانية. التردد الأعلى يعطي تفاصيل أدق لكنه يمتص أسرع، فتحتاج البنى العميقة تردداً أقل. يعكس الهواء والعظم بقوة وقد يظللان ما خلفهما، بينما يزيل الجل الهواء بين المجس والجلد. يفحص المهندس سلامة المجس وتجانس الصورة بالفانتوم ودقة القياس، ولا يغير إعدادات سريرية خارج دوره المصرح.",
+          "equations": [
+            {
+              "formula": "Depth = (c x t) / 2",
+              "meaning_ar": "العمق يساوي سرعة الصوت في زمن عودة الصدى مقسوماً على اثنين لرحلة الذهاب والعودة.",
+              "example": "c = 1540 m/s and t = 100 microseconds, so depth = 0.077 m = 7.7 cm."
+            }
+          ]
+        },
+        "language_practice": [
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Which modality uses magnets and radio waves?",
+            "prompt_ar": "أي وسيلة تستخدم المغناطيسات والموجات الراديوية؟",
+            "answer_en": "MRI uses magnets and radio waves.",
+            "explanation_ar": "الرنين المغناطيسي لا يستخدم إشعاعاً مؤيناً."
+          },
+          {
+            "skill": "grammar",
+            "prompt_en": "Complete: Higher frequency ___ better resolution. (give)",
+            "prompt_ar": "أكمل بالفعل الصحيح.",
+            "answer_en": "gives",
+            "explanation_ar": "الفاعل مفرد فيأخذ gives."
+          },
+          {
+            "skill": "reading",
+            "prompt_en": "Read: 'Gas shadows the structures behind it.' Why is the image poor?",
+            "prompt_ar": "لماذا الصورة ضعيفة؟",
+            "answer_en": "Gas blocks and reflects the ultrasound, shadowing deeper tissue.",
+            "explanation_ar": "الغاز يعكس الموجات بقوة فيحجب ما خلفه."
+          },
+          {
+            "skill": "sentence",
+            "prompt_en": "Write a sentence contrasting CT and ultrasound.",
+            "prompt_ar": "اكتب جملة تقارن المقطعي بالموجات فوق الصوتية.",
+            "answer_en": "CT uses ionising radiation, whereas ultrasound uses sound and shows real-time movement.",
+            "explanation_ar": "استخدم whereas للمقارنة بين وسيلتين."
+          },
+          {
+            "skill": "speaking",
+            "prompt_en": "Explain pulse-echo imaging in 30 seconds.",
+            "prompt_ar": "اشرح تصوير النبضة والصدى في 30 ثانية.",
+            "answer_en": "The probe sends a short sound pulse and listens for echoes. Echo delay gives depth and echo strength gives brightness.",
+            "explanation_ar": "اذكر الإرسال والاستقبال والعمق والسطوع."
+          }
+        ],
+        "practical_application": {
+          "en": "Using an ultrasound phantom or recorded teaching images, identify a bright boundary, a shadow, and a measurement caliper. Record probe type and frequency, and explain how changing frequency would affect detail and penetration. Training material only.",
+          "ar": "باستخدام فانتوم موجات فوق صوتية أو صور تعليمية مسجلة، حدد حداً ساطعاً وظلاً وفرجار قياس، وسجل نوع المجس وتردده، واشرح أثر تغيير التردد في التفاصيل والاختراق. مواد تدريبية فقط.",
+          "steps": [
+            "Identify the probe and frequency.",
+            "Find a bright boundary.",
+            "Find a shadow artefact.",
+            "Place a measurement caliper.",
+            "Explain the frequency trade-off."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Why does ultrasound need coupling gel?",
+            "question_ar": "لماذا تحتاج الموجات فوق الصوتية إلى جل؟",
+            "hint_ar": "الهواء بين المجس والجلد يعكس الصوت."
+          },
+          {
+            "question_en": "When would lower frequency be preferred?",
+            "question_ar": "متى يفضل التردد الأقل؟",
+            "hint_ar": "فكر في عمق الهدف والامتصاص."
+          },
+          {
+            "question_en": "Why do engineers use phantoms for quality control?",
+            "question_ar": "لماذا يستخدم المهندسون الفانتوم لضبط الجودة؟",
+            "hint_ar": "هدف معروف قابل للتكرار دون تعريض مريض."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-spec-03-q1",
+            "type": "calculation",
+            "skill": "science",
+            "tag": "ultrasound-depth",
+            "question_en": "Echo time is 130 microseconds and c is 1540 m/s. Calculate depth in centimetres.",
+            "question_ar": "زمن الصدى 130 ميكروثانية والسرعة 1540 م/ث. احسب العمق بالسنتيمتر.",
+            "options": [],
+            "answer": 10.01,
+            "explanation_ar": "العمق يساوي 1540 في 130 ميكروثانية مقسوماً على 2 ويساوي 10.01 سم تقريباً.",
+            "tolerance": 0.2
+          },
+          {
+            "id": "bme-spec-03-q2",
+            "type": "mcq",
+            "skill": "science",
+            "tag": "imaging-modalities",
+            "question_en": "Which modality shows real-time movement without ionising radiation?",
+            "question_ar": "أي وسيلة تظهر الحركة لحظياً دون إشعاع مؤين؟",
+            "options": [
+              "CT",
+              "X-ray",
+              "Ultrasound",
+              "Fluoroscopy"
+            ],
+            "answer": "Ultrasound",
+            "explanation_ar": "الموجات فوق الصوتية تستخدم الصوت وتعرض الحركة لحظياً."
+          },
+          {
+            "id": "bme-spec-03-q3",
+            "type": "true_false",
+            "skill": "science",
+            "tag": "ultrasound-frequency",
+            "question_en": "Higher ultrasound frequency always penetrates deeper.",
+            "question_ar": "التردد الأعلى للموجات يخترق أعمق دائماً.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "False",
+            "explanation_ar": "التردد الأعلى يمتص أسرع فيقل الاختراق رغم تحسن التفاصيل."
+          },
+          {
+            "id": "bme-spec-03-q4",
+            "type": "matching",
+            "skill": "both",
+            "tag": "imaging-modalities",
+            "question_en": "Match each modality with its energy source.",
+            "question_ar": "طابق كل وسيلة مع مصدر طاقتها.",
+            "options": [],
+            "answer": "CT-ionising radiation; MRI-magnets and radio waves; ultrasound-sound",
+            "explanation_ar": "لكل وسيلة فيزياء مختلفة ومخاطر وفحوصات مختلفة.",
+            "pairs": [
+              {
+                "left": "CT",
+                "right": "ionising radiation"
+              },
+              {
+                "left": "MRI",
+                "right": "magnets and radio waves"
+              },
+              {
+                "left": "Ultrasound",
+                "right": "sound"
+              }
+            ]
+          },
+          {
+            "id": "bme-spec-03-q5",
+            "type": "fill_blank",
+            "skill": "both",
+            "tag": "ultrasound-basics",
+            "question_en": "Gel removes ___ between the probe and the skin.",
+            "question_ar": "يزيل الجل ___ بين المجس والجلد.",
+            "options": [],
+            "answer": "air",
+            "explanation_ar": "الهواء يعكس الموجات ويضعف الاقتران الصوتي."
+          }
+        ],
+        "homework": {
+          "en": "Write a comparison table of X-ray/CT, MRI, and ultrasound: energy, strengths, limits, and one engineering quality check for each.",
+          "ar": "اكتب جدول مقارنة للأشعة والمقطعي والرنين والموجات فوق الصوتية: الطاقة والمزايا والحدود وفحص جودة هندسي واحد لكل وسيلة.",
+          "deliverable_ar": "جدول مقارنة من أربع خانات لكل وسيلة."
+        }
+      }
+    },
+    {
+      "id": "bme-spec-04",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "السلامة الكهربائية الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "specialty",
+      "unit": "السلامة والمعايرة / Safety and Calibration",
+      "level": "Advanced",
+      "title_en": "Electrical Safety and Calibration Basics",
+      "title_ar": "أساسيات السلامة الكهربائية والمعايرة",
+      "objective_en": "Explain leakage current, protective earth, insulation classes, and traceable calibration with uncertainty.",
+      "objective_ar": "شرح تيار التسرب والتأريض الوقائي وفئات العزل والمعايرة القابلة للتتبع مع عدم اليقين.",
+      "prerequisites": [
+        "bme-spec-02"
+      ],
+      "duration_min": 70,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "Electrical safety in hospitals protects patients who may be connected to several devices at once and cannot move away from a fault. Key ideas are protective earth, insulation, and leakage current: the small current that flows through insulation or capacitance even in normal use. Calibration is different but equally important: comparing a device against a reference standard, recording the error, adjusting only when authorised, and proving the result with a traceable certificate.",
+        "arabic_explanation": "تحمي السلامة الكهربائية في المستشفيات مرضى قد يتصلون بعدة أجهزة معاً ولا يستطيعون الابتعاد عن عطل. الأفكار الأساسية هي التأريض الوقائي والعزل وتيار التسرب، وهو التيار الصغير الذي يمر عبر العزل أو السعة حتى في الاستخدام الطبيعي. المعايرة مختلفة لكنها مهمة بالقدر نفسه: مقارنة الجهاز بمعيار مرجعي وتسجيل الخطأ والضبط عند التصريح فقط وإثبات النتيجة بشهادة قابلة للتتبع إلى معايير وطنية.",
+        "vocabulary": [
+          {
+            "term_en": "leakage current",
+            "term_ar": "تيار التسرب",
+            "definition_en": "Small current flowing through insulation or capacitance to earth or patient connections.",
+            "explanation_ar": "تيار صغير يمر عبر العزل أو السعة إلى الأرض أو وصلات المريض.",
+            "pronunciation": "/ˈliːkɪdʒ ˈkʌrənt/",
+            "context_en": "Measure leakage current during safety testing.",
+            "related": [
+              "insulation",
+              "earth",
+              "microampere"
+            ],
+            "example_en": "Patient leakage current is measured in microamperes.",
+            "term_ref": null
+          },
+          {
+            "term_en": "protective earth",
+            "term_ar": "التأريض الوقائي",
+            "definition_en": "A low-resistance path that carries fault current safely to earth.",
+            "explanation_ar": "مسار منخفض المقاومة يحمل تيار العطل بأمان إلى الأرض.",
+            "pronunciation": "/prəˈtektɪv ɜːθ/",
+            "context_en": "Check protective earth continuity first.",
+            "related": [
+              "ground",
+              "fault current",
+              "continuity"
+            ],
+            "example_en": "A broken protective earth leaves the metal case at risk.",
+            "term_ref": null
+          },
+          {
+            "term_en": "insulation",
+            "term_ar": "العزل",
+            "definition_en": "Material or design that prevents unwanted current flow.",
+            "explanation_ar": "مادة أو تصميم يمنع مرور تيار غير مرغوب.",
+            "pronunciation": "/ˌɪnsjəˈleɪʃn/",
+            "context_en": "Damaged insulation is a safety failure.",
+            "related": [
+              "barrier",
+              "dielectric",
+              "class II"
+            ],
+            "example_en": "Double insulation is used in many class II devices.",
+            "term_ref": null
+          },
+          {
+            "term_en": "calibration",
+            "term_ar": "المعايرة",
+            "definition_en": "Comparison of a device with a reference standard to determine error.",
+            "explanation_ar": "مقارنة الجهاز بمعيار مرجعي لتحديد الخطأ.",
+            "pronunciation": "/ˌkælɪˈbreɪʃn/",
+            "context_en": "Calibration records error at several points.",
+            "related": [
+              "reference",
+              "traceability",
+              "adjustment"
+            ],
+            "example_en": "Calibration of the thermometer used a reference bath.",
+            "term_ref": "Calibration"
+          },
+          {
+            "term_en": "traceability",
+            "term_ar": "قابلية التتبع",
+            "definition_en": "An unbroken chain of comparisons linking a result to national standards.",
+            "explanation_ar": "سلسلة مقارنات غير منقطعة تربط النتيجة بالمعايير الوطنية.",
+            "pronunciation": "/ˌtreɪsəˈbɪlɪti/",
+            "context_en": "Without traceability, a certificate has little value.",
+            "related": [
+              "standard",
+              "certificate",
+              "uncertainty"
+            ],
+            "example_en": "Traceability links the ward thermometer to the national standard.",
+            "term_ref": null
+          }
+        ],
+        "scientific_content": {
+          "en": "Class I equipment relies on protective earth plus basic insulation; if insulation fails, fault current flows to earth and protective devices disconnect supply. Class II equipment uses double or reinforced insulation and does not rely on earth. Applied parts are classified by patient contact risk, with stricter leakage limits for direct cardiac connection than for ordinary body contact; exact limits come from the current standard and local policy, which the engineer must consult rather than memorise from a lesson. Calibration follows a sequence: identify the device, inspect it, compare readings at several points across the range against a traceable reference, calculate error, adjust only if authorised and trained, re-measure, label with date and due date, and file the certificate. Measurement uncertainty states how far the true value may lie from the reported value, so a pass decision near a limit must consider uncertainty, not only the displayed number.",
+          "ar": "تعتمد أجهزة الفئة الأولى على التأريض الوقائي مع عزل أساسي؛ فإذا فشل العزل مر تيار العطل إلى الأرض وفصلت أجهزة الحماية التغذية. تستخدم أجهزة الفئة الثانية عزلاً مزدوجاً أو مقوى ولا تعتمد على الأرض. تصنف الأجزاء المطبقة بحسب خطر تماس المريض، بحدود تسرب أشد للاتصال القلبي المباشر منها لتماس الجسم العادي؛ والحدود الدقيقة من المعيار الحالي وسياسة المكان التي يجب مراجعتها لا حفظها من درس. تتبع المعايرة تسلسلاً: تعريف الجهاز وفحصه ومقارنة قراءات عند نقاط عدة عبر المدى بمرجع قابل للتتبع وحساب الخطأ والضبط عند التصريح والتدريب فقط وإعادة القياس والملصق بالتاريخ وتاريخ الاستحقاق وحفظ الشهادة. يبين عدم يقين القياس مدى بعد القيمة الحقيقية المحتمل عن المعلنة، فقرار النجاح قرب حد يجب أن يراعي عدم اليقين لا الرقم المعروض فقط.",
+          "equations": [
+            {
+              "formula": "Error = device reading - reference value",
+              "meaning_ar": "الخطأ يساوي قراءة الجهاز ناقص القيمة المرجعية.",
+              "example": "Device reads 37.4 C, reference is 37.0 C, so error = +0.4 C."
+            },
+            {
+              "formula": "Percentage error = (error / reference value) x 100",
+              "meaning_ar": "نسبة الخطأ تساوي الخطأ مقسوماً على القيمة المرجعية مضروباً في مئة.",
+              "example": "Error +2 mmHg at a reference of 100 mmHg gives +2% error."
+            }
+          ]
+        },
+        "language_practice": [
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Which class relies on protective earth?",
+            "prompt_ar": "أي فئة تعتمد على التأريض الوقائي؟",
+            "answer_en": "Class I equipment relies on protective earth.",
+            "explanation_ar": "الفئة الأولى تأريض مع عزل أساسي، والثانية عزل مزدوج."
+          },
+          {
+            "skill": "grammar",
+            "prompt_en": "Complete: If insulation fails, fault current ___ to earth. (flow)",
+            "prompt_ar": "أكمل بالفعل الصحيح.",
+            "answer_en": "flows",
+            "explanation_ar": "في الشرط العام نستخدم المضارع البسيط في الطرفين."
+          },
+          {
+            "skill": "reading",
+            "prompt_en": "Read: 'Reading 120, reference 118, tolerance plus or minus 3.' Pass or fail?",
+            "prompt_ar": "القراءة 120 والمرجع 118 والسماحية ±3. ناجح أم راسب؟",
+            "answer_en": "Pass, because the error of +2 is within plus or minus 3, before considering uncertainty.",
+            "explanation_ar": "الخطأ +2 داخل السماحية، مع مراعاة عدم اليقين قرب الحدود."
+          },
+          {
+            "skill": "sentence",
+            "prompt_en": "Write a sentence defining traceability.",
+            "prompt_ar": "اكتب جملة تعرف قابلية التتبع.",
+            "answer_en": "Traceability is an unbroken chain of comparisons to national standards.",
+            "explanation_ar": "اذكر السلسلة غير المنقطعة والمعايير الوطنية."
+          },
+          {
+            "skill": "writing",
+            "prompt_en": "Write two sentences for a calibration label.",
+            "prompt_ar": "اكتب جملتين لملصق معايرة.",
+            "answer_en": "Calibrated on 31 December 2026. Next calibration due on 30 June 2027.",
+            "explanation_ar": "الملصق يحتاج تاريخ المعايرة وتاريخ الاستحقاق التالي."
+          }
+        ],
+        "practical_application": {
+          "en": "With a training safety analyser and a disconnected teaching device, follow the analyser manual to measure earth continuity and insulation, record results against the stated limits, then calibrate a training thermometer at three points against a reference and calculate errors. Educational bench work only; never test or open equipment connected to a patient.",
+          "ar": "باستخدام محلل سلامة تدريبي وجهاز تعليمي مفصول، اتبع دليل المحلل لقياس استمرارية الأرض والعزل وسجل النتائج مقابل الحدود المعلنة، ثم عاير ميزان حرارة تدريبياً عند ثلاث نقاط مقابل مرجع واحسب الأخطاء. عمل مختبري تعليمي فقط ولا تختبر أو تفتح جهازاً موصولاً بمريض أبداً.",
+          "steps": [
+            "Inspect the training device and cables.",
+            "Measure earth continuity.",
+            "Measure insulation as instructed.",
+            "Compare thermometer readings at three points.",
+            "Record errors, label, and file results."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Why are leakage limits stricter for cardiac applied parts?",
+            "question_ar": "لماذا حدود التسرب أشد للأجزاء القلبية؟",
+            "hint_ar": "الاتصال المباشر بالقلب يقلل مقاومة المسار والخطر أعلى."
+          },
+          {
+            "question_en": "Why is calibration more than adjustment?",
+            "question_ar": "لماذا المعايرة أكثر من مجرد ضبط؟",
+            "hint_ar": "المقارنة والتسجيل والتتبع جوهر المعايرة."
+          },
+          {
+            "question_en": "How does uncertainty affect a pass decision near a limit?",
+            "question_ar": "كيف يؤثر عدم اليقين في قرار النجاح قرب حد؟",
+            "hint_ar": "القيمة الحقيقية قد تقع خارج الحد رغم قراءة داخله."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-spec-04-q1",
+            "type": "calculation",
+            "skill": "science",
+            "tag": "calibration-error",
+            "question_en": "Device reads 101.2 and reference is 100.0. Calculate percentage error.",
+            "question_ar": "قراءة الجهاز 101.2 والمرجع 100.0. احسب نسبة الخطأ.",
+            "options": [],
+            "answer": 1.2,
+            "explanation_ar": "الخطأ 1.2 مقسوماً على 100 مضروباً في مئة يساوي 1.2 بالمئة.",
+            "tolerance": 0.05
+          },
+          {
+            "id": "bme-spec-04-q2",
+            "type": "mcq",
+            "skill": "science",
+            "tag": "electrical-safety",
+            "question_en": "Class II equipment protects mainly by:",
+            "question_ar": "تحمي أجهزة الفئة الثانية أساساً بـ:",
+            "options": [
+              "Protective earth only",
+              "Double or reinforced insulation",
+              "A larger fuse",
+              "Lower voltage labels"
+            ],
+            "answer": "Double or reinforced insulation",
+            "explanation_ar": "الفئة الثانية تعتمد على عزل مزدوج أو مقوى لا على التأريض."
+          },
+          {
+            "id": "bme-spec-04-q3",
+            "type": "true_false",
+            "skill": "both",
+            "tag": "calibration-basics",
+            "question_en": "Calibration means comparison with a reference, whether or not adjustment follows.",
+            "question_ar": "المعايرة تعني المقارنة بمرجع سواء تبعها ضبط أم لا.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "True",
+            "explanation_ar": "الضبط خطوة اختيارية مصرح بها؛ جوهر المعايرة المقارنة والتسجيل."
+          },
+          {
+            "id": "bme-spec-04-q4",
+            "type": "fill_blank",
+            "skill": "both",
+            "tag": "electrical-safety",
+            "question_en": "The small current through insulation or capacitance is called ___ current.",
+            "question_ar": "يسمى التيار الصغير عبر العزل أو السعة تيار ___.",
+            "options": [],
+            "answer": "leakage",
+            "explanation_ar": "تيار التسرب يقاس عادة بالميكروأمبير في الأجزاء المطبقة."
+          },
+          {
+            "id": "bme-spec-04-q5",
+            "type": "reading",
+            "skill": "both",
+            "tag": "calibration-certificate",
+            "question_en": "Certificate: 'Reference thermometer, traceable to national standard, uncertainty plus or minus 0.05 C.' What does traceable mean here?",
+            "question_ar": "ماذا تعني قابلية التتبع هنا؟",
+            "options": [
+              "The device is new",
+              "An unbroken comparison chain to the national standard",
+              "No uncertainty exists",
+              "The label is permanent"
+            ],
+            "answer": "An unbroken comparison chain to the national standard",
+            "explanation_ar": "السلسلة غير المنقطعة تربط المرجع بالمعيار الوطني مع عدم يقين معلن."
+          }
+        ],
+        "homework": {
+          "en": "Prepare a calibration record for a training blood-pressure simulator at 80, 120, and 160 mmHg: reference, reading, error, percentage error, pass decision, and next due date.",
+          "ar": "جهز سجل معايرة لمحاكي ضغط تدريبي عند 80 و120 و160: المرجع والقراءة والخطأ ونسبته وقرار النجاح وتاريخ الاستحقاق.",
+          "deliverable_ar": "جدول سجل معايرة كامل بثلاث نقاط."
+        }
+      }
+    }
+  ]
+}

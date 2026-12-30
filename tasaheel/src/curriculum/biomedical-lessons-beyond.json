@@ -1,0 +1,1090 @@
+{
+  "lessons": [
+    {
+      "id": "bme-beyond-01",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "المعايرة والصيانة",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "beyond_category": "Practical Skills",
+      "unit": "Service Documentation and Fault Finding",
+      "level": "Advanced",
+      "title_en": "Reading Service Manuals and Troubleshooting Medical Devices",
+      "title_ar": "قراءة كتيبات الخدمة وتتبع أعطال الأجهزة الطبية",
+      "objective_en": "Use a service manual systematically to isolate a fault, test a hypothesis safely, and document evidence before replacing any part.",
+      "objective_ar": "استخدام كتيب الخدمة منهجياً لعزل العطل واختبار فرضية بأمان وتوثيق الأدلة قبل استبدال أي قطعة.",
+      "prerequisites": [],
+      "duration_min": 75,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "A service manual is not a book to read from cover to cover during a breakdown. It is a decision tool. The biomedical engineer starts with the reported symptom, checks safety warnings, confirms the exact model and software version, then follows block diagrams, error codes, and test points in a logical order. Good troubleshooting separates observation from guessing. Each measurement should confirm or reject one clear hypothesis, so the repair becomes evidence based, repeatable, and safe for patients and staff.",
+        "arabic_explanation": "كتيب الخدمة ليس كتاباً يُقرأ كاملاً أثناء العطل، بل هو أداة لاتخاذ القرار. يبدأ مهندس الأجهزة الطبية من العرض المُبلَّغ عنه، ويراجع تحذيرات السلامة، ويتأكد من الطراز الدقيق وإصدار البرنامج، ثم يتبع المخططات الكتلية ورموز الأخطاء ونقاط الاختبار بترتيب منطقي. التتبع الجيد للأعطال يفصل الملاحظة عن التخمين، وكل قياس يجب أن يؤكد فرضية واضحة واحدة أو يرفضها، فيصبح الإصلاح مبنياً على الأدلة وقابلاً للتكرار وآمناً للمرضى والعاملين جميعاً في المستشفى.",
+        "vocabulary": [
+          {
+            "term_en": "Service manual",
+            "term_ar": "كتيب الخدمة",
+            "definition_en": "Manufacturer document describing maintenance, tests, parts, and fault procedures.",
+            "explanation_ar": "وثيقة الشركة المصنعة التي تشرح الصيانة والاختبارات والقطع وإجراءات الأعطال.",
+            "pronunciation": "/ˈsɜːrvɪs ˈmænjʊəl/",
+            "context_en": "Check the service manual revision before opening the device.",
+            "related": [
+              "maintenance",
+              "revision"
+            ],
+            "example_en": "The service manual lists test point TP4 at 5 volts.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Troubleshooting",
+            "term_ar": "تتبع الأعطال",
+            "definition_en": "Systematic process of isolating the cause of a fault.",
+            "explanation_ar": "عملية منهجية لعزل سبب العطل وتحديده بدقة.",
+            "pronunciation": "/ˈtrʌbəlˌʃuːtɪŋ/",
+            "context_en": "Troubleshooting begins with the symptom, not with a spare part.",
+            "related": [
+              "fault isolation",
+              "diagnosis"
+            ],
+            "example_en": "Troubleshooting showed a loose connector, not a failed board.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Error code",
+            "term_ar": "رمز الخطأ",
+            "definition_en": "Coded message indicating a detected abnormal condition.",
+            "explanation_ar": "رسالة مرمزة تشير إلى حالة غير طبيعية مكتشفة.",
+            "pronunciation": "/ˈerər kəʊd/",
+            "context_en": "Record the error code before restarting the device.",
+            "related": [
+              "alarm",
+              "log"
+            ],
+            "example_en": "Error code E21 appeared after the pump stopped.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Test point",
+            "term_ar": "نقطة اختبار",
+            "definition_en": "Defined location where a signal or voltage can be measured.",
+            "explanation_ar": "موضع محدد يمكن عنده قياس إشارة أو جهد.",
+            "pronunciation": "/test pɔɪnt/",
+            "context_en": "Measure the supply rail at the labelled test point.",
+            "related": [
+              "voltage",
+              "signal"
+            ],
+            "example_en": "The test point reading was lower than the manual value.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Root cause",
+            "term_ar": "السبب الجذري",
+            "definition_en": "Underlying reason that explains the observed failure.",
+            "explanation_ar": "السبب الأساسي الذي يفسر العطل الملاحظ فعلاً.",
+            "pronunciation": "/ruːt kɔːz/",
+            "context_en": "Replacing a fuse without finding the root cause is incomplete.",
+            "related": [
+              "failure analysis",
+              "corrective action"
+            ],
+            "example_en": "The root cause was liquid entering a connector.",
+            "term_ref": null
+          }
+        ],
+        "scientific_content": {
+          "en": "Effective fault isolation follows a narrowing logic. First reproduce or verify the symptom under safe, controlled conditions and record settings, accessories, error codes, and recent changes. Second, divide the system into functional blocks such as power, sensing, processing, display, and actuation, using the block diagram. Third, test at block boundaries: if the input to a block is correct but its output is wrong, suspicion moves inside that block; if the input is already wrong, move upstream. Compare measured values with manual tolerances, not with memory. Change one variable at a time, and after repair run the specified functional and safety tests. A repair is complete only when the original symptom is gone, related alarms behave correctly, and the service record explains evidence, parts used, and final test results clearly.",
+          "ar": "يعتمد عزل العطل الفعال على منطق التضييق التدريجي. أولاً يُتحقق من العرض في ظروف آمنة ومضبوطة وتُسجل الإعدادات والملحقات ورموز الخطأ والتغييرات الأخيرة. ثانياً يُقسَّم النظام إلى كتل وظيفية مثل التغذية والاستشعار والمعالجة والعرض والتشغيل باستخدام المخطط الكتلي. ثالثاً تُختبر حدود الكتل: إذا كان دخل الكتلة صحيحاً وخرجها خاطئاً اتجه الشك إلى داخلها، وإذا كان الدخل خاطئاً أصلاً انتقل الفحص إلى ما قبلها. تُقارن القياسات بحدود الكتيب لا بالذاكرة، ويُغيَّر متغير واحد كل مرة، وبعد الإصلاح تُجرى الاختبارات الوظيفية واختبارات السلامة المحددة، ويُوثَّق كل شيء في سجل الخدمة بوضوح كامل.",
+          "equations": [
+            {
+              "formula": "Measured deviation (%) = ((Measured - Nominal) / Nominal) x 100",
+              "meaning_ar": "نسبة انحراف القياس عن القيمة الاسمية المذكورة في الكتيب.",
+              "example": "Nominal 5.00 V, measured 4.80 V: deviation = -4%, so compare with the manual tolerance."
+            },
+            {
+              "formula": "Block test logic: correct input + wrong output => fault inside block",
+              "meaning_ar": "إذا كان دخل الكتلة صحيحاً وخرجها خاطئاً فالعطل غالباً داخل الكتلة نفسها.",
+              "example": "Correct sensor signal at the board input but no displayed value points toward processing or display."
+            }
+          ]
+        },
+        "language_practice": [
+          {
+            "skill": "reading",
+            "prompt_en": "Read: 'Do not replace the board until the supply rail is verified.' What must happen first?",
+            "prompt_ar": "اقرأ الجملة: ما الذي يجب فعله أولاً؟",
+            "answer_en": "The supply rail must be verified before replacing the board.",
+            "explanation_ar": "كلمة until تعني أن التحقق يسبق الاستبدال."
+          },
+          {
+            "skill": "grammar",
+            "prompt_en": "Complete: The fault ___ isolated after the connector was reseated. (was / were)",
+            "prompt_ar": "أكمل بالفعل الصحيح.",
+            "answer_en": "was",
+            "explanation_ar": "الفاعل fault مفرد فيُستخدم was في المبني للمجهول."
+          },
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Which verb means 'to confirm the exact model'?",
+            "prompt_ar": "أي فعل يعني التأكد من الطراز الدقيق؟",
+            "answer_en": "verify",
+            "explanation_ar": "verify تعني يتحقق ويتأكد من صحة شيء."
+          },
+          {
+            "skill": "writing",
+            "prompt_en": "Write one professional sentence reporting a loose connector as the cause.",
+            "prompt_ar": "اكتب جملة مهنية تبلغ عن موصل مرتخٍ كسبب للعطل.",
+            "answer_en": "Inspection found a loose connector; after reseating it, the device passed the functional test.",
+            "explanation_ar": "الجملة المهنية تذكر الملاحظة والإجراء ونتيجة الاختبار."
+          },
+          {
+            "skill": "speaking",
+            "prompt_en": "Say aloud: 'I will record the error code before restarting the device.' Then replace 'error code' with 'software version'.",
+            "prompt_ar": "قل الجملة بصوت عالٍ ثم استبدل عبارة رمز الخطأ بإصدار البرنامج.",
+            "answer_en": "I will record the software version before restarting the device.",
+            "explanation_ar": "التدريب على الاستبدال يبني طلاقة في جمل الخدمة اليومية."
+          }
+        ],
+        "practical_application": {
+          "en": "Given a fictional monitor that powers on but shows no ECG trace, build a fault tree from the manual structure: power, electrodes and cable, input amplifier, processing, and display. For each block write one safe check and the expected result.",
+          "ar": "لجهاز مراقبة افتراضي يعمل لكنه لا يعرض إشارة تخطيط القلب، ابنِ شجرة أعطال من بنية الكتيب: التغذية، الأقطاب والكابل، مضخم الدخل، المعالجة، والعرض. لكل كتلة اكتب فحصاً آمناً واحداً والنتيجة المتوقعة.",
+          "steps": [
+            "Record the symptom, model, software version, and error codes.",
+            "Check safety warnings and disconnect from any patient before testing.",
+            "Test block boundaries in order and record measured values.",
+            "State one hypothesis, test it, and keep or reject it based on evidence.",
+            "After the simulated repair, list functional and safety tests and write the service note."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Why is replacing parts randomly expensive and risky?",
+            "question_ar": "لماذا يكون استبدال القطع عشوائياً مكلفاً ومحفوفاً بالمخاطر؟",
+            "hint_ar": "فكّر في التكلفة والوقت واحتمال إدخال عطل جديد."
+          },
+          {
+            "question_en": "When should troubleshooting stop and the device be removed from service?",
+            "question_ar": "متى يجب إيقاف تتبع العطل وإخراج الجهاز من الخدمة؟",
+            "hint_ar": "فكّر في السلامة وعدم توفر قطع أو وثائق معتمدة."
+          },
+          {
+            "question_en": "What makes a service record useful to the next engineer?",
+            "question_ar": "ما الذي يجعل سجل الخدمة مفيداً للمهندس التالي؟",
+            "hint_ar": "اذكر الأدلة والقياسات والقطع والاختبارات النهائية."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-beyond-01-a1",
+            "type": "mcq",
+            "skill": "both",
+            "tag": "fault-isolation",
+            "question_en": "A block has a correct input but a wrong output. Where is the fault most likely?",
+            "question_ar": "كتلة دخلها صحيح وخرجها خاطئ، أين العطل غالباً؟",
+            "options": [
+              "Inside that block",
+              "Always in the display",
+              "In the patient",
+              "In the power cable only"
+            ],
+            "answer": "Inside that block",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "الدخل الصحيح والخرج الخاطئ يوجهان الشك إلى داخل الكتلة."
+          },
+          {
+            "id": "bme-beyond-01-a2",
+            "type": "true_false",
+            "skill": "science",
+            "tag": "safety",
+            "question_en": "Restarting a device before recording its error code is good practice.",
+            "question_ar": "إعادة تشغيل الجهاز قبل تسجيل رمز الخطأ ممارسة جيدة.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "False",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "إعادة التشغيل قد تمسح دليلاً مهماً؛ سجّل الرمز أولاً."
+          },
+          {
+            "id": "bme-beyond-01-a3",
+            "type": "calculation",
+            "skill": "science",
+            "tag": "tolerance",
+            "question_en": "Nominal voltage is 5.00 V and measured is 4.75 V. What is the deviation in percent?",
+            "question_ar": "الجهد الاسمي 5.00 فولت والمقاس 4.75 فولت، ما نسبة الانحراف؟",
+            "options": [],
+            "answer": -5,
+            "tolerance": 0.1,
+            "pairs": null,
+            "explanation_ar": "الانحراف = (4.75-5.00)/5.00×100 = -5%."
+          },
+          {
+            "id": "bme-beyond-01-a4",
+            "type": "matching",
+            "skill": "language",
+            "tag": "vocabulary",
+            "question_en": "Match each term with its meaning.",
+            "question_ar": "طابِق كل مصطلح بمعناه.",
+            "options": [],
+            "answer": "test point = measurement location; root cause = underlying reason; error code = coded fault message",
+            "tolerance": null,
+            "pairs": [
+              {
+                "left": "test point",
+                "right": "measurement location"
+              },
+              {
+                "left": "root cause",
+                "right": "underlying reason"
+              },
+              {
+                "left": "error code",
+                "right": "coded fault message"
+              }
+            ],
+            "explanation_ar": "نقطة الاختبار للقياس، والسبب الجذري هو التفسير الأساسي، ورمز الخطأ رسالة مرمزة."
+          },
+          {
+            "id": "bme-beyond-01-a5",
+            "type": "reading",
+            "skill": "both",
+            "tag": "manual-reading",
+            "question_en": "Manual note: 'If TP4 is below 4.75 V, inspect connector J2 before replacing the board.' TP4 reads 4.60 V. What is the next step?",
+            "question_ar": "ملاحظة الكتيب: إذا كان TP4 أقل من 4.75 فولت افحص الموصل J2 قبل استبدال اللوحة. القراءة 4.60 فولت، ما الخطوة التالية؟",
+            "options": [
+              "Inspect connector J2",
+              "Replace the board immediately",
+              "Ignore the reading",
+              "Increase the supply voltage"
+            ],
+            "answer": "Inspect connector J2",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "الكتيب يوجّه لفحص الموصل أولاً عند هذا الشرط."
+          }
+        ],
+        "homework": {
+          "en": "Choose one fictional device fault and write a one-page troubleshooting log: symptom, safety checks, block diagram in words, three measurements, hypothesis, conclusion, and final tests.",
+          "ar": "اختر عطلاً افتراضياً لجهاز واحد واكتب سجل تتبع من صفحة واحدة: العرض، فحوص السلامة، المخطط الكتلي بالكلمات، ثلاثة قياسات، الفرضية، الاستنتاج، والاختبارات النهائية.",
+          "deliverable_ar": "ملف من صفحة واحدة يحتوي سجل التتبع كاملاً بالإنجليزية مع ملخص عربي قصير."
+        }
+      }
+    },
+    {
+      "id": "bme-beyond-02",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "المعايرة والصيانة",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "beyond_category": "Real-World Applications",
+      "unit": "Preventive Maintenance and Device Management",
+      "level": "Advanced",
+      "title_en": "Preventive Maintenance and Medical Device Management",
+      "title_ar": "الصيانة الوقائية وإدارة الأجهزة الطبية",
+      "objective_en": "Plan a risk-based preventive maintenance programme with an asset register, schedules, performance indicators, and clear responsibilities.",
+      "objective_ar": "تخطيط برنامج صيانة وقائية قائم على المخاطر مع سجل أصول وجداول ومؤشرات أداء ومسؤوليات واضحة.",
+      "prerequisites": [],
+      "duration_min": 75,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "Preventive maintenance is planned work that keeps medical devices safe, accurate, and available before failure interrupts care. A good programme begins with a trustworthy asset register: every device has a unique identity, location, risk class, service history, and next due date. Tasks and intervals follow manufacturer instructions, usage intensity, environment, and clinical risk, not habit alone. Managers then track completion, overdue work, downtime, and repeat failures. When data are reviewed honestly, maintenance becomes a patient safety system rather than a pile of completed forms.",
+        "arabic_explanation": "الصيانة الوقائية عمل مخطط يحافظ على سلامة الأجهزة الطبية ودقتها وتوفرها قبل أن يعطّل العطل رعاية المرضى. يبدأ البرنامج الجيد بسجل أصول موثوق: لكل جهاز هوية فريدة وموقع ودرجة خطورة وسجل خدمة وتاريخ استحقاق قادم. تتبع المهام والفترات تعليمات الشركة المصنعة وشدة الاستخدام والبيئة والمخاطر السريرية لا العادة وحدها. ثم يتابع المديرون نسبة الإنجاز والأعمال المتأخرة وزمن التوقف والأعطال المتكررة. وعندما تُراجع البيانات بصدق تصبح الصيانة نظاماً لسلامة المرضى لا مجرد نماذج مكتملة محفوظة في الملفات.",
+        "vocabulary": [
+          {
+            "term_en": "Preventive Maintenance",
+            "term_ar": "الصيانة الوقائية",
+            "definition_en": "Planned inspection and servicing intended to prevent failure and confirm safety.",
+            "explanation_ar": "فحص وخدمة مخططان لمنع العطل والتأكد من السلامة.",
+            "pronunciation": "/prɪˈventɪv ˈmeɪntənəns/",
+            "context_en": "Preventive Maintenance is scheduled before the due date.",
+            "related": [
+              "inspection",
+              "servicing"
+            ],
+            "example_en": "Preventive Maintenance found a worn pump tube before it failed.",
+            "term_ref": "Preventive Maintenance"
+          },
+          {
+            "term_en": "Asset register",
+            "term_ar": "سجل الأصول",
+            "definition_en": "Controlled list of devices with identity, location, status, and history.",
+            "explanation_ar": "قائمة مضبوطة بالأجهزة وهويتها وموقعها وحالتها وسجلها.",
+            "pronunciation": "/ˈæset ˈredʒɪstə/",
+            "context_en": "Update the asset register when a device moves wards.",
+            "related": [
+              "inventory",
+              "device history"
+            ],
+            "example_en": "The asset register showed two monitors overdue for service.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Device traceability",
+            "term_ar": "تتبع الجهاز",
+            "definition_en": "Ability to identify a device and its history throughout its life cycle.",
+            "explanation_ar": "القدرة على تعريف الجهاز وسجله طوال دورة حياته.",
+            "pronunciation": "/dɪˈvaɪs ˌtreɪsəˈbɪlɪti/",
+            "context_en": "Device traceability depends on a unique asset number.",
+            "related": [
+              "unique identifier",
+              "life cycle"
+            ],
+            "example_en": "Device traceability helped locate every affected infusion pump.",
+            "term_ref": "Device traceability"
+          },
+          {
+            "term_en": "Downtime",
+            "term_ar": "زمن التوقف",
+            "definition_en": "Period during which a device is unavailable for clinical use.",
+            "explanation_ar": "الفترة التي يكون فيها الجهاز غير متاح للاستخدام السريري.",
+            "pronunciation": "/ˈdaʊntaɪm/",
+            "context_en": "Reducing downtime protects scheduled procedures.",
+            "related": [
+              "availability",
+              "repair time"
+            ],
+            "example_en": "Downtime fell after spare cables were stocked.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Risk-based scheduling",
+            "term_ar": "الجدولة القائمة على المخاطر",
+            "definition_en": "Setting maintenance priority and interval according to risk and use.",
+            "explanation_ar": "تحديد أولوية الصيانة وفترتها وفق المخاطر والاستخدام.",
+            "pronunciation": "/rɪsk beɪst ˈʃedjuːlɪŋ/",
+            "context_en": "Risk-based scheduling gives life-support devices the highest priority.",
+            "related": [
+              "clinical risk",
+              "priority"
+            ],
+            "example_en": "Risk-based scheduling moved ventilators ahead of low-risk devices.",
+            "term_ref": null
+          }
+        ],
+        "scientific_content": {
+          "en": "A maintenance programme can be described as a control loop. Inputs are the asset register, manufacturer requirements, risk classification, usage, environment, and failure history. Planning converts these inputs into scheduled tasks with trained staff, tools, spare parts, and access windows agreed with clinical teams. Execution produces objective evidence: inspection results, measured values, replaced parts, and pass or fail decisions. Outputs are then measured through indicators such as on-time completion, overdue count, mean time between failures, downtime, and repeat-fault rate. Review closes the loop: if a device fails repeatedly, intervals, training, accessories, or replacement planning must change. Documentation is part of the device life cycle from acceptance testing and training through decommissioning and safe disposal. Good records also support budgeting, spare-parts planning, training decisions, and safe replacement before obsolescence creates clinical risk.",
+          "ar": "يمكن وصف برنامج الصيانة بأنه حلقة تحكم. مدخلاته سجل الأصول ومتطلبات الشركة المصنعة وتصنيف المخاطر والاستخدام والبيئة وسجل الأعطال. يحوّل التخطيط هذه المدخلات إلى مهام مجدولة بفنيين مدربين وأدوات وقطع غيار ونوافذ وصول متفق عليها مع الفرق السريرية. وينتج التنفيذ أدلة موضوعية: نتائج الفحص والقيم المقاسة والقطع المستبدلة وقرارات النجاح أو الفشل. ثم تُقاس المخرجات بمؤشرات مثل الإنجاز في الموعد وعدد المتأخرات ومتوسط الزمن بين الأعطال وزمن التوقف ونسبة تكرار العطل. وتغلق المراجعة الحلقة بتغيير الفترات أو التدريب أو خطة الاستبدال عند الحاجة.",
+          "equations": [
+            {
+              "formula": "On-time completion (%) = (Tasks completed on time / Tasks due) x 100",
+              "meaning_ar": "نسبة مهام الصيانة المنجزة في موعدها من مجموع المهام المستحقة.",
+              "example": "46 of 50 tasks on time gives 92% on-time completion."
+            },
+            {
+              "formula": "Availability (%) = ((Total time - Downtime) / Total time) x 100",
+              "meaning_ar": "نسبة توفر الجهاز للاستخدام بعد خصم زمن التوقف.",
+              "example": "In 720 hours with 18 hours downtime, availability is 97.5%."
+            }
+          ]
+        },
+        "language_practice": [
+          {
+            "skill": "reading",
+            "prompt_en": "Read: 'Overdue life-support devices must be escalated to the department manager.' What action is required?",
+            "prompt_ar": "اقرأ الجملة: ما الإجراء المطلوب؟",
+            "answer_en": "Overdue life-support devices must be reported to the department manager for urgent action.",
+            "explanation_ar": "فعل escalated يعني رفع الموضوع لمستوى إداري أعلى للتصرف العاجل."
+          },
+          {
+            "skill": "grammar",
+            "prompt_en": "Complete: The register ___ updated whenever a device changes location. (is / are)",
+            "prompt_ar": "أكمل بالفعل الصحيح.",
+            "answer_en": "is",
+            "explanation_ar": "الفاعل register مفرد."
+          },
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Give the English term for 'زمن التوقف'.",
+            "prompt_ar": "اذكر المصطلح الإنجليزي لزمن التوقف.",
+            "answer_en": "downtime",
+            "explanation_ar": "downtime هو زمن عدم توفر الجهاز."
+          },
+          {
+            "skill": "writing",
+            "prompt_en": "Write a short reminder email sentence about a monitor due for maintenance next week.",
+            "prompt_ar": "اكتب جملة تذكير قصيرة بالبريد عن جهاز مراقبة يستحق الصيانة الأسبوع القادم.",
+            "answer_en": "This is a reminder that monitor MON-014 is due for preventive maintenance next week; please confirm a suitable access time.",
+            "explanation_ar": "الجملة المهنية تذكر الجهاز والموعد وتطلب تأكيد وقت الوصول."
+          },
+          {
+            "skill": "speaking",
+            "prompt_en": "Say aloud: 'Availability improves when downtime falls.' Then say the opposite meaning.",
+            "prompt_ar": "قل الجملة بصوت عالٍ ثم قل معناها المعاكس.",
+            "answer_en": "Availability falls when downtime rises.",
+            "explanation_ar": "التدريب على الأضداد يثبت مصطلحات مؤشرات الأداء."
+          }
+        ],
+        "practical_application": {
+          "en": "Design a one-month preventive maintenance plan for a fictional fleet of 30 devices across intensive care, theatre, and wards. Prioritise by risk, assign weeks, and define three indicators with targets.",
+          "ar": "صمّم خطة صيانة وقائية لشهر واحد لأسطول افتراضي من 30 جهازاً في العناية المركزة والعمليات والأجنحة. رتّب الأولويات بالمخاطر ووزّع الأسابيع وعرّف ثلاثة مؤشرات بأهدافها.",
+          "steps": [
+            "List devices with unique IDs, locations, and risk levels.",
+            "Read manufacturer intervals and note required tools and parts.",
+            "Schedule high-risk devices first and agree access with clinical areas.",
+            "Define indicators: on-time completion, overdue count, and downtime.",
+            "Write an escalation rule for overdue high-risk devices."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Should low-risk devices receive the same maintenance interval as life-support devices? Why?",
+            "question_ar": "هل تستحق الأجهزة منخفضة المخاطر فترة الصيانة نفسها كأجهزة دعم الحياة؟ لماذا؟",
+            "hint_ar": "وازن بين السلامة والموارد وتعليمات المصنّع."
+          },
+          {
+            "question_en": "What data would convince a manager to replace rather than repair a device?",
+            "question_ar": "ما البيانات التي تقنع مديراً بالاستبدال بدل الإصلاح؟",
+            "hint_ar": "فكّر في تكرار الأعطال والتكلفة وزمن التوقف وتوفر القطع."
+          },
+          {
+            "question_en": "How can user training reduce maintenance demand?",
+            "question_ar": "كيف يقلل تدريب المستخدمين طلبات الصيانة؟",
+            "hint_ar": "اذكر أخطاء التشغيل والملحقات والتنظيف."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-beyond-02-a1",
+            "type": "mcq",
+            "skill": "both",
+            "tag": "risk-priority",
+            "question_en": "Which device should normally receive the highest maintenance priority?",
+            "question_ar": "أي جهاز يستحق عادة أعلى أولوية صيانة؟",
+            "options": [
+              "A ventilator in intensive care",
+              "A spare desk lamp",
+              "A low-risk thermometer in storage",
+              "A retired device awaiting disposal"
+            ],
+            "answer": "A ventilator in intensive care",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "جهاز التنفس داعم للحياة ومخاطره السريرية الأعلى."
+          },
+          {
+            "id": "bme-beyond-02-a2",
+            "type": "calculation",
+            "skill": "science",
+            "tag": "indicators",
+            "question_en": "45 of 50 due tasks were completed on time. What is on-time completion?",
+            "question_ar": "أُنجزت 45 من 50 مهمة مستحقة في موعدها، ما نسبة الإنجاز؟",
+            "options": [],
+            "answer": 90,
+            "tolerance": 0.1,
+            "pairs": null,
+            "explanation_ar": "45/50×100 = 90%."
+          },
+          {
+            "id": "bme-beyond-02-a3",
+            "type": "fill_blank",
+            "skill": "language",
+            "tag": "vocabulary",
+            "question_en": "The controlled list of devices, locations, and histories is the asset ___.",
+            "question_ar": "القائمة المضبوطة بالأجهزة ومواقعها وسجلاتها هي سجل ___.",
+            "options": [],
+            "answer": "register",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "المصطلح الكامل asset register."
+          },
+          {
+            "id": "bme-beyond-02-a4",
+            "type": "true_false",
+            "skill": "science",
+            "tag": "traceability",
+            "question_en": "A unique asset number supports device traceability.",
+            "question_ar": "الرقم الفريد للأصل يدعم تتبع الجهاز.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "True",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "الهوية الفريدة تربط الجهاز بسجله وموقعه."
+          },
+          {
+            "id": "bme-beyond-02-a5",
+            "type": "matching",
+            "skill": "both",
+            "tag": "management",
+            "question_en": "Match each indicator with what it measures.",
+            "question_ar": "طابِق كل مؤشر بما يقيسه.",
+            "options": [],
+            "answer": "downtime = unavailable time; overdue count = late tasks; availability = usable proportion of time",
+            "tolerance": null,
+            "pairs": [
+              {
+                "left": "downtime",
+                "right": "unavailable time"
+              },
+              {
+                "left": "overdue count",
+                "right": "late tasks"
+              },
+              {
+                "left": "availability",
+                "right": "usable proportion of time"
+              }
+            ],
+            "explanation_ar": "زمن التوقف والمتأخرات والتوفر مؤشرات مختلفة لا تُخلط."
+          }
+        ],
+        "homework": {
+          "en": "Create an asset register template for ten fictional devices and a four-week maintenance schedule, with one paragraph explaining your risk priorities.",
+          "ar": "أنشئ نموذج سجل أصول لعشرة أجهزة افتراضية وجدول صيانة لأربعة أسابيع، مع فقرة تشرح أولويات المخاطر.",
+          "deliverable_ar": "جدول سجل أصول وجدول صيانة وفقرة شرح، في ملف واحد منظم."
+        }
+      }
+    },
+    {
+      "id": "bme-beyond-03",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "السلامة الكهربائية الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "beyond_category": "International Standards",
+      "unit": "Safety Testing, Calibration and Quality Control",
+      "level": "Professional",
+      "title_en": "Electrical Safety Testing, Calibration and Quality Control",
+      "title_ar": "اختبار السلامة الكهربائية والمعايرة وضبط الجودة",
+      "objective_en": "Distinguish safety testing, calibration, and quality control; interpret leakage, insulation, and measurement uncertainty against stated limits.",
+      "objective_ar": "التمييز بين اختبار السلامة والمعايرة وضبط الجودة وتفسير التسرب والعزل وعدم يقين القياس مقابل الحدود المعلنة.",
+      "prerequisites": [],
+      "duration_min": 90,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "A device can switch on, display a value, and still be unsafe or inaccurate. Electrical safety testing checks protective earth, insulation, and leakage currents so that a single fault does not create an unacceptable shock risk. Calibration compares a device measurement with a traceable reference and, where permitted, adjusts it. Quality control uses routine checks to detect drift before clinical decisions are harmed. The professional skill is not pressing a tester button; it is choosing correct limits, conditions, and documentation, and removing failed equipment from service.",
+        "arabic_explanation": "قد يعمل الجهاز ويعرض قيمة ومع ذلك يكون غير آمن أو غير دقيق. يفحص اختبار السلامة الكهربائية التأريض الواقي والعزل وتيارات التسرب حتى لا يخلق عطل واحد خطر صدمة غير مقبول. وتقارن المعايرة قياس الجهاز بمرجع قابل للتتبع وتضبطه حيث يُسمح بذلك. أما ضبط الجودة فيستخدم فحوصاً روتينية لاكتشاف الانحراف قبل أن تتضرر القرارات السريرية. المهارة المهنية ليست ضغط زر جهاز الاختبار، بل اختيار الحدود والظروف والتوثيق الصحيحة وإخراج المعدات الفاشلة من الخدمة فوراً دون تردد أو مجاملة.",
+        "vocabulary": [
+          {
+            "term_en": "Calibration",
+            "term_ar": "المعايرة",
+            "definition_en": "Comparison of a measurement with a traceable reference, with adjustment where permitted.",
+            "explanation_ar": "مقارنة قياس بمرجع قابل للتتبع مع الضبط حيث يُسمح.",
+            "pronunciation": "/ˌkælɪˈbreɪʃən/",
+            "context_en": "Calibration requires a reference more accurate than the device.",
+            "related": [
+              "traceability",
+              "reference standard"
+            ],
+            "example_en": "Calibration showed the pressure channel reading 3% high.",
+            "term_ref": "Calibration"
+          },
+          {
+            "term_en": "Leakage current",
+            "term_ar": "تيار التسرب",
+            "definition_en": "Unintended current flowing through insulation or protective paths.",
+            "explanation_ar": "تيار غير مقصود يسري عبر العزل أو مسارات الحماية.",
+            "pronunciation": "/ˈliːkɪdʒ ˈkʌrənt/",
+            "context_en": "Leakage current limits depend on the applied part type.",
+            "related": [
+              "insulation",
+              "patient leakage"
+            ],
+            "example_en": "Leakage current exceeded the stated limit, so the device was quarantined.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Protective earth",
+            "term_ar": "التأريض الواقي",
+            "definition_en": "Safety conductor that carries fault current and keeps exposed metal near earth potential.",
+            "explanation_ar": "موصل أمان يحمل تيار العطل ويبقي المعدن المكشوف قرب جهد الأرض.",
+            "pronunciation": "/prəˈtektɪv ɜːθ/",
+            "context_en": "Protective earth resistance must be low and stable.",
+            "related": [
+              "earth continuity",
+              "fault current"
+            ],
+            "example_en": "A damaged plug raised the protective earth resistance.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Measurement uncertainty",
+            "term_ar": "عدم يقين القياس",
+            "definition_en": "Range within which the true value is believed to lie, with stated confidence.",
+            "explanation_ar": "المدى الذي يُعتقد أن القيمة الحقيقية داخله بثقة معلنة.",
+            "pronunciation": "/ˈmeʒəmənt ʌnˈsɜːtənti/",
+            "context_en": "Measurement uncertainty matters near a pass or fail limit.",
+            "related": [
+              "accuracy",
+              "tolerance"
+            ],
+            "example_en": "With uncertainty considered, the result was too close to the limit.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Quality control",
+            "term_ar": "ضبط الجودة",
+            "definition_en": "Routine checks that detect drift or failure before clinical harm occurs.",
+            "explanation_ar": "فحوص روتينية تكتشف الانحراف أو الفشل قبل حدوث ضرر سريري.",
+            "pronunciation": "/ˈkwɒlɪti kənˈtrəʊl/",
+            "context_en": "Daily quality control caught analyser drift early.",
+            "related": [
+              "drift",
+              "acceptance limits"
+            ],
+            "example_en": "Quality control results are plotted to reveal trends.",
+            "term_ref": null
+          }
+        ],
+        "scientific_content": {
+          "en": "Safety, calibration, and quality control answer different questions. Safety testing asks whether electrical protection is adequate under normal and single-fault conditions; typical measurements include protective earth resistance, insulation resistance, and earth, enclosure, and patient leakage currents, judged against the limits for the equipment class and applied part type. Calibration asks whether a measured quantity is accurate enough: a traceable reference provides known values across the working range, errors are recorded before and after any permitted adjustment, and uncertainty is considered before a pass decision. Quality control asks whether performance remains stable over time, using scheduled checks, control materials or simulators, trend charts, and action limits. A failed safety test overrides convenience: label, quarantine, inform users, and return the device only after repair and full retest.",
+          "ar": "تجيب السلامة والمعايرة وضبط الجودة عن أسئلة مختلفة. يسأل اختبار السلامة هل الحماية الكهربائية كافية في الظروف الطبيعية وعند عطل واحد، وتشمل قياساته مقاومة التأريض الواقي ومقاومة العزل وتيارات تسرب الأرض والهيكل والمريض مقابل حدود فئة الجهاز ونوع الجزء الملامس. وتسأل المعايرة هل الكمية المقاسة دقيقة بما يكفي، إذ يوفر مرجع قابل للتتبع قيماً معلومة عبر مدى العمل وتُسجل الأخطاء قبل الضبط المسموح وبعده ويُراعى عدم اليقين قبل قرار النجاح. ويسأل ضبط الجودة هل الأداء مستقر عبر الزمن بفحوص مجدولة ومخططات اتجاه وحدود إجراء. وفشل السلامة يفرض العزل والإبلاغ وإعادة الاختبار الكامل.",
+          "equations": [
+            {
+              "formula": "Error = Indicated value - Reference value",
+              "meaning_ar": "الخطأ هو الفرق بين قراءة الجهاز والقيمة المرجعية المعلومة.",
+              "example": "Device reads 102 mmHg against a 100 mmHg reference: error = +2 mmHg."
+            },
+            {
+              "formula": "Percent error (%) = ((Indicated - Reference) / Reference) x 100",
+              "meaning_ar": "نسبة الخطأ إلى القيمة المرجعية مضروبة في مئة.",
+              "example": "102 against 100 gives +2% error; compare with tolerance and uncertainty."
+            }
+          ]
+        },
+        "language_practice": [
+          {
+            "skill": "reading",
+            "prompt_en": "Read: 'Failed equipment must be quarantined until repair and retest are complete.' What two events end quarantine?",
+            "prompt_ar": "اقرأ الجملة: ما الحدثان اللذان ينهيان العزل؟",
+            "answer_en": "Repair and a complete retest must both be finished.",
+            "explanation_ar": "كلمة until تربط انتهاء العزل بإكمال الإصلاح وإعادة الاختبار معاً."
+          },
+          {
+            "skill": "grammar",
+            "prompt_en": "Complete: The device ___ removed from service after it failed the leakage test. (was / were)",
+            "prompt_ar": "أكمل بالفعل الصحيح.",
+            "answer_en": "was",
+            "explanation_ar": "الفاعل device مفرد."
+          },
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Which term means routine checks that detect drift?",
+            "prompt_ar": "أي مصطلح يعني فحوصاً روتينية تكتشف الانحراف؟",
+            "answer_en": "quality control",
+            "explanation_ar": "ضبط الجودة يراقب الاستقرار عبر الزمن."
+          },
+          {
+            "skill": "writing",
+            "prompt_en": "Write a professional fail notice for a device with high leakage current.",
+            "prompt_ar": "اكتب إشعار فشل مهنياً لجهاز ذي تيار تسرب مرتفع.",
+            "answer_en": "FAIL: Leakage current exceeded the stated limit. Do not use. Device quarantined pending repair and full retest.",
+            "explanation_ar": "إشعار الفشل يجب أن يكون واضحاً ويمنع الاستخدام صراحة."
+          },
+          {
+            "skill": "speaking",
+            "prompt_en": "Say aloud: 'Calibration compares a measurement with a traceable reference.' Then replace 'calibration' with 'quality control' and adjust the sentence.",
+            "prompt_ar": "قل الجملة بصوت عالٍ ثم استبدل المعايرة بضبط الجودة وعدّل الجملة.",
+            "answer_en": "Quality control uses routine checks to detect drift over time.",
+            "explanation_ar": "التمييز اللفظي بين المصطلحين يمنع الخلط المهني."
+          }
+        ],
+        "practical_application": {
+          "en": "Using fictional data only, decide pass, fail, or investigate for five devices: earth resistance, leakage, pressure error, temperature drift, and a borderline result with uncertainty. Justify each decision against the stated limit.",
+          "ar": "باستخدام بيانات افتراضية فقط، قرر ناجح أو فاشل أو يحتاج تحقيقاً لخمسة أجهزة: مقاومة التأريض، التسرب، خطأ الضغط، انحراف الحرارة، ونتيجة حدّية مع عدم اليقين. برّر كل قرار مقابل الحد المعلن.",
+          "steps": [
+            "State which question each test answers: safety, calibration, or quality control.",
+            "Compare each fictional result with its stated limit and uncertainty.",
+            "Label failed devices for quarantine and user notification.",
+            "Specify repair and full retest before return to service.",
+            "Write a one-paragraph quality summary with trend actions."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Why can a device be accurate but still unsafe, or safe but inaccurate?",
+            "question_ar": "لماذا قد يكون الجهاز دقيقاً لكنه غير آمن، أو آمناً لكنه غير دقيق؟",
+            "hint_ar": "افصل بين الحماية الكهربائية وصحة القياس."
+          },
+          {
+            "question_en": "How should a borderline result with large uncertainty be handled?",
+            "question_ar": "كيف تُعالج نتيجة حدّية ذات عدم يقين كبير؟",
+            "hint_ar": "فكّر في إعادة القياس ومرجع أفضل وعدم المجازفة."
+          },
+          {
+            "question_en": "What pressures might tempt staff to return a failed device, and how should systems resist them?",
+            "question_ar": "ما الضغوط التي قد تغري بإعادة جهاز فاشل وكيف تقاومها الأنظمة؟",
+            "hint_ar": "اذكر نقص البدائل ووضوح المسؤولية والتوثيق."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-beyond-03-a1",
+            "type": "mcq",
+            "skill": "both",
+            "tag": "concepts",
+            "question_en": "Which activity compares a measurement with a traceable reference?",
+            "question_ar": "أي نشاط يقارن قياساً بمرجع قابل للتتبع؟",
+            "options": [
+              "Calibration",
+              "Cleaning",
+              "Asset labelling",
+              "User training"
+            ],
+            "answer": "Calibration",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "المعايرة هي المقارنة بمرجع معلوم قابل للتتبع."
+          },
+          {
+            "id": "bme-beyond-03-a2",
+            "type": "calculation",
+            "skill": "science",
+            "tag": "percent-error",
+            "question_en": "A device reads 51.0 against a 50.0 reference. What is percent error?",
+            "question_ar": "يقرأ جهاز 51.0 مقابل مرجع 50.0، ما نسبة الخطأ؟",
+            "options": [],
+            "answer": 2,
+            "tolerance": 0.1,
+            "pairs": null,
+            "explanation_ar": "(51-50)/50×100 = +2%."
+          },
+          {
+            "id": "bme-beyond-03-a3",
+            "type": "true_false",
+            "skill": "science",
+            "tag": "safety-action",
+            "question_en": "A device that fails a safety test may stay in use if no replacement is available.",
+            "question_ar": "الجهاز الفاشل في اختبار السلامة قد يبقى قيد الاستخدام إن لم يوجد بديل.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "False",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "الفشل يفرض العزل مهما كان نقص البدائل."
+          },
+          {
+            "id": "bme-beyond-03-a4",
+            "type": "fill_blank",
+            "skill": "language",
+            "tag": "vocabulary",
+            "question_en": "Routine checks that detect drift over time are called quality ___.",
+            "question_ar": "الفحوص الروتينية التي تكتشف الانحراف عبر الزمن تسمى ضبط ___.",
+            "options": [],
+            "answer": "control",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "المصطلح الكامل quality control."
+          },
+          {
+            "id": "bme-beyond-03-a5",
+            "type": "reading",
+            "skill": "both",
+            "tag": "limits",
+            "question_en": "Limit: leakage must be below 500 microamperes. Result: 620 microamperes. What is the correct decision?",
+            "question_ar": "الحد: التسرب أقل من 500 ميكروأمبير. النتيجة 620 ميكروأمبير. ما القرار الصحيح؟",
+            "options": [
+              "Fail and quarantine",
+              "Pass",
+              "Pass if the display works",
+              "Repeat until it passes"
+            ],
+            "answer": "Fail and quarantine",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "النتيجة تتجاوز الحد فيفشل الجهاز ويُعزل."
+          }
+        ],
+        "homework": {
+          "en": "Create a fictional calibration and safety test certificate for one device, including reference values, errors, limits, uncertainty note, pass or fail decision, and next due date.",
+          "ar": "أنشئ شهادة معايرة واختبار سلامة افتراضية لجهاز واحد تشمل القيم المرجعية والأخطاء والحدود وملاحظة عدم اليقين وقرار النجاح أو الفشل وتاريخ الاستحقاق القادم.",
+          "deliverable_ar": "شهادة افتراضية من صفحة واحدة مكتملة الحقول مع قرار مبرر."
+        }
+      }
+    },
+    {
+      "id": "bme-beyond-04",
+      "college": "الهندسة الطبية الحيوية",
+      "department": "الأجهزة الطبية",
+      "specialty": "Biomedical Engineering",
+      "track": "beyond",
+      "beyond_category": "Research & Innovation",
+      "unit": "Standards, Innovation and Evidence",
+      "level": "Professional",
+      "title_en": "International Standards, Innovation and Reading a Research Paper",
+      "title_ar": "المعايير الدولية والابتكار وقراءة ورقة بحثية",
+      "objective_en": "Explain how standards and regulation shape safe innovation, and appraise a biomedical research paper for validity, relevance, and limits.",
+      "objective_ar": "شرح كيف تشكّل المعايير والتنظيم الابتكار الآمن وتقييم ورقة بحثية طبية حيوية من حيث الصلاحية والملاءمة والحدود.",
+      "prerequisites": [],
+      "duration_min": 90,
+      "language": "en+ar",
+      "source": "Original content authored for OLOUMAK",
+      "reviewed_at": "2026-12-31",
+      "status": "Published",
+      "content_version": "1.0",
+      "sections": {
+        "english_introduction": "Innovation in biomedical engineering is not only a new sensor or a clever algorithm. A useful device must be safe, effective, manufacturable, maintainable, and acceptable to patients and clinicians. International standards and regulation provide a shared language for risk management, electrical safety, usability, software life cycle, and quality systems. Research papers supply evidence, but evidence must be read critically: who was studied, what was compared, how outcomes were measured, and whether results apply to your setting. Professional innovation joins creativity with proof, ethics, and responsibility.",
+        "arabic_explanation": "الابتكار في الهندسة الطبية الحيوية ليس مجرد حساس جديد أو خوارزمية ذكية. يجب أن يكون الجهاز المفيد آمناً وفعالاً وقابلاً للتصنيع والصيانة ومقبولاً للمرضى والأطباء. توفر المعايير الدولية والتنظيم لغة مشتركة لإدارة المخاطر والسلامة الكهربائية وقابلية الاستخدام ودورة حياة البرمجيات وأنظمة الجودة. وتقدم الأوراق البحثية الأدلة، لكن الأدلة تُقرأ نقدياً: من دُرس، وبماذا قورن، وكيف قِيست النتائج، وهل تنطبق على بيئتك. الابتكار المهني يجمع الإبداع بالإثبات والأخلاق والمسؤولية تجاه الإنسان قبل السوق والشهرة والانتشار السريع.",
+        "vocabulary": [
+          {
+            "term_en": "International standard",
+            "term_ar": "معيار دولي",
+            "definition_en": "Agreed document specifying requirements, methods, or characteristics for consistent practice.",
+            "explanation_ar": "وثيقة متفق عليها تحدد متطلبات أو طرقاً أو خصائص لممارسة متسقة.",
+            "pronunciation": "/ˌɪntəˈnæʃənəl ˈstændəd/",
+            "context_en": "An international standard gives engineers and regulators a shared language.",
+            "related": [
+              "requirements",
+              "conformity"
+            ],
+            "example_en": "The team mapped each design feature to the relevant international standard.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Risk management",
+            "term_ar": "إدارة المخاطر",
+            "definition_en": "Systematic identification, evaluation, control, and monitoring of hazards and risks.",
+            "explanation_ar": "تحديد منهجي للأخطار والمخاطر وتقييمها وضبطها ومراقبتها.",
+            "pronunciation": "/rɪsk ˈmænɪdʒmənt/",
+            "context_en": "Risk management begins before the first prototype is tested on people.",
+            "related": [
+              "hazard",
+              "mitigation"
+            ],
+            "example_en": "Risk management added an alarm after a foreseeable misuse was identified.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Clinical evidence",
+            "term_ar": "الأدلة السريرية",
+            "definition_en": "Data showing whether a device is safe and effective in intended use.",
+            "explanation_ar": "بيانات تبيّن هل الجهاز آمن وفعال في استخدامه المقصود.",
+            "pronunciation": "/ˈklɪnɪkəl ˈevɪdəns/",
+            "context_en": "Clinical evidence must match the intended population and setting.",
+            "related": [
+              "efficacy",
+              "safety"
+            ],
+            "example_en": "Bench results alone were not enough clinical evidence.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Bias",
+            "term_ar": "التحيز",
+            "definition_en": "Systematic error that distorts study results in a particular direction.",
+            "explanation_ar": "خطأ منهجي يشوّه نتائج الدراسة في اتجاه معين.",
+            "pronunciation": "/ˈbaɪəs/",
+            "context_en": "Bias can arise from patient selection or unblinded outcome assessment.",
+            "related": [
+              "validity",
+              "confounding"
+            ],
+            "example_en": "Excluding difficult patients introduced bias into the study.",
+            "term_ref": null
+          },
+          {
+            "term_en": "Usability",
+            "term_ar": "قابلية الاستخدام",
+            "definition_en": "Extent to which intended users can use a device safely, effectively, and satisfactorily.",
+            "explanation_ar": "مدى قدرة المستخدمين المقصودين على استخدام الجهاز بأمان وفعالية ورضا.",
+            "pronunciation": "/ˌjuːzəˈbɪlɪti/",
+            "context_en": "Usability testing revealed that two similar buttons were often confused.",
+            "related": [
+              "human factors",
+              "user interface"
+            ],
+            "example_en": "Good usability reduces use error in busy wards.",
+            "term_ref": null
+          }
+        ],
+        "scientific_content": {
+          "en": "Standards, regulation, and research perform different roles. Standards describe consensus good practice and test methods; regulators decide market authorisation and post-market duties in a jurisdiction; research tests claims under defined conditions. A critical paper appraisal follows the chain from question to conclusion. Check whether the study design fits the question, participants resemble the intended users, the comparator is fair, outcomes are clinically meaningful and measured reliably, follow-up is complete, and analysis matches the plan. Look for bias, confounding, selective reporting, funding influence, and small samples that make estimates unstable. Statistical significance is not clinical importance: an effect size with its confidence interval tells more than a p-value alone. Finally judge applicability: power supply, maintenance capacity, training, cost, and patient mix may differ sharply between the study site and a Sudanese hospital.",
+          "ar": "تؤدي المعايير والتنظيم والبحث أدواراً مختلفة. تصف المعايير الممارسة الجيدة المتفق عليها وطرق الاختبار، ويقرر المنظمون إذن التسويق وواجبات ما بعد التسويق في بلد ما، ويختبر البحث الادعاءات في ظروف محددة. يتبع تقييم الورقة النقدي السلسلة من السؤال إلى الاستنتاج: هل يناسب التصميم السؤال، وهل يشبه المشاركون المستخدمين المقصودين، وهل المقارنة عادلة، وهل النتائج ذات معنى سريري ومقاسة بموثوقية، وهل المتابعة كاملة والتحليل مطابق للخطة. ابحث عن التحيز والخلط والإبلاغ الانتقائي وتأثير التمويل وصغر العينة. والدلالة الإحصائية ليست أهمية سريرية، فحجم الأثر وفترة الثقة أبلغ من قيمة الاحتمال وحدها، ثم احكم على قابلية التطبيق محلياً.",
+          "equations": [
+            {
+              "formula": "Absolute risk reduction = Control event rate - Intervention event rate",
+              "meaning_ar": "خفض الخطر المطلق هو الفرق بين نسبة الحدث في مجموعة المقارنة ومجموعة التدخل.",
+              "example": "Control 20%, intervention 15%: absolute risk reduction = 5 percentage points."
+            },
+            {
+              "formula": "Number needed to treat = 1 / Absolute risk reduction (as a proportion)",
+              "meaning_ar": "العدد اللازم للعلاج هو مقلوب خفض الخطر المطلق كنسبة عشرية.",
+              "example": "ARR 0.05 gives NNT = 20 patients for one additional benefited patient."
+            }
+          ]
+        },
+        "language_practice": [
+          {
+            "skill": "reading",
+            "prompt_en": "Read: 'The study was small and conducted in one centre, so wider validation is needed.' What limitation is stated?",
+            "prompt_ar": "اقرأ الجملة: ما القيد المذكور؟",
+            "answer_en": "The study was small and single-centre, so it needs wider validation.",
+            "explanation_ar": "عبارة so تربط القيد بالحاجة إلى تحقق أوسع."
+          },
+          {
+            "skill": "grammar",
+            "prompt_en": "Complete: Results ___ interpreted with caution when the sample is small. (should be / should is)",
+            "prompt_ar": "اختر الصيغة الصحيحة.",
+            "answer_en": "should be",
+            "explanation_ar": "بعد should يأتي be ثم التصريف الثالث interpreted."
+          },
+          {
+            "skill": "vocabulary",
+            "prompt_en": "Which term means systematic error distorting results?",
+            "prompt_ar": "أي مصطلح يعني خطأ منهجياً يشوه النتائج؟",
+            "answer_en": "bias",
+            "explanation_ar": "التحيز خطأ منهجي لا عشوائي."
+          },
+          {
+            "skill": "writing",
+            "prompt_en": "Write one sentence stating a study limitation professionally.",
+            "prompt_ar": "اكتب جملة واحدة تذكر قيداً في دراسة بمهنية.",
+            "answer_en": "A limitation of this study is its small sample size, which reduces confidence in the estimated effect.",
+            "explanation_ar": "ذكر القيد بصراحة علامة مهنية لا ضعف."
+          },
+          {
+            "skill": "speaking",
+            "prompt_en": "Say aloud: 'Statistical significance is not the same as clinical importance.' Then give a short example.",
+            "prompt_ar": "قل الجملة بصوت عالٍ ثم أعط مثالاً قصيراً.",
+            "answer_en": "A tiny improvement can be statistically significant yet too small to matter to patients.",
+            "explanation_ar": "المثال يوضح الفرق بين الدلالة والأهمية العملية."
+          }
+        ],
+        "practical_application": {
+          "en": "Appraise a fictional abstract claiming a new monitor reduces alarm fatigue by 40%. Identify the population, comparator, outcome definition, sample size, bias risks, and what extra evidence you would request before adoption.",
+          "ar": "قيّم ملخصاً افتراضياً يدعي أن جهاز مراقبة جديداً يقلل إجهاد الإنذارات بنسبة 40%. حدّد المجتمع والمقارنة وتعريف النتيجة وحجم العينة ومخاطر التحيز والأدلة الإضافية المطلوبة قبل الاعتماد.",
+          "steps": [
+            "Rewrite the claim as a precise research question.",
+            "Check design, participants, comparator, outcomes, and follow-up.",
+            "List at least three bias or applicability concerns.",
+            "Interpret effect size, not only percentages or p-values.",
+            "Write an adoption recommendation with conditions and monitoring."
+          ]
+        },
+        "discussion": [
+          {
+            "question_en": "Can a standard slow innovation, and when is that a good thing?",
+            "question_ar": "هل يمكن أن يبطئ معيارٌ الابتكار، ومتى يكون ذلك جيداً؟",
+            "hint_ar": "وازن بين سرعة السوق وسلامة المرضى والثقة."
+          },
+          {
+            "question_en": "What evidence should a low-resource hospital demand before buying a novel device?",
+            "question_ar": "ما الأدلة التي يجب أن يطلبها مستشفى محدود الموارد قبل شراء جهاز جديد؟",
+            "hint_ar": "فكّر في الصيانة والتدريب والتكلفة الكلية والبدائل."
+          },
+          {
+            "question_en": "Who should be involved in usability testing, and why?",
+            "question_ar": "من يجب أن يشارك في اختبار قابلية الاستخدام ولماذا؟",
+            "hint_ar": "اشمل المستخدمين الفعليين في بيئة عمل واقعية."
+          }
+        ],
+        "assessment": [
+          {
+            "id": "bme-beyond-04-a1",
+            "type": "mcq",
+            "skill": "both",
+            "tag": "evidence",
+            "question_en": "Which finding most weakens confidence in a study result?",
+            "question_ar": "أي ملاحظة تضعف الثقة في نتيجة دراسة أكثر؟",
+            "options": [
+              "Large loss to follow-up with no explanation",
+              "A clearly defined primary outcome",
+              "A fair comparator group",
+              "Complete reporting of adverse events"
+            ],
+            "answer": "Large loss to follow-up with no explanation",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "فقدان متابعة كبير غير مفسر قد يخفي نتائج سيئة ويخلق تحيزاً."
+          },
+          {
+            "id": "bme-beyond-04-a2",
+            "type": "calculation",
+            "skill": "science",
+            "tag": "effect-size",
+            "question_en": "Control event rate is 20% and intervention is 15%. What is absolute risk reduction in percentage points?",
+            "question_ar": "نسبة الحدث في المقارنة 20% وفي التدخل 15%، ما خفض الخطر المطلق بالنقاط المئوية؟",
+            "options": [],
+            "answer": 5,
+            "tolerance": 0.1,
+            "pairs": null,
+            "explanation_ar": "20-15 = 5 نقاط مئوية."
+          },
+          {
+            "id": "bme-beyond-04-a3",
+            "type": "true_false",
+            "skill": "both",
+            "tag": "statistics",
+            "question_en": "A statistically significant result is always clinically important.",
+            "question_ar": "النتيجة ذات الدلالة الإحصائية مهمة سريرياً دائماً.",
+            "options": [
+              "True",
+              "False"
+            ],
+            "answer": "False",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "قد يكون الأثر صغيراً جداً رغم دلالته الإحصائية."
+          },
+          {
+            "id": "bme-beyond-04-a4",
+            "type": "matching",
+            "skill": "language",
+            "tag": "vocabulary",
+            "question_en": "Match each term with its meaning.",
+            "question_ar": "طابِق كل مصطلح بمعناه.",
+            "options": [],
+            "answer": "bias = systematic error; usability = safe effective use; hazard = potential source of harm",
+            "tolerance": null,
+            "pairs": [
+              {
+                "left": "bias",
+                "right": "systematic error"
+              },
+              {
+                "left": "usability",
+                "right": "safe effective use"
+              },
+              {
+                "left": "hazard",
+                "right": "potential source of harm"
+              }
+            ],
+            "explanation_ar": "التحيز خطأ منهجي وقابلية الاستخدام تخص المستخدم والخطر مصدر ضرر محتمل."
+          },
+          {
+            "id": "bme-beyond-04-a5",
+            "type": "reading",
+            "skill": "both",
+            "tag": "appraisal",
+            "question_en": "Abstract: 'Twenty healthy volunteers used the device for one hour; no patients were studied.' What is the main applicability concern?",
+            "question_ar": "ملخص: استخدم عشرون متطوعاً سليماً الجهاز ساعة واحدة ولم يُدرس أي مريض. ما قلق قابلية التطبيق الرئيس؟",
+            "options": [
+              "Participants do not resemble intended patients",
+              "The device has no display",
+              "One hour is too long",
+              "Volunteers cannot consent"
+            ],
+            "answer": "Participants do not resemble intended patients",
+            "tolerance": null,
+            "pairs": null,
+            "explanation_ar": "المشاركون الأصحاء لا يمثلون المرضى المقصودين."
+          }
+        ],
+        "homework": {
+          "en": "Write a structured appraisal of a fictional or open-access biomedical paper abstract: question, methods, results, bias, applicability to a Sudanese hospital, and your recommendation.",
+          "ar": "اكتب تقييماً منظماً لملخص ورقة طبية حيوية افتراضية أو مفتوحة الوصول: السؤال، الطرق، النتائج، التحيز، قابلية التطبيق في مستشفى سوداني، وتوصيتك.",
+          "deliverable_ar": "تقييم منظم من صفحة إلى صفحتين بالإنجليزية مع خلاصة عربية."
+        }
+      }
+    }
+  ]
+}
