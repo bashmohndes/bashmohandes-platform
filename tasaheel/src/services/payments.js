@@ -103,3 +103,19 @@ export async function mySubscriptionDirect(){
     days_left:r.expires_at?Math.max(0,Math.ceil((new Date(r.expires_at)-Date.now())/86400000)):null,
     price:PRICE_SDG};
 }
+
+// محتوى الكلية: الخادم (RLS) يفتح للمشترك المعتمد كل أقسام كليته المختارة
+// تلقائياً، ويقفل بقية الكليات المدفوعة.
+export const collegeCourses=college=>table("courses",
+  "?select=id,college,department,title,level,is_free,status&status=eq.published&college=eq."+
+  encodeURIComponent(college)+"&order=id");
+export const courseLessons=courseId=>table("lessons",
+  "?select=id,title,position,status&status=eq.published&course_id=eq."+courseId+
+  "&order=position,id");
+export async function updateMyCollege(college,department){
+  const s=session(); if(!s?.user?.id) throw new Error("NOT_LOGGED_IN");
+  const rows=await call("/rest/v1/profiles?id=eq."+s.user.id,
+    {method:"PATCH",extraHeaders:{Prefer:"return=representation"},
+     body:{college:college||null,department:department||null}});
+  return Array.isArray(rows)?rows[0]:rows;
+}

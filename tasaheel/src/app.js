@@ -6,7 +6,7 @@ import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
   decidePayment, adminContent, setCourseStatus,
   setCourseFree, adminExams, setExamStatus, getSettings, setPrice, addWisdom,
   startPaymentChat, ensureMyConversation, listConversations, conversationMessages,
-  sendChatMessage, chatUnreadCount }
+  sendChatMessage, chatUnreadCount, collegeCourses, courseLessons, getLesson, updateMyCollege }
   from "./services/payments.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const BANKAK_ACCOUNT="9843209", OWNER_PHONE="0115366414", OWNER_WA="249115366414";
@@ -50,7 +50,7 @@ function friendly(err){
   if(/user_already_exists|already registered/i.test(m))
     return "هذا البريد مسجل من قبل. سجّل دخولك مباشرة.";
   if(/over_email_send_rate_limit|rate limit|only request this after/i.test(m))
-    return "حاولت بسرعة. انتظر دقيقة ثم حاول مجدداً.";
+    return "وصلنا حد إرسال رسائل التأكيد مؤقتاً. إن كنت أنشأت حسابك قبل قليل فحسابك موجود — سجّل دخولك مباشرة، أو انتظر بضع دقائق ثم حاول مجدداً. لا تكرر إنشاء الحساب حتى لا يتجدد الحد.";
   if(/weak_password|Password should/i.test(m))return "كلمة المرور ضعيفة. اختر 8 أحرف على الأقل مع أرقام.";
   if(/invalid.*email|Unable to validate email/i.test(m))return "اكتب بريداً إلكترونياً صحيحاً.";
   if(/pending/i.test(m))return "عندك طلب دفع قيد مراجعة المدير بالفعل.";
@@ -252,6 +252,7 @@ async function refreshUserState(){
   await renderSubscription();
   await refreshChatAccess();
   refreshChatBadge();
+  if(STRUCTURE.length)renderAcademyTab(currentTab);
 }
 function subStatusText(raw){
   const s=normalizedSubscription(raw);
@@ -395,57 +396,191 @@ let STRUCTURE=[],WISDOMS=[],CATALOG=null,currentTab="paid",lastCategory=null;
 const CAT_ICONS={"الكليات الطبية":"🩺","الكليات الهندسية":"⚙️","الكليات الأدبية":"📚","كليات علمية أخرى":"🔬"};
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;
   if(text!=null)e.textContent=text;return e;}
-function collegeButton(c,lock){
+function isApprovedSub(){
+  return profile?.role==="admin"||normalizedSubscription(subscription)?.status==="approved";
+}
+function myCollegeName(){
+  return profile?.college||getSession()?.user?.user_metadata?.college||"";
+}
+// الكلية المختارة عند التسجيل تفتح كل أقسامها تلقائياً بعد اعتماد الاشتراك،
+// وبقية الكليات المدفوعة تبقى مقفلة (والمنع الفعلي من الخادم RLS/get_lesson).
+function collegeLocked(c,tab){
+  if(tab!=="paid")return false;
+  if(profile?.role==="admin")return false;
+  return !(isApprovedSub()&&c.name===myCollegeName());
+}
+function collegeButton(c,tab){
+  const lock=collegeLocked(c,tab);
+  const mine=c.name===myCollegeName()&&tab==="paid";
   const b=el("button","college-card glass");b.type="button";
-  const left=el("span");left.append(el("b",null,c.name+(lock?" 🔒":"")),
-    el("div","muted",c.departments.length?c.departments.length+" قسماً":"هيكل جاهز — المصطلحات بانتظار دورها"));
+  const left=el("span");left.append(el("b",null,c.name+(lock?" 🔒":mine?" ✅":"")),
+    el("div","muted",mine&&!lock
+      ?"كليتك — كل أقسامها مفتوحة لك ("+c.departments.length+" قسماً)"
+      :c.departments.length?c.departments.length+" قسماً":"هيكل جاهز — المصطلحات بانتظار دورها"));
   b.append(left,el("span","muted","‹"));
-  b.onclick=()=>openCollege(c,lock);
+  b.onclick=()=>openCollege(c,tab);
   return b;
 }
-function openCategory(cat,lock){
-  lastCategory={cat,lock};
+function openCategory(cat,tab){
+  lastCategory={cat,tab};
   $("#collegesTitle").textContent=(CAT_ICONS[cat.category]||"🎓")+" "+cat.category;
   const list=$("#collegesList");list.innerHTML="";
-  if(lock)list.append(el("p","notice","الكورسات المدفوعة تُفتح بالاشتراك بعد قبول المدير، والمنع من الخادم."));
-  cat.colleges.forEach(c=>list.append(collegeButton(c,lock)));
+  if(tab==="paid"&&!isApprovedSub())
+    list.append(el("p","notice","أقسام كليتك التي اخترتها عند التسجيل تفتح كلها تلقائياً بعد الدفع وقبول المدير اشتراكك."));
+  cat.colleges.forEach(c=>list.append(collegeButton(c,tab)));
   go("colleges");
 }
-function openCollege(c,lock){
+function lessonBodyNodes(body){
+  const nodes=[];
+  if(!body)return nodes;
+  if(typeof body==="string"){nodes.push(el("p",null,body));return nodes;}
+  if(body.intro)nodes.push(el("p",null,body.intro));
+  if(Array.isArray(body.points)){
+    const ul=el("ul","trust-list");
+    body.points.forEach(p=>ul.append(el("li",null,String(p))));
+    nodes.push(ul);
+  }
+  if(body.example_en){const p=el("p",null,body.example_en);p.lang="en";nodes.push(p);}
+  if(body.example_ar)nodes.push(el("p","muted",body.example_ar));
+  return nodes;
+}
+async function openDepartment(c,dept,tab){
   const box=$("#collegeDetail");box.innerHTML="";
   const card=el("div","card glass");
-  card.append(el("h2","screen-title",c.name+(lock?" 🔒":"")));
+  const back=el("button","back","→ رجوع إلى "+c.name);back.type="button";
+  back.onclick=()=>openCollege(c,tab);
+  card.append(back,el("h2","screen-title","📚 "+dept),
+    el("p","muted",c.name+" · كل دروس هذا القسم مفتوحة لك"));
+  const area=el("div");area.append(el("p","notice","جارٍ تحميل دروس القسم…"));
+  card.append(area);box.append(card);go("college");
+  try{
+    const courses=await collegeCourses(c.name);
+    const mine=courses.filter(x=>(x.department||"")===dept);
+    area.innerHTML="";
+    if(!mine.length){
+      area.append(el("p","notice","دروس هذا القسم تُجهَّز الآن وتظهر هنا تلقائياً عند نشرها. اشتراكك يفتح القسم كاملاً دون دفع إضافي."));
+      return;
+    }
+    for(const course of mine){
+      area.append(el("h3",null,course.title+(course.is_free?" · مجاني":"")));
+      const lessons=await courseLessons(course.id).catch(()=>[]);
+      if(!lessons.length){area.append(el("p","muted","لا دروس منشورة في هذا الكورس بعد."));continue;}
+      lessons.forEach(lesson=>{
+        const b=el("button","college-card glass");b.type="button";
+        const left=el("span");left.append(el("b",null,lesson.title),
+          el("div","muted","ادوس لفتح الدرس"));
+        b.append(left,el("span","muted","‹"));
+        b.onclick=async()=>{
+          b.disabled=true;
+          try{
+            const full=await getLesson(lesson.id);
+            const view=el("div","card glass");
+            const bb=el("button","back","→ رجوع إلى "+dept);bb.type="button";
+            bb.onclick=()=>openDepartment(c,dept,tab);
+            view.append(bb,el("h2","screen-title",full.title));
+            lessonBodyNodes(full.body).forEach(n=>view.append(n));
+            box.innerHTML="";box.append(view);window.scrollTo(0,0);
+          }catch(err){toast(friendly(err));b.disabled=false;}
+        };
+        area.append(b);
+      });
+    }
+  }catch(err){
+    area.innerHTML="";
+    area.append(el("p","notice","تعذّر تحميل دروس القسم الآن. حاول بعد قليل."));
+  }
+}
+function openCollege(c,tab){
+  const lock=collegeLocked(c,tab);
+  const mine=c.name===myCollegeName();
+  const box=$("#collegeDetail");box.innerHTML="";
+  const card=el("div","card glass");
+  card.append(el("h2","screen-title",c.name+(lock?" 🔒":mine&&tab==="paid"?" ✅":"")));
+  if(mine&&tab==="paid"&&!lock)
+    card.append(el("p","notice ok","✅ اشتراكك معتمد — كل أقسام كليتك مفتوحة لك تلقائياً. ادوس أي قسم لبدء دروسه."));
+  else if(mine&&tab==="paid")
+    card.append(el("p","notice","هذه كليتك التي اخترتها عند التسجيل. كل أقسامها تفتح تلقائياً بعد الدفع وقبول المدير اشتراكك."));
   if(CATALOG&&c.name===CATALOG.filled_college.name)
     card.append(el("span","badge","أول كلية ممتلئة بالمصطلحات: "+CATALOG.filled_college.terms_count+" مصطلحاً"));
-  card.append(el("h3",null,"الأقسام"));
+  card.append(el("h3",null,"الأقسام"+(lock?" 🔒":" — مفتوحة")));
   if(c.departments.length){
     const wrap=el("div");
-    c.departments.forEach(d=>wrap.append(el("span","dept-chip",d)));
+    c.departments.forEach(d=>{
+      if(lock){wrap.append(el("span","dept-chip",d+" 🔒"));}
+      else{
+        const chip=el("button","dept-chip dept-open",d+" 📖");chip.type="button";
+        chip.onclick=()=>openDepartment(c,d,tab);
+        wrap.append(chip);
+      }
+    });
     card.append(wrap);
-  }else card.append(el("p","muted","هيكل الكلية جاهز — المصطلحات بانتظار دورها، كلية واحدة في كل مرة، وبعد اعتماد المدير."));
-  card.append(el("p","notice","المحتوى مسودة ولا يظهر للطلاب إلا بعد اعتماد المدير."));
+  }else card.append(el("p","muted","هيكل الكلية جاهز — أقسامها تظهر هنا عند إضافتها."));
   if(lock){
-    const btn=el("button","btn grad","فعّل اشتراكك لفتح المحتوى المدفوع");btn.type="button";
-    btn.onclick=()=>go("payment");card.append(btn);
+    const sub=normalizedSubscription(subscription);
+    if(sub?.status==="pending"){
+      card.append(el("p","notice","⏳ طلبك قيد مراجعة المدير — تفتح أقسام كليتك كلها فور القبول."));
+    }else{
+      const btn=el("button","btn grad",mine
+        ?"فعّل اشتراكك لفتح كل أقسام كليتك":"المحتوى المدفوع يفتح باشتراك معتمد");
+      btn.type="button";btn.onclick=()=>go("payment");card.append(btn);
+    }
   }
   box.append(card);go("college");
 }
-$("#collegeBack").onclick=()=>lastCategory?openCategory(lastCategory.cat,lastCategory.lock):go("academy");
+$("#collegeBack").onclick=()=>lastCategory?openCategory(lastCategory.cat,lastCategory.tab):go("academy");
 function renderAcademyTab(tab){
   currentTab=tab;
   const box=$("#tab-"+tab);if(!box||tab==="wisdom")return;
   box.innerHTML="";
-  const lock=tab==="paid";
-  box.append(el("p","notice",lock
-    ?"الكورسات المدفوعة (90%) تُفتح باشتراك 35,000 جنيه شهرياً بعد قبول المدير."
-    :"الكورسات المجانية (10% من المحتوى) — تُنشر بعد اعتماد المدير."));
+  const approved=isApprovedSub(),mine=myCollegeName();
+  const loggedIn=Boolean(getSession()?.access_token);
+  if(tab==="paid"){
+    if(approved&&mine)
+      box.append(el("p","notice ok","✅ اشتراكك معتمد — كل أقسام كليتك «"+mine+"» مفتوحة لك تلقائياً."));
+    else if(loggedIn&&mine)
+      box.append(el("p","notice","كليتك «"+mine+"» — كل أقسامها تفتح تلقائياً بعد الدفع وقبول المدير اشتراكك."));
+    else
+      box.append(el("p","notice","اختر كليتك عند التسجيل، وكل أقسامها تفتح تلقائياً بعد الدفع وقبول المدير اشتراكك (35,000 جنيه شهرياً)."));
+    // طالب مسجل بلا كلية في ملفه: يختارها هنا وتُحفظ
+    if(loggedIn&&!mine&&profile?.role!=="admin"){
+      const pick=el("div","card glass");
+      pick.append(el("h3",null,"🏫 اختر كليتك"),
+        el("p","muted","اختر الكلية التي تدرس فيها، وستفتح كل أقسامها بعد اعتماد اشتراكك."));
+      const sel=el("select");sel.setAttribute("aria-label","اختر كليتك");
+      STRUCTURE.forEach(cat=>cat.colleges.forEach(c=>{
+        const o=el("option",null,c.name);o.value=c.name;sel.append(o);
+      }));
+      const save=el("button","btn grad","حفظ كليتي");save.type="button";
+      save.onclick=async()=>{
+        save.disabled=true;save.textContent="جارٍ الحفظ…";
+        try{
+          await updateMyCollege(sel.value,"");
+          if(profile)profile.college=sel.value;
+          toast("حُفظت كليتك ✅ "+sel.value);
+          renderAcademyTab("paid");
+        }catch(err){toast(friendly(err));save.disabled=false;save.textContent="حفظ كليتي";}
+      };
+      pick.append(sel,save);box.append(pick);
+    }
+    // بطاقة كليتي المفتوحة في الأعلى
+    if(mine){
+      let myCollege=null;
+      STRUCTURE.forEach(cat=>cat.colleges.forEach(c=>{if(c.name===mine)myCollege=c;}));
+      if(myCollege){
+        box.append(el("h3",null,approved?"🏫 كليتي — مفتوحة":"🏫 كليتي"));
+        box.append(collegeButton(myCollege,"paid"));
+      }
+    }
+  }else{
+    box.append(el("p","notice","الكورسات المجانية (10% من المحتوى) مفتوحة للجميع."));
+  }
   if(CATALOG){
     box.append(el("h3",null,"الإنجليزي الأساسي"));
     const row=el("div","level-row");
     CATALOG.basic_english.forEach(level=>{
       const chip=el("div","level-chip glass");
       chip.append(el("b",null,level.code),el("span",null,level.title_ar),
-        el("div","muted small",level.lessons.length+" درساً · مسودة"));
+        el("div","muted small",level.lessons.length+" درساً"+(approved?" · مفتوح لك":"")));
       row.append(chip);
     });
     box.append(row);
@@ -456,8 +591,8 @@ function renderAcademyTab(tab){
     const card=el("button","cat-card glass");card.type="button";
     card.append(el("span","cat-ico",CAT_ICONS[cat.category]||"🎓"),
       el("b",null,cat.category),
-      el("span",null,cat.colleges.length+" كلية"+(lock?" 🔒":"")));
-    card.onclick=()=>openCategory(cat,lock);
+      el("span",null,cat.colleges.length+" كلية"+(tab==="paid"&&!approved?" 🔒":"")));
+    card.onclick=()=>openCategory(cat,tab);
     grid.append(card);
   });
   box.append(grid);
@@ -501,7 +636,7 @@ $("#q").addEventListener("input",e=>{
   STRUCTURE.forEach(cat=>cat.colleges.forEach(c=>{
     if(shown>=8)return;
     if(c.name.includes(q)||c.departments.some(d=>d.includes(q))){
-      box.append(collegeButton(c,false));shown++;
+      box.append(collegeButton(c,"paid"));shown++;
     }
   }));
   if(!shown)box.append(el("p","muted","لا نتائج مطابقة."));
@@ -515,6 +650,27 @@ $$("[data-auth]").forEach(b=>b.onclick=()=>{
 function setMsg(form,text,ok){
   const msg=form.querySelector(".msg");
   msg.className="msg "+(ok?"ok":"error");msg.textContent=text;
+  form.querySelector(".auth-help")?.remove();
+}
+function showAuthTab(name,email){
+  $$("[data-auth]").forEach(x=>x.setAttribute("aria-selected",x.dataset.auth===name?"true":"false"));
+  ["login","register","reset"].forEach(t=>$("#form-"+t).hidden=t!==name);
+  const form=$("#form-"+name);
+  if(email&&form.querySelector('[name="email"]'))
+    form.querySelector('[name="email"]').value=email;
+  form.scrollIntoView({behavior:"smooth",block:"center"});
+}
+// اختصارات أسفل رسالة الخطأ: دخول مباشر أو استعادة، بدل إعادة إنشاء الحساب
+// وحرق حد إرسال البريد.
+function setAuthHelp(form,email){
+  form.querySelector(".auth-help")?.remove();
+  const help=el("div","auth-help");
+  const login=el("button","btn grad","تسجيل الدخول مباشرة");login.type="button";
+  login.onclick=()=>showAuthTab("login",email);
+  const reset=el("button","btn ghost","نسيت كلمة المرور؟");reset.type="button";
+  reset.onclick=()=>showAuthTab("reset",email);
+  help.append(login,reset);
+  form.querySelector(".msg").after(help);
 }
 function setLoading(form,on,label){
   const btn=form.querySelector('button[type="submit"]');
@@ -598,12 +754,18 @@ $("#form-register").onsubmit=async e=>{
     if(r?.access_token){
       await afterAuth(r,form,"تم إنشاء الحساب ✅ أكمل تفعيل اشتراكك");
     }else if(r?.user&&Array.isArray(r.user.identities)&&r.user.identities.length===0){
-      setMsg(form,"هذا البريد مسجل من قبل. سجّل دخولك مباشرة.",false);
+      setMsg(form,"هذا البريد مسجل من قبل، فلا حاجة لإنشاء حساب جديد. سجّل دخولك مباشرة، أو استعد كلمة المرور إن نسيتها.",false);
+      setAuthHelp(form,fd.get("email").trim());
     }else{
       setMsg(form,"تم إنشاء حسابك ✅ افتح بريدك وادوس رابط التأكيد — وستدخل مباشرة إلى صفحة تفعيل الاشتراك دون تسجيل دخول إضافي.",true);
       toast("تحقق من بريدك وادوس رابط التأكيد 📧");
     }
-  }catch(err){setMsg(form,friendly(err),false);}
+  }catch(err){
+    setMsg(form,friendly(err),false);
+    const m=String(err?.message||err||"");
+    if(/over_email_send_rate_limit|rate limit|only request this after|already/i.test(m))
+      setAuthHelp(form,fd.get("email").trim());
+  }
   finally{setLoading(form,false);}
 };
 $("#form-reset").onsubmit=async e=>{

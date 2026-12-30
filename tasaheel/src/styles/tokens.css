@@ -263,3 +263,8 @@ legend{font-weight:800;padding:0 8px}
 .subscription-status-card h3{font-weight:900}
 .subscription-status-card p{font-weight:700;margin:6px 0 12px}
 #accountSubCard{border-color:var(--violet)}
+
+.auth-help{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.auth-help .btn{flex:1;min-width:140px}
+.dept-open{cursor:pointer;font:inherit;border:1px solid var(--border)}
+.notice.ok{border-inline-start-color:var(--green)}
