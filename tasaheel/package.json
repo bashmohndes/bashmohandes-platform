@@ -4,7 +4,7 @@
   "private": true,
   "description": "منصة باشمهندس التعليمية — أكاديمية تساهيل",
   "scripts": {
-    "build": "mkdir -p dist && cp -r index.html manifest.webmanifest sw.js icon-192.png icon-512.png src dist/",
+    "build": "mkdir -p dist && cp -r index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png src dist/",
     "cap:sync": "npm run build && npx cap sync android",
     "apk:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug",
     "apk:release": "npm run cap:sync && cd android && ./gradlew assembleRelease"

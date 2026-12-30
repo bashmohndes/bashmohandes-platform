@@ -1,85 +1,154 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>باشمهندس التعليمية — أكاديمية تساهيل</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="theme-color" content="#0F766E">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>علومك — أكاديمية تساهيل | باشمهندس التعليمية</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#070B1E">
 <link rel="stylesheet" href="src/styles/tokens.css"></head><body>
-<header class="top"><div class="wrap">
-<div><h1>أكاديمية تساهيل</h1><div>منصة باشمهندس التعليمية</div></div>
-<button id="theme" class="btn small gold" type="button">الوضع الليلي</button>
+<div class="bg-orbs" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+<header class="top"><div class="wrap top-in">
+ <div class="brand"><img src="icon.svg" alt="" class="brand-icon">
+  <div><h1>علومك</h1><div class="brand-sub">أكاديمية تساهيل · باشمهندس التعليمية</div></div></div>
+ <button id="theme" class="icon-btn" type="button" aria-label="تبديل المظهر">☀️</button>
 </div></header>
 <main class="wrap">
-<p class="notice" id="dbstate"></p>
+
 <section class="screen" id="screen-home">
- <h2 id="welcome">مرحباً بك</h2>
- <div class="card"><h3>أكمل من حيث توقفت</h3><p class="muted">لا يوجد درس بدأته بعد. محتوى تساهيل جاهز كمسودة ولا يُنشر للطلاب إلا بعد اعتماد المدير.</p>
- <button class="btn" type="button" data-go="academy">دخول أكاديمية تساهيل</button></div>
- <div class="card"><h3>مستواك</h3><p>لم يُحدد بعد — سجّل دخولك بعد ربط قاعدة البيانات.</p></div>
- <div class="card"><span class="badge">حكمة اليوم</span><p lang="en" id="wisdomEn"></p><p id="wisdomAr"></p></div>
- <label>ابحث في الكليات والأقسام<input id="q" type="search" placeholder="مثال: الطب أو الهندسة"></label>
+ <div class="hero glass">
+  <span class="chip" id="subChip">اشتراك شهري 35,000 جنيه</span>
+  <h2 id="welcome">أهلاً بك في علومك ✨</h2>
+  <p class="hero-p">إنجليزي جامعي متخصص لكليتك — مصطلحات، دروس وامتحانات، خطوة بخطوة.</p>
+  <div class="hero-actions">
+   <button class="btn grad" type="button" data-go="academy">ابدأ التعلم</button>
+   <button class="btn ghost" type="button" data-go="payment" id="heroPayBtn">فعّل اشتراكك</button>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat glass"><b id="statLevel">—</b><span>مستواك</span></div>
+  <div class="stat glass"><b>41</b><span>كلية</span></div>
+  <div class="stat glass"><b>75</b><span>قسماً</span></div>
+  <div class="stat glass"><b>10%</b><span>محتوى مجاني</span></div>
+ </div>
+ <div class="card glass wisdom"><span class="badge">💡 حكمة اليوم</span>
+  <p lang="en" id="wisdomEn"></p><p id="wisdomAr" class="muted"></p></div>
+ <label class="search-label">ابحث في الكليات والأقسام
+  <input id="q" type="search" placeholder="مثال: الطب أو الهندسة…" autocomplete="off"></label>
  <div id="searchResults" aria-live="polite"></div>
 </section>
+
 <section class="screen" id="screen-academy">
- <h2>أكاديمية تساهيل</h2>
+ <h2 class="screen-title">🎓 أكاديمية تساهيل</h2>
  <div class="tabs" role="tablist">
-  <button type="button" role="tab" data-tab="paid" aria-selected="true">الكورسات المدفوعة</button>
-  <button type="button" role="tab" data-tab="free" aria-selected="false">الكورسات المجانية</button>
-  <button type="button" role="tab" data-tab="wisdom" aria-selected="false">النصائح والحِكَم</button>
+  <button type="button" role="tab" data-tab="paid" aria-selected="true">المدفوعة 🔒</button>
+  <button type="button" role="tab" data-tab="free" aria-selected="false">المجانية</button>
+  <button type="button" role="tab" data-tab="wisdom" aria-selected="false">الحِكَم</button>
  </div>
- <div id="contentOverview"></div>
  <div id="tab-paid"></div><div id="tab-free" hidden></div><div id="tab-wisdom" hidden></div>
 </section>
+
+<section class="screen" id="screen-colleges">
+ <button class="back" type="button" data-go="academy">→ رجوع للأكاديمية</button>
+ <h2 class="screen-title" id="collegesTitle"></h2>
+ <div id="collegesList"></div>
+</section>
+<section class="screen" id="screen-college">
+ <button class="back" type="button" id="collegeBack">→ رجوع</button>
+ <div id="collegeDetail"></div>
+</section>
+
 <section class="screen" id="screen-progress">
- <h2>تقدمي</h2>
- <div class="card"><h3>نسبة التقدم</h3><div class="progress"><i id="progressBar"></i></div>
- <p class="muted">لا تقدم مسجل بعد.</p></div>
- <div class="card"><h3>الدرجات</h3><p class="muted">لا درجات بعد.</p><div id="examList"></div><div id="examArea" aria-live="polite"></div></div>
- <div class="card"><h3>الشهادات</h3><p class="muted">لا شهادات بعد.</p></div>
+ <h2 class="screen-title">📈 تقدمي</h2>
+ <div class="card glass"><div class="row"><h3>نسبة التقدم</h3><b id="progressPct">0%</b></div>
+  <div class="progress"><i id="progressBar"></i></div>
+  <p class="muted" id="progressNote">لا تقدم مسجل بعد — ابدأ أول درس بعد اعتماد المحتوى.</p></div>
+ <div class="card glass"><h3>📝 الامتحانات والدرجات</h3>
+  <p class="muted">النجاح 70% يفتح المستوى التالي، والتصحيح على الخادم.</p>
+  <div id="examList"></div><div id="examArea" aria-live="polite"></div></div>
+ <div class="card glass"><h3>🏅 الشهادات</h3><p class="muted">لا شهادات بعد — شهادتك تظهر هنا بعد إكمال مستوى.</p></div>
 </section>
-<section class="screen" id="screen-account">
- <h2>حسابي</h2>
- <div class="tabs" role="tablist">
-  <button type="button" data-auth="login" aria-selected="true">تسجيل الدخول</button>
-  <button type="button" data-auth="register" aria-selected="false">إنشاء حساب</button>
-  <button type="button" data-auth="reset" aria-selected="false">استعادة كلمة المرور</button>
+
+<section class="screen" id="screen-payment">
+ <button class="back" type="button" data-go="home">→ الرئيسية</button>
+ <h2 class="screen-title">💳 تفعيل الاشتراك</h2>
+ <div class="card glass pay-hero">
+  <div class="pay-amount">35,000 <small>جنيه سوداني / شهر</small></div>
+  <p class="muted">يفتح كل الكورسات المدفوعة (90% من المحتوى). يبدأ شهرك من لحظة قبول المدير، وتنبيه قبل الانتهاء بثلاثة أيام.</p>
+  <div id="subState" class="sub-state" aria-live="polite">حالة الاشتراك تظهر بعد تسجيل الدخول.</div>
  </div>
- <form id="form-login" class="card">
-  <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
-  <label>كلمة المرور<input name="password" type="password" required autocomplete="current-password"></label>
-  <button class="btn" type="submit">دخول</button><p class="msg" aria-live="polite"></p>
- </form>
- <form id="form-register" class="card" hidden>
-  <label>الاسم الكامل<input name="name" required autocomplete="name"></label>
-  <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
-  <label>رقم الهاتف<input name="phone" type="tel" autocomplete="tel" placeholder="اختياري"></label>
-  <label>كلمة المرور<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
-  <label>الكلية<select name="college" id="collegeSelect" required></select></label>
-  <label>القسم<select name="department" id="departmentSelect"></select></label>
-  <label><input name="terms" type="checkbox" required style="width:auto;min-height:auto"> أوافق على الشروط والأحكام</label>
-  <button class="btn" type="submit">إنشاء الحساب</button><p class="msg" aria-live="polite"></p>
- </form>
- <form id="form-reset" class="card" hidden>
-  <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
-  <button class="btn" type="submit">إرسال رابط الاستعادة</button><p class="msg" aria-live="polite"></p>
- </form>
- <div class="card"><h3>الملف الشخصي</h3><div id="profileState" class="muted">غير مسجل الدخول.</div></div>
- <div class="card"><h3>الاشتراك</h3>
- <p>اشتراك واحد <b>35,000 جنيه سوداني شهرياً</b> يفتح كل الكورسات المدفوعة (90% من المحتوى)، و10% مجانية. يبدأ الشهر من لحظة قبول المدير، مع تنبيه قبل الانتهاء بثلاثة أيام.</p>
- <div id="subState" class="muted" aria-live="polite">حالة الاشتراك تظهر بعد تسجيل الدخول وربط قاعدة البيانات.</div>
- <form id="form-subscribe">
-  <label>طريقة التحويل<select name="method"><option>بنكك</option><option>تحويل بنكي آخر</option></select></label>
-  <label>رقم العملية / المرجع<input name="reference" placeholder="اختياري"></label>
+ <div class="card glass">
+  <h3>١) حوّل عبر بنكك</h3>
+  <div class="copy-row"><div><span class="muted">رقم حساب بنكك</span><b class="copy-val" dir="ltr">9843209</b></div>
+   <button class="btn small grad" type="button" data-copy="9843209">نسخ</button></div>
+  <div class="copy-row"><div><span class="muted">رقم الهاتف / واتساب</span><b class="copy-val" dir="ltr">0115366414</b></div>
+   <button class="btn small grad" type="button" data-copy="0115366414">نسخ</button></div>
+  <p class="muted">حوّل مبلغ <b>35,000 جنيه</b> بالضبط، واحتفظ بصورة إشعار التحويل.</p>
+ </div>
+ <form id="form-subscribe" class="card glass">
+  <h3>٢) ارفع إشعار التحويل</h3>
+  <label>رقم العملية / المرجع<input name="reference" required placeholder="رقم العملية من إشعار بنكك" autocomplete="off"></label>
   <label>صورة إشعار التحويل<input name="receipt" type="file" accept="image/*" required></label>
-  <button class="btn" type="submit">رفع الإشعار للمراجعة</button><p class="msg" aria-live="polite"></p>
- </form></div>
- <button class="btn secondary" id="logout" type="button">تسجيل الخروج</button><p></p>
- <button class="btn danger" id="deleteAccount" type="button">حذف الحساب</button>
- <p id="accountMsg" aria-live="polite"></p>
+  <img id="receiptPreview" alt="معاينة الإشعار" hidden>
+  <p class="muted" id="receiptCheck" aria-live="polite"></p>
+  <label class="check"><input name="confirmAmount" type="checkbox" required>
+   أؤكد أنني حوّلت 35,000 جنيه إلى حساب بنكك 9843209</label>
+  <button class="btn grad" type="submit">رفع الإشعار للمراجعة</button>
+  <p class="msg" aria-live="polite"></p>
+  <p class="muted small">فحص أولي تلقائي لصورة الإشعار (النوع والحجم والتكرار)، والتفعيل النهائي بعد مراجعة المدير للإشعار.</p>
+ </form>
+ <div class="card glass">
+  <h3>٣) أو أرسل الإشعار واتساب</h3>
+  <p class="muted">لو تعذّر الرفع هنا، أرسل صورة الإشعار واتساب وسنفعّل حسابك بعد المراجعة.</p>
+  <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">إرسال الإشعار عبر واتساب</a>
+ </div>
 </section>
+
+<section class="screen" id="screen-account">
+ <h2 class="screen-title">👤 حسابي</h2>
+ <div id="authBox">
+  <div class="tabs" role="tablist">
+   <button type="button" data-auth="login" aria-selected="true">تسجيل الدخول</button>
+   <button type="button" data-auth="register" aria-selected="false">إنشاء حساب</button>
+   <button type="button" data-auth="reset" aria-selected="false">استعادة كلمة المرور</button>
+  </div>
+  <form id="form-login" class="card glass">
+   <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
+   <label>كلمة المرور<input name="password" type="password" required autocomplete="current-password"></label>
+   <button class="btn grad" type="submit">دخول</button><p class="msg" aria-live="polite"></p>
+  </form>
+  <form id="form-register" class="card glass" hidden>
+   <label>الاسم الكامل<input name="name" required autocomplete="name"></label>
+   <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
+   <label>رقم الهاتف<input name="phone" type="tel" autocomplete="tel" placeholder="اختياري"></label>
+   <label>كلمة المرور<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل"></label>
+   <label>الكلية<select name="college" id="collegeSelect" required></select></label>
+   <label>القسم<select name="department" id="departmentSelect"></select></label>
+   <label class="check"><input name="terms" type="checkbox" required> أوافق على الشروط والأحكام</label>
+   <button class="btn grad" type="submit">إنشاء الحساب</button><p class="msg" aria-live="polite"></p>
+  </form>
+  <form id="form-reset" class="card glass" hidden>
+   <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
+   <button class="btn grad" type="submit">إرسال رابط الاستعادة</button><p class="msg" aria-live="polite"></p>
+  </form>
+ </div>
+ <div id="profileBox" hidden>
+  <div class="card glass profile-card">
+   <div class="avatar" id="avatar">ع</div>
+   <div><h3 id="profileName">طالب علومك</h3><p class="muted" id="profileState"></p>
+   <p class="muted" id="profileCollege"></p></div>
+  </div>
+  <button class="btn grad" type="button" data-go="payment">💳 اشتراكي والدفع</button><p></p>
+  <button class="btn ghost" type="button" data-go="admin">🛡️ لوحة المدير</button><p></p>
+  <button class="btn secondary" id="logout" type="button">تسجيل الخروج</button><p></p>
+  <button class="btn danger" id="deleteAccount" type="button">حذف الحساب</button>
+  <p id="accountMsg" aria-live="polite"></p>
+ </div>
+</section>
+
 <section class="screen" id="screen-admin">
- <h2>لوحة المدير</h2>
- <p class="notice">للمدير فقط — الخادم يتحقق من الدور في كل طلب. قبل ربط Supabase وتسجيل دخول المدير لن تظهر بيانات ولن يُنفذ أي إجراء.</p>
- <div class="tabs" role="tablist">
+ <button class="back" type="button" data-go="account">→ حسابي</button>
+ <h2 class="screen-title">🛡️ لوحة المدير</h2>
+ <p class="notice">للمدير فقط — الخادم يتحقق من الدور في كل طلب.</p>
+ <div class="tabs wrap-tabs" role="tablist">
   <button type="button" data-admin="students" aria-selected="true">الطلاب</button>
   <button type="button" data-admin="payments" aria-selected="false">المدفوعات</button>
   <button type="button" data-admin="content" aria-selected="false">المحتوى</button>
@@ -90,12 +159,12 @@
 </section>
 </main>
 <nav class="bottom" aria-label="التنقل الرئيسي">
- <button type="button" data-go="home" aria-current="page">الرئيسية</button>
- <button type="button" data-go="academy">الأكاديمية</button>
- <button type="button" data-go="progress">تقدمي</button>
- <button type="button" data-go="account">حسابي</button>
- <button type="button" data-go="admin">المدير</button>
+ <button type="button" data-go="home"><span class="nav-ico">🏠</span>الرئيسية</button>
+ <button type="button" data-go="academy"><span class="nav-ico">🎓</span>الأكاديمية</button>
+ <button type="button" data-go="progress"><span class="nav-ico">📈</span>تقدمي</button>
+ <button type="button" data-go="account"><span class="nav-ico">👤</span>حسابي</button>
 </nav>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="src/config.js"></script>
 <script type="module" src="src/app.js"></script>
 </body></html>

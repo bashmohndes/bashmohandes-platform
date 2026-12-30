@@ -10,13 +10,16 @@ function headers(extra={}){
   return {apikey:cfg().supabaseAnonKey,
     ...(s?.access_token?{Authorization:"Bearer "+s.access_token}:{}), ...extra};
 }
-async function call(path,{method="POST",body,raw=false}={}){
+async function call(path,{method="POST",body,raw=false,extraHeaders={}}={}){
   if(!paymentsConfigured()) throw new Error("NOT_CONFIGURED");
-  const r=await fetch(cfg().supabaseUrl.replace(/\/$/,"")+path,
-    {method,headers:headers(raw?{}:{"Content-Type":"application/json"}),
+  let r;
+  try{ r=await fetch(cfg().supabaseUrl.replace(/\/$/,"")+path,
+    {method,
+     headers:headers({...extraHeaders,...(raw?{}:{"Content-Type":"application/json"})}),
      body:raw?body:(body===undefined?undefined:JSON.stringify(body))});
+  }catch{ throw new Error("NETWORK"); }
   const data=await r.json().catch(()=>({}));
-  if(!r.ok) throw new Error(data.message||data.error||"PAYMENT_ERROR");
+  if(!r.ok) throw new Error(data.code||data.message||data.error||"PAYMENT_ERROR");
   return data;
 }
 const rpc=(fn,body)=>call("/rest/v1/rpc/"+fn,{body});
@@ -45,3 +48,33 @@ export const getSettings=()=>table("settings","?key=eq.subscription&select=value
 export const setPrice=price=>call("/rest/v1/settings?key=eq.subscription",
   {method:"PATCH",body:{value:{academy:"تساهيل",monthly_price:price,currency:"SDG",paid_share:0.9,days:SUB_DAYS,pass_mark:70}}});
 export const addWisdom=(en,ar)=>call("/rest/v1/wisdoms",{body:{en,ar}});
+
+// الملف الشخصي: يُنشأ تلقائياً عند أول دخول إن لم يوجد (سياسة RLS تسمح بصاحبه فقط).
+export async function myProfile(){
+  const s=session(); if(!s?.user?.id) return null;
+  const rows=await table("profiles","?select=id,name,role,college,department,level&id=eq."+s.user.id);
+  return rows[0]||null;
+}
+export async function ensureProfile(){
+  const s=session(); if(!s?.user?.id) return null;
+  const existing=await myProfile().catch(()=>null);
+  if(existing) return existing;
+  const meta=s.user.user_metadata||{};
+  const rows=await call("/rest/v1/profiles",{method:"POST",
+    extraHeaders:{Prefer:"return=representation"},
+    body:{id:s.user.id,name:meta.name||null,college:meta.college||null,
+          department:meta.department||null,role:"student"}});
+  return Array.isArray(rows)?rows[0]:rows;
+}
+// احتياطي صادق إن غابت دالة my_subscription من قاعدة البيانات: قراءة اشتراكي مباشرة (RLS).
+export async function mySubscriptionDirect(){
+  const s=session(); if(!s?.user?.id) throw new Error("NOT_LOGGED_IN");
+  const rows=await table("subscriptions",
+    "?select=status,amount,expires_at&user_id=eq."+s.user.id+"&order=id.desc&limit=1");
+  if(!rows.length) return {status:"none",price:PRICE_SDG};
+  const r=rows[0];
+  const expired=r.status==="approved"&&r.expires_at&&new Date(r.expires_at)<=new Date();
+  return {status:expired?"expired":r.status,amount:r.amount,expires_at:r.expires_at,
+    days_left:r.expires_at?Math.max(0,Math.ceil((new Date(r.expires_at)-Date.now())/86400000)):null,
+    price:PRICE_SDG};
+}

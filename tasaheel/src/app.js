@@ -1,246 +1,518 @@
-import { configured, signIn, signUp, resetPassword } from "./services/auth.js";
+import { configured, signIn, signUp, resetPassword, refreshSession } from "./services/auth.js";
 import { examsConfigured, getExamQuestions, submitExam } from "./services/exams.js";
-import { paymentsConfigured, PRICE_SDG, mySubscription, submitReceipt,
+import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
+  ensureProfile, submitReceipt,
   adminStudents, adminPayments, decidePayment, adminContent, setCourseStatus,
   setCourseFree, adminExams, setExamStatus, getSettings, setPrice, addWisdom }
   from "./services/payments.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const themeBtn=$("#theme");
-function setTheme(d){document.documentElement.dataset.theme=d?"dark":"";themeBtn.textContent=d?"الوضع النهاري":"الوضع الليلي";localStorage.setItem("theme",d?"dark":"light")}
-setTheme(localStorage.getItem("theme")==="dark");
-themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme!=="dark");
-$("#dbstate").textContent=configured()
- ? "قاعدة البيانات مربوطة. الحسابات تعمل عبر Supabase."
- : "قاعدة البيانات: غير مربوطة بعد — بانتظار إنشاء مشروع Supabase من المالك ووضع مفاتيحه في متغيرات بيئة الاستضافة. نماذج الحساب جاهزة ولن تدّعي نجاحاً قبل الربط.";
-function go(name){
- $$(".screen").forEach(s=>s.classList.toggle("active",s.id==="screen-"+name));
- $$("nav.bottom button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.go===name));
- if(name==="home")$("nav.bottom button[data-go=home]").setAttribute("aria-current","page");
- window.scrollTo(0,0);
+const BANKAK_ACCOUNT="9843209", OWNER_PHONE="0115366414", OWNER_WA="249115366414";
+
+/* ===== منع التكبير والنسخ (رادع واجهة، الحقول مستثناة) ===== */
+["gesturestart","gesturechange","gestureend"].forEach(ev=>
+  document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{
+  if(e.touches.length>1)e.preventDefault();
+},{passive:false});
+let lastTouchEnd=0;
+document.addEventListener("touchend",e=>{
+  const now=Date.now();
+  if(now-lastTouchEnd<=300 && !e.target.closest("input,select,textarea"))e.preventDefault();
+  lastTouchEnd=now;
+},{passive:false});
+document.addEventListener("dblclick",e=>{
+  if(!e.target.closest("input,select,textarea"))e.preventDefault();
+});
+document.addEventListener("wheel",e=>{
+  if(e.ctrlKey)e.preventDefault();
+},{passive:false});
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&["+","-","=","0"].includes(e.key))e.preventDefault();
+});
+const inField=e=>e.target.closest("input,textarea,select");
+["contextmenu","copy","cut","selectstart","dragstart"].forEach(ev=>
+  document.addEventListener(ev,e=>{ if(!inField(e))e.preventDefault(); }));
+
+/* ===== رسائل عربية هادئة — لا أخطاء خام للطالب ===== */
+function friendly(err){
+  const m=String(err?.message||err||"");
+  if(m==="NETWORK")return "تعذّر الاتصال بالإنترنت. تحقق من شبكتك وحاول مجدداً.";
+  if(m==="NOT_CONFIGURED")return "الخدمة غير مفعّلة بعد. حاول لاحقاً أو تواصل مع الدعم.";
+  if(m==="NOT_LOGGED_IN")return "سجّل دخولك أولاً.";
+  if(/invalid_credentials|Invalid login/i.test(m))return "البريد أو كلمة المرور غير صحيحة.";
+  if(/email_not_confirmed|Email not confirmed/i.test(m))
+    return "حسابك بانتظار تأكيد البريد. افتح بريدك وادوس رابط التأكيد، ثم سجّل دخولك.";
+  if(/user_already_exists|already registered/i.test(m))
+    return "هذا البريد مسجل من قبل. سجّل دخولك مباشرة.";
+  if(/over_email_send_rate_limit|rate limit|only request this after/i.test(m))
+    return "حاولت بسرعة. انتظر دقيقة ثم حاول مجدداً.";
+  if(/weak_password|Password should/i.test(m))return "كلمة المرور ضعيفة. اختر 8 أحرف على الأقل مع أرقام.";
+  if(/invalid.*email|Unable to validate email/i.test(m))return "اكتب بريداً إلكترونياً صحيحاً.";
+  if(/pending/i.test(m))return "عندك طلب دفع قيد مراجعة المدير بالفعل.";
+  if(/amount/i.test(m))return "المبلغ يجب أن يكون 35,000 جنيه بالضبط.";
+  if(/PGRST202|PGRST205|Could not find/i.test(m))
+    return "تعذّر إتمام الطلب الآن. أرسل الإشعار واتساب وسنفعّل حسابك بعد المراجعة.";
+  if(/admin|permission|42501/i.test(m))return "هذا القسم للمدير فقط.";
+  if(/locked/i.test(m))return "الامتحان مقفل: أكمل كل دروس المستوى المنشورة أولاً.";
+  return "تعذّر إتمام الطلب الآن. حاول بعد قليل أو تواصل مع الدعم.";
 }
-$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
-go("home");
-let STRUCTURE=[],WISDOMS=[],CATALOG=null;
-function collegeCards(el,filter="",lock=false){
- el.innerHTML="";let shown=0;
- STRUCTURE.forEach(cat=>{
-  const cols=cat.colleges.filter(c=>!filter||c.name.includes(filter)||c.departments.some(x=>x.includes(filter)));
-  if(!cols.length)return;
-  const h=document.createElement("h3");h.textContent=cat.category;el.appendChild(h);
-  cols.forEach(c=>{shown++;const s=document.createElement("section");s.className="card";
-   const t=document.createElement("h3");t.textContent=c.name+(lock?" 🔒":"");s.appendChild(t);
-   const p=document.createElement("p");p.className="muted";
-   p.textContent=c.departments.length?("الأقسام: "+c.departments.join("، ")):"هيكل الكلية جاهز — المصطلحات بانتظار دورها، كلية واحدة في كل مرة، وبعد اعتماد المدير.";
-   s.appendChild(p);el.appendChild(s);});
- });
- if(!shown)el.textContent="لا نتائج مطابقة.";
+let toastTimer;
+function toast(text){
+  const t=$("#toast");t.textContent=text;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
 }
 
-function renderContentOverview(){
- const el=$("#contentOverview"); if(!el||!CATALOG)return; el.innerHTML="";
- const intro=document.createElement("p"); intro.className="notice";
- intro.textContent=CATALOG.status_note+" أول كلية ممتلئة بالمصطلحات: "+CATALOG.filled_college.name+" ("+CATALOG.filled_college.terms_count+" مصطلحاً، مسودة). باقي الكليات هيكل بانتظار دورها.";
- el.appendChild(intro);
- const h=document.createElement("h3"); h.textContent="الإنجليزي الأساسي"; el.appendChild(h);
- CATALOG.basic_english.forEach(level=>{
-  const card=document.createElement("section"); card.className="card";
-  const t=document.createElement("h3"); t.textContent=level.code+" — "+level.title_ar+" ";
-  const b=document.createElement("span"); b.className="badge"; b.textContent="مسودة"; t.appendChild(b); card.appendChild(t);
-  const p=document.createElement("p"); p.className="muted";
-  p.textContent=level.lessons.length+" درساً: "+level.lessons.map(l=>l.title_ar).join("، ");
-  card.appendChild(p); el.appendChild(card);
- });
- const uh=document.createElement("h3"); uh.textContent="الإنجليزي الجامعي"; el.appendChild(uh);
- const up=document.createElement("p"); up.className="muted";
- up.textContent=CATALOG.colleges_total+" كلية و"+CATALOG.departments_total+" قسماً في الهيكل أدناه (كلية ← قسم ← فروع ← دروس ← مصطلحات). المصطلحات لا تظهر للطلاب قبل اعتماد المدير.";
- el.appendChild(up);
+/* ===== المظهر ===== */
+const themeBtn=$("#theme");
+function setTheme(light){
+  document.documentElement.dataset.theme=light?"light":"";
+  themeBtn.textContent=light?"🌙":"☀️";
+  localStorage.setItem("theme",light?"light":"dark");
 }
+setTheme(localStorage.getItem("theme")==="light");
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme!=="light");
+
+/* ===== التنقل بين الصفحات ===== */
+const NAV_SCREENS={home:"home",academy:"academy",colleges:"academy",college:"academy",
+  progress:"progress",account:"account",payment:"account",admin:"account"};
+function go(name){
+  $$(".screen").forEach(s=>s.classList.toggle("active",s.id==="screen-"+name));
+  $$("nav.bottom button").forEach(b=>{
+    if(b.dataset.go===NAV_SCREENS[name])b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+  if(name==="payment")renderSubscription();
+  if(name==="admin")renderAdmin(currentAdminTab);
+}
+$$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+
+/* ===== الجلسة ===== */
+function getSession(){try{return JSON.parse(localStorage.getItem("session")||"null")}catch{return null}}
+function saveSession(r){if(r?.access_token)localStorage.setItem("session",JSON.stringify(r));}
+// رابط تأكيد البريد يرجع بالجلسة في العنوان
+(function captureHashSession(){
+  if(!location.hash.includes("access_token="))return;
+  const p=new URLSearchParams(location.hash.slice(1));
+  const access_token=p.get("access_token");
+  if(access_token){
+    const prev=getSession()||{};
+    saveSession({...prev,access_token,refresh_token:p.get("refresh_token")||prev.refresh_token,
+      expires_at:Math.floor(Date.now()/1000)+Number(p.get("expires_in")||3600)});
+    history.replaceState(null,"",location.pathname+location.search);
+    toast("تم تأكيد بريدك ✅ أكمل تفعيل اشتراكك");
+    setTimeout(()=>go("payment"),600);
+  }
+})();
+async function restoreSession(){
+  const s=getSession();
+  if(!s?.access_token)return null;
+  if(s.expires_at && s.expires_at*1000<Date.now() && s.refresh_token && configured()){
+    try{const r=await refreshSession(s.refresh_token);saveSession(r);return r;}
+    catch{localStorage.removeItem("session");return null;}
+  }
+  return s;
+}
+let profile=null, subscription=null;
+async function refreshUserState(){
+  const s=getSession();
+  const loggedIn=Boolean(s?.access_token);
+  $("#authBox").hidden=loggedIn;
+  $("#profileBox").hidden=!loggedIn;
+  if(!loggedIn){profile=null;subscription=null;updateSubChip();return;}
+  const meta=s.user?.user_metadata||{};
+  const name=meta.name||profile?.name||"طالب علومك";
+  $("#profileName").textContent=name;
+  $("#avatar").textContent=(name||"ع").trim().charAt(0)||"ع";
+  $("#profileState").textContent=s.user?.email||"";
+  $("#welcome").textContent="أهلاً "+(name.split(" ")[0]||"بك")+" 👋";
+  try{
+    profile=await ensureProfile();
+    if(profile){
+      if(profile.name)$("#profileName").textContent=profile.name;
+      $("#profileCollege").textContent=[profile.college,profile.department].filter(Boolean).join(" · ");
+      $("#statLevel").textContent=profile.level||"A1";
+    }
+  }catch{/* الملف يُستكمل لاحقاً، لا رسالة خام */}
+  await renderSubscription();
+}
+function subStatusText(s){
+  if(!s)return "حالة الاشتراك تظهر بعد تسجيل الدخول.";
+  const names={none:"لا اشتراك بعد — حوّل وارفع الإشعار للتفعيل",
+    pending:"⏳ طلبك قيد مراجعة المدير — يبدأ شهرك من لحظة القبول",
+    approved:"✅ اشتراكك نشط",rejected:"رُفض آخر طلب — راجع الإشعار وحاول مجدداً",
+    expired:"انتهى اشتراكك — جدّد لفتح المحتوى المدفوع"};
+  return (names[s.status]||"حالة الاشتراك غير معروفة")+
+    (s.expires_at?" · ينتهي في "+new Date(s.expires_at).toLocaleDateString("ar-SD"):"")+
+    (s.days_left!=null&&s.status==="approved"?" · باقي "+s.days_left+" يوماً":"")+
+    (s.expiring_soon?" · ⚠️ ينتهي خلال 3 أيام":"");
+}
+function updateSubChip(){
+  const chip=$("#subChip"),btn=$("#heroPayBtn");
+  if(subscription?.status==="approved"){
+    chip.textContent="✅ اشتراكك نشط"+(subscription.days_left!=null?" · باقي "+subscription.days_left+" يوماً":"");
+    btn.textContent="اشتراكي";
+  }else if(subscription?.status==="pending"){
+    chip.textContent="⏳ طلب التفعيل قيد المراجعة";btn.textContent="حالة طلبي";
+  }else{
+    chip.textContent="اشتراك شهري 35,000 جنيه";btn.textContent="فعّل اشتراكك";
+  }
+  updateWaLink();
+}
+async function renderSubscription(){
+  const el=$("#subState");
+  if(!getSession()?.access_token){
+    subscription=null;
+    if(el)el.textContent="سجّل دخولك أو أنشئ حسابك أولاً، ثم حوّل وارفع الإشعار.";
+    updateSubChip();return null;
+  }
+  try{ subscription=await mySubscription(); }
+  catch{ try{ subscription=await mySubscriptionDirect(); }catch{ subscription=null; } }
+  if(el)el.textContent=subStatusText(subscription);
+  updateSubChip();
+  return subscription;
+}
+function updateWaLink(){
+  const s=getSession(),meta=s?.user?.user_metadata||{};
+  const ref=$('#form-subscribe [name="reference"]')?.value?.trim();
+  const lines=["السلام عليكم، أنا "+(meta.name||profile?.name||"طالب في علومك"),
+    "حوّلت اشتراك علومك 35,000 جنيه إلى حساب بنكك "+BANKAK_ACCOUNT,
+    s?.user?.email?"بريدي: "+s.user.email:null,
+    ref?"رقم العملية: "+ref:null,
+    "سأرفق صورة إشعار التحويل هنا للتفعيل."].filter(Boolean);
+  $("#waBtn").href="https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(lines.join("\n"));
+}
+$('#form-subscribe [name="reference"]').addEventListener("input",updateWaLink);
+
+/* ===== نسخ رقم الحساب والهاتف فقط ===== */
+$$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const val=b.dataset.copy;
+  try{await navigator.clipboard.writeText(val);}
+  catch{
+    const ta=document.createElement("textarea");ta.value=val;
+    ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+    ta.select();document.execCommand("copy");ta.remove();
+  }
+  toast("تم نسخ الرقم ✅ "+val);
+}));
+
+/* ===== المحتوى: كليات وأقسام ومستويات ===== */
+let STRUCTURE=[],WISDOMS=[],CATALOG=null,currentTab="paid",lastCategory=null;
+const CAT_ICONS={"الكليات الطبية":"🩺","الكليات الهندسية":"⚙️","الكليات الأدبية":"📚","كليات علمية أخرى":"🔬"};
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;
+  if(text!=null)e.textContent=text;return e;}
+function collegeButton(c,lock){
+  const b=el("button","college-card glass");b.type="button";
+  const left=el("span");left.append(el("b",null,c.name+(lock?" 🔒":"")),
+    el("div","muted",c.departments.length?c.departments.length+" قسماً":"هيكل جاهز — المصطلحات بانتظار دورها"));
+  b.append(left,el("span","muted","‹"));
+  b.onclick=()=>openCollege(c,lock);
+  return b;
+}
+function openCategory(cat,lock){
+  lastCategory={cat,lock};
+  $("#collegesTitle").textContent=(CAT_ICONS[cat.category]||"🎓")+" "+cat.category;
+  const list=$("#collegesList");list.innerHTML="";
+  if(lock)list.append(el("p","notice","الكورسات المدفوعة تُفتح بالاشتراك بعد قبول المدير، والمنع من الخادم."));
+  cat.colleges.forEach(c=>list.append(collegeButton(c,lock)));
+  go("colleges");
+}
+function openCollege(c,lock){
+  const box=$("#collegeDetail");box.innerHTML="";
+  const card=el("div","card glass");
+  card.append(el("h2","screen-title",c.name+(lock?" 🔒":"")));
+  if(CATALOG&&c.name===CATALOG.filled_college.name)
+    card.append(el("span","badge","أول كلية ممتلئة بالمصطلحات: "+CATALOG.filled_college.terms_count+" مصطلحاً"));
+  card.append(el("h3",null,"الأقسام"));
+  if(c.departments.length){
+    const wrap=el("div");
+    c.departments.forEach(d=>wrap.append(el("span","dept-chip",d)));
+    card.append(wrap);
+  }else card.append(el("p","muted","هيكل الكلية جاهز — المصطلحات بانتظار دورها، كلية واحدة في كل مرة، وبعد اعتماد المدير."));
+  card.append(el("p","notice","المحتوى مسودة ولا يظهر للطلاب إلا بعد اعتماد المدير."));
+  if(lock){
+    const btn=el("button","btn grad","فعّل اشتراكك لفتح المحتوى المدفوع");btn.type="button";
+    btn.onclick=()=>go("payment");card.append(btn);
+  }
+  box.append(card);go("college");
+}
+$("#collegeBack").onclick=()=>lastCategory?openCategory(lastCategory.cat,lastCategory.lock):go("academy");
+function renderAcademyTab(tab){
+  currentTab=tab;
+  const box=$("#tab-"+tab);if(!box||tab==="wisdom")return;
+  box.innerHTML="";
+  const lock=tab==="paid";
+  box.append(el("p","notice",lock
+    ?"الكورسات المدفوعة (90%) تُفتح باشتراك 35,000 جنيه شهرياً بعد قبول المدير."
+    :"الكورسات المجانية (10% من المحتوى) — تُنشر بعد اعتماد المدير."));
+  if(CATALOG){
+    box.append(el("h3",null,"الإنجليزي الأساسي"));
+    const row=el("div","level-row");
+    CATALOG.basic_english.forEach(level=>{
+      const chip=el("div","level-chip glass");
+      chip.append(el("b",null,level.code),el("span",null,level.title_ar),
+        el("div","muted small",level.lessons.length+" درساً · مسودة"));
+      row.append(chip);
+    });
+    box.append(row);
+  }
+  box.append(el("h3",null,"الإنجليزي الجامعي — اختر مجموعة الكليات"));
+  const grid=el("div","cat-grid");
+  STRUCTURE.forEach(cat=>{
+    const card=el("button","cat-card glass");card.type="button";
+    card.append(el("span","cat-ico",CAT_ICONS[cat.category]||"🎓"),
+      el("b",null,cat.category),
+      el("span",null,cat.colleges.length+" كلية"+(lock?" 🔒":"")));
+    card.onclick=()=>openCategory(cat,lock);
+    grid.append(card);
+  });
+  box.append(grid);
+}
+$$("[data-tab]").forEach(b=>b.onclick=()=>{
+  $$("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
+  ["paid","free","wisdom"].forEach(t=>$("#tab-"+t).hidden=t!==b.dataset.tab);
+  renderAcademyTab(b.dataset.tab);
+});
 async function load(){
- STRUCTURE=await (await fetch("src/structure.json")).json();
- WISDOMS=await (await fetch("src/wisdoms.json")).json();
- CATALOG=await (await fetch("src/content-catalog.json")).json();
- renderContentOverview();
- const day=Math.floor(Date.now()/86400000)%WISDOMS.length;
- $("#wisdomEn").textContent=WISDOMS[day].en;$("#wisdomAr").textContent=WISDOMS[day].ar;
- const paid=$("#tab-paid"),free=$("#tab-free"),wis=$("#tab-wisdom");
- paid.innerHTML='<p class="notice">الكورسات المدفوعة (90%) تُفتح باشتراك 35,000 جنيه شهرياً بعد قبول المدير، والمنع من الخادم. المحتوى مسودة بانتظار اعتماد المدير. هيكل الكليات:</p>';
- const paidList=document.createElement("div");paid.appendChild(paidList);collegeCards(paidList,"",true);
- free.innerHTML='<p class="notice">الكورسات المجانية (10% من المحتوى) — المحتوى مسودة بانتظار اعتماد المدير. هيكل الكليات:</p>';
- const freeList=document.createElement("div");free.appendChild(freeList);collegeCards(freeList);
- WISDOMS.forEach(w=>{const s=document.createElement("section");s.className="card";
-  const en=document.createElement("p");en.lang="en";en.textContent=w.en;
-  const ar=document.createElement("p");ar.textContent=w.ar;s.append(en,ar);wis.appendChild(s);});
- const cs=$("#collegeSelect");
- STRUCTURE.forEach(cat=>cat.colleges.forEach(c=>{const o=document.createElement("option");o.value=c.name;o.textContent=c.name;cs.appendChild(o);}));
- fillDepartments();collegeCards($("#searchResults"));
+  STRUCTURE=await (await fetch("src/structure.json")).json();
+  WISDOMS=await (await fetch("src/wisdoms.json")).json();
+  CATALOG=await (await fetch("src/content-catalog.json")).json();
+  const day=Math.floor(Date.now()/86400000)%WISDOMS.length;
+  $("#wisdomEn").textContent=WISDOMS[day].en;$("#wisdomAr").textContent=WISDOMS[day].ar;
+  const wis=$("#tab-wisdom");
+  WISDOMS.forEach(w=>{
+    const s=el("section","card glass wisdom");
+    const en=el("p",null,w.en);en.lang="en";
+    s.append(en,el("p","muted",w.ar));wis.append(s);
+  });
+  renderAcademyTab("paid");renderAcademyTab("free");
+  const cs=$("#collegeSelect");
+  STRUCTURE.forEach(cat=>cat.colleges.forEach(c=>{
+    const o=el("option",null,c.name);o.value=c.name;cs.append(o);
+  }));
+  fillDepartments();
 }
 function fillDepartments(){
- const name=$("#collegeSelect").value,ds=$("#departmentSelect");ds.innerHTML="";
- let deps=[];STRUCTURE.forEach(cat=>cat.colleges.forEach(c=>{if(c.name===name)deps=c.departments;}));
- if(!deps.length){const o=document.createElement("option");o.value="";o.textContent="لا أقسام مسجلة بعد";ds.appendChild(o);return;}
- deps.forEach(d=>{const o=document.createElement("option");o.value=d;o.textContent=d;ds.appendChild(o);});
+  const name=$("#collegeSelect").value,ds=$("#departmentSelect");ds.innerHTML="";
+  let deps=[];STRUCTURE.forEach(cat=>cat.colleges.forEach(c=>{
+    if(c.name===name)deps=c.departments;}));
+  if(!deps.length){const o=el("option",null,"لا أقسام مسجلة بعد");o.value="";ds.append(o);return;}
+  deps.forEach(d=>{const o=el("option",null,d);o.value=d;ds.append(o);});
 }
 $("#collegeSelect").onchange=fillDepartments;
-$("#q").oninput=e=>collegeCards($("#searchResults"),e.target.value.trim());
-$$("[data-tab]").forEach(b=>b.onclick=()=>{
- $$("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
- ["paid","free","wisdom"].forEach(t=>$("#tab-"+t).hidden=t!==b.dataset.tab);
+$("#q").addEventListener("input",e=>{
+  const q=e.target.value.trim(),box=$("#searchResults");box.innerHTML="";
+  if(!q)return;
+  let shown=0;
+  STRUCTURE.forEach(cat=>cat.colleges.forEach(c=>{
+    if(shown>=8)return;
+    if(c.name.includes(q)||c.departments.some(d=>d.includes(q))){
+      box.append(collegeButton(c,false));shown++;
+    }
+  }));
+  if(!shown)box.append(el("p","muted","لا نتائج مطابقة."));
 });
-$$("[data-auth]").forEach(b=>b.onclick=()=>{
- $$("[data-auth]").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
- ["login","register","reset"].forEach(t=>$("#form-"+t).hidden=t!==b.dataset.auth);
-});
-function handle(formId,fn,okText){
- $(formId).onsubmit=async e=>{e.preventDefault();
-  const msg=e.target.querySelector(".msg"),fd=new FormData(e.target);
-  if(!configured()){msg.className="msg error";msg.textContent="قاعدة البيانات غير مربوطة بعد، فلم يتم أي إجراء فعلي. اربط Supabase أولاً من متغيرات بيئة الاستضافة.";return;}
-  msg.className="msg";msg.textContent="جارٍ التنفيذ…";
-  try{const r=await fn(fd);msg.className="msg ok";msg.textContent=okText;
-   if(r&&r.access_token){localStorage.setItem("session",JSON.stringify(r));$("#profileState").textContent="مسجل الدخول: "+(r.user?.email||"");$("#welcome").textContent="مرحباً بك";}
-  }catch(err){msg.className="msg error";msg.textContent="تعذر التنفيذ: "+err.message;}
- };
-}
-handle("#form-login",fd=>signIn(fd.get("email"),fd.get("password")),"تم تسجيل الدخول.");
-handle("#form-register",fd=>signUp(fd.get("email"),fd.get("password"),{name:fd.get("name"),phone:fd.get("phone"),college:fd.get("college"),department:fd.get("department")}),"تم إنشاء الحساب. تحقق من بريدك إن طلب Supabase التأكيد.");
-handle("#form-reset",fd=>resetPassword(fd.get("email")),"أُرسل رابط الاستعادة إلى بريدك.");
-$("#logout").onclick=()=>{localStorage.removeItem("session");$("#profileState").textContent="غير مسجل الدخول.";$("#accountMsg").textContent="تم تسجيل الخروج من هذا الجهاز.";};
-$("#deleteAccount").onclick=()=>{
- $("#accountMsg").className="error";
- $("#accountMsg").textContent=configured()
-  ? "حذف الحساب النهائي يتم من الخادم بعد تأكيد الهوية، ولم يُنفذ الآن."
-  : "لا حساب فعلي بعد لأن قاعدة البيانات غير مربوطة، فلا شيء ليُحذف.";
-};
-try{const s=JSON.parse(localStorage.getItem("session")||"null");if(s?.user?.email)$("#profileState").textContent="مسجل الدخول: "+s.user.email;}catch{}
-load().catch(()=>{$("#searchResults").textContent="تعذر تحميل هيكل الكليات.";});
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 
-// Phase 4: exams — locked until all published level lessons complete; graded on server.
+/* ===== الحساب: دخول / إنشاء / استعادة ===== */
+$$("[data-auth]").forEach(b=>b.onclick=()=>{
+  $$("[data-auth]").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
+  ["login","register","reset"].forEach(t=>$("#form-"+t).hidden=t!==b.dataset.auth);
+});
+function setMsg(form,text,ok){
+  const msg=form.querySelector(".msg");
+  msg.className="msg "+(ok?"ok":"error");msg.textContent=text;
+}
+async function afterAuth(session,form,okText){
+  if(session?.access_token)saveSession(session);
+  setMsg(form,okText,true);
+  await refreshUserState();
+  const sub=await renderSubscription();
+  // صفحة الدفع مباشرة بعد إنشاء الحساب / الدخول بلا اشتراك نشط
+  if(!sub||sub.status!=="approved")go("payment");else go("home");
+}
+$("#form-login").onsubmit=async e=>{
+  e.preventDefault();const fd=new FormData(e.target);
+  setMsg(e.target,"جارٍ تسجيل الدخول…",true);
+  try{
+    const r=await signIn(fd.get("email").trim(),fd.get("password"));
+    await afterAuth(r,e.target,"تم تسجيل الدخول ✅");
+  }catch(err){setMsg(e.target,friendly(err),false);}
+};
+$("#form-register").onsubmit=async e=>{
+  e.preventDefault();const fd=new FormData(e.target);
+  setMsg(e.target,"جارٍ إنشاء حسابك…",true);
+  try{
+    const r=await signUp(fd.get("email").trim(),fd.get("password"),
+      {name:fd.get("name").trim(),phone:fd.get("phone"),college:fd.get("college"),
+       department:fd.get("department")});
+    if(r?.access_token){
+      await afterAuth(r,e.target,"تم إنشاء الحساب ✅");
+    }else{
+      setMsg(e.target,"تم إنشاء حسابك ✅ افتح بريدك وادوس رابط التأكيد، ثم سجّل دخولك لتفعيل الاشتراك.",true);
+      toast("تحقق من بريدك لتأكيد الحساب 📧");
+      go("payment");
+    }
+  }catch(err){setMsg(e.target,friendly(err),false);}
+};
+$("#form-reset").onsubmit=async e=>{
+  e.preventDefault();const fd=new FormData(e.target);
+  setMsg(e.target,"جارٍ الإرسال…",true);
+  try{
+    await resetPassword(fd.get("email").trim());
+    setMsg(e.target,"إن كان البريد مسجلاً، سيصلك رابط الاستعادة. تحقق من بريدك.",true);
+  }catch(err){setMsg(e.target,friendly(err),false);}
+};
+$("#logout").onclick=async()=>{
+  localStorage.removeItem("session");profile=null;subscription=null;
+  $("#welcome").textContent="أهلاً بك في علومك ✨";$("#statLevel").textContent="—";
+  await refreshUserState();go("account");toast("تم تسجيل الخروج");
+};
+$("#deleteAccount").onclick=()=>{
+  $("#accountMsg").className="error";
+  $("#accountMsg").textContent="حذف الحساب النهائي يتم بعد تأكيد الهوية عبر الدعم، ولم يُنفذ الآن.";
+};
+
+/* ===== الدفع: فحص أولي للإشعار + رفع + واتساب ===== */
+let receiptHash=null;
+async function checkReceiptFile(file){
+  const note=$("#receiptCheck"),img=$("#receiptPreview");
+  receiptHash=null;img.hidden=true;
+  if(!file){note.textContent="";return false;}
+  if(!file.type.startsWith("image/")){
+    note.className="error";note.textContent="الملف ليس صورة. ارفع صورة إشعار التحويل.";return false;}
+  if(file.size>8*1024*1024){
+    note.className="error";note.textContent="الصورة أكبر من 8 ميغابايت. صغّرها وحاول مجدداً.";return false;}
+  if(file.size<8*1024){
+    note.className="error";note.textContent="الصورة صغيرة جداً وقد لا تكون إشعاراً واضحاً. ارفع صورة أوضح.";return false;}
+  try{
+    const buf=await file.arrayBuffer();
+    const digest=await crypto.subtle.digest("SHA-256",buf);
+    receiptHash=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }catch{receiptHash=null;}
+  const seen=JSON.parse(localStorage.getItem("receiptHashes")||"[]");
+  img.src=URL.createObjectURL(file);img.hidden=false;
+  if(receiptHash&&seen.includes(receiptHash)){
+    note.className="error";
+    note.textContent="⚠️ هذه الصورة رُفعت من قبل. ارفع إشعار التحويل الجديد.";
+    return false;
+  }
+  note.className="ok";
+  note.textContent="✅ صورة الإشعار مقبولة للفحص الأولي ("+Math.round(file.size/1024)+" كيلوبايت).";
+  return true;
+}
+$('#form-subscribe [name="receipt"]').addEventListener("change",e=>checkReceiptFile(e.target.files[0]));
+$("#form-subscribe").onsubmit=async e=>{
+  e.preventDefault();const fd=new FormData(e.target),file=fd.get("receipt");
+  if(!getSession()?.access_token){
+    setMsg(e.target,"أنشئ حسابك أو سجّل دخولك أولاً، ثم ارفع الإشعار.",false);
+    go("account");return;
+  }
+  if(!(await checkReceiptFile(file)))return;
+  setMsg(e.target,"جارٍ رفع الإشعار…",true);
+  try{
+    await ensureProfile().catch(()=>null);
+    await submitReceipt({amount:PRICE_SDG,method:"بنكك",
+      reference:fd.get("reference").trim(),file});
+    if(receiptHash){
+      const seen=JSON.parse(localStorage.getItem("receiptHashes")||"[]");
+      seen.push(receiptHash);localStorage.setItem("receiptHashes",JSON.stringify(seen.slice(-20)));
+    }
+    setMsg(e.target,"وصل إشعارك ✅ قيد مراجعة المدير، ويبدأ شهرك من لحظة القبول.",true);
+    toast("وصل طلبك ✅ قيد مراجعة المدير");
+    await renderSubscription();
+  }catch(err){
+    setMsg(e.target,friendly(err)+" يمكنك إرسال الإشعار واتساب من الزر أسفل الصفحة.",false);
+    updateWaLink();
+  }
+};
+
+/* ===== الامتحانات ===== */
 async function renderExams(){
-  const el=$("#examList"); if(!el) return;
+  const box=$("#examList");if(!box)return;
   const cat=await (await fetch("src/exam-catalog.json")).json();
-  el.innerHTML="";
-  const note=document.createElement("p"); note.className="notice"; note.textContent=cat.note; el.appendChild(note);
+  box.innerHTML="";
   cat.exams.forEach(ex=>{
-    const card=document.createElement("section"); card.className="card";
-    const t=document.createElement("h3"); t.textContent="امتحان "+ex.level+" ";
-    const b=document.createElement("span"); b.className="badge";
-    b.textContent=ex.status==="published"?"منشور":"مسودة — بانتظار اعتماد المدير"; t.appendChild(b); card.appendChild(t);
-    const p=document.createElement("p"); p.className="muted";
-    p.textContent=ex.questions_count+" أسئلة · النجاح "+cat.pass_mark+"% يفتح المستوى التالي · يظهر بعد إكمال كل دروس المستوى";
-    card.appendChild(p);
-    const btn=document.createElement("button"); btn.className="btn"; btn.type="button"; btn.textContent="بدء الامتحان";
-    btn.onclick=()=>startExam(ex);
-    card.appendChild(btn); el.appendChild(card);
+    const card=el("section","card glass");
+    const t=el("h3",null,"امتحان "+ex.level+" ");
+    t.append(el("span","badge",ex.status==="published"?"منشور":"مسودة — بانتظار اعتماد المدير"));
+    card.append(t,el("p","muted",ex.questions_count+" أسئلة · النجاح "+cat.pass_mark+
+      "% يفتح المستوى التالي · يظهر بعد إكمال كل دروس المستوى"));
+    const btn=el("button","btn grad","بدء الامتحان");btn.type="button";
+    btn.onclick=()=>startExam(ex);card.append(btn);box.append(card);
   });
 }
 async function startExam(ex){
-  const area=$("#examArea"); area.innerHTML="";
-  const msg=document.createElement("p"); msg.className="notice"; area.appendChild(msg);
-  if(!examsConfigured()){msg.textContent="قاعدة البيانات غير مربوطة بعد، فلا امتحان فعلي الآن. اربط Supabase أولاً من متغيرات بيئة الاستضافة.";return;}
+  const area=$("#examArea");area.innerHTML="";
+  const msg=el("p","notice");area.append(msg);
+  if(!getSession()?.access_token){msg.textContent="سجّل دخولك أولاً لبدء الامتحان.";return;}
   if(ex.status!=="published"){msg.textContent="هذا الامتحان مسودة ولم يعتمده المدير بعد.";return;}
   msg.textContent="جارٍ جلب الأسئلة من الخادم…";
   try{
     const questions=await getExamQuestions(ex.id);
     msg.remove();
-    const form=document.createElement("form"); form.className="card";
+    const form=el("form","card glass");
     questions.forEach((q,i)=>{
-      const fs=document.createElement("fieldset");
-      const lg=document.createElement("legend"); lg.lang="en"; lg.textContent=(i+1)+". "+q.q; fs.appendChild(lg);
+      const fs=el("fieldset"),lg=el("legend",null,(i+1)+". "+q.q);lg.lang="en";fs.append(lg);
       q.options.forEach((opt,j)=>{
-        const lab=document.createElement("label"); lab.lang="en";
-        const input=document.createElement("input"); input.type="radio"; input.name=q.id; input.value=j; input.required=true;
-        input.style.width="auto"; input.style.minHeight="auto";
-        lab.append(input,document.createTextNode(" "+opt)); fs.appendChild(lab);
+        const lab=el("label","check");lab.lang="en";
+        const input=el("input");input.type="radio";input.name=q.id;input.value=j;input.required=true;
+        lab.append(input,document.createTextNode(opt));fs.append(lab);
       });
-      form.appendChild(fs);
+      form.append(fs);
     });
-    const submit=document.createElement("button"); submit.className="btn"; submit.type="submit";
-    submit.textContent="تسليم وتصحيح على الخادم"; form.appendChild(submit);
-    const out=document.createElement("p"); out.setAttribute("aria-live","polite"); form.appendChild(out);
+    const submit=el("button","btn grad","تسليم وتصحيح على الخادم");submit.type="submit";
+    const out=el("p");out.setAttribute("aria-live","polite");
+    form.append(submit,out);
     form.onsubmit=async e=>{
       e.preventDefault();
-      const answers={}; questions.forEach(q=>{answers[q.id]=Number(new FormData(form).get(q.id));});
+      const answers={};questions.forEach(q=>{answers[q.id]=Number(new FormData(form).get(q.id));});
       out.textContent="جارٍ التصحيح على الخادم…";
       try{
         const r=await submitExam(ex.id,answers);
+        out.className=r.passed?"ok":"error";
         out.textContent="درجتك "+r.score+"% ("+r.correct+"/"+r.total+") — "+
-          (r.passed?("ناجح ✅"+(r.next_level?" فُتح لك مستوى "+r.next_level:"")):"لم تنجح بعد، راجع الدروس وحاول مجدداً.");
-      }catch(err){out.className="error";out.textContent="تعذر التصحيح: "+err.message;}
+          (r.passed?"ناجح ✅"+(r.next_level?" فُتح لك مستوى "+r.next_level:"")
+                   :"لم تنجح بعد، راجع الدروس وحاول مجدداً.");
+      }catch(err){out.className="error";out.textContent=friendly(err);}
     };
-    area.appendChild(form);
-  }catch(err){
-    msg.className="notice error";
-    msg.textContent=err.message.includes("locked")
-      ? "الامتحان مقفل: أكمل كل دروس المستوى المنشورة أولاً."
-      : "تعذر بدء الامتحان: "+err.message;
-  }
+    area.append(form);
+  }catch(err){msg.className="notice error";msg.textContent=friendly(err);}
 }
-renderExams().catch(()=>{});
 
-
-// Phase 5: subscription + admin. Server enforces everything; honest pre-link.
-const NOT_LINKED="قاعدة البيانات غير مربوطة بعد، فلم يتم أي إجراء فعلي. اربط Supabase أولاً من متغيرات بيئة الاستضافة.";
-async function renderSubscription(){
-  const el=$("#subState"); if(!el) return;
-  if(!paymentsConfigured()){el.textContent="حالة الاشتراك: "+NOT_LINKED;return;}
-  try{
-    const s=await mySubscription();
-    const names={none:"لا اشتراك بعد",pending:"طلبك قيد مراجعة المدير",
-      approved:"اشتراك نشط ✅",rejected:"رُفض آخر طلب — راجع الإشعار وحاول مجدداً",
-      expired:"انتهى اشتراكك — جدّد لفتح المدفوع"};
-    el.textContent=(names[s.status]||s.status)+
-      (s.expires_at?" · ينتهي في "+new Date(s.expires_at).toLocaleDateString("ar-SD"):"")+
-      (s.days_left!=null?" · باقي "+s.days_left+" يوماً":"")+
-      (s.expiring_soon?" · ⚠️ اشتراكك ينتهي خلال 3 أيام":"");
-  }catch(err){el.textContent="سجّل دخولك أولاً لعرض حالة الاشتراك.";}
-}
-$("#form-subscribe").onsubmit=async e=>{
-  e.preventDefault();
-  const msg=e.target.querySelector(".msg"),fd=new FormData(e.target);
-  if(!paymentsConfigured()){msg.className="msg error";msg.textContent=NOT_LINKED;return;}
-  msg.className="msg";msg.textContent="جارٍ رفع الإشعار…";
-  try{
-    await submitReceipt({amount:PRICE_SDG,method:fd.get("method"),
-      reference:fd.get("reference"),file:fd.get("receipt")});
-    msg.className="msg ok";msg.textContent="وصل طلبك ✅ قيد مراجعة المدير، ويبدأ شهرك من لحظة القبول.";
-    renderSubscription();
-  }catch(err){msg.className="msg error";
-    msg.textContent=err.message==="NOT_LOGGED_IN"?"سجّل دخولك أولاً.":"تعذر الرفع: "+err.message;}
-};
-renderSubscription();
-
+/* ===== لوحة المدير ===== */
+let currentAdminTab="students";
 function adminMsg(text,err=false){
-  const el=$("#adminArea");el.innerHTML="";
-  const p=document.createElement("p");p.className=err?"notice error":"notice";
-  p.textContent=text;el.appendChild(p);return el;
+  const box=$("#adminArea");box.innerHTML="";
+  const p=el("p","notice"+(err?" error":""),text);box.append(p);return box;
 }
 function adminCard(title,lines,buttons=[]){
-  const s=document.createElement("section");s.className="card";
-  const t=document.createElement("h3");t.textContent=title;s.appendChild(t);
-  lines.forEach(x=>{const p=document.createElement("p");p.className="muted";p.textContent=x;s.appendChild(p);});
+  const s=el("section","card glass");
+  s.append(el("h3",null,title));
+  lines.filter(Boolean).forEach(x=>s.append(el("p","muted",x)));
   buttons.forEach(([label,fn])=>{
-    const b=document.createElement("button");b.className="btn small";b.type="button";
-    b.textContent=label;b.style.margin="4px";
+    const b=el("button","btn small grad",label);b.type="button";b.style.margin="4px";
     b.onclick=async()=>{b.disabled=true;
       try{await fn();adminMsg("تم ✅ حدّث التبويب لعرض الحالة الجديدة.");}
-      catch(err){adminMsg("تعذر التنفيذ: "+err.message,true);}};
-    s.appendChild(b);});
+      catch(err){adminMsg(friendly(err),true);}};
+    s.append(b);
+  });
   return s;
 }
 async function renderAdmin(tab){
-  if(!paymentsConfigured()){adminMsg(NOT_LINKED);return;}
-  const el=adminMsg("جارٍ التحميل من الخادم…");
+  currentAdminTab=tab;
+  if(!getSession()?.access_token){adminMsg("سجّل دخولك بحساب المدير أولاً.");return;}
+  const box=adminMsg("جارٍ التحميل من الخادم…");
   try{
     if(tab==="students"){
-      const rows=await adminStudents();el.innerHTML="";
+      const rows=await adminStudents();box.innerHTML="";
       if(!rows.length)adminMsg("لا طلاب مسجلين بعد.");
-      rows.forEach(r=>el.appendChild(adminCard(r.name||r.id,
-        ["الدور: "+r.role+" · المستوى: "+(r.level||"—"),
+      rows.forEach(r=>box.append(adminCard(r.name||"طالب",
+        ["الدور: "+(r.role==="admin"?"مدير":"طالب")+" · المستوى: "+(r.level||"—"),
          [r.college,r.department].filter(Boolean).join(" / ")||"بلا كلية"])));
     }else if(tab==="payments"){
-      const rows=await adminPayments();el.innerHTML="";
+      const rows=await adminPayments();box.innerHTML="";
       if(!rows.length)adminMsg("لا طلبات دفع بعد.");
-      rows.forEach(r=>el.appendChild(adminCard("دفعة #"+r.id+" — "+r.status,
+      rows.forEach(r=>box.append(adminCard("دفعة #"+r.id+" — "+r.status,
         ["المبلغ: "+r.amount+" جنيه · الطريقة: "+(r.payment_method||"—")+
          " · المرجع: "+(r.reference||"—"),
          "الإشعار: "+(r.receipt_url||"—"),
@@ -249,55 +521,55 @@ async function renderAdmin(tab){
           ?[["قبول وتفعيل شهر",()=>decidePayment(r.id,true)],
             ["رفض",()=>decidePayment(r.id,false)]]:[])));
     }else if(tab==="content"){
-      const rows=await adminContent();el.innerHTML="";
+      const rows=await adminContent();box.innerHTML="";
       if(!rows.length)adminMsg("لا كورسات في قاعدة البيانات بعد — ازرع المحتوى واعتمده من هنا.");
-      rows.forEach(r=>el.appendChild(adminCard(r.title,
+      rows.forEach(r=>box.append(adminCard(r.title,
         [[r.college,r.department,r.level].filter(Boolean).join(" / "),
          "الحالة: "+r.status+" · "+(r.is_free?"مجاني (ضمن 10%)":"مدفوع (ضمن 90%)")],
         [[r.status==="published"?"إرجاع مسودة":"اعتماد ونشر",
           ()=>setCourseStatus(r.id,r.status==="published"?"draft":"published")],
          [r.is_free?"جعله مدفوعاً":"جعله مجانياً",()=>setCourseFree(r.id,!r.is_free)]])));
     }else if(tab==="exams"){
-      const rows=await adminExams();el.innerHTML="";
+      const rows=await adminExams();box.innerHTML="";
       if(!rows.length)adminMsg("لا امتحانات في قاعدة البيانات بعد.");
-      rows.forEach(r=>el.appendChild(adminCard("امتحان "+r.level,
+      rows.forEach(r=>box.append(adminCard("امتحان "+r.level,
         ["الحالة: "+r.status+" · النجاح "+r.pass_mark+"%"],
         [[r.status==="published"?"إرجاع مسودة":"اعتماد ونشر",
           ()=>setExamStatus(r.id,r.status==="published"?"draft":"published")]])));
     }else if(tab==="price"){
-      const rows=await getSettings();el.innerHTML="";
+      const rows=await getSettings().catch(()=>[]);
       const cur=rows[0]?.value?.monthly_price??PRICE_SDG;
-      const form=document.createElement("form");form.className="card";
-      form.innerHTML="<h3>سعر الاشتراك الشهري</h3>";
-      const lab=document.createElement("label");lab.textContent="السعر بالجنيه السوداني";
-      const input=document.createElement("input");input.type="number";input.min="1";
-      input.value=cur;input.required=true;lab.appendChild(input);form.appendChild(lab);
-      const b=document.createElement("button");b.className="btn";b.type="submit";
-      b.textContent="حفظ السعر";form.appendChild(b);
+      box.innerHTML="";
+      const form=el("form","card glass");form.append(el("h3",null,"سعر الاشتراك الشهري"));
+      const lab=el("label",null,"السعر بالجنيه السوداني");
+      const input=el("input");input.type="number";input.min="1";input.value=cur;input.required=true;
+      lab.append(input);form.append(lab);
+      const b=el("button","btn grad","حفظ السعر");b.type="submit";form.append(b);
       form.onsubmit=async e=>{e.preventDefault();
         try{await setPrice(Number(input.value));adminMsg("حُفظ السعر الجديد ✅");}
-        catch(err){adminMsg("تعذر الحفظ: "+err.message,true);}};
-      el.appendChild(form);
-      const wf=document.createElement("form");wf.className="card";
-      wf.innerHTML="<h3>إضافة حكمة</h3>";
-      const en=document.createElement("input");en.placeholder="Wisdom in English";en.lang="en";en.required=true;
-      const ar=document.createElement("input");ar.placeholder="ترجمتها بالعربية";ar.required=true;
-      const wb=document.createElement("button");wb.className="btn";wb.type="submit";
-      wb.textContent="إضافة الحكمة";wf.append(en,ar,wb);
+        catch(err){adminMsg(friendly(err),true);}};
+      box.append(form);
+      const wf=el("form","card glass");wf.append(el("h3",null,"إضافة حكمة"));
+      const en=el("input");en.placeholder="Wisdom in English";en.lang="en";en.required=true;
+      const ar=el("input");ar.placeholder="ترجمتها بالعربية";ar.required=true;
+      const wb=el("button","btn grad","إضافة الحكمة");wb.type="submit";
+      wf.append(en,ar,wb);
       wf.onsubmit=async e=>{e.preventDefault();
         try{await addWisdom(en.value,ar.value);adminMsg("أُضيفت الحكمة ✅");}
-        catch(err){adminMsg("تعذر الإضافة: "+err.message,true);}};
-      el.appendChild(wf);
+        catch(err){adminMsg(friendly(err),true);}};
+      box.append(wf);
     }
-  }catch(err){
-    adminMsg(err.message.includes("admin")||err.message.includes("permission")
-      ?"هذا القسم للمدير فقط، وحسابك الحالي ليس مديراً."
-      :"تعذر التحميل: "+err.message,true);
-  }
+  }catch(err){adminMsg(friendly(err),true);}
 }
 $$("[data-admin]").forEach(b=>b.onclick=()=>{
   $$("[data-admin]").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
   renderAdmin(b.dataset.admin);
 });
-document.querySelector('nav.bottom button[data-go="admin"]')
-  .addEventListener("click",()=>renderAdmin("students"));
+
+/* ===== بدء التشغيل ===== */
+go("home");
+load().catch(()=>{$("#searchResults").append(el("p","muted","تعذر تحميل هيكل الكليات."));});
+renderExams().catch(()=>{});
+restoreSession().then(()=>refreshUserState()).catch(()=>{});
+updateWaLink();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
