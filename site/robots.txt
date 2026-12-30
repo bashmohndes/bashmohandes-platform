@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /bashmohandes-platform/src/site/
+Disallow: /bashmohandes-platform/src/site/admin.html
+
+Sitemap: https://bashmohndes.github.io/bashmohandes-platform/src/site/sitemap.xml
