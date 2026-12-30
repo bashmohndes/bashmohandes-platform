@@ -12,6 +12,7 @@ import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
 import {createGestureDetector,createIdleGuard,ownerAccessDecision,ownerFlowOutcome,OWNER_FLOW_MESSAGES,biometricMessage,OWNER_GESTURE} from "./owner-access.js";
 import {initEncyclopedia,renderEncAdmin,renderDepartmentRefs,renderCollegeSearch,contentCounts,searchTerms,openTermByKey,favoriteTerms,lastActivity,quizResults} from "./encyclopedia.js";
 import {initCurriculum,renderCollegeCurriculum,renderCurriculumAdmin} from "./curriculum.js";
+import {renderLibraryAdmin,renderLibrarySearch} from "./library.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const BANKAK_ACCOUNT="9843209", OWNER_PHONE="0115366414", OWNER_WA="249115366414";
 let profile=null, subscription=null, currentPrice=PRICE_SDG;
@@ -574,6 +575,8 @@ function openCollege(c,tab){
   renderCollegeCurriculum(currBox,c).catch(()=>{currBox.innerHTML="";});
   const searchBox=el("div","card glass");card.append(searchBox);
   renderCollegeSearch(searchBox,c.name,collegeUnlocked(c)).catch(()=>{});
+  const libBox=el("div","card glass");card.append(libBox);
+  renderLibrarySearch(libBox,c.name,collegeUnlocked(c),profile?.role==="admin").catch(()=>{libBox.innerHTML="";});
   card.append(el("h3",null,"الأقسام والتخصصات"+(lock?" — معاينة مجانية 🔒":" — مفتوحة كلها ✅")));
   if(c.departments.length){
     const wrap=el("div","dept-grid");
@@ -1339,6 +1342,8 @@ async function renderAdmin(tab){
       await renderEncAdmin(box);
     }else if(tab==="curriculum"){
       await renderCurriculumAdmin(box);
+    }else if(tab==="library"){
+      await renderLibraryAdmin(box);
     }else if(tab==="chats"){
       await renderAdminChats(box);
     }else if(tab==="students"){

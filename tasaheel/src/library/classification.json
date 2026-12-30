@@ -1,0 +1,1979 @@
+{
+ "generated": "2026-12-31",
+ "owner_claimed_colleges": 69,
+ "actual_colleges": 46,
+ "actual_departments": 299,
+ "total_content_items": 3442,
+ "zero_content_colleges": [
+  "التخدير والعناية المكثفة",
+  "البصريات",
+  "الطب البيطري",
+  "الهندسة الصناعية",
+  "الهندسة الزراعية",
+  "هندسة النسيج",
+  "هندسة الأغذية",
+  "الشريعة والدراسات الإسلامية",
+  "الفنون الجميلة والتصميم",
+  "السياحة والفنادق",
+  "المكتبات والمعلومات",
+  "الحاسوب وتقنية المعلومات",
+  "الزراعة والإنتاج الحيواني"
+ ],
+ "zero_content_departments": 123,
+ "colleges": [
+  {
+   "id": "c01",
+   "name": "الطب والجراحة",
+   "category": "الكليات الطبية",
+   "aliases": [
+    "كلية الطب البشري"
+   ],
+   "departments": [
+    {
+     "id": "c01-d01",
+     "name": "التشريح",
+     "content_items": 37
+    },
+    {
+     "id": "c01-d02",
+     "name": "وظائف الأعضاء",
+     "content_items": 37
+    },
+    {
+     "id": "c01-d03",
+     "name": "علم الأمراض",
+     "content_items": 35
+    },
+    {
+     "id": "c01-d04",
+     "name": "علم الأدوية",
+     "content_items": 26
+    },
+    {
+     "id": "c01-d05",
+     "name": "الأحياء الدقيقة",
+     "content_items": 29
+    },
+    {
+     "id": "c01-d06",
+     "name": "الكيمياء الحيوية",
+     "content_items": 37
+    },
+    {
+     "id": "c01-d07",
+     "name": "أمراض الدم",
+     "content_items": 29
+    },
+    {
+     "id": "c01-d08",
+     "name": "الطب الباطني",
+     "content_items": 43
+    },
+    {
+     "id": "c01-d09",
+     "name": "الجراحة",
+     "content_items": 36
+    },
+    {
+     "id": "c01-d10",
+     "name": "طب الأطفال",
+     "content_items": 38
+    },
+    {
+     "id": "c01-d11",
+     "name": "النساء والتوليد",
+     "content_items": 37
+    },
+    {
+     "id": "c01-d12",
+     "name": "طب العيون",
+     "content_items": 35
+    },
+    {
+     "id": "c01-d13",
+     "name": "طب الأعصاب",
+     "content_items": 36
+    },
+    {
+     "id": "c01-d14",
+     "name": "أمراض القلب",
+     "content_items": 35
+    },
+    {
+     "id": "c01-d15",
+     "name": "الطب النفسي",
+     "content_items": 35
+    },
+    {
+     "id": "c01-d16",
+     "name": "طب الطوارئ",
+     "content_items": 37
+    },
+    {
+     "id": "c01-d17",
+     "name": "التخدير",
+     "content_items": 38
+    },
+    {
+     "id": "c01-d18",
+     "name": "الأمراض الجلدية",
+     "content_items": 35
+    },
+    {
+     "id": "c01-d19",
+     "name": "الأورام",
+     "content_items": 36
+    },
+    {
+     "id": "c01-d20",
+     "name": "المصطلحات الطبية",
+     "content_items": 29
+    },
+    {
+     "id": "c01-d21",
+     "name": "تشريح",
+     "content_items": 0
+    },
+    {
+     "id": "c01-d22",
+     "name": "وظائف أعضاء",
+     "content_items": 0
+    },
+    {
+     "id": "c01-d23",
+     "name": "كيمياء حيوية",
+     "content_items": 0
+    },
+    {
+     "id": "c01-d24",
+     "name": "أمراض",
+     "content_items": 0
+    },
+    {
+     "id": "c01-d25",
+     "name": "أحياء دقيقة",
+     "content_items": 0
+    },
+    {
+     "id": "c01-d26",
+     "name": "أدوية",
+     "content_items": 0
+    },
+    {
+     "id": "c01-d27",
+     "name": "باطنية",
+     "content_items": 0
+    },
+    {
+     "id": "c01-d28",
+     "name": "جراحة",
+     "content_items": 0
+    },
+    {
+     "id": "c01-d29",
+     "name": "أطفال",
+     "content_items": 0
+    },
+    {
+     "id": "c01-d30",
+     "name": "نساء وتوليد",
+     "content_items": 0
+    },
+    {
+     "id": "c01-d31",
+     "name": "طب المجتمع",
+     "content_items": 0
+    }
+   ],
+   "content_items": 700,
+   "target_files": 650
+  },
+  {
+   "id": "c02",
+   "name": "طب الأسنان",
+   "category": "الكليات الطبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c02-d01",
+     "name": "تشريح الأسنان",
+     "content_items": 0
+    },
+    {
+     "id": "c02-d02",
+     "name": "أمراض الفم",
+     "content_items": 10
+    },
+    {
+     "id": "c02-d03",
+     "name": "جراحة الفم",
+     "content_items": 0
+    },
+    {
+     "id": "c02-d04",
+     "name": "تقويم الأسنان",
+     "content_items": 0
+    },
+    {
+     "id": "c02-d05",
+     "name": "علاج الجذور",
+     "content_items": 0
+    },
+    {
+     "id": "c02-d06",
+     "name": "التركيبات السنية",
+     "content_items": 0
+    },
+    {
+     "id": "c02-d07",
+     "name": "طب أسنان الأطفال",
+     "content_items": 0
+    },
+    {
+     "id": "c02-d08",
+     "name": "الأشعة السنية",
+     "content_items": 0
+    },
+    {
+     "id": "c02-d09",
+     "name": "التقويم",
+     "content_items": 0
+    },
+    {
+     "id": "c02-d10",
+     "name": "التركيبات",
+     "content_items": 0
+    },
+    {
+     "id": "c02-d11",
+     "name": "اللثة",
+     "content_items": 0
+    },
+    {
+     "id": "c02-d12",
+     "name": "أسنان الأطفال",
+     "content_items": 0
+    }
+   ],
+   "content_items": 10,
+   "target_files": 650
+  },
+  {
+   "id": "c03",
+   "name": "الصيدلة",
+   "category": "الكليات الطبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c03-d01",
+     "name": "علم الأدوية",
+     "content_items": 20
+    },
+    {
+     "id": "c03-d02",
+     "name": "الصيدلانيات",
+     "content_items": 10
+    },
+    {
+     "id": "c03-d03",
+     "name": "الكيمياء الصيدلانية",
+     "content_items": 10
+    },
+    {
+     "id": "c03-d04",
+     "name": "العقاقير",
+     "content_items": 10
+    },
+    {
+     "id": "c03-d05",
+     "name": "علم السموم",
+     "content_items": 10
+    },
+    {
+     "id": "c03-d06",
+     "name": "الصيدلة السريرية",
+     "content_items": 20
+    },
+    {
+     "id": "c03-d07",
+     "name": "الحسابات الصيدلانية",
+     "content_items": 9
+    },
+    {
+     "id": "c03-d08",
+     "name": "التداخلات الدوائية",
+     "content_items": 0
+    },
+    {
+     "id": "c03-d09",
+     "name": "التصنيع الدوائي",
+     "content_items": 0
+    },
+    {
+     "id": "c03-d10",
+     "name": "الكيمياء الصيدلية",
+     "content_items": 0
+    }
+   ],
+   "content_items": 89,
+   "target_files": 650
+  },
+  {
+   "id": "c04",
+   "name": "التمريض والقبالة",
+   "category": "الكليات الطبية",
+   "aliases": [
+    "كلية التمريض"
+   ],
+   "departments": [
+    {
+     "id": "c04-d01",
+     "name": "أساسيات التمريض",
+     "content_items": 19
+    },
+    {
+     "id": "c04-d02",
+     "name": "تمريض الباطنية",
+     "content_items": 9
+    },
+    {
+     "id": "c04-d03",
+     "name": "تمريض الجراحة",
+     "content_items": 9
+    },
+    {
+     "id": "c04-d04",
+     "name": "تمريض الأطفال",
+     "content_items": 9
+    },
+    {
+     "id": "c04-d05",
+     "name": "تمريض الطوارئ",
+     "content_items": 9
+    },
+    {
+     "id": "c04-d06",
+     "name": "تمريض النساء والتوليد",
+     "content_items": 0
+    },
+    {
+     "id": "c04-d07",
+     "name": "العناية المركزة",
+     "content_items": 10
+    },
+    {
+     "id": "c04-d08",
+     "name": "مكافحة العدوى",
+     "content_items": 6
+    },
+    {
+     "id": "c04-d09",
+     "name": "التقييم السريري",
+     "content_items": 9
+    },
+    {
+     "id": "c04-d10",
+     "name": "المصطلحات التمريضية",
+     "content_items": 0
+    },
+    {
+     "id": "c04-d11",
+     "name": "الباطني الجراحي",
+     "content_items": 0
+    },
+    {
+     "id": "c04-d12",
+     "name": "الأطفال",
+     "content_items": 0
+    },
+    {
+     "id": "c04-d13",
+     "name": "صحة المجتمع",
+     "content_items": 0
+    },
+    {
+     "id": "c04-d14",
+     "name": "الصحة النفسية",
+     "content_items": 0
+    },
+    {
+     "id": "c04-d15",
+     "name": "القبالة",
+     "content_items": 0
+    }
+   ],
+   "content_items": 80,
+   "target_files": 650
+  },
+  {
+   "id": "c05",
+   "name": "المختبرات الطبية",
+   "category": "الكليات الطبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c05-d01",
+     "name": "علم الدم",
+     "content_items": 22
+    },
+    {
+     "id": "c05-d02",
+     "name": "الكيمياء السريرية",
+     "content_items": 12
+    },
+    {
+     "id": "c05-d03",
+     "name": "الأحياء الدقيقة الطبية",
+     "content_items": 22
+    },
+    {
+     "id": "c05-d04",
+     "name": "الطفيليات",
+     "content_items": 12
+    },
+    {
+     "id": "c05-d05",
+     "name": "المناعة",
+     "content_items": 19
+    },
+    {
+     "id": "c05-d06",
+     "name": "الأنسجة والخلايا",
+     "content_items": 22
+    },
+    {
+     "id": "c05-d07",
+     "name": "بنك الدم",
+     "content_items": 12
+    },
+    {
+     "id": "c05-d08",
+     "name": "التشخيص المخبري",
+     "content_items": 21
+    },
+    {
+     "id": "c05-d09",
+     "name": "ضبط الجودة",
+     "content_items": 12
+    },
+    {
+     "id": "c05-d10",
+     "name": "الأجهزة المخبرية",
+     "content_items": 12
+    },
+    {
+     "id": "c05-d11",
+     "name": "أمراض الدم",
+     "content_items": 0
+    },
+    {
+     "id": "c05-d12",
+     "name": "الأحياء الدقيقة",
+     "content_items": 0
+    },
+    {
+     "id": "c05-d13",
+     "name": "الأنسجة",
+     "content_items": 0
+    }
+   ],
+   "content_items": 166,
+   "target_files": 650
+  },
+  {
+   "id": "c06",
+   "name": "الأشعة والتصوير الطبي",
+   "category": "الكليات الطبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c06-d01",
+     "name": "الأشعة السينية",
+     "content_items": 10
+    },
+    {
+     "id": "c06-d02",
+     "name": "التصوير المقطعي CT",
+     "content_items": 0
+    },
+    {
+     "id": "c06-d03",
+     "name": "الرنين المغناطيسي MRI",
+     "content_items": 0
+    },
+    {
+     "id": "c06-d04",
+     "name": "الموجات فوق الصوتية",
+     "content_items": 0
+    },
+    {
+     "id": "c06-d05",
+     "name": "الطب النووي",
+     "content_items": 0
+    },
+    {
+     "id": "c06-d06",
+     "name": "الحماية من الإشعاع",
+     "content_items": 0
+    },
+    {
+     "id": "c06-d07",
+     "name": "معالجة الصور الطبية",
+     "content_items": 0
+    }
+   ],
+   "content_items": 10,
+   "target_files": 650
+  },
+  {
+   "id": "c07",
+   "name": "التخدير والعناية المكثفة",
+   "category": "الكليات الطبية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c08",
+   "name": "العلاج الطبيعي",
+   "category": "الكليات الطبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c08-d01",
+     "name": "التشريح الوظيفي",
+     "content_items": 0
+    },
+    {
+     "id": "c08-d02",
+     "name": "الحركة الوظيفية",
+     "content_items": 0
+    },
+    {
+     "id": "c08-d03",
+     "name": "العلاج الطبيعي العصبي",
+     "content_items": 0
+    },
+    {
+     "id": "c08-d04",
+     "name": "العلاج الطبيعي العضلي",
+     "content_items": 0
+    },
+    {
+     "id": "c08-d05",
+     "name": "التأهيل",
+     "content_items": 10
+    },
+    {
+     "id": "c08-d06",
+     "name": "العلاج الكهربائي",
+     "content_items": 0
+    },
+    {
+     "id": "c08-d07",
+     "name": "العلاج اليدوي",
+     "content_items": 0
+    }
+   ],
+   "content_items": 10,
+   "target_files": 650
+  },
+  {
+   "id": "c09",
+   "name": "البصريات",
+   "category": "الكليات الطبية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c10",
+   "name": "الصحة العامة وصحة البيئة",
+   "category": "الكليات الطبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c10-d01",
+     "name": "الصحة العامة",
+     "content_items": 10
+    },
+    {
+     "id": "c10-d02",
+     "name": "مكافحة العدوى",
+     "content_items": 10
+    },
+    {
+     "id": "c10-d03",
+     "name": "الوبائيات",
+     "content_items": 0
+    },
+    {
+     "id": "c10-d04",
+     "name": "المعلوماتية الصحية",
+     "content_items": 10
+    },
+    {
+     "id": "c10-d05",
+     "name": "إدارة المؤسسات الصحية",
+     "content_items": 10
+    }
+   ],
+   "content_items": 40,
+   "target_files": 650
+  },
+  {
+   "id": "c11",
+   "name": "التغذية العلاجية",
+   "category": "الكليات الطبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c11-d01",
+     "name": "التغذية السريرية",
+     "content_items": 10
+    },
+    {
+     "id": "c11-d02",
+     "name": "تقييم الحالة الغذائية",
+     "content_items": 0
+    },
+    {
+     "id": "c11-d03",
+     "name": "الحميات العلاجية",
+     "content_items": 0
+    }
+   ],
+   "content_items": 10,
+   "target_files": 650
+  },
+  {
+   "id": "c12",
+   "name": "الطب البيطري",
+   "category": "الكليات الطبية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c13",
+   "name": "الهندسة المدنية",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c13-d01",
+     "name": "هندسة الإنشاءات",
+     "content_items": 25
+    },
+    {
+     "id": "c13-d02",
+     "name": "هندسة التربة",
+     "content_items": 18
+    },
+    {
+     "id": "c13-d03",
+     "name": "هندسة الطرق",
+     "content_items": 29
+    },
+    {
+     "id": "c13-d04",
+     "name": "هندسة المياه",
+     "content_items": 23
+    },
+    {
+     "id": "c13-d05",
+     "name": "المساحة",
+     "content_items": 23
+    },
+    {
+     "id": "c13-d06",
+     "name": "الخرسانة",
+     "content_items": 18
+    },
+    {
+     "id": "c13-d07",
+     "name": "ميكانيكا الموائع",
+     "content_items": 0
+    },
+    {
+     "id": "c13-d08",
+     "name": "إدارة التشييد",
+     "content_items": 18
+    },
+    {
+     "id": "c13-d09",
+     "name": "إنشاءات",
+     "content_items": 0
+    },
+    {
+     "id": "c13-d10",
+     "name": "طرق",
+     "content_items": 0
+    },
+    {
+     "id": "c13-d11",
+     "name": "مياه",
+     "content_items": 0
+    },
+    {
+     "id": "c13-d12",
+     "name": "جيوتقنية",
+     "content_items": 0
+    },
+    {
+     "id": "c13-d13",
+     "name": "مساحة",
+     "content_items": 0
+    }
+   ],
+   "content_items": 154,
+   "target_files": 650
+  },
+  {
+   "id": "c14",
+   "name": "الهندسة الكهربائية",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c14-d01",
+     "name": "الدوائر الكهربائية",
+     "content_items": 29
+    },
+    {
+     "id": "c14-d02",
+     "name": "الإلكترونيات",
+     "content_items": 24
+    },
+    {
+     "id": "c14-d03",
+     "name": "الآلات الكهربائية",
+     "content_items": 24
+    },
+    {
+     "id": "c14-d04",
+     "name": "أنظمة القدرة",
+     "content_items": 24
+    },
+    {
+     "id": "c14-d05",
+     "name": "التحكم الآلي",
+     "content_items": 31
+    },
+    {
+     "id": "c14-d06",
+     "name": "القياسات الكهربائية",
+     "content_items": 24
+    },
+    {
+     "id": "c14-d07",
+     "name": "الطاقة المتجددة",
+     "content_items": 24
+    },
+    {
+     "id": "c14-d08",
+     "name": "الجهد العالي",
+     "content_items": 24
+    },
+    {
+     "id": "c14-d09",
+     "name": "الاتصالات",
+     "content_items": 0
+    },
+    {
+     "id": "c14-d10",
+     "name": "قدرة",
+     "content_items": 0
+    },
+    {
+     "id": "c14-d11",
+     "name": "اتصالات",
+     "content_items": 0
+    },
+    {
+     "id": "c14-d12",
+     "name": "إلكترونيات",
+     "content_items": 0
+    },
+    {
+     "id": "c14-d13",
+     "name": "تحكم",
+     "content_items": 0
+    }
+   ],
+   "content_items": 204,
+   "target_files": 650
+  },
+  {
+   "id": "c15",
+   "name": "الهندسة الميكانيكية",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c15-d01",
+     "name": "الديناميكا",
+     "content_items": 27
+    },
+    {
+     "id": "c15-d02",
+     "name": "الاستاتيكا",
+     "content_items": 18
+    },
+    {
+     "id": "c15-d03",
+     "name": "الديناميكا الحرارية",
+     "content_items": 18
+    },
+    {
+     "id": "c15-d04",
+     "name": "ميكانيكا الموائع",
+     "content_items": 18
+    },
+    {
+     "id": "c15-d05",
+     "name": "انتقال الحرارة",
+     "content_items": 18
+    },
+    {
+     "id": "c15-d06",
+     "name": "التصميم الميكانيكي",
+     "content_items": 18
+    },
+    {
+     "id": "c15-d07",
+     "name": "التصنيع",
+     "content_items": 24
+    },
+    {
+     "id": "c15-d08",
+     "name": "الصيانة",
+     "content_items": 18
+    },
+    {
+     "id": "c15-d09",
+     "name": "هندسة السيارات",
+     "content_items": 11
+    },
+    {
+     "id": "c15-d10",
+     "name": "إنتاج",
+     "content_items": 0
+    },
+    {
+     "id": "c15-d11",
+     "name": "حراريات",
+     "content_items": 0
+    },
+    {
+     "id": "c15-d12",
+     "name": "سيارات",
+     "content_items": 0
+    },
+    {
+     "id": "c15-d13",
+     "name": "ميكاترونكس",
+     "content_items": 0
+    }
+   ],
+   "content_items": 170,
+   "target_files": 650
+  },
+  {
+   "id": "c16",
+   "name": "الهندسة الكيميائية",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c16-d01",
+     "name": "عمليات الوحدات",
+     "content_items": 20
+    },
+    {
+     "id": "c16-d02",
+     "name": "انتقال الكتلة",
+     "content_items": 11
+    },
+    {
+     "id": "c16-d03",
+     "name": "هندسة التفاعلات",
+     "content_items": 0
+    },
+    {
+     "id": "c16-d04",
+     "name": "السلامة الكيميائية",
+     "content_items": 0
+    }
+   ],
+   "content_items": 31,
+   "target_files": 650
+  },
+  {
+   "id": "c17",
+   "name": "الهندسة المعمارية والتخطيط العمراني",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c17-d01",
+     "name": "التصميم المعماري",
+     "content_items": 21
+    },
+    {
+     "id": "c17-d02",
+     "name": "الرسم الهندسي",
+     "content_items": 0
+    },
+    {
+     "id": "c17-d03",
+     "name": "التصميم الداخلي",
+     "content_items": 0
+    },
+    {
+     "id": "c17-d04",
+     "name": "مواد البناء",
+     "content_items": 23
+    },
+    {
+     "id": "c17-d05",
+     "name": "التخطيط العمراني",
+     "content_items": 12
+    },
+    {
+     "id": "c17-d06",
+     "name": "نمذجة المباني",
+     "content_items": 0
+    }
+   ],
+   "content_items": 56,
+   "target_files": 650
+  },
+  {
+   "id": "c18",
+   "name": "هندسة النفط والغاز",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 11,
+   "target_files": 650
+  },
+  {
+   "id": "c19",
+   "name": "هندسة التعدين",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 11,
+   "target_files": 650
+  },
+  {
+   "id": "c20",
+   "name": "الهندسة الطبية الحيوية",
+   "category": "الكليات الهندسية",
+   "aliases": [
+    "كلية الهندسة الطبية الحيوية"
+   ],
+   "departments": [
+    {
+     "id": "c20-d01",
+     "name": "الأجهزة الطبية",
+     "content_items": 38
+    },
+    {
+     "id": "c20-d02",
+     "name": "الإلكترونيات الطبية",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d03",
+     "name": "أجهزة المراقبة الطبية",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d04",
+     "name": "أجهزة تخطيط القلب",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d05",
+     "name": "أجهزة التصوير الطبي",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d06",
+     "name": "الموجات فوق الصوتية",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d07",
+     "name": "الأشعة السينية",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d08",
+     "name": "الرنين المغناطيسي",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d09",
+     "name": "أجهزة العناية المكثفة",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d10",
+     "name": "المعايرة والصيانة",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d11",
+     "name": "السلامة الكهربائية الطبية",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d12",
+     "name": "معالجة الإشارات الطبية",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d13",
+     "name": "معالجة الصور الطبية",
+     "content_items": 12
+    },
+    {
+     "id": "c20-d14",
+     "name": "الفيزياء الطبية",
+     "content_items": 12
+    }
+   ],
+   "content_items": 194,
+   "target_files": 650
+  },
+  {
+   "id": "c21",
+   "name": "هندسة الحاسوب",
+   "category": "الكليات الهندسية",
+   "aliases": [
+    "كلية هندسة الحاسوب والبرمجيات"
+   ],
+   "departments": [
+    {
+     "id": "c21-d01",
+     "name": "البرمجة",
+     "content_items": 29
+    },
+    {
+     "id": "c21-d02",
+     "name": "الخوارزميات",
+     "content_items": 18
+    },
+    {
+     "id": "c21-d03",
+     "name": "هياكل البيانات",
+     "content_items": 18
+    },
+    {
+     "id": "c21-d04",
+     "name": "قواعد البيانات",
+     "content_items": 18
+    },
+    {
+     "id": "c21-d05",
+     "name": "أنظمة التشغيل",
+     "content_items": 18
+    },
+    {
+     "id": "c21-d06",
+     "name": "الشبكات",
+     "content_items": 26
+    },
+    {
+     "id": "c21-d07",
+     "name": "الأمن السيبراني",
+     "content_items": 18
+    },
+    {
+     "id": "c21-d08",
+     "name": "هندسة البرمجيات",
+     "content_items": 26
+    },
+    {
+     "id": "c21-d09",
+     "name": "الذكاء الاصطناعي",
+     "content_items": 24
+    },
+    {
+     "id": "c21-d10",
+     "name": "تعلم الآلة",
+     "content_items": 18
+    },
+    {
+     "id": "c21-d11",
+     "name": "هندسة البيانات",
+     "content_items": 22
+    }
+   ],
+   "content_items": 235,
+   "target_files": 650
+  },
+  {
+   "id": "c22",
+   "name": "الهندسة الصناعية",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c23",
+   "name": "الهندسة الزراعية",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c24",
+   "name": "هندسة الطيران",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 11,
+   "target_files": 650
+  },
+  {
+   "id": "c25",
+   "name": "الهندسة البيئية",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 11,
+   "target_files": 650
+  },
+  {
+   "id": "c26",
+   "name": "هندسة النسيج",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c27",
+   "name": "هندسة الأغذية",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c28",
+   "name": "هندسة الميكاترونكس",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c28-d01",
+     "name": "الأنظمة الميكانيكية",
+     "content_items": 0
+    },
+    {
+     "id": "c28-d02",
+     "name": "الإلكترونيات",
+     "content_items": 0
+    },
+    {
+     "id": "c28-d03",
+     "name": "التحكم",
+     "content_items": 0
+    },
+    {
+     "id": "c28-d04",
+     "name": "الروبوتات",
+     "content_items": 34
+    },
+    {
+     "id": "c28-d05",
+     "name": "الأنظمة المدمجة",
+     "content_items": 15
+    },
+    {
+     "id": "c28-d06",
+     "name": "الحساسات",
+     "content_items": 15
+    },
+    {
+     "id": "c28-d07",
+     "name": "الأتمتة الصناعية",
+     "content_items": 15
+    }
+   ],
+   "content_items": 79,
+   "target_files": 650
+  },
+  {
+   "id": "c29",
+   "name": "هندسة الطاقة",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c29-d01",
+     "name": "الطاقة الشمسية",
+     "content_items": 22
+    },
+    {
+     "id": "c29-d02",
+     "name": "طاقة الرياح",
+     "content_items": 0
+    },
+    {
+     "id": "c29-d03",
+     "name": "تخزين الطاقة",
+     "content_items": 11
+    },
+    {
+     "id": "c29-d04",
+     "name": "كفاءة الطاقة",
+     "content_items": 0
+    }
+   ],
+   "content_items": 44,
+   "target_files": 650
+  },
+  {
+   "id": "c30",
+   "name": "الهندسة الإلكترونية والاتصالات",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c30-d01",
+     "name": "الإلكترونيات التناظرية",
+     "content_items": 11
+    },
+    {
+     "id": "c30-d02",
+     "name": "الإلكترونيات الرقمية",
+     "content_items": 0
+    },
+    {
+     "id": "c30-d03",
+     "name": "الدوائر المتكاملة",
+     "content_items": 0
+    },
+    {
+     "id": "c30-d04",
+     "name": "المعالجات الدقيقة",
+     "content_items": 0
+    },
+    {
+     "id": "c30-d05",
+     "name": "أنظمة الاتصالات",
+     "content_items": 11
+    },
+    {
+     "id": "c30-d06",
+     "name": "أنظمة التحكم",
+     "content_items": 0
+    }
+   ],
+   "content_items": 22,
+   "target_files": 650
+  },
+  {
+   "id": "c31",
+   "name": "الهندسة الصناعية والإنتاج",
+   "category": "الكليات الهندسية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c31-d01",
+     "name": "هندسة الإنتاج",
+     "content_items": 11
+    },
+    {
+     "id": "c31-d02",
+     "name": "الجودة",
+     "content_items": 0
+    },
+    {
+     "id": "c31-d03",
+     "name": "بحوث العمليات",
+     "content_items": 0
+    },
+    {
+     "id": "c31-d04",
+     "name": "السلامة الصناعية",
+     "content_items": 11
+    }
+   ],
+   "content_items": 22,
+   "target_files": 650
+  },
+  {
+   "id": "c32",
+   "name": "الآداب",
+   "category": "الكليات الأدبية",
+   "aliases": [
+    "كلية اللغات والترجمة"
+   ],
+   "departments": [
+    {
+     "id": "c32-d01",
+     "name": "الترجمة العامة",
+     "content_items": 17
+    },
+    {
+     "id": "c32-d02",
+     "name": "الترجمة القانونية",
+     "content_items": 15
+    },
+    {
+     "id": "c32-d03",
+     "name": "الترجمة الطبية",
+     "content_items": 15
+    },
+    {
+     "id": "c32-d04",
+     "name": "الترجمة التقنية",
+     "content_items": 0
+    },
+    {
+     "id": "c32-d05",
+     "name": "علم اللغة",
+     "content_items": 17
+    },
+    {
+     "id": "c32-d06",
+     "name": "التاريخ",
+     "content_items": 9
+    },
+    {
+     "id": "c32-d07",
+     "name": "الجغرافيا",
+     "content_items": 9
+    },
+    {
+     "id": "c32-d08",
+     "name": "الفلسفة",
+     "content_items": 9
+    },
+    {
+     "id": "c32-d09",
+     "name": "عربي",
+     "content_items": 0
+    },
+    {
+     "id": "c32-d10",
+     "name": "إنجليزي",
+     "content_items": 0
+    },
+    {
+     "id": "c32-d11",
+     "name": "فرنسي",
+     "content_items": 0
+    },
+    {
+     "id": "c32-d12",
+     "name": "تاريخ",
+     "content_items": 0
+    },
+    {
+     "id": "c32-d13",
+     "name": "جغرافيا",
+     "content_items": 0
+    },
+    {
+     "id": "c32-d14",
+     "name": "فلسفة",
+     "content_items": 0
+    }
+   ],
+   "content_items": 91,
+   "target_files": 650
+  },
+  {
+   "id": "c33",
+   "name": "التربية",
+   "category": "الكليات الأدبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c33-d01",
+     "name": "طرق التدريس",
+     "content_items": 25
+    },
+    {
+     "id": "c33-d02",
+     "name": "علم النفس التربوي",
+     "content_items": 16
+    },
+    {
+     "id": "c33-d03",
+     "name": "المناهج",
+     "content_items": 0
+    },
+    {
+     "id": "c33-d04",
+     "name": "القياس والتقويم",
+     "content_items": 0
+    },
+    {
+     "id": "c33-d05",
+     "name": "رياض الأطفال",
+     "content_items": 0
+    },
+    {
+     "id": "c33-d06",
+     "name": "التربية الخاصة",
+     "content_items": 0
+    }
+   ],
+   "content_items": 41,
+   "target_files": 650
+  },
+  {
+   "id": "c34",
+   "name": "القانون",
+   "category": "الكليات الأدبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c34-d01",
+     "name": "القانون الدستوري",
+     "content_items": 26
+    },
+    {
+     "id": "c34-d02",
+     "name": "القانون الجنائي",
+     "content_items": 30
+    },
+    {
+     "id": "c34-d03",
+     "name": "القانون المدني",
+     "content_items": 26
+    },
+    {
+     "id": "c34-d04",
+     "name": "القانون التجاري",
+     "content_items": 27
+    },
+    {
+     "id": "c34-d05",
+     "name": "القانون الدولي",
+     "content_items": 25
+    },
+    {
+     "id": "c34-d06",
+     "name": "القانون الإداري",
+     "content_items": 27
+    },
+    {
+     "id": "c34-d07",
+     "name": "قانون العمل",
+     "content_items": 22
+    },
+    {
+     "id": "c34-d08",
+     "name": "القانون البحري",
+     "content_items": 0
+    },
+    {
+     "id": "c34-d09",
+     "name": "القانون الإنساني الدولي",
+     "content_items": 27
+    },
+    {
+     "id": "c34-d10",
+     "name": "الإجراءات القانونية",
+     "content_items": 29
+    },
+    {
+     "id": "c34-d11",
+     "name": "عام",
+     "content_items": 0
+    },
+    {
+     "id": "c34-d12",
+     "name": "خاص",
+     "content_items": 0
+    },
+    {
+     "id": "c34-d13",
+     "name": "دولي",
+     "content_items": 0
+    }
+   ],
+   "content_items": 239,
+   "target_files": 650
+  },
+  {
+   "id": "c35",
+   "name": "الاقتصاد",
+   "category": "الكليات الأدبية",
+   "aliases": [
+    "كلية الاقتصاد",
+    "كلية المحاسبة"
+   ],
+   "departments": [
+    {
+     "id": "c35-d01",
+     "name": "الاقتصاد الجزئي",
+     "content_items": 27
+    },
+    {
+     "id": "c35-d02",
+     "name": "الاقتصاد الكلي",
+     "content_items": 18
+    },
+    {
+     "id": "c35-d03",
+     "name": "الاقتصاد الدولي",
+     "content_items": 21
+    },
+    {
+     "id": "c35-d04",
+     "name": "الاقتصاد المالي",
+     "content_items": 18
+    },
+    {
+     "id": "c35-d05",
+     "name": "التجارة الدولية",
+     "content_items": 20
+    },
+    {
+     "id": "c35-d06",
+     "name": "السياسات الاقتصادية",
+     "content_items": 18
+    },
+    {
+     "id": "c35-d07",
+     "name": "التمويل",
+     "content_items": 9
+    },
+    {
+     "id": "c35-d08",
+     "name": "البنوك والمصارف",
+     "content_items": 9
+    },
+    {
+     "id": "c35-d09",
+     "name": "الاستثمار",
+     "content_items": 9
+    },
+    {
+     "id": "c35-d10",
+     "name": "المحاسبة المالية",
+     "content_items": 30
+    },
+    {
+     "id": "c35-d11",
+     "name": "المحاسبة الإدارية",
+     "content_items": 25
+    },
+    {
+     "id": "c35-d12",
+     "name": "محاسبة التكاليف",
+     "content_items": 18
+    },
+    {
+     "id": "c35-d13",
+     "name": "المراجعة والتدقيق",
+     "content_items": 18
+    },
+    {
+     "id": "c35-d14",
+     "name": "المحاسبة الضريبية",
+     "content_items": 18
+    },
+    {
+     "id": "c35-d15",
+     "name": "التقارير المالية",
+     "content_items": 18
+    },
+    {
+     "id": "c35-d16",
+     "name": "اقتصاد",
+     "content_items": 0
+    },
+    {
+     "id": "c35-d17",
+     "name": "إحصاء",
+     "content_items": 0
+    },
+    {
+     "id": "c35-d18",
+     "name": "علوم سياسية",
+     "content_items": 0
+    }
+   ],
+   "content_items": 276,
+   "target_files": 650
+  },
+  {
+   "id": "c36",
+   "name": "العلوم الإدارية",
+   "category": "الكليات الأدبية",
+   "aliases": [
+    "كلية إدارة الأعمال"
+   ],
+   "departments": [
+    {
+     "id": "c36-d01",
+     "name": "مبادئ الإدارة",
+     "content_items": 21
+    },
+    {
+     "id": "c36-d02",
+     "name": "الإدارة الاستراتيجية",
+     "content_items": 23
+    },
+    {
+     "id": "c36-d03",
+     "name": "إدارة الموارد البشرية",
+     "content_items": 21
+    },
+    {
+     "id": "c36-d04",
+     "name": "إدارة المشاريع",
+     "content_items": 23
+    },
+    {
+     "id": "c36-d05",
+     "name": "إدارة الجودة",
+     "content_items": 22
+    },
+    {
+     "id": "c36-d06",
+     "name": "التسويق",
+     "content_items": 24
+    },
+    {
+     "id": "c36-d07",
+     "name": "التسويق الرقمي",
+     "content_items": 9
+    },
+    {
+     "id": "c36-d08",
+     "name": "ريادة الأعمال",
+     "content_items": 21
+    },
+    {
+     "id": "c36-d09",
+     "name": "القيادة الإدارية",
+     "content_items": 18
+    },
+    {
+     "id": "c36-d10",
+     "name": "نظم المعلومات الإدارية",
+     "content_items": 9
+    },
+    {
+     "id": "c36-d11",
+     "name": "الإدارة العامة",
+     "content_items": 9
+    },
+    {
+     "id": "c36-d12",
+     "name": "محاسبة",
+     "content_items": 0
+    },
+    {
+     "id": "c36-d13",
+     "name": "إدارة أعمال",
+     "content_items": 0
+    },
+    {
+     "id": "c36-d14",
+     "name": "مصارف",
+     "content_items": 0
+    },
+    {
+     "id": "c36-d15",
+     "name": "تأمين",
+     "content_items": 0
+    },
+    {
+     "id": "c36-d16",
+     "name": "تسويق",
+     "content_items": 0
+    }
+   ],
+   "content_items": 200,
+   "target_files": 650
+  },
+  {
+   "id": "c37",
+   "name": "الشريعة والدراسات الإسلامية",
+   "category": "الكليات الأدبية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c38",
+   "name": "الإعلام",
+   "category": "الكليات الأدبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c38-d01",
+     "name": "الصحافة",
+     "content_items": 23
+    },
+    {
+     "id": "c38-d02",
+     "name": "الإعلام الرقمي",
+     "content_items": 15
+    },
+    {
+     "id": "c38-d03",
+     "name": "العلاقات العامة",
+     "content_items": 19
+    },
+    {
+     "id": "c38-d04",
+     "name": "الاتصال الجماهيري",
+     "content_items": 9
+    },
+    {
+     "id": "c38-d05",
+     "name": "الإنتاج الإعلامي",
+     "content_items": 0
+    },
+    {
+     "id": "c38-d06",
+     "name": "التحرير الصحفي",
+     "content_items": 15
+    },
+    {
+     "id": "c38-d07",
+     "name": "صحافة",
+     "content_items": 0
+    },
+    {
+     "id": "c38-d08",
+     "name": "إذاعة وتلفزيون",
+     "content_items": 0
+    },
+    {
+     "id": "c38-d09",
+     "name": "علاقات عامة",
+     "content_items": 0
+    }
+   ],
+   "content_items": 81,
+   "target_files": 650
+  },
+  {
+   "id": "c39",
+   "name": "علم النفس والاجتماع والخدمة الاجتماعية",
+   "category": "الكليات الأدبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c39-d01",
+     "name": "علم النفس العام",
+     "content_items": 19
+    },
+    {
+     "id": "c39-d02",
+     "name": "الإرشاد النفسي",
+     "content_items": 15
+    },
+    {
+     "id": "c39-d03",
+     "name": "علم الاجتماع",
+     "content_items": 9
+    },
+    {
+     "id": "c39-d04",
+     "name": "الخدمة الاجتماعية",
+     "content_items": 0
+    }
+   ],
+   "content_items": 43,
+   "target_files": 650
+  },
+  {
+   "id": "c40",
+   "name": "الفنون الجميلة والتصميم",
+   "category": "الكليات الأدبية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c41",
+   "name": "السياحة والفنادق",
+   "category": "الكليات الأدبية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c42",
+   "name": "المكتبات والمعلومات",
+   "category": "الكليات الأدبية",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c43",
+   "name": "العلوم السياسية",
+   "category": "الكليات الأدبية",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c43-d01",
+     "name": "النظم السياسية",
+     "content_items": 21
+    },
+    {
+     "id": "c43-d02",
+     "name": "العلاقات الدولية",
+     "content_items": 21
+    },
+    {
+     "id": "c43-d03",
+     "name": "السياسة المقارنة",
+     "content_items": 0
+    },
+    {
+     "id": "c43-d04",
+     "name": "الفكر السياسي",
+     "content_items": 0
+    },
+    {
+     "id": "c43-d05",
+     "name": "السياسات العامة",
+     "content_items": 15
+    },
+    {
+     "id": "c43-d06",
+     "name": "الدبلوماسية",
+     "content_items": 15
+    }
+   ],
+   "content_items": 72,
+   "target_files": 650
+  },
+  {
+   "id": "c44",
+   "name": "الحاسوب وتقنية المعلومات",
+   "category": "كليات علمية أخرى",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c44-d01",
+     "name": "البرمجة",
+     "content_items": 0
+    },
+    {
+     "id": "c44-d02",
+     "name": "قواعد البيانات",
+     "content_items": 0
+    },
+    {
+     "id": "c44-d03",
+     "name": "الشبكات",
+     "content_items": 0
+    },
+    {
+     "id": "c44-d04",
+     "name": "نظم المعلومات",
+     "content_items": 0
+    }
+   ],
+   "content_items": 0,
+   "target_files": 650
+  },
+  {
+   "id": "c45",
+   "name": "العلوم",
+   "category": "كليات علمية أخرى",
+   "aliases": [],
+   "departments": [
+    {
+     "id": "c45-d01",
+     "name": "الرياضيات",
+     "content_items": 0
+    },
+    {
+     "id": "c45-d02",
+     "name": "الإحصاء",
+     "content_items": 9
+    },
+    {
+     "id": "c45-d03",
+     "name": "الفيزياء",
+     "content_items": 0
+    },
+    {
+     "id": "c45-d04",
+     "name": "الكيمياء",
+     "content_items": 0
+    },
+    {
+     "id": "c45-d05",
+     "name": "الأحياء الجزيئية",
+     "content_items": 10
+    },
+    {
+     "id": "c45-d06",
+     "name": "الوراثة",
+     "content_items": 10
+    },
+    {
+     "id": "c45-d07",
+     "name": "رياضيات",
+     "content_items": 0
+    },
+    {
+     "id": "c45-d08",
+     "name": "فيزياء",
+     "content_items": 0
+    },
+    {
+     "id": "c45-d09",
+     "name": "كيمياء",
+     "content_items": 0
+    },
+    {
+     "id": "c45-d10",
+     "name": "أحياء",
+     "content_items": 0
+    },
+    {
+     "id": "c45-d11",
+     "name": "جيولوجيا",
+     "content_items": 0
+    }
+   ],
+   "content_items": 29,
+   "target_files": 650
+  },
+  {
+   "id": "c46",
+   "name": "الزراعة والإنتاج الحيواني",
+   "category": "كليات علمية أخرى",
+   "aliases": [],
+   "departments": [],
+   "content_items": 0,
+   "target_files": 650
+  }
+ ]
+}

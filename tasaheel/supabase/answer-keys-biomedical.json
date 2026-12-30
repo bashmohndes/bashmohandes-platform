@@ -1,0 +1,1079 @@
+{
+  "college": "الهندسة الطبية الحيوية",
+  "bank": "answer-keys-biomedical",
+  "key_version": 1,
+  "note_ar": "مفاتيح إجابة للخادم فقط؛ لا تُدمج في التطبيق ولا تُرسل إلى المتصفح.",
+  "answer_keys": [
+    {
+      "question_id": "bme-q-001",
+      "exam_id": "exam-bme-eng-01",
+      "correct_answer": "It measures SpO2 from 70% to 100% and displays the value on the front panel.",
+      "accepted_alternatives": [
+        "The sentence giving the SpO2 range 70% to 100% and the display location"
+      ],
+      "solution_steps": [
+        "Separate function, specification and location.",
+        "Reject vague praise such as 'powerful' or 'best'.",
+        "The professional sentence gives a checkable range with units and names where the value is shown."
+      ],
+      "equations": [],
+      "explanation_ar": "الوصف المهني يذكر الوظيفة ومواصفة رقمية بوحدة ومكان العرض، ويتجنب المدح الغامض مثل «قوي جداً» أو «الأفضل».",
+      "points": 2,
+      "grading_criteria": [
+        "Chooses the sentence with a numeric range and unit",
+        "Rejects vague, unverifiable praise"
+      ],
+      "deduction_errors": [
+        "Choosing a sentence with praise but no checkable specification: no marks"
+      ],
+      "references": [
+        "bme-eng-01 scientific content: function, parts and specifications"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-002",
+      "exam_id": "exam-bme-eng-01",
+      "correct_answer": "alarm limit = a preset value that triggers a warning when crossed; accessory = an extra part used with a device, such as a cable or probe; specification = a stated technical detail such as range or accuracy; display = the screen that shows information",
+      "accepted_alternatives": [
+        "1-c, 2-d, 3-a, 4-b using the order of the right-hand list"
+      ],
+      "solution_steps": [
+        "Match each term to the meaning that states its function.",
+        "Check that no meaning is used twice."
+      ],
+      "equations": [],
+      "explanation_ar": "حد الإنذار قيمة مضبوطة تطلق تحذيراً عند تجاوزها، والملحق جزء إضافي كالكابل، والمواصفة تفصيل فني معلن، وشاشة العرض تُظهر المعلومات.",
+      "points": 3,
+      "grading_criteria": [
+        "One mark-equivalent per correct pair, scaled to the question points"
+      ],
+      "deduction_errors": [
+        "Each incorrectly matched pair loses its share of the points"
+      ],
+      "references": [
+        "bme-eng-01 vocabulary"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-003",
+      "exam_id": "exam-bme-eng-01",
+      "correct_answer": "An alarm limit is a preset threshold value for a measured parameter; when the measured value crosses it, the device warns the user, for example sounding an audible alarm and highlighting the value when heart rate rises above the set upper limit.",
+      "accepted_alternatives": [
+        "A preset threshold that triggers a warning when crossed, with any valid device example"
+      ],
+      "solution_steps": [
+        "State that the limit is set in advance for a measured parameter.",
+        "State the consequence of crossing it: a warning/alarm.",
+        "Give one concrete example."
+      ],
+      "equations": [],
+      "explanation_ar": "حد الإنذار قيمة عتبة مضبوطة مسبقاً لمتغير مقاس؛ فإذا تجاوزتها القيمة المقاسة نبّه الجهاز المستخدم صوتياً أو بصرياً.",
+      "points": 3,
+      "grading_criteria": [
+        "Preset threshold idea (1)",
+        "Warning consequence (1)",
+        "Valid example (1)"
+      ],
+      "deduction_errors": [
+        "Defining it only as 'an alarm' without the preset threshold: lose 1 point",
+        "No example: lose 1 point"
+      ],
+      "references": [
+        "bme-eng-01 vocabulary: alarm limit"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-004",
+      "exam_id": "exam-bme-eng-02",
+      "correct_answer": "False",
+      "accepted_alternatives": [
+        "False — 'must' is the requirement; 'should' is a strong recommendation"
+      ],
+      "solution_steps": [
+        "'Must' expresses a requirement.",
+        "'Should' expresses a strong recommendation, which is weaker."
+      ],
+      "equations": [],
+      "explanation_ar": "كلمة must تعني وجوباً ملزماً، أما should فهي توصية قوية أضعف من الوجوب، لذا العبارة خاطئة.",
+      "points": 2,
+      "grading_criteria": [
+        "Correct truth value with the must/should distinction"
+      ],
+      "deduction_errors": [
+        "Answering True: no marks"
+      ],
+      "references": [
+        "bme-eng-02 scientific content: modal verbs of obligation"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-005",
+      "exam_id": "exam-bme-eng-02",
+      "correct_answer": "Keep the device dry; do not let liquid enter it.",
+      "accepted_alternatives": [
+        "Keep dry / protect from liquid ingress"
+      ],
+      "solution_steps": [
+        "A crossed-out symbol prohibits the pictured thing.",
+        "The pictured thing is water, so liquid must be kept away from the device."
+      ],
+      "equations": [],
+      "explanation_ar": "علامة المنع فوق قطرة الماء تعني إبقاء الجهاز جافاً ومنع دخول السوائل إليه.",
+      "points": 2,
+      "grading_criteria": [
+        "Selects the keep-dry requirement"
+      ],
+      "deduction_errors": [
+        "Interpreting the symbol as an instruction to add water: no marks"
+      ],
+      "references": [
+        "bme-eng-02 scientific content: safety symbols"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-006",
+      "exam_id": "exam-bme-eng-02",
+      "correct_answer": "Do not switch it on or use it on a patient; keep people away from the wet area, disconnect it from the mains only if that can be done safely with dry hands (otherwise isolate the supply), tag it out of service, and inform the supervisor/biomedical engineering team and the clinic staff so an alternative unit is provided. Never tape over the frayed cable as a repair or bypass any fuse/protection.",
+      "accepted_alternatives": [
+        "Remove from service, tag, report to supervisor and clinical staff, provide alternative; no use, no improvised repair"
+      ],
+      "solution_steps": [
+        "Read the label: two prohibitions apply — wet environment and damaged cable.",
+        "Stop use and prevent others using it (tag/quarantine).",
+        "Isolate power safely; do not handle mains parts with wet hands.",
+        "Report to supervisor/biomedical team and inform clinic staff; arrange a safe alternative.",
+        "No improvised repair such as taping the cable."
+      ],
+      "equations": [],
+      "explanation_ar": "يجتمع خطرا الكابل التالف والماء قرب الكهرباء، فيُمنع الاستخدام فوراً ويُعزل الجهاز ويُوسم خارج الخدمة ويُبلَّغ المشرف وفريق الهندسة الطبية والطاقم السريري، دون أي إصلاح مرتجل.",
+      "points": 6,
+      "grading_criteria": [
+        "Refuses use on a patient (2)",
+        "Safe isolation and tagging out of service (2)",
+        "Informs supervisor/biomedical team and clinic staff, alternative arranged (1)",
+        "Rejects improvised repair (1)"
+      ],
+      "deduction_errors": [
+        "Suggesting taping the cable and continuing: lose 3 points",
+        "Using it because the clinic is busy: no marks for the safety decision"
+      ],
+      "references": [
+        "bme-eng-02 scientific content: prohibitions and unclear/unsafe instructions",
+        "IEC 60601-1 general safety principles"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-007",
+      "exam_id": "exam-bme-eng-03",
+      "correct_answer": "out of service",
+      "accepted_alternatives": [
+        "out-of-service"
+      ],
+      "solution_steps": [
+        "The pump failed its test and must not be used.",
+        "The standard tag phrase for a device withdrawn from use is 'out of service'."
+      ],
+      "equations": [],
+      "explanation_ar": "العبارة القياسية لجهاز سُحب من الاستخدام بعد فشل اختباره هي out of service أي خارج الخدمة.",
+      "points": 2,
+      "grading_criteria": [
+        "Exact phrase 'out of service'"
+      ],
+      "deduction_errors": [
+        "'Broken' or 'not working' alone: half marks at most, as it is not the formal tag status"
+      ],
+      "references": [
+        "bme-eng-03 vocabulary: out of service"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-008",
+      "exam_id": "exam-bme-eng-03",
+      "correct_answer": "An observation is a checkable fact recorded from inspection or measurement, e.g. 'The SpO2 connector was loose and the signal returned when it was reseated.' An opinion assigns cause or blame without evidence, e.g. 'The nurse damaged the connector.' Reports must record observations and test evidence; unproven blame must be omitted because it misleads repair decisions and is unfair to staff.",
+      "accepted_alternatives": [
+        "Observation = verifiable fact; opinion = unproven cause/blame, with matching examples"
+      ],
+      "solution_steps": [
+        "Define observation as a checkable fact.",
+        "Define opinion as interpretation/blame without evidence.",
+        "Give one example of each about the loose connector.",
+        "State why opinions are excluded."
+      ],
+      "equations": [],
+      "explanation_ar": "الملاحظة حقيقة قابلة للتحقق بالفحص أو القياس، أما الرأي فينسب سبباً أو لوماً بلا دليل؛ والتقرير يوثّق الملاحظات والأدلة فقط.",
+      "points": 5,
+      "grading_criteria": [
+        "Both definitions correct (2)",
+        "One valid example of each (2)",
+        "Reason for excluding unproven blame (1)"
+      ],
+      "deduction_errors": [
+        "Examples swapped or both factual: lose 2 points"
+      ],
+      "references": [
+        "bme-eng-03 scientific content: observation versus opinion"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-009",
+      "exam_id": "exam-bme-eng-03",
+      "correct_answer": "Tested for 30 minutes with a patient simulator; all readings within limits. Returned to service.",
+      "accepted_alternatives": [
+        "The line stating the defined test, its duration, result and return-to-service status"
+      ],
+      "solution_steps": [
+        "'Repaired' may only be written after a defined test is performed and passed.",
+        "Only one option states what was tested, for how long, and the result."
+      ],
+      "equations": [],
+      "explanation_ar": "لا يُكتب «تم الإصلاح» إلا بعد اختبار محدد ناجح، مع ذكر ما اختُبر ومدته ونتيجته وحالة الجهاز.",
+      "points": 2,
+      "grading_criteria": [
+        "Selects the test-based closing line"
+      ],
+      "deduction_errors": [
+        "Accepting appearance or assumption as proof of repair: no marks"
+      ],
+      "references": [
+        "bme-eng-03 scientific content: test before claiming repair"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-010",
+      "exam_id": "exam-bme-eng-04",
+      "correct_answer": "+15% (a 15% increase)",
+      "accepted_alternatives": [
+        "15% increase",
+        "15 percent increase",
+        "+15 percent"
+      ],
+      "solution_steps": [
+        "Percentage change = ((new - old) / old) x 100.",
+        "((92 - 80) / 80) x 100 = (12 / 80) x 100 = +15%.",
+        "The positive sign means an increase relative to the original 80 ms."
+      ],
+      "equations": [
+        "Percentage change = ((new - old) / old) x 100"
+      ],
+      "explanation_ar": "الفرق 12 مللي ثانية مقسوماً على القيمة الأصلية 80 يساوي 0.15، أي زيادة بنسبة 15٪ عن القيمة قبل التحديث.",
+      "points": 4,
+      "grading_criteria": [
+        "Correct formula with the original value as base (1)",
+        "Correct substitution (1)",
+        "Result 15% (1)",
+        "Identified as an increase (1)"
+      ],
+      "deduction_errors": [
+        "Using 92 as the base: lose 2 points",
+        "Omitting increase/decrease: lose 1 point"
+      ],
+      "references": [
+        "bme-eng-04 equation: percentage change"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-011",
+      "exam_id": "exam-bme-eng-04",
+      "correct_answer": "The audience cannot tell which line belongs to which filter.",
+      "accepted_alternatives": [
+        "Without a legend the two lines cannot be identified"
+      ],
+      "solution_steps": [
+        "A graph needs a title, labelled axes with units, and a legend when more than one line is shown.",
+        "Without the legend, each line's identity is unknown, so no comparison is possible."
+      ],
+      "equations": [],
+      "explanation_ar": "عند عرض أكثر من خط يجب وجود مفتاح يعرّف كل خط، وإلا تعذّرت المقارنة بين المرشحين.",
+      "points": 2,
+      "grading_criteria": [
+        "Identifies the missing legend as the barrier to comparison"
+      ],
+      "deduction_errors": [
+        "Blaming colour or the time axis: no marks"
+      ],
+      "references": [
+        "bme-eng-04 scientific content: graph requirements"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-012",
+      "exam_id": "exam-bme-eng-04",
+      "correct_answer": "Weakness 1: 0.28 mV has no stated base, so its relative size is unknown — a percentage must name the starting value (e.g. from 0.40 mV to 0.12 mV is a 70% reduction). Weakness 2: a bench/classroom signal improvement does not prove clinical benefit; engineering performance and patient outcome need different evidence. Precise rewrite: 'In this bench test, noise fell from 0.40 mV to 0.12 mV, a 70% reduction relative to the starting value; clinical benefit was not measured.'",
+      "accepted_alternatives": [
+        "Any rewrite naming the base value/percentage and limiting the claim to the test performed"
+      ],
+      "solution_steps": [
+        "Identify the missing base for judging 0.28 mV.",
+        "Identify the unjustified jump from bench performance to patient benefit.",
+        "Rewrite with starting and ending values, percentage, and a stated limitation."
+      ],
+      "equations": [
+        "Percentage change = ((new - old) / old) x 100"
+      ],
+      "explanation_ar": "لا تُقيَّم قيمة الانخفاض دون قيمته الأصلية، وتحسّن إشارة في اختبار معملي لا يثبت فائدة سريرية للمرضى؛ فالصياغة الدقيقة تذكر القيمتين والنسبة وحدود الاختبار.",
+      "points": 5,
+      "grading_criteria": [
+        "Missing-base weakness (1.5)",
+        "Unproven clinical-benefit weakness (1.5)",
+        "Precise rewrite with values, percentage and limitation (2)"
+      ],
+      "deduction_errors": [
+        "Rewrite still claiming patient benefit: lose 2 points"
+      ],
+      "references": [
+        "bme-eng-04 scientific content: percentages, claims and limitations"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-013",
+      "exam_id": "exam-bme-spec-01",
+      "correct_answer": "RR interval = 0.80 s; heart rate = 75 bpm",
+      "accepted_alternatives": [
+        "0.8 s and 75 bpm",
+        "RR 0.80 seconds, HR 75 beats per minute"
+      ],
+      "solution_steps": [
+        "At 25 mm/s, each 1 mm small square represents 1/25 = 0.04 s.",
+        "RR interval = 20 x 0.04 = 0.80 s.",
+        "Heart rate = 60 / 0.80 = 75 bpm."
+      ],
+      "equations": [
+        "Time per small square = 1 mm / 25 mm/s = 0.04 s",
+        "Heart rate (bpm) = 60 / RR interval (s)"
+      ],
+      "explanation_ar": "كل مربع صغير يساوي 0.04 ثانية، ففترة RR تساوي 20×0.04=0.80 ثانية، والنبض 60÷0.80=75 نبضة في الدقيقة.",
+      "points": 4,
+      "grading_criteria": [
+        "0.04 s per small square (1)",
+        "RR = 0.80 s (1)",
+        "Heart-rate formula (1)",
+        "75 bpm with unit (1)"
+      ],
+      "deduction_errors": [
+        "Using 0.2 s per small square (large-square value): lose 2 points",
+        "Missing units: lose 0.5 point"
+      ],
+      "references": [
+        "bme-spec-01 equation: heart rate from RR interval"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-014",
+      "exam_id": "exam-bme-spec-01",
+      "correct_answer": "False",
+      "accepted_alternatives": [
+        "False — the T wave is ventricular repolarisation; the P wave is atrial depolarisation"
+      ],
+      "solution_steps": [
+        "P wave = atrial depolarisation.",
+        "QRS complex = ventricular depolarisation.",
+        "T wave = ventricular repolarisation, so the statement is false."
+      ],
+      "equations": [],
+      "explanation_ar": "موجة P هي إزالة استقطاب الأذينين، ومركب QRS إزالة استقطاب البطينين، أما موجة T فهي عودة استقطاب البطينين.",
+      "points": 2,
+      "grading_criteria": [
+        "Correct truth value; correction naming ventricular repolarisation earns full credit in written form"
+      ],
+      "deduction_errors": [
+        "Answering True: no marks"
+      ],
+      "references": [
+        "bme-spec-01 scientific content: ECG waves"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-015",
+      "exam_id": "exam-bme-spec-01",
+      "correct_answer": "Checks: confirm lead and recording speed noted; inspect skin preparation and electrode contact/expiry; check cable and lead-wire condition and routing away from mains cables; ask about patient movement/shivering and breathing-related drift; repeat the recording after correcting contact and cable issues; compare with a simulator/test signal if available. Conclusion: the ripple indicates mains interference and the drift indicates baseline wander — both recording-chain artefacts. The engineer may conclude the recording quality is inadequate and must be repeated; they may not diagnose the patient's heart from this trace — diagnosis is a clinical decision on a clean recording.",
+      "accepted_alternatives": [
+        "Artefact checks (electrodes, cable, movement, settings) before any conclusion; no diagnosis from an artefact-laden trace"
+      ],
+      "solution_steps": [
+        "Identify the two artefacts: mains interference and baseline wander.",
+        "Check electrodes/skin preparation and cable condition.",
+        "Consider patient movement and breathing.",
+        "Repeat after correction; verify chain with a test signal if possible.",
+        "State the limit: signal-quality conclusion only, no cardiac diagnosis."
+      ],
+      "equations": [],
+      "explanation_ar": "التموّج المنتظم تداخل من الكهرباء الرئيسة والانحراف البطيء تذبذب خط الأساس، وكلاهما عيب في سلسلة التسجيل؛ فيفحص المهندس الأقطاب والكابل والحركة ويعيد التسجيل، ولا يشخّص القلب من أثر مشوّش.",
+      "points": 6,
+      "grading_criteria": [
+        "Correctly names both artefacts (2)",
+        "Ordered recording-chain checks (2)",
+        "Repeat/verify step (1)",
+        "Refuses diagnosis, states engineer's limit (1)"
+      ],
+      "deduction_errors": [
+        "Confirming cardiac abnormality from this trace: lose 3 points",
+        "Replacing the monitor before checking electrodes/cable: lose 1 point"
+      ],
+      "references": [
+        "bme-spec-01 scientific content: artefacts and signal quality"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-016",
+      "exam_id": "exam-bme-spec-02",
+      "correct_answer": "Gain = 100 (ratio), equal to 40 dB",
+      "accepted_alternatives": [
+        "100x, 40 dB",
+        "gain 100, 40 decibels"
+      ],
+      "solution_steps": [
+        "Convert to the same unit: Vin = 1 mV = 0.001 V.",
+        "Gain = Vout / Vin = 0.1 / 0.001 = 100.",
+        "Gain (dB) = 20 log10(100) = 20 x 2 = 40 dB."
+      ],
+      "equations": [
+        "Gain = Vout / Vin",
+        "Gain (dB) = 20 log10(Vout / Vin)"
+      ],
+      "explanation_ar": "بتوحيد الوحدات يكون الكسب 0.1÷0.001=100، وبالديسيبل 20×لوغاريتم(100)=40 ديسيبل.",
+      "points": 4,
+      "grading_criteria": [
+        "Unit conversion (1)",
+        "Gain ratio 100 (1)",
+        "dB formula (1)",
+        "40 dB (1)"
+      ],
+      "deduction_errors": [
+        "Using 10 log10 (power formula) for voltage gain: lose 1.5 points",
+        "Forgetting mV-to-V conversion: lose 2 points"
+      ],
+      "references": [
+        "bme-spec-02 equations: gain and gain in dB"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-017",
+      "exam_id": "exam-bme-spec-02",
+      "correct_answer": "instrumentation amplifier = amplifies the electrode difference while rejecting common-mode interference; high-pass filter = reduces slow baseline wander; low-pass filter = reduces muscle and radio-frequency noise; notch filter = targets mains-frequency interference",
+      "accepted_alternatives": [
+        "1-c, 2-a, 3-d, 4-b using the order of the right-hand list"
+      ],
+      "solution_steps": [
+        "Match by the frequency or signal each stage acts on.",
+        "Check that no job is used twice."
+      ],
+      "equations": [],
+      "explanation_ar": "مكبر الأجهزة يضخّم الفرق ويرفض التداخل المشترك، والتمرير العالي يقلل انحراف خط الأساس، والتمرير المنخفض يقلل ضجيج العضلات والترددات الراديوية، ومرشح الشق يستهدف تردد الكهرباء الرئيسة.",
+      "points": 3,
+      "grading_criteria": [
+        "One mark-equivalent per correct pair, scaled to the question points"
+      ],
+      "deduction_errors": [
+        "Swapping high-pass and low-pass jobs loses both pairs' shares"
+      ],
+      "references": [
+        "bme-spec-02 scientific content: amplifiers and filters"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-018",
+      "exam_id": "exam-bme-spec-02",
+      "correct_answer": "Excess gain drives the amplifier/ADC beyond its output range, so peaks saturate and are clipped flat; the clipped shape no longer represents the true signal and the lost peak information cannot be recovered. Every filter also acts on the wanted signal: a high-pass cut-off set too high distorts slow waveform components, and a low-pass cut-off set too low smooths sharp QRS detail. Cut-off choice therefore trades cleanliness against waveform fidelity and must be verified with test signals before clinical use.",
+      "accepted_alternatives": [
+        "Saturation/clipping from excess gain; filters distort wanted components, so cleanliness trades against fidelity"
+      ],
+      "solution_steps": [
+        "Explain saturation and clipping of peaks.",
+        "State that clipped information is unrecoverable.",
+        "Give one wanted-signal distortion from each filter direction or one clear example.",
+        "Conclude with the cleanliness-versus-fidelity trade-off and test-signal verification."
+      ],
+      "equations": [
+        "Gain = Vout / Vin"
+      ],
+      "explanation_ar": "الكسب الزائد يدفع المكبر إلى التشبع فتُقصّ القمم وتضيع معلوماتها نهائياً، وكل مرشح يؤثر أيضاً في الإشارة المطلوبة فيشوّه مكوناتها، لذا فاختيار تردد القطع موازنة بين النظافة ودقة شكل الموجة تُتحقق بإشارات اختبار.",
+      "points": 5,
+      "grading_criteria": [
+        "Saturation/clipping mechanism (2)",
+        "Irrecoverable information loss (1)",
+        "Filter distortion of wanted signal (1)",
+        "Trade-off conclusion with verification (1)"
+      ],
+      "deduction_errors": [
+        "Claiming clipping can be undone in software: lose 1 point"
+      ],
+      "references": [
+        "bme-spec-02 scientific content: gain, saturation and filter trade-offs"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-019",
+      "exam_id": "exam-bme-spec-03",
+      "correct_answer": "Lower frequency for the deep structure and higher frequency for the superficial tendon.",
+      "accepted_alternatives": [
+        "Low frequency penetrates to deep structures; high frequency gives finer detail for superficial structures"
+      ],
+      "solution_steps": [
+        "Higher frequency gives finer detail but is absorbed faster, so penetration is shallow.",
+        "Deep structures therefore need lower frequency.",
+        "A superficial tendon can use higher frequency for finer resolution."
+      ],
+      "equations": [],
+      "explanation_ar": "التردد الأعلى يعطي تفاصيل أدق لكنه يُمتص أسرع فيقل عمق النفاذ؛ لذا تحتاج البنية العميقة تردداً أقل، بينما يناسب الوتر السطحي تردد أعلى لدقة تفاصيل أفضل.",
+      "points": 2,
+      "grading_criteria": [
+        "Selects lower frequency for depth and higher frequency for superficial detail"
+      ],
+      "deduction_errors": [
+        "Reversing the two choices or claiming higher frequency is always better: no marks"
+      ],
+      "references": [
+        "bme-spec-03 scientific content: frequency, resolution and penetration"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-020",
+      "exam_id": "exam-bme-spec-03",
+      "correct_answer": "Approximately 5.0 cm",
+      "accepted_alternatives": [
+        "5 cm",
+        "5.005 cm",
+        "0.050 m"
+      ],
+      "solution_steps": [
+        "Depth = (c x t) / 2, dividing by two for the round trip.",
+        "Depth = (1540 x 65 x 10^-6) / 2 = 0.1001 / 2 = 0.05005 m.",
+        "0.05005 m = 5.005 cm, approximately 5.0 cm."
+      ],
+      "equations": [
+        "Depth = (c x t) / 2"
+      ],
+      "explanation_ar": "العمق يساوي سرعة الصوت في زمن الصدى مقسوماً على اثنين لرحلة الذهاب والعودة: (1540×65×10^-6)÷2 ≈ 0.05 متر أي نحو 5.0 سم.",
+      "points": 4,
+      "grading_criteria": [
+        "Pulse-echo formula with division by two (1.5)",
+        "Correct microsecond conversion (1)",
+        "Result about 5.0 cm with unit (1.5)"
+      ],
+      "deduction_errors": [
+        "Forgetting to divide by two (about 10 cm): lose 2 points",
+        "Microsecond conversion error: lose 1.5 points"
+      ],
+      "references": [
+        "bme-spec-03 equation: pulse-echo depth"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-021",
+      "exam_id": "exam-bme-spec-03",
+      "correct_answer": "An acoustic window is a path/region through which ultrasound can reach the target and return with usable echoes, typically through soft tissue or fluid. Bone and gas reflect/absorb ultrasound strongly, casting an acoustic shadow behind them, so structures deeper than the bone or gas receive little sound and cannot be imaged through that path; the operator must find another window.",
+      "accepted_alternatives": [
+        "A usable sound path to the target; bone/gas strongly reflect and shadow deeper tissue"
+      ],
+      "solution_steps": [
+        "Define the window as a usable transmission path.",
+        "State strong reflection/absorption by bone and gas.",
+        "State the shadowing consequence and the need for another window."
+      ],
+      "equations": [],
+      "explanation_ar": "النافذة الصوتية مسار يصل عبره الصوت إلى الهدف ويعود بصدى قابل للاستخدام، أما العظم والغاز فيعكسان الصوت بقوة ويلقيان ظلاً صوتياً يحجب ما خلفهما.",
+      "points": 3,
+      "grading_criteria": [
+        "Correct definition (1.5)",
+        "Bone/gas reflection and shadowing (1.5)"
+      ],
+      "deduction_errors": [
+        "Defining it as a screen setting or display window: no marks"
+      ],
+      "references": [
+        "bme-spec-03 vocabulary: acoustic window; scientific content on shadowing"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-022",
+      "exam_id": "exam-bme-spec-04",
+      "correct_answer": "It must be removed from service: if insulation then fails, fault current has no safe path to earth.",
+      "accepted_alternatives": [
+        "Withdraw from service — Class I protection depends on protective earth plus basic insulation"
+      ],
+      "solution_steps": [
+        "Class I protection relies on protective earth plus basic insulation.",
+        "With earth broken, an insulation fault can make accessible parts live with no fault current to trip protection.",
+        "Apparent normal operation does not prove safety."
+      ],
+      "equations": [],
+      "explanation_ar": "حماية الفئة الأولى تعتمد على الأرضي الواقي مع العزل الأساسي؛ فإذا انقطع الأرضي وبقي الجهاز يعمل ظاهرياً، فإن عطل عزل لاحق قد يجعل الأجزاء الملموسة مكهربة دون مسار آمن لتيار العطل، فيُسحب الجهاز من الخدمة.",
+      "points": 2,
+      "grading_criteria": [
+        "Selects removal from service with the fault-current reasoning"
+      ],
+      "deduction_errors": [
+        "Judging safety by apparent operation: no marks"
+      ],
+      "references": [
+        "bme-spec-04 scientific content: Class I and protective earth",
+        "IEC 60601-1 protection classes"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-023",
+      "exam_id": "exam-bme-spec-04",
+      "correct_answer": "reinforced",
+      "accepted_alternatives": [
+        "reinforced insulation"
+      ],
+      "solution_steps": [
+        "Class II protection is provided by insulation, not earth.",
+        "The standard pairing is 'double or reinforced insulation'."
+      ],
+      "equations": [],
+      "explanation_ar": "حماية الفئة الثانية بالعزل لا بالأرضي، والعبارة القياسية: عزل مزدوج أو معزَّز (reinforced).",
+      "points": 2,
+      "grading_criteria": [
+        "Exact term 'reinforced'"
+      ],
+      "deduction_errors": [
+        "'Thick' or 'extra' alone: half marks at most"
+      ],
+      "references": [
+        "bme-spec-04 scientific content: Class II insulation"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-024",
+      "exam_id": "exam-bme-spec-04",
+      "correct_answer": "Errors: at 35.0 °C, +0.1 °C (within ±0.2); at 37.0 °C, +0.6 °C (outside tolerance); at 39.0 °C, +0.1 °C (within). Decision: FAIL overall, because one point across the range exceeds tolerance — a single passing point does not pass the device. Next steps: do not return it to clinical use as calibrated; adjust/repair only if authorised and trained, then re-measure at several points across the range; if it cannot be brought within tolerance, tag it out of service and escalate. Label only after a passing re-test with calibration date and due date, and file the certificate/record with as-found and as-left errors, reference identity/traceability and uncertainty.",
+      "accepted_alternatives": [
+        "Errors +0.1, +0.6, +0.1 °C; overall fail; authorised adjustment then full re-measure, labelling and traceable record"
+      ],
+      "solution_steps": [
+        "Error = device reading - reference value at each point.",
+        "Compare each error with the ±0.2 °C tolerance.",
+        "Overall decision fails if any point fails.",
+        "Adjustment only if authorised/trained, followed by re-measurement across the range.",
+        "Label with dates only after passing; file certificate with traceability and uncertainty."
+      ],
+      "equations": [
+        "Error = device reading - reference value"
+      ],
+      "explanation_ar": "الأخطاء +0.1 و+0.6 و+0.1 درجة؛ ونقطة 37.0 تتجاوز حد ±0.2 فيرسب الجهاز ككل، فلا يعود للاستخدام كمُعايَر، ويُضبط فقط إن كان المهندس مخوّلاً ومدرباً ثم يعاد القياس عبر المدى، ولا يُوسم بتاريخ المعايرة إلا بعد نجاح إعادة الاختبار مع حفظ شهادة موثقة بالتتبعية وعدم اليقين.",
+      "points": 6,
+      "grading_criteria": [
+        "Three errors correct (2)",
+        "Overall fail decision with reasoning (1.5)",
+        "Authorised adjustment/repair and full re-measure (1)",
+        "Labelling and traceable records (1.5)"
+      ],
+      "deduction_errors": [
+        "Passing the device because two of three points pass: lose 2.5 points",
+        "Labelling it calibrated before a passing re-test: lose 1.5 points"
+      ],
+      "references": [
+        "bme-spec-04 scientific content: calibration sequence, error and uncertainty"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-025",
+      "exam_id": "exam-bme-beyond-01",
+      "correct_answer": "Divide the system into functional blocks (power, sensing, processing, display, actuation) and test at block boundaries against manual tolerances. Correct input to a block with wrong output places suspicion inside that block; an already-wrong input sends the search upstream. Here the sensing block output is correct at the board input, so suspicion moves downstream into processing/display (and their power supplies), not the sensor. Changing one variable at a time keeps cause and effect attributable: if several parts are swapped together and the fault clears, nobody knows which change fixed it, evidence is lost, and a faulty part may return to stock.",
+      "accepted_alternatives": [
+        "Correct-in/wrong-out localises inside the block; single-variable changes preserve attributable evidence"
+      ],
+      "solution_steps": [
+        "State the divide-into-blocks approach with manual tolerances.",
+        "Apply correct-input/wrong-output logic to localise downstream of the sensor.",
+        "Explain attribution/evidence loss when several variables change together."
+      ],
+      "equations": [
+        "Block test logic: correct input + wrong output => fault inside block"
+      ],
+      "explanation_ar": "تُقسَّم المنظومة إلى كتل وظيفية وتُختبر عند حدودها مقابل حدود الكتيب؛ فالدخل الصحيح مع خرج خاطئ يوجّه الشبهة داخل الكتلة، والدخل الخاطئ أصلاً يعيد البحث إلى ما قبلها. وفي المثال الإشارة صحيحة عند دخل اللوحة فالشبهة في المعالجة أو العرض أو تغذيتهما لا في الحساس. وتغيير متغير واحد يحفظ نسبة السبب إلى النتيجة والدليل.",
+      "points": 5,
+      "grading_criteria": [
+        "Block-boundary logic stated (2)",
+        "Correct application to the blank-display example (1.5)",
+        "One-variable justification (1.5)"
+      ],
+      "deduction_errors": [
+        "Replacing the sensor first despite its correct signal: lose 1.5 points"
+      ],
+      "references": [
+        "bme-beyond-01 scientific content: fault isolation logic"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-026",
+      "exam_id": "exam-bme-beyond-01",
+      "correct_answer": "Deviation = +6.7% approximately; outside the ±5% tolerance (allowed range 11.4 V to 12.6 V), so the rail fails this check",
+      "accepted_alternatives": [
+        "+6.67%, out of tolerance",
+        "+6.7 percent, fail"
+      ],
+      "solution_steps": [
+        "Deviation (%) = ((measured - nominal) / nominal) x 100.",
+        "((12.8 - 12.0) / 12.0) x 100 = (0.8 / 12.0) x 100 = +6.67%.",
+        "Tolerance band: 12.0 x 0.95 = 11.4 V to 12.0 x 1.05 = 12.6 V.",
+        "12.8 V is above 12.6 V, so it is outside tolerance."
+      ],
+      "equations": [
+        "Measured deviation (%) = ((Measured - Nominal) / Nominal) x 100"
+      ],
+      "explanation_ar": "الانحراف (12.8-12.0)÷12.0×100 ≈ +6.7٪، ونطاق القبول من 11.4 إلى 12.6 فولت، فالقياس 12.8 خارج الحد ويرسب هذا الفحص.",
+      "points": 4,
+      "grading_criteria": [
+        "Deviation formula (1)",
+        "Result about +6.7% (1.5)",
+        "Tolerance band or comparison (1)",
+        "Fail decision (0.5)"
+      ],
+      "deduction_errors": [
+        "Reporting deviation without a tolerance decision: lose 1.5 points"
+      ],
+      "references": [
+        "bme-beyond-01 equation: measured deviation versus manual tolerance"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-027",
+      "exam_id": "exam-bme-beyond-01",
+      "correct_answer": "test point = a defined location where a signal or voltage is measured; error code = a device-generated identifier for a detected fault condition; root cause = the underlying reason a fault occurred, not just its symptom; service manual = the manufacturer's technical document for servicing the device",
+      "accepted_alternatives": [
+        "1-c, 2-d, 3-a, 4-b using the order of the right-hand list"
+      ],
+      "solution_steps": [
+        "Match each term to the meaning describing its role in servicing.",
+        "Check that no meaning is used twice."
+      ],
+      "equations": [],
+      "explanation_ar": "نقطة الاختبار موضع محدد للقياس، ورمز الخطأ معرّف يولّده الجهاز لحالة عطل، والسبب الجذري هو العلة الأساسية لا العرض، وكتيب الخدمة وثيقة المصنّع الفنية للصيانة.",
+      "points": 3,
+      "grading_criteria": [
+        "One mark-equivalent per correct pair, scaled to the question points"
+      ],
+      "deduction_errors": [
+        "Each incorrectly matched pair loses its share of the points"
+      ],
+      "references": [
+        "bme-beyond-01 vocabulary"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-028",
+      "exam_id": "exam-bme-beyond-02",
+      "correct_answer": "95% availability",
+      "accepted_alternatives": [
+        "95 percent",
+        "availability 95%"
+      ],
+      "solution_steps": [
+        "Availability (%) = ((total time - downtime) / total time) x 100.",
+        "((600 - 30) / 600) x 100 = (570 / 600) x 100 = 95%."
+      ],
+      "equations": [
+        "Availability (%) = ((Total time - Downtime) / Total time) x 100"
+      ],
+      "explanation_ar": "التوفر يساوي (600-30)÷600×100 = 95٪ من زمن الشهر.",
+      "points": 4,
+      "grading_criteria": [
+        "Availability formula (1.5)",
+        "Correct substitution (1)",
+        "95% with interpretation as availability (1.5)"
+      ],
+      "deduction_errors": [
+        "Reporting 5% (the downtime share) as availability: lose 2 points"
+      ],
+      "references": [
+        "bme-beyond-02 equation: availability"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-029",
+      "exam_id": "exam-bme-beyond-02",
+      "correct_answer": "Review the loop: investigate root cause and change intervals, training, accessories or replacement planning as evidence indicates.",
+      "accepted_alternatives": [
+        "Close the control loop: repeat faults trigger review of intervals, training, accessories or replacement"
+      ],
+      "solution_steps": [
+        "On-time completion is one indicator; repeat-fault rate is another.",
+        "Repeated failure means review must change something: interval, training, accessories or replacement plan."
+      ],
+      "equations": [],
+      "explanation_ar": "إنجاز الصيانة في موعدها مؤشر واحد، وتكرار العطل مؤشر آخر يستوجب إغلاق حلقة المراجعة: تحقيق في السبب الجذري وتغيير الفترات أو التدريب أو الملحقات أو خطة الاستبدال بحسب الدليل.",
+      "points": 2,
+      "grading_criteria": [
+        "Selects evidence-based review and change"
+      ],
+      "deduction_errors": [
+        "Treating on-time completion alone as proof of success: no marks"
+      ],
+      "references": [
+        "bme-beyond-02 scientific content: maintenance control loop and indicators"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-030",
+      "exam_id": "exam-bme-beyond-02",
+      "correct_answer": "Downtime is the period during which a device is unavailable for clinical use. Causes include the fault/repair itself and waiting time, for example waiting for spare parts, an engineer, or access to the device agreed with the clinical team (also planned maintenance time when the device is withdrawn).",
+      "accepted_alternatives": [
+        "Time unavailable for clinical use, with any two valid causes such as repair, waiting for parts/engineer/access"
+      ],
+      "solution_steps": [
+        "Define downtime as unavailability for clinical use.",
+        "Give two distinct contributing causes."
+      ],
+      "equations": [],
+      "explanation_ar": "زمن التوقف هو مدة تعذّر استخدام الجهاز سريرياً، ويشمل زمن الإصلاح نفسه وزمن الانتظار كقطع الغيار أو المهندس أو إتاحة الجهاز.",
+      "points": 3,
+      "grading_criteria": [
+        "Correct definition (1.5)",
+        "Two distinct valid causes (1.5)"
+      ],
+      "deduction_errors": [
+        "Defining downtime only as repair time, ignoring waiting: lose 1 point"
+      ],
+      "references": [
+        "bme-beyond-02 vocabulary: downtime; equation for availability"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-031",
+      "exam_id": "exam-bme-beyond-03",
+      "correct_answer": "The colleague is wrong. Safety testing answers whether electrical protection is adequate; passing it says nothing about measurement accuracy. The SpO2 error is +4 percentage points, outside the ±2 tolerance, so calibration/performance verification fails: the displayed value could mislead clinical decisions. Quality control is the ongoing scheduled checking/trending that would catch such drift over time. Correct disposition: do not return it for clinical use in this state; tag/quarantine it, inform users, investigate and adjust/repair only if authorised, then repeat the full performance check across the range (and safety tests if the repair could affect them) before return, with records filed.",
+      "accepted_alternatives": [
+        "Safety pass does not override a calibration/performance fail; quarantine, authorised correction, full retest and records"
+      ],
+      "solution_steps": [
+        "Distinguish the three questions: protection, accuracy, stability over time.",
+        "Compute/state the +4 percentage-point error versus ±2 tolerance.",
+        "Reject return to ward.",
+        "Quarantine, inform, authorised correction, full retest, documentation."
+      ],
+      "equations": [
+        "Error = Indicated value - Reference value"
+      ],
+      "explanation_ar": "نجاح اختبار السلامة يثبت كفاية الحماية الكهربائية فقط ولا يثبت دقة القياس؛ فخطأ الأكسجة +4 نقاط مئوية خارج حد ±2، فيرسب التحقق من الأداء/المعايرة ولا يعود الجهاز للجناح، بل يُعزل ويُبلَّغ المستخدمون ويُصحَّح بتخويل ثم يعاد الفحص كاملاً وتوثَّق النتائج، وضبط الجودة هو المتابعة المجدولة لرصد هذا الانحراف عبر الزمن.",
+      "points": 6,
+      "grading_criteria": [
+        "Three activities correctly distinguished (2)",
+        "Error versus tolerance evaluated (1)",
+        "Rejects colleague's decision (1)",
+        "Quarantine, authorised correction, retest and records (2)"
+      ],
+      "deduction_errors": [
+        "Returning the device because safety passed: lose 3 points"
+      ],
+      "references": [
+        "bme-beyond-03 scientific content: safety testing, calibration and quality control"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-032",
+      "exam_id": "exam-bme-beyond-03",
+      "correct_answer": "False",
+      "accepted_alternatives": [
+        "False — near a limit, uncertainty must be considered before a pass decision"
+      ],
+      "solution_steps": [
+        "Uncertainty states how far the true value may lie from the reported value.",
+        "Near a limit, the true value may exceed the limit, so uncertainty must enter the decision."
+      ],
+      "equations": [],
+      "explanation_ar": "قرب الحد قد تتجاوز القيمة الحقيقية الحد ضمن نطاق عدم اليقين، لذا يجب مراعاته قبل قرار النجاح.",
+      "points": 2,
+      "grading_criteria": [
+        "Correct truth value with the near-limit uncertainty reasoning"
+      ],
+      "deduction_errors": [
+        "Answering True: no marks"
+      ],
+      "references": [
+        "bme-beyond-03 scientific content: uncertainty and pass decisions"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-033",
+      "exam_id": "exam-bme-beyond-03",
+      "correct_answer": "Error = -1.5 L/min; percent error = -3.0%",
+      "accepted_alternatives": [
+        "-1.5 L/min and -3%",
+        "error minus 1.5 litres per minute, percent error minus 3 percent"
+      ],
+      "solution_steps": [
+        "Error = indicated value - reference value = 48.5 - 50.0 = -1.5 L/min.",
+        "Percent error = (error / reference) x 100 = (-1.5 / 50.0) x 100 = -3.0%.",
+        "The negative sign shows the device reads low."
+      ],
+      "equations": [
+        "Error = Indicated value - Reference value",
+        "Percent error (%) = ((Indicated - Reference) / Reference) x 100"
+      ],
+      "explanation_ar": "الخطأ 48.5-50.0 = -1.5 لتر/دقيقة، ونسبته (-1.5÷50.0)×100 = -3.0٪، والإشارة السالبة تعني أن الجهاز يقرأ أقل من المرجع.",
+      "points": 4,
+      "grading_criteria": [
+        "Error with sign and unit (1.5)",
+        "Percent-error formula (1)",
+        "-3.0% result (1.5)"
+      ],
+      "deduction_errors": [
+        "Dropping the negative sign: lose 1 point",
+        "Dividing by the indicated value: lose 1.5 points"
+      ],
+      "references": [
+        "bme-beyond-03 equations: error and percent error"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-034",
+      "exam_id": "exam-bme-beyond-04",
+      "correct_answer": "Absolute risk reduction = 6 percentage points; NNT = 1 / 0.06 = 16.7, rounded up to 17 patients",
+      "accepted_alternatives": [
+        "ARR 6 percentage points, NNT 17",
+        "6 points, 17 patients"
+      ],
+      "solution_steps": [
+        "ARR = control event rate - intervention event rate = 30% - 24% = 6 percentage points = 0.06 as a proportion.",
+        "NNT = 1 / ARR = 1 / 0.06 = 16.7.",
+        "Round up to 17 patients treated for one additional patient to benefit."
+      ],
+      "equations": [
+        "Absolute risk reduction = Control event rate - Intervention event rate",
+        "Number needed to treat = 1 / Absolute risk reduction (as a proportion)"
+      ],
+      "explanation_ar": "خفض الخطر المطلق 30-24=6 نقاط مئوية أي 0.06، والعدد اللازم للعلاج 1÷0.06≈16.7 يُقرَّب لأعلى إلى 17 مريضاً لاستفادة مريض إضافي واحد.",
+      "points": 4,
+      "grading_criteria": [
+        "ARR 6 percentage points (1.5)",
+        "Conversion to proportion 0.06 (0.5)",
+        "NNT formula and 16.7 (1)",
+        "Rounded up to 17 with meaning (1)"
+      ],
+      "deduction_errors": [
+        "Using 6 instead of 0.06 in the NNT (giving 0.17): lose 2 points",
+        "Rounding NNT down to 16: lose 0.5 point"
+      ],
+      "references": [
+        "bme-beyond-04 equations: ARR and NNT"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-035",
+      "exam_id": "exam-bme-beyond-04",
+      "correct_answer": "Confounding is distortion of the apparent effect of the device by a third factor that differs between the compared groups and also affects the outcome. Example: the new monitor is used in a ward with more experienced nurses and lower patient acuity than the ward using the old monitor, so fewer missed alarms may reflect staffing and patient mix rather than the monitor itself.",
+      "accepted_alternatives": [
+        "A third factor differing between groups and affecting outcome, with a valid ward-comparison example"
+      ],
+      "solution_steps": [
+        "Define confounding as a third factor linked to both group and outcome.",
+        "Give an example where wards differ in staffing/acuity as well as monitor."
+      ],
+      "equations": [],
+      "explanation_ar": "الإرباك تشويه للأثر الظاهر للجهاز بعامل ثالث يختلف بين المجموعتين ويؤثر في النتيجة؛ كأن يكون جناح الجهاز الجديد أكثر خبرة تمريضية وأقل حدة مرضى، فيُعزى التحسن للجهاز خطأً.",
+      "points": 3,
+      "grading_criteria": [
+        "Correct definition (1.5)",
+        "Valid relevant example (1.5)"
+      ],
+      "deduction_errors": [
+        "Defining confounding as random error or small sample size: no marks for the definition"
+      ],
+      "references": [
+        "bme-beyond-04 scientific content: bias and confounding"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    },
+    {
+      "question_id": "bme-q-036",
+      "exam_id": "exam-bme-beyond-04",
+      "correct_answer": "Statistical significance only says the observed difference is unlikely under no effect; it does not say the effect matters. The effect size is small — 0.2 fewer false alarms per patient-day — and the confidence interval (0.05 to 0.35) shows the true benefit could be as little as 0.05, which may not justify cost, training and workflow change. Applicability is also uncertain: staffing levels, power stability, maintenance capacity, patient mix and cost in a Sudanese hospital may differ sharply from the study unit, so local evaluation/pilot evidence is needed before adoption, alongside standards and regulatory requirements.",
+      "accepted_alternatives": [
+        "Small effect, CI compatible with trivial benefit, and applicability gaps require local evidence before adoption"
+      ],
+      "solution_steps": [
+        "Separate significance from clinical/practical importance.",
+        "Interpret the small effect size.",
+        "Interpret the CI lower bound as possibly trivial.",
+        "Raise applicability: staffing, power, maintenance, cost, patient mix; propose local pilot."
+      ],
+      "equations": [],
+      "explanation_ar": "الدلالة الإحصائية لا تعني أهمية عملية؛ فحجم الأثر صغير وفاصل الثقة يشمل فائدة شبه معدومة عند حده الأدنى، وظروف التوظيف والكهرباء والصيانة والتكلفة ومزيج المرضى في المستشفى السوداني قد تختلف جذرياً عن موقع الدراسة، فيلزم تقييم محلي قبل الاعتماد.",
+      "points": 5,
+      "grading_criteria": [
+        "Significance versus importance (1.5)",
+        "Effect size and CI interpretation (2)",
+        "Applicability factors and local evaluation (1.5)"
+      ],
+      "deduction_errors": [
+        "Treating p = 0.01 as proof of worthwhile benefit: lose 2.5 points"
+      ],
+      "references": [
+        "bme-beyond-04 scientific content: significance, effect size, confidence interval, applicability"
+      ],
+      "key_version": 1,
+      "review_status": "Approved"
+    }
+  ]
+}

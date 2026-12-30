@@ -1,14 +1,16 @@
-// علومك service worker v15 — منظومة علومك مراحل 1-3 (3.3) — مراجع الكليات والأقسام (حزم محتوى تعمل دون اتصال) — network-first so updates appear immediately.
+// علومك service worker v16 — منظومة علومك مراحل 1-3 (3.4) — مراجع الكليات والأقسام (حزم محتوى تعمل دون اتصال) — network-first so updates appear immediately.
 // On upgrade from an old cache-first SW: install precaches fresh files
 // (cache:'reload' bypasses HTTP cache), skipWaiting takes over without
 // waiting for clients to close, activate purges every old cache, claims
 // clients and reloads them once so the new UI shows on first launch.
-const C = 'oloumak-v15';
+const C = 'oloumak-v16';
 const ASSETS = ['./', 'index.html', 'src/styles/tokens.css', 'src/structure.json',
   'src/wisdoms.json', 'src/content-catalog.json', 'src/config.js', 'src/app.js',
   'src/services/auth.js', 'src/services/exams.js', 'src/exam-catalog.json',
   'src/services/payments.js', 'src/encyclopedia.js', 'src/owner-access.js',
-  'src/curriculum.js', 'src/curriculum/validator.js', 'src/curriculum/index.json',
+  'src/curriculum.js', 'src/curriculum/validator.js', 'src/library.js',
+  'src/library/validator.js', 'src/library/classification.json',
+  'src/library/registry.json', 'src/library/exams-biomedical.json', 'src/curriculum/index.json',
   'src/curriculum/framework.json', 'src/curriculum/biomedical-lessons-core.json',
   'src/curriculum/biomedical-lessons-beyond.json',
   'src/curriculum/biomedical-projects-placement.json',
