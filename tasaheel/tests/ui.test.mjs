@@ -72,4 +72,13 @@ ok(css.includes("min-height:44px") || css.includes("min-height:50px"), "touch ta
 ok(index.includes("9843209") && index.includes("35,000"), "Bankak + price preserved");
 ok(app.includes("collegeUnlocked") && app.includes('profile?.role!=="admin"'), "gates preserved");
 ok(!index.includes("الموسوعات العلمية المجانية"), "no standalone encyclopedias");
+// Reference-image spirit (pastel, pill nav, streaks, ring, neon dark)
+ok(css.includes("nav.bottom{inset-inline:14px") && css.includes("border-radius:999px"), "floating pill nav");
+ok(css.includes(".nav-label") && index.includes("nav-label"), "active pill label");
+ok(css.includes("#7C5CFC"), "violet primary");
+ok(index.includes("heroAvatar") && index.includes("homeStreak"), "greeting avatar + streak");
+ok(app.includes("renderStreak") && app.includes("activity-days"), "real daily streak");
+ok(index.includes("progressRing") && css.includes("conic-gradient"), "progress ring");
+ok(index.includes("academyChips") && css.includes(".cat-chips"), "category chips");
+ok(css.includes('[data-theme="dark"] .btn.grad') && css.includes("0 0 22px"), "neon glow dark buttons");
 console.log(`ui.test.mjs: ${n}/${n} passed`);

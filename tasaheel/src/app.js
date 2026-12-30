@@ -252,6 +252,7 @@ async function refreshUserState(){
   const name=meta.name||profile?.name||"طالب علومك";
   $("#profileName").textContent=name;
   $("#avatar").textContent=(name||"ع").trim().charAt(0)||"ع";
+  const ha=$("#heroAvatar");if(ha)ha.textContent=(name||"ع").trim().charAt(0)||"ع";
   $("#profileState").textContent=s.user?.email||"";
   $("#welcome").textContent="أهلاً "+(name.split(" ")[0]||"بك")+" 👋";
   try{
@@ -678,6 +679,15 @@ async function load(){
     s.append(en,el("p","muted",w.ar));wis.append(s);
   });
   loadRefCounts().then(()=>{renderAcademyTab("paid");if(selectedTab!=="paid")renderAcademyTab(selectedTab);});
+  const chips=$("#academyChips");
+  if(chips){chips.innerHTML="";
+    const all=el("button","on","الكل");all.type="button";
+    all.onclick=()=>{chips.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===all));go("academy");};
+    chips.append(all);
+    STRUCTURE.forEach(cat=>{const b=el("button",null,cat.category);b.type="button";
+      b.onclick=()=>{chips.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+        openCategory(cat,selectedTab);};
+      chips.append(b);});}
   renderAcademyTab("paid");renderAcademyTab("free");
   // حالة الاشتراك قد تصل قبل الهيكل أو بعده — نعيد الرسم بعد اكتمالهما
   // حتى لا يرى المشترك المعتمد كليته مقفلة لحظة الدخول.
@@ -1500,7 +1510,28 @@ $("#notifReadAll").onclick=()=>{
 };
 
 /* الرئيسية: متابعة آخر نشاط + إشعارات مهمة */
+function renderStreak(){
+  const box=$("#homeStreak");if(!box)return;box.innerHTML="";
+  if(!getSession()?.access_token)return;
+  const today=new Date();const key=d=>d.toISOString().slice(0,10);
+  const days=new Set(userData("activity-days",[]));days.add(key(today));
+  saveUserData("activity-days",[...days].slice(-60));
+  let streak=0;const cur=new Date(today);
+  while(days.has(key(cur))){streak++;cur.setDate(cur.getDate()-1);}
+  const card=el("div","card glass streak-card");
+  const head=el("div","row");head.append(el("h3",null,"سلسلة أيام التعلم"),
+    el("span","chip",streak+" يوم متتالٍ"));
+  card.append(head);
+  const names=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  const row=el("div","streak-days");
+  for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);
+    const cell=el("div","streak-day"+(days.has(key(d))?" done":"")+(i===0?" today":""));
+    cell.append(el("span",null,names[d.getDay()].slice(0,3)),
+      el("span","streak-dot","✓"));row.append(cell);}
+  card.append(row);box.append(card);
+}
 function renderHomeExtras(){
+  renderStreak();
   const cont=$("#homeContinue"),notifs=$("#homeNotifs");
   if(cont){cont.innerHTML="";
     const last=lastActivity()||userData("last-activity",null);
@@ -1509,8 +1540,16 @@ function renderHomeExtras(){
       const ico=el("span","mini-ico");
       ico.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8V4Z"/></svg>';
       const mid=el("span");
-      mid.append(el("span","muted small","تابع من حيث وقفت"),el("b",null,last.title),
+      mid.append(el("span","muted small","تابع التعلم"),el("b",null,last.title),
         el("span","muted small",last.sub||""));
+      const total=(CATALOG?.basic_english||[]).reduce((a,l)=>a+l.lessons.length,0);
+      const done=userData("completed-lessons",[]).length;
+      if(total){const bar=el("div","progress");const fill=el("i");
+        fill.style.width=Math.min(100,Math.round(done/total*100))+"%";bar.append(fill);
+        mid.append(bar,el("span","muted small","تقدم الإنجليزي الأساسي "+done+" / "+total));}
+      const tags=el("div","tag-row");
+      [last.college,last.department].filter(Boolean).forEach(t=>tags.append(el("span","tag","#"+t)));
+      if(tags.children.length)mid.append(tags);
       b.append(ico,mid,el("span","muted","‹"));
       b.onclick=()=>{
         if(last.kind==="term"&&last.key)openTermByKey(last.key);
@@ -1617,6 +1656,7 @@ function renderProgress(){
   const pct=total?Math.min(100,Math.round(done/total*100)):0;
   $("#progressPct").textContent=pct+"%";
   $("#progressBar").style.width=pct+"%";
+  const ring=$("#progressRing");if(ring)ring.style.setProperty("--p",pct);
   $("#progressNote").textContent=done
     ?"أكملت "+done+" من "+total+" درساً في الإنجليزي الأساسي."
     :"لا تقدم مسجل بعد — افتح درساً وادوس «أكملت هذا الدرس» بعد دراسته.";

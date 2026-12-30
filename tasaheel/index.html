@@ -46,8 +46,9 @@
 
 <section class="screen" id="screen-home">
  <div class="hero glass">
-  <span class="chip" id="subChip">اشتراك شهري 35,000 جنيه</span>
-  <h2 id="welcome">أهلاً بك في علومك ✨</h2>
+  <div class="hero-head"><div class="hero-avatar" id="heroAvatar">ع</div>
+   <div><span class="chip" id="subChip">اشتراك شهري 35,000 جنيه</span>
+   <h2 id="welcome">أهلاً بك في علومك</h2></div></div>
   <p class="hero-p">منظومة أكاديمية متكاملة: كل كلية بمراجعها ومصطلحاتها وقوانينها داخل أقسامها — اشتراك واحد يفتح كليتك كلها.</p>
   <div class="hero-actions">
    <button class="btn grad" type="button" data-go="academy">ابدأ التعلم</button>
@@ -60,6 +61,7 @@
   <div class="stat glass"><b id="statDepts">299</b><span>قسماً</span></div>
   <div class="stat glass"><b>10%</b><span>محتوى مجاني</span></div>
  </div>
+ <div id="homeStreak"></div>
  <div id="homeContinue"></div>
  <div class="shortcut-grid" aria-label="اختصارات سريعة">
   <button class="shortcut glass" type="button" data-go="academy"><svg viewBox="0 0 24 24"><path d="M3 10 12 5l9 5-9 5-9-5Z"/><path d="M7 12.5V17c0 1.5 10 1.5 10 0v-4.5"/></svg>الأكاديمية</button>
@@ -83,6 +85,7 @@
  <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
  <input id="academyQ" type="search" placeholder="ابحث عن كلية، قسم، تخصص، مصطلح أو مرجع…" autocomplete="off" aria-label="بحث الأكاديمية"></div>
  <div id="academySearchResults" aria-live="polite"></div>
+ <div class="cat-chips" id="academyChips" aria-label="مجموعات الكليات"></div>
  <div class="tabs" role="tablist">
   <button type="button" role="tab" data-tab="paid" aria-selected="true">المدفوعة 🔒</button>
   <button type="button" role="tab" data-tab="free" aria-selected="false">المجانية</button>
@@ -140,9 +143,11 @@
 </section>
 <section class="screen" id="screen-progress">
  <h2 class="screen-title">تقدمي</h2>
- <div class="card glass"><div class="row"><h3>نسبة التقدم</h3><b id="progressPct">0%</b></div>
+ <div class="card glass"><div class="ring-wrap">
+  <div class="ring" id="progressRing"><b id="progressPct">0%</b></div>
+  <div style="flex:1;min-width:0"><h3>نسبة التقدم</h3>
   <div class="progress"><i id="progressBar"></i></div>
-  <p class="muted" id="progressNote">لا تقدم مسجل بعد — ابدأ أول درس بعد اعتماد المحتوى.</p></div>
+  <p class="muted" id="progressNote">لا تقدم مسجل بعد — ابدأ أول درس بعد اعتماد المحتوى.</p></div></div></div>
  <div class="card glass"><h3>الامتحانات والدرجات</h3>
   <p class="muted">النجاح 70% يفتح المستوى التالي، والتصحيح على الخادم.</p>
   <div id="examList"></div><div id="examArea" aria-live="polite"></div></div>
@@ -339,10 +344,10 @@
 </section>
 </main>
 <nav class="bottom" aria-label="التنقل الرئيسي">
- <button type="button" data-go="home"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>الرئيسية</button>
- <button type="button" data-go="academy"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5-9-5Z"/><path d="M7 12.5V17c0 1.5 10 1.5 10 0v-4.5"/></svg></span>الأكاديمية</button>
- <button type="button" data-go="progress"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></span>تقدمي</button>
- <button type="button" data-go="account"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>حسابي</button>
+ <button type="button" data-go="home"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="nav-label">الرئيسية</span></button>
+ <button type="button" data-go="academy"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5-9-5Z"/><path d="M7 12.5V17c0 1.5 10 1.5 10 0v-4.5"/></svg></span><span class="nav-label">الأكاديمية</span></button>
+ <button type="button" data-go="progress"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></span><span class="nav-label">تقدمي</span></button>
+ <button type="button" data-go="account"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span><span class="nav-label">حسابي</span></button>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="src/config.js"></script>
