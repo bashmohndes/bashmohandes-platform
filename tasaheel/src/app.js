@@ -105,6 +105,7 @@ function go(name){
   });
   window.scrollTo(0,0);
   if(name!=="chat")stopChatPolling();
+  if(name==="academy"&&STRUCTURE.length){renderAcademyTab("paid");if(selectedTab!=="paid")renderAcademyTab(selectedTab);}
   if(name==="payment")renderSubscription();
   if(name==="admin")renderAdmin(currentAdminTab);
   if(name==="chat")renderChat();
@@ -252,7 +253,7 @@ async function refreshUserState(){
   await renderSubscription();
   await refreshChatAccess();
   refreshChatBadge();
-  if(STRUCTURE.length)renderAcademyTab(currentTab);
+  if(STRUCTURE.length){renderAcademyTab("paid");if(selectedTab!=="paid")renderAcademyTab(selectedTab);}
 }
 function subStatusText(raw){
   const s=normalizedSubscription(raw);
@@ -392,7 +393,7 @@ $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
 }));
 
 /* ===== المحتوى: كليات وأقسام ومستويات ===== */
-let STRUCTURE=[],WISDOMS=[],CATALOG=null,currentTab="paid",lastCategory=null;
+let STRUCTURE=[],WISDOMS=[],CATALOG=null,currentTab="paid",selectedTab="paid",lastCategory=null;
 const CAT_ICONS={"الكليات الطبية":"🩺","الكليات الهندسية":"⚙️","الكليات الأدبية":"📚","كليات علمية أخرى":"🔬"};
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;
   if(text!=null)e.textContent=text;return e;}
@@ -529,7 +530,7 @@ function openCollege(c,tab){
 }
 $("#collegeBack").onclick=()=>lastCategory?openCategory(lastCategory.cat,lastCategory.tab):go("academy");
 function renderAcademyTab(tab){
-  currentTab=tab;
+  currentTab=selectedTab;
   const box=$("#tab-"+tab);if(!box||tab==="wisdom")return;
   box.innerHTML="";
   const approved=isApprovedSub(),mine=myCollegeName();
@@ -598,6 +599,7 @@ function renderAcademyTab(tab){
   box.append(grid);
 }
 $$("[data-tab]").forEach(b=>b.onclick=()=>{
+  selectedTab=b.dataset.tab;currentTab=selectedTab;
   $$("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
   ["paid","free","wisdom"].forEach(t=>$("#tab-"+t).hidden=t!==b.dataset.tab);
   renderAcademyTab(b.dataset.tab);
@@ -615,6 +617,10 @@ async function load(){
     s.append(en,el("p","muted",w.ar));wis.append(s);
   });
   renderAcademyTab("paid");renderAcademyTab("free");
+  // حالة الاشتراك قد تصل قبل الهيكل أو بعده — نعيد الرسم بعد اكتمالهما
+  // حتى لا يرى المشترك المعتمد كليته مقفلة لحظة الدخول.
+  if(getSession()?.access_token)
+    refreshUserState().then(()=>{renderAcademyTab("paid");if(selectedTab!=="paid")renderAcademyTab(selectedTab);}).catch(()=>{});
   const cs=$("#collegeSelect");
   STRUCTURE.forEach(cat=>cat.colleges.forEach(c=>{
     const o=el("option",null,c.name);o.value=c.name;cs.append(o);
