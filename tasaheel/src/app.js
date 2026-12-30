@@ -1459,18 +1459,18 @@ function buildNotifications(){
   const loggedIn=Boolean(getSession()?.access_token);
   if(!loggedIn)return out;
   if(sub?.status==="approved")out.push({id:"sub-approved-"+(sub.expires_at||""),
-    title:"اشتراكك نشط",body:"كل أقسام كليتك ومراجعها مفتوحة لك"+
+    cat:"subscription",title:"اشتراكك نشط",body:"كل أقسام كليتك ومراجعها مفتوحة لك"+
       (sub.expires_at?" حتى "+formatKhartoumDate(sub.expires_at):"")+".",go:"academy"});
   if(sub?.expiring_soon)out.push({id:"sub-expiring-"+(sub.expires_at||""),
-    title:"اشتراكك ينتهي قريباً",body:"باقي "+(sub.days_left??"")+" يوماً. جدّد قبل الانتهاء حتى لا يتوقف وصولك.",go:"payment"});
+    cat:"subscription",title:"اشتراكك ينتهي قريباً",body:"باقي "+(sub.days_left??"")+" يوماً. جدّد قبل الانتهاء حتى لا يتوقف وصولك.",go:"payment"});
   if(sub?.status==="pending")out.push({id:"sub-pending",
-    title:"طلبك قيد مراجعة المدير",body:"يبدأ اشتراكك بعد اعتماد الإشعار وفق نظام المنصة، وسيصلك الرد في محادثتك.",go:"account"});
+    cat:"subscription",title:"طلبك قيد مراجعة المدير",body:"يبدأ اشتراكك بعد اعتماد الإشعار وفق نظام المنصة، وسيصلك الرد في محادثتك.",go:"account"});
   if(sub?.status==="rejected")out.push({id:"sub-rejected",
-    title:"لم يُقبل آخر طلب اشتراك",body:"راجع بيانات التحويل والإشعار، ثم أرسل طلباً صحيحاً من صفحة الدفع.",go:"payment"});
+    cat:"subscription",title:"لم يُقبل آخر طلب اشتراك",body:"راجع بيانات التحويل والإشعار، ثم أرسل طلباً صحيحاً من صفحة الدفع.",go:"payment"});
   if(sub?.status==="expired")out.push({id:"sub-expired-"+(sub.expires_at||""),
-    title:"انتهى اشتراكك",body:"بياناتك وتقدمك محفوظة. جدّد الاشتراك لفتح محتوى كليتك من جديد.",go:"payment"});
+    cat:"subscription",title:"انتهى اشتراكك",body:"بياناتك وتقدمك محفوظة. جدّد الاشتراك لفتح محتوى كليتك من جديد.",go:"payment"});
   if(chatUnread>0)out.push({id:"chat-unread-"+chatUnread,
-    title:"رسائل جديدة من الإدارة",body:"عندك "+chatUnread+" رسالة غير مقروءة في محادثتك مع المدير.",
+    cat:"messages",title:"رسائل جديدة من الإدارة",body:"عندك "+chatUnread+" رسالة غير مقروءة في محادثتك مع المدير.",
     go:profile?.role==="admin"?"admin":"chat"});
   return out;
 }
@@ -1483,11 +1483,19 @@ function updateNotifBadge(){
   const n=unreadNotifications().length;
   badge.hidden=!n;badge.textContent=n>99?"99+":String(n||"");
 }
+const NOTIF_CATS={subscription:{label:"الاشتراك",svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>'},
+ messages:{label:"رسائل الإدارة",svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg>'}};
 function notifCard(n){
   const read=new Set(userData("notif-read",[])).has(n.id);
+  const cat=NOTIF_CATS[n.cat]||NOTIF_CATS.subscription;
   const b=el("button","notif-card glass"+(read?" read":" unread"));b.type="button";
-  const mid=el("span");mid.append(el("b",null,n.title),el("span","muted",n.body));
-  b.append(el("span","notif-dot"),mid);
+  b.setAttribute("aria-label",cat.label+": "+n.title+(read?"":" (جديد)"));
+  const ico=el("span","notif-ico");ico.innerHTML=cat.svg;
+  const mid=el("span");
+  const top=el("span","notif-top");top.append(el("b",null,n.title));
+  if(!read)top.append(el("span","notif-new","جديد"));
+  mid.append(top,el("span","muted",n.body),el("span","notif-cat",cat.label));
+  b.append(ico,mid,el("span","notif-dot"));
   b.onclick=()=>{const r=new Set(userData("notif-read",[]));r.add(n.id);
     saveUserData("notif-read",[...r]);updateNotifBadge();go(n.go);};
   return b;
@@ -1501,7 +1509,12 @@ function renderNotifications(){
   }
   const list=buildNotifications();
   if(!list.length){box.append(el("p","empty-state glass","لا إشعارات جديدة الآن. تظهر هنا حالة اشتراكك ورسائل الإدارة فور حدوثها."));return;}
-  list.forEach(n=>box.append(notifCard(n)));
+  const readSet=new Set(userData("notif-read",[]));
+  const fresh=list.filter(n=>!readSet.has(n.id)),seen=list.filter(n=>readSet.has(n.id));
+  const group=(title,items)=>{if(!items.length)return;
+    box.append(el("h3","notif-group",title+" ("+items.length+")"));
+    items.forEach(n=>box.append(notifCard(n)));};
+  group("جديدة",fresh);group("سابقة",seen);
   updateNotifBadge();
 }
 $("#notifReadAll").onclick=()=>{
@@ -1513,21 +1526,38 @@ $("#notifReadAll").onclick=()=>{
 function renderStreak(){
   const box=$("#homeStreak");if(!box)return;box.innerHTML="";
   if(!getSession()?.access_token)return;
-  const today=new Date();const key=d=>d.toISOString().slice(0,10);
+  const today=new Date();today.setHours(0,0,0,0);
+  // مفتاح بالتاريخ المحلي (لا UTC) حتى لا ينزاح اليوم قرب منتصف الليل
+  const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   const days=new Set(userData("activity-days",[]));days.add(key(today));
   saveUserData("activity-days",[...days].slice(-60));
   let streak=0;const cur=new Date(today);
   while(days.has(key(cur))){streak++;cur.setDate(cur.getDate()-1);}
   const card=el("div","card glass streak-card");
-  const head=el("div","row");head.append(el("h3",null,"سلسلة أيام التعلم"),
-    el("span","chip",streak+" يوم متتالٍ"));
+  const head=el("div","row streak-head");
+  const titleWrap=el("span","streak-title");
+  const flame=el("span","streak-flame");
+  flame.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a2 2 0 0 0 4 0c0-1-.5-1.8-.5-1.8S17 10 17 14a5 5 0 0 1-10 0c0-4 3.5-6 5-11Z"/></svg>';
+  titleWrap.append(flame,el("h3",null,"سلسلة أيام التعلم"));
+  head.append(titleWrap,el("span","chip streak-count",streak+(streak===1?" يوم متتالٍ":" أيام متتالية")));
   card.append(head);
-  const names=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-  const row=el("div","streak-days");
-  for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);
-    const cell=el("div","streak-day"+(days.has(key(d))?" done":"")+(i===0?" today":""));
-    cell.append(el("span",null,names[d.getDay()].slice(0,3)),
-      el("span","streak-dot","✓"));row.append(cell);}
+  // أسبوع تقويمي: السبت إلى الجمعة، من اليمين لليسار (RTL)
+  const names=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+  const short=["سبت","أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة"];
+  const start=new Date(today);start.setDate(start.getDate()-((today.getDay()+1)%7));
+  const row=el("div","streak-days");row.setAttribute("role","list");
+  row.setAttribute("aria-label","أيام هذا الأسبوع من السبت إلى الجمعة");
+  for(let i=0;i<7;i++){const d=new Date(start);d.setDate(d.getDate()+i);
+    const isToday=key(d)===key(today),done=days.has(key(d)),future=d>today;
+    const state=done?"done":future?"upcoming":isToday?"today":"missed";
+    const cell=el("div","streak-day "+state+(isToday?" today":""));
+    cell.setAttribute("role","listitem");
+    cell.setAttribute("aria-label",names[i]+(isToday?" (اليوم)":"")+" — "+
+      (done?"مكتمل":future?"قادم":"غير مكتمل"));
+    cell.append(el("span","streak-name",short[i]),
+      el("span","streak-dot",done?"✓":String(d.getDate())),
+      el("span","streak-state",isToday?"اليوم":done?"تم":future?"قادم":""));
+    row.append(cell);}
   card.append(row);box.append(card);
 }
 function renderHomeExtras(){

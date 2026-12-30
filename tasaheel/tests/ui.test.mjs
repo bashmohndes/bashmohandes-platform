@@ -21,7 +21,7 @@ ok(css.includes(".btn.grad") && css.includes(".btn.ghost") &&
    css.includes(".btn.secondary") && css.includes(".btn:disabled"), "button system");
 
 // Compact header + SVG bottom nav (no emoji nav icons)
-ok(css.includes("--header-h:58px") && css.includes("header.top{position:sticky"), "compact sticky header");
+ok(css.includes("--header-h:54px") && css.includes("header.top{position:sticky"), "compact sticky header");
 ok(index.includes('data-go="search"') && index.includes('id="notifBadge"'), "header search+notifications");
 const nav = index.slice(index.indexOf('<nav class="bottom"'));
 ok((nav.match(/<svg/g) || []).length === 4, "4 SVG nav icons");
@@ -81,4 +81,20 @@ ok(app.includes("renderStreak") && app.includes("activity-days"), "real daily st
 ok(index.includes("progressRing") && css.includes("conic-gradient"), "progress ring");
 ok(index.includes("academyChips") && css.includes(".cat-chips"), "category chips");
 ok(css.includes('[data-theme="dark"] .btn.grad') && css.includes("0 0 22px"), "neon glow dark buttons");
+
+// 2.9 polish: streak week, notification categories, shortcuts, no new sections
+ok(app.includes('const names=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"]'),
+  "streak Arabic week Sat-Fri");
+ok(app.includes('"upcoming"') && app.includes('"missed"') && app.includes("streak-flame"),
+  "streak states + count indicator");
+ok(!app.includes("names[d.getDay()].slice(0,3)"), "no truncated weekday names");
+ok(app.includes("NOTIF_CATS") && app.includes('cat:"messages"') &&
+   app.includes('group("جديدة"') && css.includes(".notif-new"), "notification categories + new highlight");
+const sc=index.slice(index.indexOf("shortcut-grid"),index.indexOf("homeNotifs"));
+ok(sc.indexOf("بحث شامل")<sc.indexOf("الأكاديمية") &&
+   sc.indexOf("الأكاديمية")<sc.indexOf("تقدمي") &&
+   sc.indexOf("تقدمي")<sc.indexOf("المفضلة"), "shortcut order");
+ok((sc.match(/class="shortcut glass"/g)||[]).length===4, "exactly 4 shortcuts");
+ok(css.includes(".shortcut-ico") && css.includes("min-height:92px"), "uniform shortcuts");
+ok(css.includes("oloumak ui 2.9")===false && index.includes("oloumak ui 2.9 polish"), "2.9 marker");
 console.log(`ui.test.mjs: ${n}/${n} passed`);

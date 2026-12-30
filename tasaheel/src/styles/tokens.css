@@ -630,3 +630,107 @@ body{padding-bottom:calc(var(--nav-h) + 44px + env(safe-area-inset-bottom))}
 @media (max-width:360px){nav.bottom{inset-inline:8px}
  nav.bottom button[aria-current="page"] .nav-label{font-size:.74rem}
  .streak-dot{width:30px;height:30px}}
+
+/* ===== علومك 2.9: صقل نهائي للواجهة الحالية (بلا أقسام جديدة) ===== */
+:root{--shadow:0 10px 28px rgba(88,64,180,.13),0 2px 8px rgba(88,64,180,.07);
+ --shadow-lift:0 16px 36px rgba(88,64,180,.18),0 3px 10px rgba(88,64,180,.09);
+ --line:rgba(124,92,252,.18)}
+[data-theme="dark"]{--shadow:0 12px 32px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.3);
+ --shadow-lift:0 18px 40px rgba(0,0,0,.5)}
+/* أداء: توهج أخف وحركة أهدأ */
+.orb{filter:blur(38px);opacity:.26}
+.screen.active{animation:rise .24s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.glass{transition:border-color .15s ease,box-shadow .15s ease}
+button.glass:active,.shortcut:active,.group-card:active,.college-card:active{transform:scale(.985)}
+/* هيدر أنحف ومنظّم */
+:root{--header-h:54px}
+.top-in{gap:8px;padding-top:5px;padding-bottom:5px}
+.brand{gap:9px}.brand-icon{width:38px;height:38px;flex-basis:38px;border-radius:11px}
+.brand h1{font-size:1.22rem}
+.header-actions{gap:7px}
+.icon-btn{width:43px;height:43px;border-radius:13px;transition:transform .12s ease,border-color .12s ease}
+.icon-btn:active{transform:scale(.93)}
+.icon-btn:hover{border-color:var(--violet)}
+/* اختصارات موحّدة الحجم */
+.shortcut-grid{grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}
+.shortcut{min-height:92px;height:100%;justify-content:center;gap:8px;padding:13px 4px;
+ font-size:.85rem;line-height:1.35;transition:transform .12s ease,box-shadow .15s ease,border-color .15s ease}
+.shortcut:hover{box-shadow:var(--shadow-lift);border-color:rgba(124,92,252,.4)}
+.shortcut-ico{width:44px;height:44px;border-radius:15px;display:flex;align-items:center;
+ justify-content:center;background:linear-gradient(135deg,rgba(124,92,252,.16),rgba(236,72,153,.12))}
+.shortcut-ico svg{width:24px;height:24px}
+.shortcut:nth-child(2) .shortcut-ico{background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(124,92,252,.12))}
+.shortcut:nth-child(3) .shortcut-ico{background:linear-gradient(135deg,rgba(20,184,166,.2),rgba(56,189,248,.12))}
+.shortcut:nth-child(4) .shortcut-ico{background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(236,72,153,.12))}
+[data-theme="dark"] .shortcut-ico{background:rgba(255,255,255,.08)}
+/* سلسلة أيام التعلم: سبت–جمعة، حالات واضحة */
+.streak-head{align-items:center}
+.streak-title{display:flex;align-items:center;gap:8px;min-width:0}
+.streak-title h3{margin:0;font-size:1.02rem}
+.streak-flame{width:34px;height:34px;flex:0 0 34px;border-radius:12px;display:flex;
+ align-items:center;justify-content:center;color:#fff;
+ background:linear-gradient(135deg,#F59E0B,#EC4899);box-shadow:0 6px 16px rgba(236,72,153,.35)}
+.streak-flame svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;
+ stroke-linecap:round;stroke-linejoin:round}
+.streak-count{margin:0;white-space:nowrap}
+.streak-days{gap:4px}
+.streak-day{flex:1;min-width:0;gap:4px}
+.streak-name{font-size:.72rem;white-space:nowrap}
+.streak-dot{width:min(38px,100%);aspect-ratio:1;height:auto;border-radius:13px;
+ font-size:.85rem;color:var(--muted);border:1.5px solid transparent}
+.streak-day.done .streak-dot{background:linear-gradient(135deg,#7C5CFC,#EC4899);color:#fff;
+ box-shadow:0 6px 14px rgba(124,92,252,.35)}
+.streak-day.done .streak-name{color:var(--ink)}
+.streak-day.today .streak-dot{outline:2.5px solid var(--violet);outline-offset:2px}
+.streak-day.today .streak-name{color:var(--violet);font-weight:900}
+.streak-day.upcoming{opacity:.55}
+.streak-day.upcoming .streak-dot{border-style:dashed;border-color:var(--line);background:transparent}
+.streak-day.missed .streak-dot{background:rgba(127,140,220,.1)}
+.streak-state{font-size:.64rem;min-height:.9em;color:var(--muted);font-weight:800}
+.streak-day.today .streak-state{color:var(--violet)}
+/* إشعارات مصنّفة، الجديد مميّز */
+.notif-group{margin:18px 0 8px;font-size:1rem;color:var(--violet)}
+.notif-card{align-items:center;transition:transform .12s ease,border-color .15s ease}
+.notif-ico{width:46px;height:46px;flex:0 0 46px;border-radius:15px;display:flex;
+ align-items:center;justify-content:center;color:var(--violet);
+ background:linear-gradient(135deg,rgba(124,92,252,.16),rgba(56,189,248,.12))}
+.notif-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;
+ stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .notif-ico{background:rgba(255,255,255,.08)}
+.notif-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.notif-new{background:linear-gradient(120deg,#EC4899,#F43F5E);color:#fff;border-radius:999px;
+ padding:1px 10px;font-size:.7rem;font-weight:900}
+.notif-cat{display:block;margin-top:4px;font-size:.74rem;font-weight:900;color:var(--violet)}
+.notif-card.read{opacity:.78}
+/* تنقل سفلي: انتقال سلس ولا يغطي المحتوى */
+nav.bottom button{transition:flex .22s ease,background .18s ease,color .18s ease,transform .12s ease}
+nav.bottom .nav-ico svg{width:23px;height:23px}
+main.wrap{padding-bottom:calc(var(--nav-h) + 48px + env(safe-area-inset-bottom))}
+/* حجز مساحة ضد الاهتزاز أثناء التحميل */
+#homeStreak:empty,#homeContinue:empty,#homeNotifs:empty{min-height:0}
+.skeleton{border-radius:var(--radius);min-height:96px;margin:12px 0;
+ background:linear-gradient(100deg,rgba(127,140,220,.1) 40%,rgba(127,140,220,.22) 50%,rgba(127,140,220,.1) 60%);
+ background-size:200% 100%;animation:shimmer 1.3s ease-in-out infinite}
+@keyframes shimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+/* تباين ووضوح */
+.muted{color:var(--muted)}
+[data-theme="light"]{--muted:#4E5E8C}
+.tag{color:var(--muted)}
+/* تجاوب دقيق */
+@media (max-width:430px){.shortcut{font-size:.8rem;min-height:88px}}
+@media (max-width:390px){.shortcut-grid{gap:8px}.streak-name{font-size:.68rem}}
+@media (max-width:375px){.brand-sub{display:none}.shortcut{min-height:84px}}
+@media (max-width:360px){.shortcut-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+ .shortcut{font-size:.72rem;padding:10px 2px;min-height:80px}
+ .shortcut-ico{width:38px;height:38px;border-radius:13px}
+ .streak-card{padding:13px 10px}.streak-name{font-size:.62rem}
+ .header-actions{gap:5px}.icon-btn{width:41px;height:41px}}
+@media (max-width:320px){.shortcut-grid{grid-template-columns:repeat(2,1fr)}
+ .shortcut{min-height:76px}.brand h1{font-size:1.08rem}
+ .icon-btn{width:40px;height:40px}.streak-state{display:none}}
+@media (min-width:768px){.shortcut{min-height:100px;font-size:.92rem}
+ .streak-dot{width:44px}}
+@media (orientation:landscape) and (max-height:500px){
+ :root{--header-h:48px}.shortcut{min-height:72px}
+ nav.bottom button{min-height:48px}}
