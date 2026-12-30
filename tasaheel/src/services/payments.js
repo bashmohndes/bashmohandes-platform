@@ -19,7 +19,8 @@ async function call(path,{method="POST",body,raw=false,extraHeaders={}}={}){
      body:raw?body:(body===undefined?undefined:JSON.stringify(body))});
   }catch{ throw new Error("NETWORK"); }
   const data=await r.json().catch(()=>({}));
-  if(!r.ok) throw new Error(data.code||data.message||data.error||"PAYMENT_ERROR");
+  if(!r.ok){const e=new Error(data.code||data.message||data.error||"PAYMENT_ERROR");
+    e.status=r.status;e.detail=data.message||data.error||"";throw e;}
   return data;
 }
 const rpc=(fn,body)=>call("/rest/v1/rpc/"+fn,{body});
@@ -30,9 +31,20 @@ export async function submitReceipt({amount,method,reference,file}){
   const ext=(file.name.split(".").pop()||"jpg").toLowerCase();
   const path=s.user.id+"/"+Date.now()+"."+ext;
   await call("/storage/v1/object/receipts/"+path,{body:file,raw:true});
-  return rpc("submit_subscription",
+  const r=await rpc("submit_subscription",
     {p_amount:amount,p_receipt_url:path,p_method:method||null,p_reference:reference||null});
+  return {...r,receipt_path:path};
 }
+// محادثة داخل البرنامج: الإشعار يصل المدير رسالةً، والرد من نفس المحادثة.
+// تتطلب تشغيل supabase/fix-oloumak-3.sql مرة واحدة من المالك.
+export const startPaymentChat=(subscriptionId,body,receiptPath)=>
+  rpc("start_payment_chat",{p_subscription_id:subscriptionId,p_body:body,p_receipt_path:receiptPath});
+export const ensureMyConversation=()=>rpc("ensure_my_conversation",{});
+export const listConversations=()=>rpc("list_conversations",{});
+export const conversationMessages=id=>rpc("get_conversation_messages",{p_conversation_id:id});
+export const sendChatMessage=(conversationId,body)=>
+  rpc("send_chat_message",{p_conversation_id:conversationId,p_body:body});
+export const chatUnreadCount=()=>rpc("chat_unread_count",{});
 export const getLesson=id=>rpc("get_lesson",{p_lesson_id:id});
 export const contentShare=()=>rpc("content_share",{});
 export const adminStudents=()=>table("profiles","?select=id,name,role,college,department,level,created_at&order=created_at.desc");
@@ -47,8 +59,11 @@ export async function receiptSignedUrl(path){
   const rel=d.signedURL||d.signedUrl;
   return rel?cfg().supabaseUrl.replace(/\/$/,"")+"/storage/v1"+rel:null;
 }
+// القبول/الرفض عبر دالة قاعدة البيانات مباشرة (is_admin تُفرض في SQL).
+// كانت عبر Edge Function مقيدة CORS بنطاق الموقع فقط، فحُظر طلب تطبيق
+// الأندرويد (أصله https://localhost) وظهر كأنه عطل إنترنت.
 export const decidePayment=(id,approve,note)=>
-  call("/functions/v1/approve-payment",{body:{payment_id:id,approve,note:note||null}});
+  rpc("approve_payment",{p_id:id,p_approve:approve,p_note:note||null});
 export const adminContent=()=>table("courses","?select=id,college,department,title,level,is_free,status&order=id");
 export const setCourseStatus=(id,status)=>call("/rest/v1/courses?id=eq."+id,{method:"PATCH",body:{status}});
 export const setCourseFree=(id,is_free)=>call("/rest/v1/courses?id=eq."+id,{method:"PATCH",body:{is_free}});

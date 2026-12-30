@@ -102,6 +102,19 @@
   <p class="muted">يفتح كل الكورسات المدفوعة (90% من المحتوى). يبدأ شهرك من لحظة قبول المدير، وتنبيه قبل الانتهاء بثلاثة أيام.</p>
   <div id="subState" class="sub-state" aria-live="polite">حالة الاشتراك تظهر بعد تسجيل الدخول.</div>
  </div>
+ <ol class="steps" id="paySteps" aria-label="خطوات التفعيل">
+  <li class="step current" data-step="1"><span class="step-dot">١</span>حوّل عبر بنكك</li>
+  <li class="step" data-step="2"><span class="step-dot">٢</span>ارفع الإشعار</li>
+  <li class="step" data-step="3"><span class="step-dot">٣</span>التفعيل بعد المراجعة</li>
+ </ol>
+ <div class="card glass trust-card">
+  <h3>🛡️ تفعيل آمن وواضح</h3>
+  <ul class="trust-list">
+   <li>✅ إشعارك يصل المدير في <b>محادثة داخل البرنامج</b> وتتابع الرد من قسم «رسائلي».</li>
+   <li>✅ يبدأ شهرك من لحظة قبول المدير، لا من لحظة التحويل.</li>
+   <li>✅ تنبيه قبل انتهاء الاشتراك بثلاثة أيام.</li>
+  </ul>
+ </div>
  <div class="card glass">
   <h3>١) حوّل عبر بنكك</h3>
   <div class="copy-row"><div><span class="muted">رقم حساب بنكك</span><b class="copy-val" dir="ltr">9843209</b></div>
@@ -116,7 +129,13 @@
   <label>المبلغ المحوَّل بالجنيه<input name="amount" type="number" inputmode="numeric" min="1" step="1" required placeholder="35000" autocomplete="off"></label>
   <label>رقم العملية / المرجع<input name="reference" required placeholder="رقم العملية من إشعار بنكك" autocomplete="off"></label>
   <label>صورة إشعار التحويل<input name="receipt" type="file" accept="image/*" required></label>
-  <img id="receiptPreview" alt="معاينة الإشعار" hidden>
+  <div id="receiptPreviewBox" hidden>
+   <img id="receiptPreview" alt="معاينة الإشعار">
+   <div class="preview-actions">
+    <button class="btn small ghost" type="button" id="receiptChange">تغيير الصورة</button>
+    <button class="btn small danger" type="button" id="receiptRemove">حذف الصورة</button>
+   </div>
+  </div>
   <p class="muted" id="receiptCheck" aria-live="polite"></p>
   <label class="check"><input name="confirmAmount" type="checkbox" required>
    أؤكد أنني حوّلت 35,000 جنيه إلى حساب بنكك 9843209</label>
@@ -124,6 +143,12 @@
   <p class="msg" aria-live="polite"></p>
   <p class="muted small">فحص أولي تلقائي لصورة الإشعار (النوع والحجم والتكرار)، والتفعيل النهائي بعد مراجعة المدير للإشعار.</p>
  </form>
+ <div class="card glass success-card" id="paySuccess" hidden>
+  <div class="success-ico">✅</div>
+  <h3>وصل إشعارك، بانتظار مراجعة المدير</h3>
+  <p class="muted" id="paySuccessText">سيصلك رد المدير في محادثتك داخل البرنامج، ويبدأ شهرك من لحظة القبول.</p>
+  <button class="btn grad" type="button" id="openChatBtn">💬 فتح محادثتي مع المدير</button>
+ </div>
  <div class="card glass">
   <h3>٣) أو أرسل الإشعار واتساب</h3>
   <p class="muted">لو تعذّر الرفع هنا، أرسل صورة الإشعار واتساب وسنفعّل حسابك بعد المراجعة.</p>
@@ -153,19 +178,29 @@
    <button class="btn grad" type="submit">دخول إلى علومك 🚀</button><p class="msg" aria-live="polite"></p>
   </form>
   <form id="form-register" class="card glass auth-form" hidden novalidate>
+   <ol class="steps small-steps" aria-label="خطوات إنشاء الحساب">
+    <li class="step current"><span class="step-dot">١</span>بياناتك</li>
+    <li class="step"><span class="step-dot">٢</span>تأكيد البريد</li>
+    <li class="step"><span class="step-dot">٣</span>تفعيل الاشتراك</li>
+   </ol>
    <label class="field"><span class="field-label">👤 الاسم الكامل</span>
     <input name="name" required autocomplete="name" placeholder="اسمك كما سيظهر في حسابك"></label>
    <label class="field"><span class="field-label">📧 البريد الإلكتروني</span>
     <input name="email" type="email" required autocomplete="email" placeholder="example@mail.com" dir="ltr"></label>
    <label class="field"><span class="field-label">📱 رقم الهاتف</span>
-    <input name="phone" type="tel" autocomplete="tel" placeholder="اختياري" dir="ltr"></label>
+    <input name="phone" type="tel" autocomplete="tel" placeholder="اختياري" dir="ltr">
+    <small class="field-help">يساعدنا نتواصل معك عن اشتراكك عند الحاجة.</small></label>
    <label class="field"><span class="field-label">🔒 كلمة المرور</span>
     <span class="pw-wrap"><input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل مع أرقام">
-    <button class="pw-toggle" type="button" aria-label="إظهار كلمة المرور">👁️</button></span></label>
+    <button class="pw-toggle" type="button" aria-label="إظهار كلمة المرور">👁️</button></span>
+    <span class="pw-meter" aria-hidden="true"><i id="pwMeterBar"></i></span>
+    <small class="field-help" id="pwMeterText">اختر كلمة مرور قوية لا تستخدمها في مكان آخر.</small></label>
    <label class="field"><span class="field-label">🏫 الكلية</span>
-    <select name="college" id="collegeSelect" required></select></label>
+    <select name="college" id="collegeSelect" required></select>
+    <small class="field-help">اختر كليتك لنعرض لك المصطلحات والدروس المناسبة لتخصصك.</small></label>
    <label class="field"><span class="field-label">📚 القسم</span>
-    <select name="department" id="departmentSelect"></select></label>
+    <select name="department" id="departmentSelect"></select>
+    <small class="field-help">تتحدث الأقسام تلقائياً حسب الكلية المختارة.</small></label>
    <label class="check"><input name="terms" type="checkbox" required> أوافق على الشروط والأحكام</label>
    <button class="btn grad" type="submit">إنشاء حسابي ✨</button><p class="msg" aria-live="polite"></p>
    <p class="muted small">بعد إنشاء الحساب سيصلك رابط تأكيد في بريدك — ادوسه وستدخل مباشرة إلى صفحة تفعيل الاشتراك دون تسجيل دخول إضافي.</p>
@@ -183,11 +218,27 @@
    <p class="muted" id="profileCollege"></p></div>
   </div>
   <button class="btn grad" type="button" data-go="payment">💳 اشتراكي والدفع</button><p></p>
+  <button class="btn secondary" type="button" data-go="chat" id="myChatBtn">💬 رسائلي مع المدير <span class="unread-badge" id="chatBadge" hidden></span></button><p></p>
   <button class="btn ghost" type="button" data-go="admin" id="adminBtn" hidden>🛡️ لوحة المدير</button><p id="adminBtnSpace" hidden></p>
   <button class="btn secondary" id="logout" type="button">تسجيل الخروج</button><p></p>
   <button class="btn danger" id="deleteAccount" type="button">حذف الحساب</button>
   <p id="accountMsg" aria-live="polite"></p>
  </div>
+</section>
+
+<section class="screen" id="screen-chat">
+ <button class="back" type="button" data-go="account">→ حسابي</button>
+ <h2 class="screen-title">💬 رسائلي مع المدير</h2>
+ <div class="card glass chat-head">
+  <div class="avatar chat-avatar">ع</div>
+  <div><h3>إدارة علومك</h3><p class="muted" id="chatSubState">محادثتك عن الاشتراك والإشعارات هنا.</p></div>
+ </div>
+ <div id="chatThread" class="chat-thread" aria-live="polite"></div>
+ <form id="form-chat" class="chat-compose glass">
+  <textarea name="body" rows="2" placeholder="اكتب رسالتك للمدير…" aria-label="رسالتك للمدير"></textarea>
+  <button class="btn grad chat-send" type="submit">إرسال</button>
+ </form>
+ <p class="msg" id="chatMsg" aria-live="polite"></p>
 </section>
 
 <section class="screen" id="screen-admin">
@@ -196,6 +247,7 @@
  <div class="tabs wrap-tabs" role="tablist">
   <button type="button" data-admin="students" aria-selected="true">الطلاب</button>
   <button type="button" data-admin="payments" aria-selected="false">المدفوعات</button>
+  <button type="button" data-admin="chats" aria-selected="false">المحادثات <span class="unread-badge" id="adminChatBadge" hidden></span></button>
   <button type="button" data-admin="content" aria-selected="false">المحتوى</button>
   <button type="button" data-admin="exams" aria-selected="false">الامتحانات</button>
   <button type="button" data-admin="price" aria-selected="false">السعر والحكم</button>

@@ -186,3 +186,71 @@ legend{font-weight:800;padding:0 8px}
 .admin-receipt{max-width:100%;max-height:320px;border-radius:14px;margin:8px 0;display:block}
 
 [hidden]{display:none!important}
+
+/* ===== علومك 2.3: خطوات الدفع + محادثة الإشعارات + تحسين التسجيل ===== */
+.steps{list-style:none;display:flex;gap:8px;padding:0;margin:14px 0}
+.steps .step{flex:1;text-align:center;font-weight:800;font-size:.82rem;color:var(--muted);
+ padding:10px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface)}
+.steps .step-dot{display:flex;align-items:center;justify-content:center;width:30px;height:30px;
+ margin:0 auto 5px;border-radius:50%;border:2px solid var(--line);font-weight:900}
+.steps .step.current{color:var(--ink);border-color:var(--violet)}
+.steps .step.current .step-dot{background:var(--grad);color:#fff;border-color:transparent;
+ box-shadow:0 6px 16px rgba(139,92,246,.45)}
+.steps .step.done{color:var(--green)}
+.steps .step.done .step-dot{background:linear-gradient(120deg,#22C55E,#0EA5A4);color:#fff;border-color:transparent}
+.small-steps{margin:0 0 6px}
+.trust-card h3{font-weight:900}
+.trust-list{margin:6px 0 0;padding-inline-start:2px;list-style:none}
+.trust-list li{margin:7px 0;font-weight:600}
+#receiptPreviewBox{margin:8px 0}
+#receiptPreview{width:100%;max-height:300px;object-fit:contain;border-radius:14px;
+ border:1.5px solid var(--line);background:rgba(127,140,220,.08)}
+.preview-actions{display:flex;gap:10px;margin-top:8px}
+.preview-actions .btn{flex:1}
+.success-card{text-align:center;border-color:var(--green)}
+.success-ico{font-size:2.6rem;line-height:1.2}
+.field-help{display:block;color:var(--muted);font-size:.84rem;font-weight:600;margin-top:3px}
+.pw-meter{display:block;height:8px;border-radius:999px;background:rgba(127,140,220,.18);
+ overflow:hidden;margin-top:8px}
+.pw-meter i{display:block;height:100%;width:0;border-radius:999px;background:var(--danger);
+ transition:width .3s ease,background .3s ease}
+.unread-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+ padding:0 7px;border-radius:999px;background:var(--danger);color:#fff;font-size:.8rem;
+ font-weight:900;vertical-align:middle}
+.chat-head{display:flex;gap:14px;align-items:center}
+.chat-avatar{width:52px;height:52px;flex:0 0 52px;font-size:1.35rem;border-radius:16px}
+.chat-head p{margin:2px 0}
+.chat-thread{display:flex;flex-direction:column;gap:10px;margin:12px 0;min-height:180px}
+.chat-empty{text-align:center;padding:26px 16px}
+.bubble{max-width:86%;padding:11px 14px;border-radius:18px;line-height:1.6;
+ border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(12px);
+ box-shadow:var(--shadow);white-space:pre-wrap;word-break:break-word}
+.bubble.mine{align-self:flex-start;background:var(--grad);color:#fff;border-color:transparent;
+ border-start-start-radius:6px}
+.bubble.theirs{align-self:flex-end;border-end-end-radius:6px}
+.bubble .bubble-meta{display:block;font-size:.74rem;font-weight:700;opacity:.75;margin-top:5px}
+.bubble img{max-width:100%;max-height:320px;border-radius:12px;display:block;margin:6px 0}
+.bubble a{color:inherit;font-weight:900}
+.chat-compose{display:flex;gap:10px;align-items:flex-end;padding:10px;position:sticky;bottom:92px}
+.chat-compose textarea{flex:1;min-height:52px;max-height:120px;resize:vertical;border-radius:14px;
+ padding:12px 14px;font-family:inherit;font-size:1rem;background:rgba(127,140,220,.1);
+ color:var(--ink);border:1.5px solid var(--line);outline:none}
+.chat-compose textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.25)}
+.chat-send{width:auto;flex:0 0 auto;padding:0 22px}
+.conv-card{width:100%;text-align:start;font-family:inherit;color:var(--ink);cursor:pointer;
+ padding:14px 16px;margin:10px 0;display:block}
+.conv-card .conv-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.conv-card b{font-weight:900}
+.conv-card .conv-last{color:var(--muted);font-weight:600;margin-top:3px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv-card .conv-date{color:var(--muted);font-size:.78rem;font-weight:700;white-space:nowrap}
+.thread-actions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.thread-actions .btn{flex:1}
+.pay-summary{border-color:var(--violet)}
+.approve-card{position:relative;overflow:hidden}
+.approve-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--grad)}
+.status-chip{border-radius:999px;padding:3px 13px;font-weight:900;font-size:.82rem;color:#fff;
+ background:linear-gradient(120deg,#64748B,#334155)}
+.status-chip.pending{background:var(--grad-gold)}
+.status-chip.approved{background:linear-gradient(120deg,#22C55E,#0EA5A4)}
+.status-chip.rejected{background:linear-gradient(120deg,#F43F5E,#B91C1C)}

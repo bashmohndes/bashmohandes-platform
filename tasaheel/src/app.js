@@ -4,7 +4,9 @@ import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
   ensureProfile, submitReceipt,
   adminStudents, adminPayments, adminProfileNames, receiptSignedUrl,
   decidePayment, adminContent, setCourseStatus,
-  setCourseFree, adminExams, setExamStatus, getSettings, setPrice, addWisdom }
+  setCourseFree, adminExams, setExamStatus, getSettings, setPrice, addWisdom,
+  startPaymentChat, ensureMyConversation, listConversations, conversationMessages,
+  sendChatMessage, chatUnreadCount }
   from "./services/payments.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const BANKAK_ACCOUNT="9843209", OWNER_PHONE="0115366414", OWNER_WA="249115366414";
@@ -37,7 +39,7 @@ const inField=e=>e.target.closest("input,textarea,select");
 /* ===== رسائل عربية هادئة — لا أخطاء خام للطالب ===== */
 function friendly(err){
   const m=String(err?.message||err||"");
-  if(m==="NETWORK")return "تعذّر الاتصال بالإنترنت. تحقق من شبكتك وحاول مجدداً.";
+  if(m==="NETWORK")return "تعذّر الوصول إلى الخادم الآن. تحقق من اتصالك وحاول مجدداً بعد قليل.";
   if(m==="NOT_CONFIGURED")return "الخدمة غير مفعّلة بعد. حاول لاحقاً أو تواصل مع الدعم.";
   if(m==="NOT_LOGGED_IN")return "سجّل دخولك أولاً.";
   if(/invalid_credentials|Invalid login/i.test(m))return "البريد أو كلمة المرور غير صحيحة.";
@@ -53,6 +55,13 @@ function friendly(err){
   if(/amount/i.test(m))return "المبلغ المحوَّل ناقص أو غير مطابق لسعر الاشتراك — التحويلة الناقصة غير مقبولة والمنصة غير مسؤولة عنها.";
   if(/PGRST202|PGRST205|Could not find/i.test(m))
     return "تعذّر إتمام الطلب الآن. أرسل الإشعار واتساب وسنفعّل حسابك بعد المراجعة.";
+  if(/admin only/i.test(m))return "حسابك الحالي ليس مديراً. سجّل دخولك بحساب المدير ثم حاول مجدداً.";
+  if(/already decided/i.test(m))return "هذا الطلب تم البت فيه من قبل. حدّث القائمة لعرض حالته.";
+  if(/payment not found/i.test(m))return "طلب الدفع غير موجود. حدّث القائمة وحاول مجدداً.";
+  if(/JWT|jwt expired|PGRST301|invalid.*token/i.test(m))
+    return "انتهت جلسة الدخول. سجّل خروجك ودخولك مجدداً ثم حاول.";
+  if(err?.status===401)return "انتهت جلسة الدخول. سجّل خروجك ودخولك مجدداً ثم حاول.";
+  if(err?.status===403)return "لا صلاحية لتنفيذ هذا الإجراء بحسابك الحالي.";
   if(/admin|permission|42501/i.test(m))return "هذا القسم للمدير فقط.";
   if(/locked/i.test(m))return "الامتحان مقفل: أكمل كل دروس المستوى المنشورة أولاً.";
   return "تعذّر إتمام الطلب الآن. حاول بعد قليل أو تواصل مع الدعم.";
@@ -75,7 +84,7 @@ themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme!=="light");
 
 /* ===== التنقل بين الصفحات ===== */
 const NAV_SCREENS={home:"home",academy:"academy",colleges:"academy",college:"academy",
-  progress:"progress",account:"account",payment:"account",admin:"account"};
+  progress:"progress",account:"account",payment:"account",admin:"account",chat:"account"};
 function go(name){
   // لوحة المدير لا تظهر إلا للمدير (دور مؤكد من الخادم)
   if(name==="admin"&&profile?.role!=="admin")name="account";
@@ -85,8 +94,10 @@ function go(name){
     else b.removeAttribute("aria-current");
   });
   window.scrollTo(0,0);
+  if(name!=="chat")stopChatPolling();
   if(name==="payment")renderSubscription();
   if(name==="admin")renderAdmin(currentAdminTab);
+  if(name==="chat")renderChat();
 }
 $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 
@@ -164,6 +175,7 @@ async function refreshUserState(){
   }catch{/* الملف يُستكمل لاحقاً، لا رسالة خام */}
   updateAdminVisibility();
   await renderSubscription();
+  refreshChatBadge();
 }
 function subStatusText(s){
   if(!s)return "حالة الاشتراك تظهر بعد تسجيل الدخول.";
@@ -383,6 +395,17 @@ $$(".pw-toggle").forEach(b=>b.onclick=()=>{
   b.textContent=show?"🙈":"👁️";
   b.setAttribute("aria-label",show?"إخفاء كلمة المرور":"إظهار كلمة المرور");
 });
+$('#form-register [name="password"]').addEventListener("input",e=>{
+  const v=e.target.value;let score=0;
+  if(v.length>=8)score++;if(v.length>=12)score++;
+  if(/[0-9]/.test(v))score++;if(/[^A-Za-z0-9]/.test(v))score++;
+  const bar=$("#pwMeterBar"),text=$("#pwMeterText");
+  bar.style.width=(score*25)+"%";
+  bar.style.background=["var(--danger)","var(--danger)","var(--gold)","var(--cyan)","var(--green)"][score];
+  text.textContent=v?["كلمة مرور ضعيفة جداً","ضعيفة — أضف أرقاماً","متوسطة — زد الطول",
+    "قوية 👍","ممتازة ✅"][score]
+    :"اختر كلمة مرور قوية لا تستخدمها في مكان آخر.";
+});
 const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function validateAuth(form,{register=false}={}){
   clearFieldErrors(form);
@@ -458,9 +481,16 @@ $("#deleteAccount").onclick=()=>{
 
 /* ===== الدفع: فحص أولي للإشعار + رفع + واتساب ===== */
 let receiptHash=null;
+function setPayStep(n){
+  $$("#paySteps .step").forEach(li=>{
+    const k=Number(li.dataset.step);
+    li.classList.toggle("done",k<n);
+    li.classList.toggle("current",k===n);
+  });
+}
 async function checkReceiptFile(file){
   const note=$("#receiptCheck"),img=$("#receiptPreview");
-  receiptHash=null;img.hidden=true;
+  receiptHash=null;$("#receiptPreviewBox").hidden=true;
   if(!file){note.textContent="";return false;}
   if(!file.type.startsWith("image/")){
     note.className="error";note.textContent="الملف ليس صورة. ارفع صورة إشعار التحويل.";return false;}
@@ -474,7 +504,7 @@ async function checkReceiptFile(file){
     receiptHash=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
   }catch{receiptHash=null;}
   const seen=JSON.parse(localStorage.getItem("receiptHashes")||"[]");
-  img.src=URL.createObjectURL(file);img.hidden=false;
+  img.src=URL.createObjectURL(file);$("#receiptPreviewBox").hidden=false;setPayStep(2);
   if(receiptHash&&seen.includes(receiptHash)){
     note.className="error";
     note.textContent="⚠️ هذه الصورة رُفعت من قبل. ارفع إشعار التحويل الجديد.";
@@ -484,7 +514,17 @@ async function checkReceiptFile(file){
   note.textContent="✅ صورة الإشعار مقبولة للفحص الأولي ("+Math.round(file.size/1024)+" كيلوبايت).";
   return true;
 }
-$('#form-subscribe [name="receipt"]').addEventListener("change",e=>checkReceiptFile(e.target.files[0]));
+const receiptInput=$('#form-subscribe [name="receipt"]');
+receiptInput.addEventListener("change",e=>checkReceiptFile(e.target.files[0]));
+$("#receiptChange").onclick=()=>receiptInput.click();
+$("#receiptRemove").onclick=()=>{
+  receiptInput.value="";receiptHash=null;
+  $("#receiptPreviewBox").hidden=true;$("#receiptCheck").textContent="";setPayStep(1);
+};
+$('#form-subscribe [name="amount"]').addEventListener("blur",e=>{
+  const v=parseAmount(e.target.value);
+  if(Number.isFinite(v)&&v>0)e.target.value=v.toLocaleString("en-US");
+});
 function parseAmount(v){
   const digits=String(v??"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
     .replace(/[^0-9]/g,"");
@@ -520,15 +560,35 @@ $("#form-subscribe").onsubmit=async e=>{
   setLoading(e.target,true,"جارٍ رفع الإشعار…");setMsg(e.target,"",true);
   try{
     await ensureProfile().catch(()=>null);
-    await submitReceipt({amount,method:"بنكك",
-      reference:fd.get("reference").trim(),file});
+    const reference=fd.get("reference").trim();
+    const result=await submitReceipt({amount,method:"بنكك",reference,file});
     if(receiptHash){
       const seen=JSON.parse(localStorage.getItem("receiptHashes")||"[]");
       seen.push(receiptHash);localStorage.setItem("receiptHashes",JSON.stringify(seen.slice(-20)));
     }
+    // الإشعار يصل المدير رسالة محادثة داخل البرنامج. إن لم تُفعَّل المحادثة
+    // بعد في قاعدة البيانات، يبقى طلب الدفع محفوظاً ولا يضيع.
+    const studentName=profile?.name||getSession()?.user?.user_metadata?.name||"طالب علومك";
+    const chatBody="🧾 إشعار تحويل اشتراك علومك\n"+
+      "الاسم : "+studentName+"\n"+
+      "التاريخ : "+new Date().toLocaleString("ar-SD",{dateStyle:"medium",timeStyle:"short"})+"\n"+
+      "المبلغ المحول : "+amount.toLocaleString("en-US")+" جنيه\n"+
+      "رقم العملية : "+reference;
+    let chatReady=false;
+    try{
+      const chat=await startPaymentChat(result.id,chatBody,result.receipt_path);
+      myConversationId=chat.conversation_id;chatReady=true;
+    }catch{/* المحادثة تُفعَّل بعد تشغيل ملف الإصلاح ٣ */}
+    setPayStep(3);
+    $("#paySuccess").hidden=false;
+    $("#paySuccessText").textContent=chatReady
+      ?"وصل إشعارك إلى المدير في محادثتك داخل البرنامج. سيصلك الرد هناك، ويبدأ شهرك من لحظة القبول."
+      :"وصل إشعارك وقيد مراجعة المدير، ويبدأ شهرك من لحظة القبول. محادثة البرنامج تُفعَّل قريباً، ويمكنك المتابعة واتساب عند الحاجة.";
+    $("#openChatBtn").hidden=!chatReady;
     setMsg(e.target,"وصل إشعارك ✅ قيد مراجعة المدير، ويبدأ شهرك من لحظة القبول.",true);
     toast("وصل طلبك ✅ قيد مراجعة المدير");
-    await renderSubscription();
+    $("#paySuccess").scrollIntoView({behavior:"smooth",block:"center"});
+    await renderSubscription();refreshChatBadge();
   }catch(err){
     setMsg(e.target,friendly(err)+" يمكنك إرسال الإشعار واتساب من الزر أسفل الصفحة.",false);
     updateWaLink();
@@ -616,7 +676,9 @@ async function renderAdmin(tab){
   }
   const box=adminMsg("جارٍ التحميل من الخادم…");
   try{
-    if(tab==="students"){
+    if(tab==="chats"){
+      await renderAdminChats(box);
+    }else if(tab==="students"){
       const rows=await adminStudents();box.innerHTML="";
       if(!rows.length)adminMsg("لا طلاب مسجلين بعد.");
       rows.forEach(r=>box.append(adminCard(r.name||"طالب",
@@ -624,14 +686,24 @@ async function renderAdmin(tab){
          [r.college,r.department].filter(Boolean).join(" / ")||"بلا كلية"])));
     }else if(tab==="payments"){
       const rows=await adminPayments();box.innerHTML="";
-      if(!rows.length)adminMsg("لا طلبات دفع بعد.");
       const names={};
       try{(await adminProfileNames()).forEach(r=>names[r.id]=r.name);}catch{/* الاسم يُعرض غير مسجل */}
-      const statusAr={pending:"قيد المراجعة",approved:"مقبولة ✅",
+      const statusAr={pending:"⏳ قيد المراجعة",approved:"✅ مقبولة",
         rejected:"مرفوضة",expired:"منتهية"};
+      const pendingCount=rows.filter(r=>r.status==="pending").length;
+      const summary=el("div","card glass pay-summary");
+      summary.append(el("h3",null,"💳 قبول اشتراكات الطلاب"),
+        el("p","muted",pendingCount
+          ?"عندك "+pendingCount+" طلب بانتظار قرارك. راجع الإشعار ثم اقبل أو ارفض، وسيصل الطالب ردك في محادثته."
+          :"لا طلبات بانتظار المراجعة الآن ✅"));
+      box.append(summary);
+      if(!rows.length){box.append(el("p","notice","لا طلبات دفع بعد."));return;}
       for(const r of rows){
-        const card=el("section","card glass");
-        card.append(el("h3",null,"طلب اشتراك #"+r.id+" — "+(statusAr[r.status]||r.status)));
+        const card=el("section","card glass approve-card");
+        const head=el("div","row");
+        head.append(el("h3",null,"طلب اشتراك #"+r.id),
+          el("span","status-chip "+r.status,statusAr[r.status]||r.status));
+        card.append(head);
         const lines=el("div","pay-lines");
         const line=(label,value)=>{
           const p=el("p");p.append(el("b",null,label+" : "),document.createTextNode(value));
@@ -642,12 +714,14 @@ async function renderAdmin(tab){
           ?new Date(r.created_at).toLocaleString("ar-SD",
              {dateStyle:"medium",timeStyle:"short"})
           :"غير مسجل");
-        line("المبلغ المحول",(r.amount??"غير مسجل")+" جنيه");
+        line("المبلغ المحول",r.amount?Number(r.amount).toLocaleString("en-US")+" جنيه":"غير مسجل");
         line("رقم العملية",r.reference||"غير مسجل");
+        if(r.status==="approved"&&r.expires_at)
+          line("ينتهي الاشتراك",new Date(r.expires_at).toLocaleDateString("ar-SD"));
         card.append(lines);
         if(r.receipt_url){
           const img=el("img","admin-receipt");img.alt="صورة إشعار التحويل";img.hidden=true;
-          const link=el("a","btn small ghost","عرض صورة الإشعار");
+          const link=el("a","btn small ghost","🧾 عرض صورة الإشعار كاملة");
           link.target="_blank";link.rel="noopener";link.hidden=true;
           card.append(img,link);
           receiptSignedUrl(r.receipt_url).then(url=>{
@@ -656,14 +730,34 @@ async function renderAdmin(tab){
           }).catch(()=>{/* يبقى الطلب قابلاً للمراجعة من بياناته */});
         }
         if(r.status==="pending"){
-          [["قبول وتفعيل شهر",()=>decidePayment(r.id,true)],
-           ["رفض",()=>decidePayment(r.id,false)]].forEach(([label,fn])=>{
-            const b=el("button","btn small grad",label);b.type="button";b.style.margin="4px";
-            b.onclick=async()=>{b.disabled=true;
-              try{await fn();adminMsg("تم ✅ حدّث التبويب لعرض الحالة الجديدة.");}
-              catch(err){adminMsg(friendly(err),true);}};
-            card.append(b);
+          const actions=el("div","thread-actions");
+          [["✅ قبول وتفعيل شهر",true],["رفض الطلب",false]].forEach(([label,approve])=>{
+            const b=el("button","btn "+(approve?"grad":"danger"),label);b.type="button";
+            b.onclick=async()=>{
+              actions.querySelectorAll("button").forEach(x=>x.disabled=true);
+              b.textContent=approve?"جارٍ القبول والتفعيل…":"جارٍ الرفض…";
+              try{
+                const res=await decidePayment(r.id,approve);
+                // إشعار الطالب في محادثته إن كانت المحادثة مفعّلة
+                try{
+                  const convs=await listConversations();
+                  const conv=convs.find(c=>c.student_id===r.user_id);
+                  if(conv)await sendChatMessage(conv.id,approve
+                    ?"✅ تم قبول إشعارك وتفعيل اشتراكك شهراً كاملاً"+
+                      (res?.expires_at?" حتى "+new Date(res.expires_at).toLocaleDateString("ar-SD"):"")+
+                      ". أهلاً بك في علومك!"
+                    :"نعتذر، لم يُقبل الإشعار. راجع بيانات التحويل وأرسل إشعاراً صحيحاً من صفحة الدفع.");
+                }catch{/* القرار تم، والمحادثة تُفعَّل بملف الإصلاح ٣ */}
+                toast(approve?"تم قبول الاشتراك وتفعيله شهراً ✅":"تم رفض الطلب");
+                renderAdmin("payments");refreshChatBadge();
+              }catch(err){
+                actions.querySelectorAll("button").forEach(x=>x.disabled=false);
+                b.textContent=label;
+                const note=el("p","error",friendly(err));card.append(note);
+              }};
+            actions.append(b);
           });
+          card.append(actions);
         }
         box.append(card);
       }
@@ -712,6 +806,198 @@ $$("[data-admin]").forEach(b=>b.onclick=()=>{
   $$("[data-admin]").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
   renderAdmin(b.dataset.admin);
 });
+
+
+/* ===== المحادثة داخل البرنامج: الإشعار يصل المدير رسالةً ===== */
+let myConversationId=null, chatPollTimer=null, adminThreadId=null;
+function stopChatPolling(){if(chatPollTimer){clearInterval(chatPollTimer);chatPollTimer=null;}}
+async function refreshChatBadge(){
+  if(!getSession()?.access_token)return;
+  try{
+    const {unread}=await chatUnreadCount();
+    const isAdmin=profile?.role==="admin";
+    const badge=isAdmin?$("#adminChatBadge"):$("#chatBadge");
+    if(badge){badge.hidden=!unread;badge.textContent=unread>99?"99+":String(unread||"");}
+    const other=isAdmin?$("#chatBadge"):$("#adminChatBadge");
+    if(other)other.hidden=true;
+  }catch{/* المحادثة لم تُفعَّل بعد في قاعدة البيانات */}
+}
+function chatTime(iso){
+  if(!iso)return "";
+  return new Date(iso).toLocaleString("ar-SD",{dateStyle:"medium",timeStyle:"short"});
+}
+function bubbleFor(m,viewerIsAdmin){
+  const mine=viewerIsAdmin?m.sender_role==="admin":m.sender_role==="student";
+  const b=el("div","bubble "+(mine?"mine":"theirs"));
+  if(m.body)b.append(document.createTextNode(m.body));
+  if(m.receipt_path){
+    const img=el("img");img.alt="صورة إشعار التحويل";img.hidden=true;
+    const link=el("a",null,"🧾 عرض صورة الإشعار كاملة");
+    link.target="_blank";link.rel="noopener";link.hidden=true;
+    b.append(img,link);
+    receiptSignedUrl(m.receipt_path).then(url=>{
+      if(!url)return;img.src=url;img.hidden=false;link.href=url;link.hidden=false;
+    }).catch(()=>{});
+  }
+  b.append(el("span","bubble-meta",
+    (m.sender_role==="admin"?"إدارة علومك":"الطالب")+" · "+chatTime(m.created_at)));
+  return b;
+}
+function renderThreadInto(box,messages,viewerIsAdmin){
+  box.innerHTML="";
+  if(!messages.length){
+    const empty=el("div","card glass chat-empty");
+    empty.append(el("p",null,"💬 لا رسائل بعد."),
+      el("p","muted","بعد رفع إشعار التحويل سيظهر هنا مع رد المدير."));
+    box.append(empty);return;
+  }
+  messages.forEach(m=>box.append(bubbleFor(m,viewerIsAdmin)));
+  box.lastElementChild?.scrollIntoView({block:"end"});
+}
+async function renderChat(silent=false){
+  const box=$("#chatThread"),msg=$("#chatMsg");
+  if(!getSession()?.access_token){go("account");return;}
+  if(profile?.role==="admin"){go("admin");return;}
+  $("#chatSubState").textContent=subStatusText(subscription);
+  if(!silent&&!box.children.length)box.append(el("p","notice","جارٍ تحميل محادثتك…"));
+  try{
+    if(!myConversationId){
+      const convs=await listConversations();
+      if(convs.length)myConversationId=convs[0].id;
+      else myConversationId=(await ensureMyConversation()).conversation_id;
+    }
+    const messages=await conversationMessages(myConversationId);
+    renderThreadInto(box,messages,false);
+    msg.textContent="";refreshChatBadge();
+  }catch(err){
+    if(!silent){
+      box.innerHTML="";
+      const card=el("div","card glass chat-empty");
+      card.append(el("p",null,"💬 المحادثة تُفعَّل قريباً."),
+        el("p","muted","طلبات الدفع محفوظة كالمعتاد، ويمكنك إرسال الإشعار واتساب من صفحة الدفع."));
+      box.append(card);
+    }
+  }
+  stopChatPolling();
+  chatPollTimer=setInterval(()=>{
+    if($("#screen-chat").classList.contains("active"))renderChat(true);
+    else stopChatPolling();
+  },8000);
+}
+$("#form-chat").onsubmit=async e=>{
+  e.preventDefault();
+  const body=e.target.body.value.trim(),msg=$("#chatMsg");
+  if(!body)return;
+  const btn=e.target.querySelector('button[type="submit"]');
+  btn.disabled=true;btn.textContent="جارٍ الإرسال…";
+  try{
+    if(!myConversationId)myConversationId=(await ensureMyConversation()).conversation_id;
+    await sendChatMessage(myConversationId,body);
+    e.target.body.value="";msg.textContent="";
+    await renderChat(true);
+  }catch(err){msg.className="msg error";msg.textContent=friendly(err);}
+  finally{btn.disabled=false;btn.textContent="إرسال";}
+};
+$("#openChatBtn").onclick=()=>go("chat");
+
+/* ===== محادثات المدير: صندوق وارد + خيط + رد + قبول/رفض ===== */
+async function renderAdminChats(box){
+  const convs=await listConversations();box.innerHTML="";
+  if(!convs.length){adminMsg("لا محادثات بعد — تظهر هنا محادثة كل طالب رفع إشعاراً.");return;}
+  convs.forEach(c=>{
+    const card=el("button","conv-card glass");card.type="button";
+    const top=el("div","conv-top");
+    const nameWrap=el("span");
+    nameWrap.append(el("b",null,c.student_name||"طالب علومك"));
+    if(c.admin_unread>0){
+      const badge=el("span","unread-badge",String(c.admin_unread));
+      nameWrap.append(document.createTextNode(" "),badge);
+    }
+    top.append(nameWrap,el("span","conv-date",chatTime(c.last_message_at)));
+    const statusAr={pending:"⏳ بانتظار المراجعة",approved:"✅ اشتراك نشط",
+      rejected:"مرفوض",expired:"منتهي"};
+    card.append(top,
+      el("div","muted small",[c.college,c.department].filter(Boolean).join(" / ")||
+        "بلا كلية مسجلة"),
+      el("div","conv-last",(c.last_sender_role==="admin"?"أنت: ":"")+
+        (c.last_body||"🧾 إشعار تحويل")),
+      el("div","muted small",c.subscription_id
+        ?"طلب #"+c.subscription_id+" · "+(statusAr[c.subscription_status]||"")+
+          (c.amount?" · "+Number(c.amount).toLocaleString("en-US")+" جنيه":"")+
+          (c.reference?" · رقم العملية "+c.reference:"")
+        :"بلا طلب اشتراك بعد"));
+    card.onclick=()=>renderAdminThread(c);
+    box.append(card);
+  });
+  refreshChatBadge();
+}
+async function renderAdminThread(conv){
+  adminThreadId=conv.id;
+  const box=$("#adminArea");box.innerHTML="";
+  const back=el("button","back","→ كل المحادثات");back.type="button";
+  back.onclick=()=>renderAdmin("chats");
+  box.append(back);
+  const head=el("div","card glass chat-head");
+  const avatar=el("div","avatar chat-avatar",(conv.student_name||"ط").trim().charAt(0));
+  const headText=el("div");
+  headText.append(el("h3",null,conv.student_name||"طالب علومك"),
+    el("p","muted",[conv.college,conv.department].filter(Boolean).join(" / ")||""));
+  head.append(avatar,headText);box.append(head);
+  if(conv.subscription_id){
+    const pay=el("div","card glass");
+    pay.append(el("h3",null,"طلب الاشتراك #"+conv.subscription_id));
+    const lines=el("div","pay-lines");
+    const line=(label,value)=>{
+      const p=el("p");p.append(el("b",null,label+" : "),document.createTextNode(value));
+      lines.append(p);
+    };
+    line("الاسم",conv.student_name||"غير مسجل");
+    line("التاريخ",chatTime(conv.last_message_at)||"غير مسجل");
+    line("المبلغ المحول",conv.amount?Number(conv.amount).toLocaleString("en-US")+" جنيه":"غير مسجل");
+    line("رقم العملية",conv.reference||"غير مسجل");
+    pay.append(lines);
+    if(conv.subscription_status==="pending"){
+      const actions=el("div","thread-actions");
+      [["قبول وتفعيل شهر",true],["رفض",false]].forEach(([label,approve])=>{
+        const b=el("button","btn grad",label);b.type="button";
+        b.onclick=async()=>{b.disabled=true;
+          try{
+            await decidePayment(conv.subscription_id,approve);
+            await sendChatMessage(conv.id,approve
+              ?"✅ تم قبول إشعارك وتفعيل اشتراكك شهراً كاملاً. أهلاً بك في علومك!"
+              :"نعتذر، لم يُقبل الإشعار. راجع بيانات التحويل وأرسل إشعاراً صحيحاً من صفحة الدفع.").catch(()=>{});
+            toast(approve?"تم القبول والتفعيل ✅":"تم الرفض");
+            renderAdmin("chats");
+          }catch(err){adminMsg(friendly(err),true);}};
+        actions.append(b);
+      });
+      pay.append(actions);
+    }
+    box.append(pay);
+  }
+  const thread=el("div","chat-thread");thread.id="adminThread";
+  thread.append(el("p","notice","جارٍ تحميل الرسائل…"));
+  box.append(thread);
+  const form=el("form","chat-compose glass");
+  const ta=el("textarea");ta.rows=2;ta.placeholder="ردّك على الطالب…";
+  ta.setAttribute("aria-label","رد المدير");
+  const send=el("button","btn grad chat-send","إرسال الرد");send.type="submit";
+  form.append(ta,send);box.append(form);
+  const msg=el("p","msg");box.append(msg);
+  const loadThread=async()=>{
+    const messages=await conversationMessages(conv.id);
+    renderThreadInto(thread,messages,true);refreshChatBadge();
+  };
+  try{await loadThread();}
+  catch(err){thread.innerHTML="";thread.append(el("p","notice error",friendly(err)));}
+  form.onsubmit=async e=>{
+    e.preventDefault();const body=ta.value.trim();if(!body)return;
+    send.disabled=true;send.textContent="جارٍ الإرسال…";
+    try{await sendChatMessage(conv.id,body);ta.value="";msg.textContent="";await loadThread();}
+    catch(err){msg.className="msg error";msg.textContent=friendly(err);}
+    finally{send.disabled=false;send.textContent="إرسال الرد";}
+  };
+}
 
 /* ===== بدء التشغيل ===== */
 go("home");

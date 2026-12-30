@@ -1,5 +1,5 @@
 // Exams client: questions come from RPC get_exam_questions (no answers),
-// grading via Edge Function grade-exam on the server. Honest when not configured.
+// grading via grade_exam RPC on the server (Edge Function CORS blocked the APK). Honest when not configured.
 const cfg = () => window.BASHMOHANDIS_CONFIG || {};
 export const examsConfigured = () => Boolean(cfg().supabaseUrl && cfg().supabaseAnonKey);
 function session(){ try{return JSON.parse(localStorage.getItem("session")||"null")}catch{return null} }
@@ -14,5 +14,5 @@ async function call(path, body){
   return data;
 }
 export const getExamQuestions = examId => call("/rest/v1/rpc/get_exam_questions",{p_exam_id:examId});
-export const submitExam = (examId,answers) => call("/functions/v1/grade-exam",{exam_id:examId,answers});
+export const submitExam = (examId,answers) => call("/rest/v1/rpc/grade_exam",{p_exam_id:examId,p_answers:answers});
 export const markLessonComplete = lessonId => call("/rest/v1/rpc/mark_lesson_complete",{p_lesson_id:lessonId});
