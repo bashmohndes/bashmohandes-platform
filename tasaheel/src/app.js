@@ -10,6 +10,8 @@ import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
   from "./services/payments.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const BANKAK_ACCOUNT="9843209", OWNER_PHONE="0115366414", OWNER_WA="249115366414";
+let profile=null, subscription=null, currentPrice=PRICE_SDG;
+let hasChatAccess=false, chatAccessChecked=false, paymentJustSubmitted=false;
 
 /* ===== منع التكبير والنسخ (رادع واجهة، الحقول مستثناة) ===== */
 ["gesturestart","gesturechange","gestureend"].forEach(ev=>
@@ -88,6 +90,14 @@ const NAV_SCREENS={home:"home",academy:"academy",colleges:"academy",college:"aca
 function go(name){
   // لوحة المدير لا تظهر إلا للمدير (دور مؤكد من الخادم)
   if(name==="admin"&&profile?.role!=="admin")name="account";
+  // المشترك المعتمد أو صاحب الطلب المعلّق لا يرى نموذج دفع جديداً.
+  if(name==="payment"&&getSession()?.access_token&&
+     ["approved","pending"].includes(normalizedSubscription(subscription)?.status)){
+    name="account";
+  }
+  // محادثة المدير تظهر فقط بعد إرسال إشعار تحويل أو وجود محادثة سابقة.
+  if(name==="chat"&&profile?.role!=="admin"&&!hasChatAccess)name="account";
+  if(name!=="payment")paymentJustSubmitted=false;
   $$(".screen").forEach(s=>s.classList.toggle("active",s.id==="screen-"+name));
   $$("nav.bottom button").forEach(b=>{
     if(b.dataset.go===NAV_SCREENS[name])b.setAttribute("aria-current","page");
@@ -114,8 +124,10 @@ async function enterWithSession(session,okText){
   saveSession(session);
   if(okText)toast(okText);
   await refreshUserState();
-  const sub=await renderSubscription();
-  if(!sub||sub.status!=="approved")go("payment");else go("home");
+  const sub=normalizedSubscription(await renderSubscription());
+  // المدير والمشترك النشط وصاحب الطلب المعلّق يدخلون مباشرة دون صفحة دفع.
+  if(profile?.role==="admin"||["approved","pending"].includes(sub?.status))go("home");
+  else go("payment");
 }
 (function captureHashSession(){
   if(!location.hash.includes("access_token="))return;
@@ -145,20 +157,83 @@ async function restoreSession(){
   }
   return s;
 }
-let profile=null, subscription=null, currentPrice=PRICE_SDG;
+function normalizedSubscription(raw){
+  if(!raw)return null;
+  const sub={...raw};
+  const expiry=sub.expires_at?new Date(sub.expires_at):null;
+  const validExpiry=expiry&&!Number.isNaN(expiry.getTime());
+  if(sub.status==="approved"&&validExpiry&&expiry.getTime()<=Date.now()){
+    sub.status="expired";sub.days_left=0;sub.expiring_soon=false;
+  }else if(sub.status==="approved"&&validExpiry){
+    sub.days_left=Math.max(0,Math.ceil((expiry.getTime()-Date.now())/86400000));
+    sub.expiring_soon=expiry.getTime()<=Date.now()+3*86400000;
+  }
+  return sub;
+}
+function formatKhartoumDate(iso){
+  if(!iso)return "";
+  const d=new Date(iso);
+  if(Number.isNaN(d.getTime()))return "";
+  return d.toLocaleDateString("ar-SD",{timeZone:"Africa/Khartoum",
+    year:"numeric",month:"long",day:"numeric"});
+}
+function parseAmount(v){
+  const digits=String(v??"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[^0-9]/g,"");
+  return digits?Number(digits):NaN;
+}
+function syncAmountWithPrice(){
+  const input=$('#form-subscribe [name="amount"]');
+  if(!input)return;
+  // القيمة الافتراضية قيمة حقيقية قابلة للإرسال، لا placeholder.
+  // لا نستبدل مبلغاً عدّله الطالب بنفسه إذا تغيّر السعر من الخادم.
+  if(!input.value.trim()||input.dataset.autofilled==="true"){
+    input.value=currentPrice.toLocaleString("en-US");
+    input.dataset.autofilled="true";
+  }
+}
+function updateChatVisibility(){
+  const show=Boolean(getSession()?.access_token)&&profile?.role!=="admin"&&hasChatAccess;
+  const btn=$("#myChatBtn"),sp=$("#myChatSpace");
+  if(btn)btn.hidden=!show;
+  if(sp)sp.hidden=!show;
+  if(!show&&profile?.role!=="admin"&&$("#screen-chat").classList.contains("active"))
+    go("account");
+}
+async function refreshChatAccess(){
+  if(!getSession()?.access_token||profile?.role==="admin"){
+    hasChatAccess=false;chatAccessChecked=true;updateChatVisibility();return false;
+  }
+  const sub=normalizedSubscription(subscription);
+  const submittedPayment=Boolean(sub&&sub.status&&sub.status!=="none");
+  let hasConversation=false;
+  try{
+    const convs=await listConversations();
+    hasConversation=Array.isArray(convs)&&convs.length>0;
+    if(hasConversation&&!myConversationId)myConversationId=convs[0].id;
+  }catch{/* طلب دفع سابق يكفي لإظهار الزر حتى لو تعذّر جلب المحادثات */}
+  hasChatAccess=submittedPayment||hasConversation;
+  chatAccessChecked=true;
+  updateChatVisibility();
+  return hasChatAccess;
+}
 function updateAdminVisibility(){
   const isAdmin=profile?.role==="admin";
   const btn=$("#adminBtn"),sp=$("#adminBtnSpace");
   if(btn)btn.hidden=!isAdmin;
   if(sp)sp.hidden=!isAdmin;
   if(!isAdmin&&$("#screen-admin").classList.contains("active"))go("account");
+  updateChatVisibility();
 }
 async function refreshUserState(){
   const s=getSession();
   const loggedIn=Boolean(s?.access_token);
   $("#authBox").hidden=loggedIn;
   $("#profileBox").hidden=!loggedIn;
-  if(!loggedIn){profile=null;subscription=null;updateAdminVisibility();updateSubChip();return;}
+  if(!loggedIn){
+    profile=null;subscription=null;hasChatAccess=false;chatAccessChecked=false;
+    myConversationId=null;updateAdminVisibility();updateSubChip();updateAccountActions();return;
+  }
   const meta=s.user?.user_metadata||{};
   const name=meta.name||profile?.name||"طالب علومك";
   $("#profileName").textContent=name;
@@ -175,28 +250,87 @@ async function refreshUserState(){
   }catch{/* الملف يُستكمل لاحقاً، لا رسالة خام */}
   updateAdminVisibility();
   await renderSubscription();
+  await refreshChatAccess();
   refreshChatBadge();
 }
-function subStatusText(s){
+function subStatusText(raw){
+  const s=normalizedSubscription(raw);
   if(!s)return "حالة الاشتراك تظهر بعد تسجيل الدخول.";
   const names={none:"لا اشتراك بعد — حوّل وارفع الإشعار للتفعيل",
     pending:"⏳ طلبك قيد مراجعة المدير — يبدأ شهرك من لحظة القبول",
     approved:"✅ اشتراكك نشط",rejected:"رُفض آخر طلب — راجع الإشعار وحاول مجدداً",
     expired:"انتهى اشتراكك — جدّد لفتح المحتوى المدفوع"};
+  const expiry=formatKhartoumDate(s.expires_at);
   return (names[s.status]||"حالة الاشتراك غير معروفة")+
-    (s.expires_at?" · ينتهي في "+new Date(s.expires_at).toLocaleDateString("ar-SD"):"")+
+    (expiry?" · ينتهي في "+expiry:"")+
     (s.days_left!=null&&s.status==="approved"?" · باقي "+s.days_left+" يوماً":"")+
     (s.expiring_soon?" · ⚠️ ينتهي خلال 3 أيام":"");
 }
+function updatePaymentAccess(){
+  const sub=normalizedSubscription(subscription);
+  const restricted=["approved","pending"].includes(sub?.status);
+  $$("[data-payment-flow]").forEach(el=>{el.hidden=restricted;});
+  const card=$("#paymentStatusCard");
+  if(card){
+    card.hidden=!restricted||paymentJustSubmitted;
+    if(restricted){
+      $("#paymentStatusTitle").textContent=sub.status==="approved"
+        ?"✅ اشتراكك نشط":"⏳ طلبك قيد مراجعة المدير";
+      $("#paymentStatusText").textContent=sub.status==="approved"
+        ?"ينتهي في "+formatKhartoumDate(sub.expires_at)+
+          (sub.days_left!=null?" · باقي "+sub.days_left+" يوماً":"")+
+          (sub.expiring_soon?" · ⚠️ ينتهي خلال 3 أيام":"")
+        :"يبدأ شهرك من لحظة قبول المدير. لا حاجة لرفع إشعار جديد الآن.";
+    }
+  }
+  // بطاقة نجاح الإرسال تبقى ظاهرة مرة واحدة بعد رفع الإشعار مباشرة.
+  if(!paymentJustSubmitted){
+    const success=$("#paySuccess");
+    if(success)success.hidden=true;
+  }
+  if(restricted&&$("#screen-payment").classList.contains("active")&&!paymentJustSubmitted)
+    go("account");
+}
+function updateAccountActions(){
+  const sub=normalizedSubscription(subscription);
+  const loggedIn=Boolean(getSession()?.access_token);
+  const restricted=loggedIn&&["approved","pending"].includes(sub?.status);
+  const payBtn=$("#accountPayBtn"),paySpace=$("#accountPaySpace");
+  if(payBtn)payBtn.hidden=restricted;
+  if(paySpace)paySpace.hidden=restricted;
+  const card=$("#accountSubCard");
+  if(card){
+    const show=loggedIn&&sub&&sub.status&&sub.status!=="none";
+    card.hidden=!show;
+    if(show){
+      $("#accountSubTitle").textContent=sub.status==="approved"
+        ?"✅ اشتراكك نشط"
+        :sub.status==="pending"?"⏳ طلبك قيد مراجعة المدير"
+        :sub.status==="expired"?"انتهى اشتراكك":"حالة اشتراكك";
+      $("#accountSubText").textContent=sub.status==="approved"
+        ?"ينتهي في "+formatKhartoumDate(sub.expires_at)+
+          (sub.days_left!=null?" · باقي "+sub.days_left+" يوماً":"")+
+          (sub.expiring_soon?" · ⚠️ ينتهي خلال 3 أيام":"")
+        :sub.status==="pending"
+          ?"يبدأ شهرك من لحظة قبول المدير. لا حاجة لرفع إشعار جديد الآن."
+          :subStatusText(sub);
+    }
+  }
+  updateChatVisibility();
+  updatePaymentAccess();
+}
 function updateSubChip(){
   const chip=$("#subChip"),btn=$("#heroPayBtn");
-  if(subscription?.status==="approved"){
-    chip.textContent="✅ اشتراكك نشط"+(subscription.days_left!=null?" · باقي "+subscription.days_left+" يوماً":"");
-    btn.textContent="اشتراكي";
-  }else if(subscription?.status==="pending"){
+  const sub=normalizedSubscription(subscription);
+  if(sub?.status==="approved"){
+    chip.textContent="✅ اشتراكك نشط"+(sub.days_left!=null?" · باقي "+sub.days_left+" يوماً":"");
+    btn.textContent="اشتراكي";btn.dataset.go="account";
+  }else if(sub?.status==="pending"){
     chip.textContent="⏳ طلب التفعيل قيد المراجعة";btn.textContent="حالة طلبي";
+    btn.dataset.go="account";
   }else{
-    chip.textContent="اشتراك شهري 35,000 جنيه";btn.textContent="فعّل اشتراكك";
+    chip.textContent="اشتراك شهري "+currentPrice.toLocaleString("en-US")+" جنيه";
+    btn.textContent="فعّل اشتراكك";btn.dataset.go="payment";
   }
   updateWaLink();
 }
@@ -205,16 +339,25 @@ async function renderSubscription(){
   if(!getSession()?.access_token){
     subscription=null;
     if(el)el.textContent="سجّل دخولك أو أنشئ حسابك أولاً، ثم حوّل وارفع الإشعار.";
-    updateSubChip();return null;
+    updateSubChip();updateAccountActions();syncAmountWithPrice();return null;
   }
-  try{ subscription=await mySubscription(); }
-  catch{ try{ subscription=await mySubscriptionDirect(); }catch{ subscription=null; } }
+  try{ subscription=normalizedSubscription(await mySubscription()); }
+  catch{
+    try{ subscription=normalizedSubscription(await mySubscriptionDirect()); }
+    catch{ subscription=null; }
+  }
   const price=Number(subscription?.price)||
     Number((await getSettings().catch(()=>[]))[0]?.value?.monthly_price)||PRICE_SDG;
   if(price>0){currentPrice=price;
     $$(".price-val").forEach(e=>e.textContent=price.toLocaleString("en-US")+" جنيه");}
+  syncAmountWithPrice();
   if(el)el.textContent=subStatusText(subscription);
   updateSubChip();
+  updateAccountActions();
+  // إرسال إشعار سابق يفتح زر الرسائل حتى قبل إنشاء محادثة ناجحة.
+  if(subscription?.status&&subscription.status!=="none"&&profile?.role!=="admin"){
+    hasChatAccess=true;chatAccessChecked=true;updateChatVisibility();
+  }
   return subscription;
 }
 function updateWaLink(){
@@ -229,7 +372,11 @@ function updateWaLink(){
   $("#waBtn").href="https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(lines.join("\n"));
 }
 $('#form-subscribe [name="reference"]').addEventListener("input",updateWaLink);
-$('#form-subscribe [name="amount"]').addEventListener("input",updateWaLink);
+$('#form-subscribe [name="amount"]').addEventListener("input",e=>{
+  e.target.dataset.autofilled=
+    parseAmount(e.target.value)===currentPrice?"true":"false";
+  updateWaLink();
+});
 
 /* ===== نسخ رقم الحساب والهاتف فقط ===== */
 $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
@@ -470,7 +617,9 @@ $("#form-reset").onsubmit=async e=>{
   finally{setLoading(form,false);}
 };
 $("#logout").onclick=async()=>{
-  localStorage.removeItem("session");profile=null;subscription=null;updateAdminVisibility();
+  localStorage.removeItem("session");profile=null;subscription=null;
+  hasChatAccess=false;chatAccessChecked=false;paymentJustSubmitted=false;
+  myConversationId=null;updateAdminVisibility();updateAccountActions();
   $("#welcome").textContent="أهلاً بك في علومك ✨";$("#statLevel").textContent="—";
   await refreshUserState();go("account");toast("تم تسجيل الخروج");
 };
@@ -525,11 +674,6 @@ $('#form-subscribe [name="amount"]').addEventListener("blur",e=>{
   const v=parseAmount(e.target.value);
   if(Number.isFinite(v)&&v>0)e.target.value=v.toLocaleString("en-US");
 });
-function parseAmount(v){
-  const digits=String(v??"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
-    .replace(/[^0-9]/g,"");
-  return digits?Number(digits):NaN;
-}
 $("#form-subscribe").onsubmit=async e=>{
   e.preventDefault();const fd=new FormData(e.target),file=fd.get("receipt");
   const amount=parseAmount(fd.get("amount"));
@@ -579,6 +723,8 @@ $("#form-subscribe").onsubmit=async e=>{
       const chat=await startPaymentChat(result.id,chatBody,result.receipt_path);
       myConversationId=chat.conversation_id;chatReady=true;
     }catch{/* المحادثة تُفعَّل بعد تشغيل ملف الإصلاح ٣ */}
+    paymentJustSubmitted=true;
+    hasChatAccess=true;chatAccessChecked=true;updateChatVisibility();
     setPayStep(3);
     $("#paySuccess").hidden=false;
     $("#paySuccessText").textContent=chatReady
@@ -1004,6 +1150,7 @@ go("home");
 load().catch(()=>{$("#searchResults").append(el("p","muted","تعذر تحميل هيكل الكليات."));});
 renderExams().catch(()=>{});
 restoreSession().then(()=>refreshUserState()).catch(()=>{});
+syncAmountWithPrice();
 updateWaLink();
 // PWA service worker only on the website. In the native app the inline
 // script in index.html unregisters any SW and clears caches so the UI

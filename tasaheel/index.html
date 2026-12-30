@@ -98,16 +98,21 @@
  <button class="back" type="button" data-go="home">→ الرئيسية</button>
  <h2 class="screen-title">💳 تفعيل الاشتراك</h2>
  <div class="card glass pay-hero">
-  <div class="pay-amount">35,000 <small>جنيه سوداني / شهر</small></div>
+  <div class="pay-amount"><span class="price-val">35,000 جنيه</span> <small>سوداني / شهر</small></div>
   <p class="muted">يفتح كل الكورسات المدفوعة (90% من المحتوى). يبدأ شهرك من لحظة قبول المدير، وتنبيه قبل الانتهاء بثلاثة أيام.</p>
   <div id="subState" class="sub-state" aria-live="polite">حالة الاشتراك تظهر بعد تسجيل الدخول.</div>
  </div>
- <ol class="steps" id="paySteps" aria-label="خطوات التفعيل">
+ <div class="card glass subscription-status-card" id="paymentStatusCard" hidden>
+  <h3 id="paymentStatusTitle">حالة اشتراكك</h3>
+  <p id="paymentStatusText" aria-live="polite"></p>
+  <button class="btn grad" type="button" data-go="account">العودة إلى حسابي</button>
+ </div>
+ <ol class="steps" id="paySteps" aria-label="خطوات التفعيل" data-payment-flow>
   <li class="step current" data-step="1"><span class="step-dot">١</span>حوّل عبر بنكك</li>
   <li class="step" data-step="2"><span class="step-dot">٢</span>ارفع الإشعار</li>
   <li class="step" data-step="3"><span class="step-dot">٣</span>التفعيل بعد المراجعة</li>
  </ol>
- <div class="card glass trust-card">
+ <div class="card glass trust-card" data-payment-flow>
   <h3>🛡️ تفعيل آمن وواضح</h3>
   <ul class="trust-list">
    <li>✅ إشعارك يصل المدير في <b>محادثة داخل البرنامج</b> وتتابع الرد من قسم «رسائلي».</li>
@@ -115,7 +120,7 @@
    <li>✅ تنبيه قبل انتهاء الاشتراك بثلاثة أيام.</li>
   </ul>
  </div>
- <div class="card glass">
+ <div class="card glass" data-payment-flow>
   <h3>١) حوّل عبر بنكك</h3>
   <div class="copy-row"><div><span class="muted">رقم حساب بنكك</span><b class="copy-val" dir="ltr">9843209</b></div>
    <button class="btn small grad" type="button" data-copy="9843209">نسخ</button></div>
@@ -124,9 +129,14 @@
   <p class="muted">حوّل مبلغ <b class="price-val">35,000 جنيه</b> بالضبط، واحتفظ بصورة إشعار التحويل.</p>
   <p class="warn-box">⚠️ تنبيه: لا تُقبل أي تحويلة ناقصة عن سعر الاشتراك (<b class="price-val">35,000 جنيه</b>). أي مبلغ يُحوَّل ناقصاً لا يُفعِّل الاشتراك، والمنصة غير مسؤولة عنه.</p>
  </div>
- <form id="form-subscribe" class="card glass" novalidate>
+ <form id="form-subscribe" class="card glass" novalidate data-payment-flow>
   <h3>٢) ارفع إشعار التحويل</h3>
-  <label>المبلغ المحوَّل بالجنيه<input name="amount" type="number" inputmode="numeric" min="1" step="1" required placeholder="35000" autocomplete="off"></label>
+  <label>المبلغ المحوَّل بالجنيه
+   <input class="amount-input" name="amount" type="text" inputmode="numeric" required
+    value="35,000" placeholder="مثال: 35,000" autocomplete="off" dir="ltr"
+    aria-describedby="amountHelp" data-autofilled="true">
+   <small class="field-help" id="amountHelp">تمت تعبئة سعر الاشتراك تلقائياً. عدّل الرقم فقط إذا كان المبلغ الذي حوّلته مختلفاً.</small>
+  </label>
   <label>رقم العملية / المرجع<input name="reference" required placeholder="رقم العملية من إشعار بنكك" autocomplete="off"></label>
   <label>صورة إشعار التحويل<input name="receipt" type="file" accept="image/*" required></label>
   <div id="receiptPreviewBox" hidden>
@@ -138,7 +148,7 @@
   </div>
   <p class="muted" id="receiptCheck" aria-live="polite"></p>
   <label class="check"><input name="confirmAmount" type="checkbox" required>
-   أؤكد أنني حوّلت 35,000 جنيه إلى حساب بنكك 9843209</label>
+   أؤكد أنني حوّلت <b class="price-val">35,000 جنيه</b> إلى حساب بنكك 9843209</label>
   <button class="btn grad" type="submit">رفع الإشعار للمراجعة</button>
   <p class="msg" aria-live="polite"></p>
   <p class="muted small">فحص أولي تلقائي لصورة الإشعار (النوع والحجم والتكرار)، والتفعيل النهائي بعد مراجعة المدير للإشعار.</p>
@@ -149,7 +159,7 @@
   <p class="muted" id="paySuccessText">سيصلك رد المدير في محادثتك داخل البرنامج، ويبدأ شهرك من لحظة القبول.</p>
   <button class="btn grad" type="button" id="openChatBtn">💬 فتح محادثتي مع المدير</button>
  </div>
- <div class="card glass">
+ <div class="card glass" data-payment-flow>
   <h3>٣) أو أرسل الإشعار واتساب</h3>
   <p class="muted">لو تعذّر الرفع هنا، أرسل صورة الإشعار واتساب وسنفعّل حسابك بعد المراجعة.</p>
   <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">إرسال الإشعار عبر واتساب</a>
@@ -217,8 +227,12 @@
    <div><h3 id="profileName">طالب علومك</h3><p class="muted" id="profileState"></p>
    <p class="muted" id="profileCollege"></p></div>
   </div>
-  <button class="btn grad" type="button" data-go="payment">💳 اشتراكي والدفع</button><p></p>
-  <button class="btn secondary" type="button" data-go="chat" id="myChatBtn">💬 رسائلي مع المدير <span class="unread-badge" id="chatBadge" hidden></span></button><p></p>
+  <div class="card glass subscription-status-card" id="accountSubCard" hidden>
+   <h3 id="accountSubTitle">حالة اشتراكك</h3>
+   <p id="accountSubText" aria-live="polite"></p>
+  </div>
+  <button class="btn grad" type="button" data-go="payment" id="accountPayBtn">💳 اشتراكي والدفع</button><p id="accountPaySpace"></p>
+  <button class="btn secondary" type="button" data-go="chat" id="myChatBtn" hidden>💬 رسائلي مع المدير <span class="unread-badge" id="chatBadge" hidden></span></button><p id="myChatSpace" hidden></p>
   <button class="btn ghost" type="button" data-go="admin" id="adminBtn" hidden>🛡️ لوحة المدير</button><p id="adminBtnSpace" hidden></p>
   <button class="btn secondary" id="logout" type="button">تسجيل الخروج</button><p></p>
   <button class="btn danger" id="deleteAccount" type="button">حذف الحساب</button>

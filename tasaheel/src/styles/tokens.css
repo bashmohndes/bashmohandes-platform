@@ -254,3 +254,12 @@ legend{font-weight:800;padding:0 8px}
 .status-chip.pending{background:var(--grad-gold)}
 .status-chip.approved{background:linear-gradient(120deg,#22C55E,#0EA5A4)}
 .status-chip.rejected{background:linear-gradient(120deg,#F43F5E,#B91C1C)}
+
+/* ===== علومك 2.4: مبلغ معبأ فعلياً + حالة اشتراك واضحة ===== */
+.amount-input{font-weight:900;font-size:1.18rem;color:var(--ink);
+ background:rgba(34,211,238,.14);border-color:var(--cyan);text-align:center}
+.amount-input::placeholder{color:var(--muted);font-weight:600;font-size:.95rem;opacity:.55}
+.subscription-status-card{border-color:var(--green);text-align:center}
+.subscription-status-card h3{font-weight:900}
+.subscription-status-card p{font-weight:700;margin:6px 0 12px}
+#accountSubCard{border-color:var(--violet)}

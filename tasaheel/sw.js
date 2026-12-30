@@ -1,9 +1,9 @@
-// علومك service worker v5 — network-first so updates appear immediately.
+// علومك service worker v6 — network-first so updates appear immediately.
 // On upgrade from an old cache-first SW: install precaches fresh files
 // (cache:'reload' bypasses HTTP cache), skipWaiting takes over without
 // waiting for clients to close, activate purges every old cache, claims
 // clients and reloads them once so the new UI shows on first launch.
-const C = 'oloumak-v5';
+const C = 'oloumak-v6';
 const ASSETS = ['./', 'index.html', 'src/styles/tokens.css', 'src/structure.json',
   'src/wisdoms.json', 'src/content-catalog.json', 'src/config.js', 'src/app.js',
   'src/services/auth.js', 'src/services/exams.js', 'src/exam-catalog.json',
