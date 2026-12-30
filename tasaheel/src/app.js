@@ -8,6 +8,7 @@ import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
   startPaymentChat, ensureMyConversation, listConversations, conversationMessages,
   sendChatMessage, chatUnreadCount, collegeCourses, courseLessons, getLesson, updateMyCollege }
   from "./services/payments.js";
+import {initEncyclopedia,renderEncHome,renderEncAdmin} from "./encyclopedia.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const BANKAK_ACCOUNT="9843209", OWNER_PHONE="0115366414", OWNER_WA="249115366414";
 let profile=null, subscription=null, currentPrice=PRICE_SDG;
@@ -36,7 +37,7 @@ document.addEventListener("keydown",e=>{
 });
 const inField=e=>e.target.closest("input,textarea,select");
 ["contextmenu","copy","cut","selectstart","dragstart"].forEach(ev=>
-  document.addEventListener(ev,e=>{ if(!inField(e))e.preventDefault(); }));
+  document.addEventListener(ev,e=>{ if(!inField(e)&&!e.target.closest(".enc-allow-copy"))e.preventDefault(); }));
 
 /* ===== رسائل عربية هادئة — لا أخطاء خام للطالب ===== */
 function friendly(err){
@@ -86,7 +87,8 @@ themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme!=="light");
 
 /* ===== التنقل بين الصفحات ===== */
 const NAV_SCREENS={home:"home",academy:"academy",colleges:"academy",college:"academy",
-  progress:"progress",account:"account",payment:"account",admin:"account",chat:"account"};
+  progress:"progress",account:"account",payment:"account",admin:"account",chat:"account",
+  encyclopedia:"home","enc-specialties":"home","enc-terms":"home","enc-term":"home","enc-quiz":"home"};
 function go(name){
   // لوحة المدير لا تظهر إلا للمدير (دور مؤكد من الخادم)
   if(name==="admin"&&profile?.role!=="admin")name="account";
@@ -109,6 +111,7 @@ function go(name){
   if(name==="payment")renderSubscription();
   if(name==="admin")renderAdmin(currentAdminTab);
   if(name==="chat")renderChat();
+  if(name==="encyclopedia")renderEncHome();
 }
 $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 
@@ -990,7 +993,9 @@ async function renderAdmin(tab){
   }
   const box=adminMsg("جارٍ التحميل من الخادم…");
   try{
-    if(tab==="chats"){
+    if(tab==="encyclopedia"){
+      await renderEncAdmin(box);
+    }else if(tab==="chats"){
       await renderAdminChats(box);
     }else if(tab==="students"){
       const rows=await adminStudents();box.innerHTML="";
@@ -1313,6 +1318,7 @@ async function renderAdminThread(conv){
   };
 }
 
+initEncyclopedia({go,toast,friendly,isAdmin:()=>profile?.role==="admin"});
 /* ===== بدء التشغيل ===== */
 go("home");
 load().catch(()=>{$("#searchResults").append(el("p","muted","تعذر تحميل هيكل الكليات."));});

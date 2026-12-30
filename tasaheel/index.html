@@ -56,6 +56,10 @@
   <div class="stat glass"><b>75</b><span>قسماً</span></div>
   <div class="stat glass"><b>10%</b><span>محتوى مجاني</span></div>
  </div>
+ <button type="button" class="enc-home-entry glass" data-go-enc>
+  <span class="enc-ico">📚</span><span><b>الموسوعات العلمية المجانية</b>
+  <span class="muted">طبية · هندسية · أدبية وإدارية — مجاناً لكل حساب مسجل</span></span>
+  <span class="chip">مجاني</span></button>
  <div class="card glass wisdom"><span class="badge">💡 حكمة اليوم</span>
   <p lang="en" id="wisdomEn"></p><p id="wisdomAr" class="muted"></p></div>
  <label class="search-label">ابحث في الكليات والأقسام
@@ -70,6 +74,10 @@
   <button type="button" role="tab" data-tab="free" aria-selected="false">المجانية</button>
   <button type="button" role="tab" data-tab="wisdom" aria-selected="false">الحِكَم</button>
  </div>
+ <button type="button" class="enc-home-entry glass" data-go-enc>
+  <span class="enc-ico">📚</span><span><b>الموسوعات العلمية المجانية</b>
+  <span class="muted">مراجع مصطلحات طبية وهندسية وأدبية — دون اشتراك</span></span>
+  <span class="chip">مجاني</span></button>
  <div id="tab-paid"></div><div id="tab-free" hidden></div><div id="tab-wisdom" hidden></div>
 </section>
 
@@ -83,6 +91,30 @@
  <div id="collegeDetail"></div>
 </section>
 
+
+<section class="screen" id="screen-encyclopedia">
+ <button class="back" type="button" data-go="home">→ الرئيسية</button>
+ <h2 class="screen-title">📚 الموسوعات العلمية المجانية</h2>
+ <div id="encHome"></div>
+</section>
+<section class="screen" id="screen-enc-specialties">
+ <button class="back" type="button" id="encSpecsBack">→ الموسوعات</button>
+ <h2 class="screen-title" id="encSpecsTitle"></h2>
+ <div id="encSpecs"></div>
+</section>
+<section class="screen" id="screen-enc-terms">
+ <button class="back" type="button" id="encTermsBack">→ رجوع</button>
+ <div id="encTerms"></div>
+</section>
+<section class="screen" id="screen-enc-term">
+ <button class="back" type="button" id="encTermBack">→ رجوع للمصطلحات</button>
+ <div id="encTerm"></div>
+</section>
+<section class="screen" id="screen-enc-quiz">
+ <button class="back" type="button" id="encQuizBack">→ الموسوعات</button>
+ <h2 class="screen-title">📝 اختبار المصطلحات</h2>
+ <div id="encQuiz"></div>
+</section>
 <section class="screen" id="screen-progress">
  <h2 class="screen-title">📈 تقدمي</h2>
  <div class="card glass"><div class="row"><h3>نسبة التقدم</h3><b id="progressPct">0%</b></div>
@@ -265,6 +297,7 @@
   <button type="button" data-admin="content" aria-selected="false">المحتوى</button>
   <button type="button" data-admin="exams" aria-selected="false">الامتحانات</button>
   <button type="button" data-admin="price" aria-selected="false">السعر والحكم</button>
+  <button type="button" data-admin="encyclopedia" aria-selected="false">الموسوعات</button>
  </div>
  <div id="adminArea" aria-live="polite"></div>
 </section>

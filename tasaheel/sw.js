@@ -1,13 +1,16 @@
-// علومك service worker v7 — network-first so updates appear immediately.
+// علومك service worker v8 — + الموسوعات المجانية (حزم مصطلحات تعمل دون اتصال) — network-first so updates appear immediately.
 // On upgrade from an old cache-first SW: install precaches fresh files
 // (cache:'reload' bypasses HTTP cache), skipWaiting takes over without
 // waiting for clients to close, activate purges every old cache, claims
 // clients and reloads them once so the new UI shows on first launch.
-const C = 'oloumak-v7';
+const C = 'oloumak-v8';
 const ASSETS = ['./', 'index.html', 'src/styles/tokens.css', 'src/structure.json',
   'src/wisdoms.json', 'src/content-catalog.json', 'src/config.js', 'src/app.js',
   'src/services/auth.js', 'src/services/exams.js', 'src/exam-catalog.json',
-  'src/services/payments.js', 'manifest.webmanifest', 'icon.svg',
+  'src/services/payments.js', 'src/encyclopedia.js',
+  'src/encyclopedia-sources.json', 'src/encyclopedia-medical.json',
+  'src/encyclopedia-engineering.json', 'src/encyclopedia-humanities.json',
+  'manifest.webmanifest', 'icon.svg',
   'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

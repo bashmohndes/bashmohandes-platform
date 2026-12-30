@@ -268,3 +268,83 @@ legend{font-weight:800;padding:0 8px}
 .auth-help .btn{flex:1;min-width:140px}
 .dept-open{cursor:pointer;font:inherit;border:1px solid var(--border)}
 .notice.ok{border-inline-start-color:var(--green)}
+
+/* ===== علومك 2.6: الموسوعات العلمية المجانية (طبية/هندسية/أدبية) ===== */
+/* استثناء النسخ الوحيد: داخل بطاقة المصطلح/المقارنة فقط، بقية التطبيق كما هو */
+.enc-allow-copy,.enc-allow-copy *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.enc-home-entry{display:flex;align-items:center;gap:12px;width:100%;text-align:start;
+ padding:16px;margin:12px 0;cursor:pointer;font-family:inherit;color:var(--ink);
+ position:relative;overflow:hidden}
+.enc-home-entry::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--grad)}
+.enc-home-entry>span:nth-child(2){flex:1;min-width:0}
+.enc-home-entry b{display:block;font-size:1.05rem;font-weight:900}
+.enc-home-entry .muted{display:block;font-size:.85rem;font-weight:700}
+.enc-home-entry .chip{margin:0;flex:0 0 auto}
+.enc-home-entry:active,.enc-card:active,.enc-term:active{transform:scale(.985)}
+.enc-ico{font-size:1.9rem;line-height:1.2;flex:0 0 auto}
+.enc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.enc-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+ padding:18px 14px;text-align:start;cursor:pointer;font-family:inherit;color:var(--ink);
+ width:100%;min-height:132px;transition:transform .12s ease,border-color .12s ease}
+.enc-card:hover,.enc-term:hover,.enc-home-entry:hover{border-color:var(--cyan)}
+.enc-card b{font-size:1.02rem;font-weight:900;line-height:1.45}
+.enc-card .muted{font-size:.8rem;font-weight:700}
+.enc-card .chip{margin:auto 0 0}
+.enc-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.enc-actions .btn{flex:1 1 auto}
+.enc-actions select{flex:2 1 180px;width:auto;margin:0}
+.enc-daily{margin-top:10px}
+.enc-term-list{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.enc-term{display:flex;align-items:center;gap:10px;width:100%;text-align:start;
+ padding:13px 15px;cursor:pointer;font-family:inherit;color:var(--ink);
+ transition:transform .12s ease,border-color .12s ease}
+.enc-term-main{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.enc-term-main b{font-size:1.02rem;font-weight:900;overflow-wrap:anywhere}
+.enc-term-main .chip{margin:0}
+.enc-term-ar{display:block;width:100%;color:var(--muted);font-weight:700;font-size:.92rem}
+.enc-fav-ico{flex:0 0 auto;font-size:1.15rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip-row .chip{margin:0}
+button.chip{border:1.5px solid var(--line);background:rgba(127,140,220,.12);color:var(--ink);
+ font-family:inherit;cursor:pointer;min-height:40px;padding:4px 15px}
+button.chip.on{background:var(--grad);color:#fff;border-color:transparent;
+ box-shadow:0 6px 16px rgba(139,92,246,.4)}
+.chip.small{font-size:.72rem;padding:2px 10px}
+.enc-ar-big{font-size:1.35rem;font-weight:900;margin:2px 0 6px;
+ background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.enc-row{padding:10px 0;border-bottom:1px dashed var(--line)}
+.enc-row:last-of-type{border-bottom:0}
+.enc-row>span{font-size:.82rem;font-weight:800}
+.enc-row p{margin:3px 0 0;overflow-wrap:anywhere}
+.enc-formula{font-weight:900;font-size:1.08rem;text-align:center;padding:12px;
+ border:1.5px solid var(--cyan);border-radius:14px;background:rgba(34,211,238,.1);
+ overflow-x:auto;white-space:nowrap}
+.enc-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.enc-compare>div{padding:12px;border:1.5px solid var(--line);border-radius:14px;
+ background:rgba(127,140,220,.08);min-width:0}
+.enc-compare p{margin:5px 0 0;overflow-wrap:anywhere}
+.enc-quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.enc-quiz-opts .btn{height:auto;min-height:56px;padding:10px 12px;white-space:normal;line-height:1.5}
+.enc-admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;
+ padding:11px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.enc-admin-row:last-child{border-bottom:0}
+.enc-admin-row>span{min-width:0;overflow-wrap:anywhere}
+.enc-admin-row .enc-actions{margin:0}
+.enc-admin-row .chip{margin:0}
+.enc-import{cursor:pointer}
+.enc-login{text-align:center;padding:26px 18px}
+.enc-login .enc-ico{display:block;font-size:2.6rem;margin-bottom:8px}
+.enc-login .btn{margin-top:14px}
+#encAdminForm textarea,#encTerm textarea{width:100%;min-height:52px;border-radius:14px;
+ padding:12px 14px;margin:5px 0 4px;font-family:inherit;font-size:1rem;resize:vertical;
+ background:rgba(127,140,220,.1);color:var(--ink);border:1.5px solid var(--line);outline:none}
+#encAdminForm textarea:focus,#encTerm textarea:focus{border-color:var(--cyan);
+ box-shadow:0 0 0 3px rgba(34,211,238,.25)}
+.msg.err{color:var(--danger)}
+.msg.ok{color:var(--green)}
+@media (max-width:480px){
+ .enc-card{min-height:118px;padding:14px 12px}
+ .enc-compare,.enc-quiz-opts{grid-template-columns:1fr}
+ .enc-actions .btn{flex:1 1 42%}
+ .enc-home-entry .chip{display:none}
+}
