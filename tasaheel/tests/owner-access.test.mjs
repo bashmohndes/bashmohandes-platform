@@ -121,10 +121,10 @@ ok(sql.includes("log_owner_attempt") && sql.includes("security definer"), "fix-7
 ok(sql.includes("denied_not_admin") && sql.includes("idle_timeout"), "fix-7 result whitelist");
 
 // Versions
-ok(read("../sw.js").includes("oloumak-v13"), "SW v13");
+ok(read("../sw.js").includes("oloumak-v14"), "SW v14");
 ok(read("../sw.js").includes("src/owner-access.js"), "SW precaches owner-access");
 const gradle = read("../android/app/build.gradle");
-ok(/versionCode 13\b/.test(gradle) && gradle.includes('versionName "3.1"'), "version 3.1/13");
+ok(/versionCode 14\b/.test(gradle) && gradle.includes('versionName "3.2"'), "version 3.2/14");
 
 console.log(`owner-access tests: ${n}/${n} passed`);
 

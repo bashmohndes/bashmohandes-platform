@@ -76,7 +76,22 @@ ok(index.includes("viewport-fit=cover"), "viewport-fit cover");
 const sql = read("../supabase/fix-oloumak-6.sql");
 ok(sql.includes("has_college_access"), "fix-6 college access function");
 ok(sql.includes("content_progress"), "fix-6 progress function");
-ok(read("../sw.js").includes("oloumak-v13"), "SW v13");
-ok(read("../android/app/build.gradle").includes("versionCode 13"), "versionCode 13");
+ok(read("../sw.js").includes("oloumak-v14"), "SW v14");
+ok(read("../android/app/build.gradle").includes("versionCode 14"), "versionCode 14");
 
 console.log(`restructure tests: ${n}/${n} passed, total items ${total}`);
+
+// 7. Batch 1 (3.2): Medicine completed to 700, total 3442, counts file honest.
+{
+  const counts = readJson("../src/content-counts.json");
+  ok(counts.total === 3442, `counts total 3442 (got ${counts.total})`);
+  ok(counts.per_college["الطب والجراحة"] === 700,
+    `medicine 700 (got ${counts.per_college["الطب والجراحة"]})`);
+  ok(total === counts.total, "pack total matches counts file");
+  ok(perCollege["الطب والجراحة"] === 700, "medicine pack count 700");
+  const deptSum = Object.entries(counts.per_department)
+    .filter(([k]) => k.startsWith("الطب والجراحة|"))
+    .reduce((a, [, v]) => a + v, 0);
+  ok(deptSum === 700, `medicine department counts sum 700 (got ${deptSum})`);
+  console.log(`batch1: medicine 700/700, total ${counts.total}`);
+}

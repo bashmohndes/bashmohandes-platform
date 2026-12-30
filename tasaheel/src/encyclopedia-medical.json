@@ -26062,6 +26062,3809 @@
    "verification": "reviewed",
    "added": "2026-12-30",
    "reviewed": "2026-12-30"
+  },
+  {
+   "en": "First-pass effect",
+   "ar": "تأثير المرور الأول",
+   "def_en": "The reduction in the amount of an orally absorbed drug that reaches the systemic circulation because the gut wall and liver metabolize part of it first.",
+   "exp_ar": "عند ابتلاع الدواء يمرّ جزء منه عبر الأمعاء ثم الكبد قبل وصوله إلى الدم العام، فيتكسّر بعضه مبكراً وتقلّ الكمية الفعّالة التي تصل إلى بقية الجسم.",
+   "ex_en": "A tablet may produce a weaker effect than the same medicine given intravenously because much of it is broken down during its first passage through the liver.",
+   "ex_ar": "قد يكون تأثير القرص أضعف من الدواء نفسه إذا أُعطي وريدياً، لأن الكبد يكسّر جزءاً كبيراً منه في مروره الأول.",
+   "syn": [
+    "presystemic metabolism"
+   ],
+   "ant": [],
+   "related": [
+    "oral bioavailability",
+    "hepatic metabolism",
+    "portal circulation"
+   ],
+   "specialty": "علم الأدوية",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "علم الأدوية",
+   "type": "concept"
+  },
+  {
+   "en": "Potency",
+   "ar": "القدرة الدوائية",
+   "def_en": "A measure of how much of a drug is needed to produce a given effect; a more potent drug achieves that effect at a lower amount.",
+   "exp_ar": "تصف القدرة الدوائية كمية الدواء اللازمة لإحداث أثر معين، فكلما قلّت الكمية المطلوبة كان الدواء أقوى من هذه الناحية، دون أن يعني ذلك بالضرورة أنه الأفضل علاجياً.",
+   "ex_en": "Two pain relievers can ease pain equally well, but the one that works at a much smaller amount is described as more potent.",
+   "ex_ar": "قد يخفف مسكّنان الألم بالدرجة نفسها، لكن الذي يعمل بكمية أصغر بكثير يوصف بأن قدرته الدوائية أعلى.",
+   "syn": [
+    "strength per dose"
+   ],
+   "ant": [],
+   "related": [
+    "dose-response curve",
+    "efficacy",
+    "receptor affinity"
+   ],
+   "specialty": "علم الأدوية",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "علم الأدوية",
+   "type": "concept"
+  },
+  {
+   "en": "Efficacy",
+   "ar": "النجاعة الدوائية",
+   "def_en": "The maximum effect a drug can produce when its receptors are fully engaged, regardless of how much drug is required.",
+   "exp_ar": "النجاعة هي سقف التأثير الذي يستطيع الدواء بلوغه مهما زدنا كميته، وهي تختلف عن القدرة التي تتعلق بالكمية اللازمة فقط.",
+   "ex_en": "A partial agonist may occupy every receptor yet still fail to match the full response produced by a complete agonist, showing its lower efficacy.",
+   "ex_ar": "قد يشغل الناهض الجزئي جميع المستقبلات ومع ذلك لا يبلغ الاستجابة الكاملة للناهض التام، وهذا يبيّن أن نجاعته أقل.",
+   "syn": [
+    "maximal effect"
+   ],
+   "ant": [],
+   "related": [
+    "potency",
+    "partial agonist",
+    "dose-response curve"
+   ],
+   "specialty": "علم الأدوية",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "علم الأدوية",
+   "type": "concept"
+  },
+  {
+   "en": "Drug clearance",
+   "ar": "التصفية الدوائية",
+   "def_en": "The volume of plasma cleared of a drug per unit time, expressing how efficiently the body eliminates that drug.",
+   "exp_ar": "تعبّر التصفية عن سرعة تخلّص الجسم من الدواء، وتُقاس بحجم البلازما الذي يُنقّى منه في وحدة الزمن، وترتفع عادة عندما تعمل الكلى أو الكبد بكفاءة عالية.",
+   "ex_en": "When kidney function falls, a drug removed mainly in urine is cleared more slowly and can accumulate if the regimen is unchanged.",
+   "ex_ar": "عندما تتراجع وظيفة الكلى يتباطأ التخلص من دواء يُطرح أساساً في البول، وقد يتراكم إذا بقي نظام إعطائه كما هو.",
+   "syn": [
+    "elimination clearance"
+   ],
+   "ant": [],
+   "related": [
+    "half-life",
+    "renal excretion",
+    "hepatic metabolism"
+   ],
+   "specialty": "علم الأدوية",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "علم الأدوية",
+   "type": "definition"
+  },
+  {
+   "en": "Volume of distribution",
+   "ar": "حجم التوزيع",
+   "def_en": "A theoretical volume relating the total amount of drug in the body to its concentration in plasma, indicating how widely the drug spreads into tissues.",
+   "exp_ar": "هو حجم افتراضي يربط كمية الدواء في الجسم بتركيزه في البلازما؛ فإذا كان كبيراً دلّ ذلك على أن الدواء يغادر الدم ويتوزع بعمق في الأنسجة والدهون.",
+   "ex_en": "A fat-soluble medicine may show a low blood level soon after dosing because much of it has moved into body fat, giving a large volume of distribution.",
+   "ex_ar": "قد يظهر مستوى منخفض لدواء ذوّاب في الدهون في الدم بعد إعطائه بوقت قصير، لأن جزءاً كبيراً منه انتقل إلى دهون الجسم، فيكون حجم توزيعه كبيراً.",
+   "syn": [
+    "apparent volume of distribution"
+   ],
+   "ant": [],
+   "related": [
+    "plasma concentration",
+    "lipid solubility",
+    "tissue binding"
+   ],
+   "specialty": "علم الأدوية",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "علم الأدوية",
+   "type": "definition"
+  },
+  {
+   "en": "Loading dose",
+   "ar": "الجرعة التحميلية",
+   "def_en": "An initial larger amount of a drug given to reach the desired blood concentration quickly, before smaller maintenance amounts follow.",
+   "exp_ar": "تُعطى في بداية العلاج كمية أكبر نسبياً للوصول سريعاً إلى المستوى المطلوب في الدم، ثم تُتبع بكميات أصغر للمحافظة على ذلك المستوى.",
+   "ex_en": "In a serious infection, clinicians may start with a loading dose so effective levels are reached on the first day rather than after several days.",
+   "ex_ar": "في عدوى خطيرة قد يبدأ الأطباء بجرعة تحميلية حتى تُبلغ المستويات الفعّالة في اليوم الأول بدل انتظار عدة أيام.",
+   "syn": [
+    "initial dose"
+   ],
+   "ant": [
+    "maintenance dose"
+   ],
+   "related": [
+    "steady state",
+    "half-life",
+    "maintenance dose"
+   ],
+   "specialty": "علم الأدوية",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "علم الأدوية",
+   "type": "application"
+  },
+  {
+   "en": "Nonsteroidal anti-inflammatory drug",
+   "ar": "دواء مضاد للالتهاب غير ستيرويدي",
+   "abbr": "NSAID",
+   "def_en": "A medicine that reduces pain, fever, and inflammation by blocking enzymes that produce prostaglandins, without being a steroid.",
+   "exp_ar": "دواء يخفف الألم والحمى والالتهاب عن طريق منع إنزيمات تصنع البروستاغلاندينات، وهو ليس من الستيرويدات، وقد يهيّج المعدة عند بعض الأشخاص.",
+   "ex_en": "A patient with a sprained ankle may use an NSAID for a few days to lessen swelling and pain while resting the joint.",
+   "ex_ar": "قد يستخدم مريض التواء الكاحل دواءً مضاداً للالتهاب غير ستيرويدي لبضعة أيام لتخفيف التورم والألم مع إراحة المفصل.",
+   "syn": [
+    "NSAID"
+   ],
+   "ant": [
+    "corticosteroid"
+   ],
+   "related": [
+    "prostaglandin",
+    "cyclooxygenase",
+    "gastric irritation"
+   ],
+   "specialty": "علم الأدوية",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "علم الأدوية",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Partial agonist",
+   "ar": "الناهض الجزئي",
+   "def_en": "A drug that binds a receptor and activates it, but produces a smaller maximum response than a full agonist even when all receptors are occupied.",
+   "exp_ar": "يرتبط هذا الدواء بالمستقبل وينشّطه جزئياً، فيعطي استجابة قصوى أضعف من الناهض التام، وقد يخفف في الوقت نفسه تأثير ناهض أقوى إذا وُجد معه.",
+   "ex_en": "Because a partial agonist both stimulates weakly and blocks stronger stimulation, it can steady receptor activity rather than switching it fully on.",
+   "ex_ar": "لأن الناهض الجزئي يحفّز بضعف ويمنع التحفيز الأقوى في آن واحد، فإنه يستطيع تثبيت نشاط المستقبل بدل تشغيله بالكامل.",
+   "syn": [
+    "mixed agonist-antagonist"
+   ],
+   "ant": [
+    "full agonist"
+   ],
+   "related": [
+    "receptor",
+    "efficacy",
+    "antagonist"
+   ],
+   "specialty": "علم الأدوية",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "علم الأدوية",
+   "type": "term"
+  },
+  {
+   "en": "Therapeutic window",
+   "ar": "النافذة العلاجية",
+   "def_en": "The range of drug concentrations between the minimum level that helps and the level at which harmful effects become likely.",
+   "exp_ar": "هي المجال الآمن نسبياً لتركيز الدواء في الدم، بين حدّ أدنى لا يتحقق دونه النفع وحدّ أعلى تبدأ عنده الأضرار بالظهور.",
+   "ex_en": "For a medicine with a narrow therapeutic window, blood levels are checked regularly so treatment stays helpful without becoming toxic.",
+   "ex_ar": "في دواء ذي نافذة علاجية ضيقة تُفحص مستويات الدم بانتظام حتى يبقى العلاج نافعاً دون أن يصبح ساماً.",
+   "syn": [
+    "therapeutic range"
+   ],
+   "ant": [],
+   "related": [
+    "toxicity",
+    "blood level monitoring",
+    "therapeutic index"
+   ],
+   "specialty": "علم الأدوية",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "علم الأدوية",
+   "type": "application"
+  },
+  {
+   "en": "Medical prefix",
+   "ar": "البادئة الطبية",
+   "def_en": "A word part placed at the beginning of a medical term that modifies its meaning, often indicating number, position, or direction.",
+   "exp_ar": "جزء يُضاف إلى بداية المصطلح الطبي فيغيّر معناه، وغالباً يدل على العدد أو الموضع أو الاتجاه، مثل بادئة تعني فوق وأخرى تعني تحت.",
+   "ex_en": "In the word hypertension, the prefix hyper- signals that the blood pressure is above the usual range.",
+   "ex_ar": "في كلمة ارتفاع ضغط الدم تدل البادئة التي تعني الزيادة على أن الضغط أعلى من المجال المعتاد.",
+   "syn": [
+    "prefix"
+   ],
+   "ant": [],
+   "related": [
+    "suffix",
+    "word root",
+    "combining form"
+   ],
+   "specialty": "المصطلحات الطبية",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "المصطلحات الطبية",
+   "type": "term"
+  },
+  {
+   "en": "Medical suffix",
+   "ar": "اللاحقة الطبية",
+   "def_en": "A word part added to the end of a medical term that usually indicates a condition, procedure, or specialty.",
+   "exp_ar": "جزء يُلحق بنهاية المصطلح ويدل غالباً على حالة مرضية أو إجراء أو تخصص، فلاحقة الالتهاب مثلاً تختلف عن لاحقة الاستئصال.",
+   "ex_en": "The ending -itis in tonsillitis tells the reader that the tonsils are inflamed rather than removed.",
+   "ex_ar": "تدل لاحقة الالتهاب في كلمة التهاب اللوزتين على أن اللوزتين ملتهبتان لا مستأصلتان.",
+   "syn": [
+    "suffix"
+   ],
+   "ant": [],
+   "related": [
+    "prefix",
+    "word root",
+    "combining form"
+   ],
+   "specialty": "المصطلحات الطبية",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "المصطلحات الطبية",
+   "type": "term"
+  },
+  {
+   "en": "Combining form",
+   "ar": "الصيغة التركيبية الطبية",
+   "def_en": "A word root joined with a vowel, usually o, so it can connect smoothly with another root or a suffix.",
+   "exp_ar": "هي جذر الكلمة مضافاً إليه حرف علة، غالباً حرف o، ليسهل وصله بجذر آخر أو بلاحقة عند بناء مصطلح طويل.",
+   "ex_en": "In cardiology, cardio- is the combining form that links the idea of the heart to the suffix meaning study.",
+   "ex_ar": "في مصطلح علم القلب تكون الصيغة التركيبية هي الجزء الذي يربط معنى القلب بلاحقة الدراسة.",
+   "syn": [
+    "combining vowel form"
+   ],
+   "ant": [],
+   "related": [
+    "word root",
+    "prefix",
+    "suffix"
+   ],
+   "specialty": "المصطلحات الطبية",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "المصطلحات الطبية",
+   "type": "concept"
+  },
+  {
+   "en": "Eponym",
+   "ar": "المصطلح المنسوب",
+   "def_en": "A medical term named after a person, place, or thing rather than describing the structure or disease directly.",
+   "exp_ar": "مصطلح طبي يحمل اسم شخص أو مكان بدل أن يصف العضو أو المرض وصفاً مباشراً، ولذلك يحتاج الطالب إلى حفظ معناه كما هو.",
+   "ex_en": "Parkinson disease is an eponym, so its name alone does not explain the tremor and stiffness it causes.",
+   "ex_ar": "داء باركنسون مصطلح منسوب إلى شخص، ولذلك لا يشرح اسمه وحده الرعاش والتصلب اللذين يسببهما.",
+   "syn": [
+    "named term"
+   ],
+   "ant": [],
+   "related": [
+    "medical terminology",
+    "descriptive term"
+   ],
+   "specialty": "المصطلحات الطبية",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "المصطلحات الطبية",
+   "type": "term"
+  },
+  {
+   "en": "Cardiomegaly",
+   "ar": "تضخم القلب",
+   "def_en": "Enlargement of the heart, usually detected on imaging and often reflecting long-standing strain on the heart muscle.",
+   "exp_ar": "كبر حجم القلب عن المعتاد، ويُكتشف غالباً بالتصوير، وقد يعكس إجهاداً طويل الأمد لعضلة القلب بسبب ضغط أو مرض صمامي.",
+   "ex_en": "A chest X-ray showing cardiomegaly prompted the team to look for untreated high blood pressure.",
+   "ex_ar": "دفع ظهور تضخم القلب في صورة الصدر الشعاعية الفريقَ إلى البحث عن ارتفاع ضغط دم غير معالج.",
+   "syn": [
+    "enlarged heart"
+   ],
+   "ant": [
+    "microcardia"
+   ],
+   "related": [
+    "chest X-ray",
+    "heart failure",
+    "hypertrophy"
+   ],
+   "specialty": "المصطلحات الطبية",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "المصطلحات الطبية",
+   "type": "term"
+  },
+  {
+   "en": "Nephrectomy",
+   "ar": "استئصال الكلية",
+   "def_en": "Surgical removal of a kidney, performed for reasons such as a tumour, severe damage, or donation for transplantation.",
+   "exp_ar": "عملية جراحية تُزال فيها كلية كاملة، وقد تُجرى بسبب ورم أو تلف شديد أو للتبرع بها لزراعتها في مريض آخر.",
+   "ex_en": "After nephrectomy for a kidney tumour, the remaining kidney usually takes over most of the filtering work.",
+   "ex_ar": "بعد استئصال كلية بسبب ورم، تتولى الكلية المتبقية عادة معظم عمل الترشيح.",
+   "syn": [
+    "kidney removal"
+   ],
+   "ant": [],
+   "related": [
+    "kidney",
+    "transplantation",
+    "urology"
+   ],
+   "specialty": "المصطلحات الطبية",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "المصطلحات الطبية",
+   "type": "term"
+  },
+  {
+   "en": "Hematuria",
+   "ar": "البيلة الدموية",
+   "def_en": "The presence of blood in the urine, which may be visible to the eye or detected only by laboratory testing.",
+   "exp_ar": "وجود دم في البول، وقد يُرى بالعين فيتغير لون البول إلى الوردي أو الأحمر، أو لا يُكتشف إلا بفحص المختبر.",
+   "ex_en": "Pink urine after a urinary stone episode is an example of visible hematuria that needs medical evaluation.",
+   "ex_ar": "البول الوردي بعد نوبة حصاة بولية مثال على بيلة دموية ظاهرة تحتاج إلى تقييم طبي.",
+   "syn": [
+    "blood in urine"
+   ],
+   "ant": [],
+   "related": [
+    "urinalysis",
+    "urinary stone",
+    "bladder"
+   ],
+   "specialty": "المصطلحات الطبية",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "المصطلحات الطبية",
+   "type": "term"
+  },
+  {
+   "en": "Dysphagia",
+   "ar": "عسر البلع",
+   "def_en": "Difficulty swallowing food, liquid, or saliva, which can arise from problems in the mouth, throat, or oesophagus.",
+   "exp_ar": "صعوبة في بلع الطعام أو الشراب أو اللعاب، وقد تنشأ من مشكلة في الفم أو الحلق أو المريء، وتزداد خطورتها إذا دخل الطعام إلى مجرى الهواء.",
+   "ex_en": "An older man who coughs whenever he drinks water may have dysphagia and needs a swallowing assessment before eating normally.",
+   "ex_ar": "رجل مسن يسعل كلما شرب الماء قد يكون لديه عسر بلع ويحتاج إلى تقييم للبلع قبل أن يأكل بصورة طبيعية.",
+   "syn": [
+    "swallowing difficulty"
+   ],
+   "ant": [
+    "normal swallowing"
+   ],
+   "related": [
+    "oesophagus",
+    "aspiration",
+    "speech therapy"
+   ],
+   "specialty": "المصطلحات الطبية",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "المصطلحات الطبية",
+   "type": "term"
+  },
+  {
+   "en": "Nil per os",
+   "ar": "الامتناع عن الأكل والشرب",
+   "abbr": "NPO",
+   "def_en": "A medical instruction meaning nothing should be taken by mouth, commonly used before surgery or certain tests.",
+   "exp_ar": "تعليمات طبية تعني منع تناول أي طعام أو شراب عن طريق الفم، وتُستخدم غالباً قبل العمليات الجراحية أو بعض الفحوص.",
+   "ex_en": "The patient was kept nil per os overnight so the stomach would be empty before morning surgery.",
+   "ex_ar": "بقي المريض ممتنعاً عن الأكل والشرب طوال الليل حتى تكون معدته فارغة قبل جراحة الصباح.",
+   "syn": [
+    "nothing by mouth"
+   ],
+   "ant": [],
+   "related": [
+    "preoperative fasting",
+    "anaesthesia",
+    "aspiration"
+   ],
+   "specialty": "المصطلحات الطبية",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "المصطلحات الطبية",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Flagellum",
+   "ar": "السوط البكتيري",
+   "def_en": "A long whip-like appendage that rotates to propel many bacteria through liquid environments.",
+   "exp_ar": "زائدة طويلة تشبه السوط تدور لتدفع البكتيريا وتساعدها على السباحة في السوائل نحو الغذاء أو بعيداً عن المواد الضارة.",
+   "ex_en": "Under the microscope, a bacterium with several flagella can dart across the field instead of drifting passively.",
+   "ex_ar": "تحت المجهر تستطيع بكتيريا ذات أسواط متعددة أن تنطلق عبر مجال الرؤية بدل أن تنجرف بلا حركة.",
+   "syn": [
+    "bacterial flagellum"
+   ],
+   "ant": [],
+   "related": [
+    "motility",
+    "chemotaxis",
+    "pilus"
+   ],
+   "specialty": "الأحياء الدقيقة",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الأحياء الدقيقة",
+   "type": "term"
+  },
+  {
+   "en": "Bacterial spore",
+   "ar": "البوغ البكتيري",
+   "def_en": "A dormant, highly resistant form produced by some bacteria that can survive heat, drying, and chemicals until conditions improve.",
+   "exp_ar": "صورة خاملة شديدة المقاومة تنتجها بعض البكتيريا، فتصمد أمام الحرارة والجفاف والمواد الكيميائية ثم تعود للنمو عندما تتحسن الظروف.",
+   "ex_en": "Spores left on improperly sterilized instruments can later germinate and contaminate a wound.",
+   "ex_ar": "الأبواغ المتبقية على أدوات لم تُعقّم جيداً قد تنبت لاحقاً وتلوّث جرحاً.",
+   "syn": [
+    "endospore"
+   ],
+   "ant": [],
+   "related": [
+    "sterilization",
+    "germination",
+    "dormancy"
+   ],
+   "specialty": "الأحياء الدقيقة",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الأحياء الدقيقة",
+   "type": "term"
+  },
+  {
+   "en": "Anaerobe",
+   "ar": "الكائن اللاهوائي",
+   "def_en": "A microorganism that grows without oxygen, and in some cases is harmed or killed by exposure to it.",
+   "exp_ar": "كائن دقيق ينمو في غياب الأكسجين، وبعض أنواعه يتضرر أو يموت عند تعرضه للهواء، لذلك يحتاج إلى ظروف خاصة عند زرعه في المختبر.",
+   "ex_en": "Deep puncture wounds provide the low-oxygen setting where certain anaerobes thrive.",
+   "ex_ar": "توفر الجروح الوخزية العميقة بيئة قليلة الأكسجين تزدهر فيها بعض الكائنات اللاهوائية.",
+   "syn": [
+    "anaerobic organism"
+   ],
+   "ant": [
+    "aerobe"
+   ],
+   "related": [
+    "oxygen-free culture",
+    "deep wound",
+    "fermentation"
+   ],
+   "specialty": "الأحياء الدقيقة",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الأحياء الدقيقة",
+   "type": "term"
+  },
+  {
+   "en": "Bacteriophage",
+   "ar": "العاثية البكتيرية",
+   "def_en": "A virus that infects bacteria, using the bacterial cell to make copies of itself and often bursting the cell in the process.",
+   "exp_ar": "فيروس يصيب البكتيريا ويستغل خليتها لصنع نسخ جديدة منه، وغالباً ينتهي الأمر بانفجار الخلية البكتيرية وخروج الفيروسات الجديدة.",
+   "ex_en": "Clear spots on a bacterial lawn can reveal where bacteriophages have destroyed the surrounding cells.",
+   "ex_ar": "قد تكشف البقع الصافية على بساط بكتيري عن مواضع دمّرت فيها العاثيات الخلايا المحيطة.",
+   "syn": [
+    "phage"
+   ],
+   "ant": [],
+   "related": [
+    "virus",
+    "host cell",
+    "lysis"
+   ],
+   "specialty": "الأحياء الدقيقة",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الأحياء الدقيقة",
+   "type": "term"
+  },
+  {
+   "en": "Virulence",
+   "ar": "الفوعة الميكروبية",
+   "def_en": "The degree of harm a microorganism can cause in a host, reflecting its ability to invade, evade defences, and damage tissues.",
+   "exp_ar": "درجة الأذى التي يستطيع الكائن الدقيق إلحاقها بالجسم، وتعتمد على قدرته على الغزو والهروب من الدفاعات وإتلاف الأنسجة.",
+   "ex_en": "Two strains of the same bacterium may differ greatly in virulence, so one causes mild illness while the other causes severe disease.",
+   "ex_ar": "قد تختلف سلالتان من البكتيريا نفسها كثيراً في الفوعة، فتسبب إحداهما مرضاً خفيفاً والأخرى مرضاً شديداً.",
+   "syn": [
+    "pathogenicity"
+   ],
+   "ant": [],
+   "related": [
+    "toxin",
+    "capsule",
+    "host defence"
+   ],
+   "specialty": "الأحياء الدقيقة",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الأحياء الدقيقة",
+   "type": "concept"
+  },
+  {
+   "en": "Incubation period",
+   "ar": "فترة الحضانة",
+   "def_en": "The interval between exposure to an infectious agent and the first appearance of symptoms.",
+   "exp_ar": "المدة بين دخول العامل المعدي إلى الجسم وظهور أول الأعراض، وخلالها قد يشعر الشخص بأنه سليم تماماً رغم بدء العدوى.",
+   "ex_en": "A traveller who feels well for several days after exposure may still be within the incubation period of the illness.",
+   "ex_ar": "المسافر الذي يشعر بالعافية عدة أيام بعد التعرض قد يكون ما يزال داخل فترة حضانة المرض.",
+   "syn": [
+    "latent period of infection"
+   ],
+   "ant": [],
+   "related": [
+    "exposure",
+    "symptom onset",
+    "quarantine"
+   ],
+   "specialty": "الأحياء الدقيقة",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الأحياء الدقيقة",
+   "type": "concept"
+  },
+  {
+   "en": "Fomite",
+   "ar": "الوسيط الجامد الناقل",
+   "def_en": "An inanimate object, such as a door handle or towel, that can carry infectious organisms from one person to another.",
+   "exp_ar": "شيء جامد مثل مقبض الباب أو المنشفة يمكن أن يحمل الكائنات المعدية وينقلها من شخص إلى آخر عند اللمس.",
+   "ex_en": "Shared gym equipment can act as a fomite if it is not wiped down between users.",
+   "ex_ar": "قد تعمل معدات النادي الرياضي المشتركة وسيطاً ناقلاً للعدوى إذا لم تُمسح بين مستخدم وآخر.",
+   "syn": [
+    "contaminated object"
+   ],
+   "ant": [],
+   "related": [
+    "hand hygiene",
+    "surface disinfection",
+    "transmission"
+   ],
+   "specialty": "الأحياء الدقيقة",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الأحياء الدقيقة",
+   "type": "term"
+  },
+  {
+   "en": "Gram-negative",
+   "ar": "سالبة الغرام",
+   "def_en": "Describing bacteria whose thin peptidoglycan layer and outer membrane cause them to lose the violet dye and appear pink after Gram staining.",
+   "exp_ar": "وصف لبكتيريا ذات طبقة رقيقة وغشاء خارجي، فتفقد الصبغة البنفسجية أثناء صبغ غرام وتظهر باللون الوردي تحت المجهر.",
+   "ex_en": "Pink rods on a Gram stain from a urine sample point toward gram-negative bacteria rather than gram-positive ones.",
+   "ex_ar": "العصيات الوردية في صبغة غرام من عينة بول تشير إلى بكتيريا سالبة الغرام لا موجبتها.",
+   "syn": [
+    "pink on Gram stain"
+   ],
+   "ant": [
+    "gram-positive"
+   ],
+   "related": [
+    "outer membrane",
+    "endotoxin",
+    "Gram stain"
+   ],
+   "specialty": "الأحياء الدقيقة",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الأحياء الدقيقة",
+   "type": "definition"
+  },
+  {
+   "en": "Minimum bactericidal concentration",
+   "ar": "التركيز القاتل الأدنى للبكتيريا",
+   "abbr": "MBC",
+   "def_en": "The lowest concentration of an antimicrobial agent that kills nearly all of a bacterial population under defined laboratory conditions.",
+   "exp_ar": "أقل تركيز من مادة مضادة للميكروبات يقتل تقريباً كل البكتيريا في ظروف مختبرية محددة، وهو يختلف عن التركيز الذي يوقف النمو فقط دون قتل.",
+   "ex_en": "Comparing the MBC with the MIC helps the laboratory judge whether a drug mainly inhibits the organism or actually kills it.",
+   "ex_ar": "مقارنة التركيز القاتل الأدنى بالتركيز المثبط الأدنى تساعد المختبر على الحكم هل الدواء يوقف نمو الكائن أساساً أم يقتله فعلاً.",
+   "syn": [
+    "MBC"
+   ],
+   "ant": [],
+   "related": [
+    "MIC",
+    "antimicrobial",
+    "bacterial killing"
+   ],
+   "specialty": "الأحياء الدقيقة",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "الأحياء الدقيقة",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Neutrophil",
+   "ar": "العدلة",
+   "def_en": "The most abundant white blood cell, a fast-responding phagocyte that engulfs bacteria and fungi at sites of infection.",
+   "exp_ar": "أكثر كريات الدم البيضاء عدداً، وهي خلية بلعمية سريعة الاستجابة تبتلع البكتيريا والفطريات في مواضع العدوى وتدمّرها.",
+   "ex_en": "A surge of neutrophils in the blood often accompanies a bacterial infection such as pneumonia.",
+   "ex_ar": "يرافق الارتفاع الكبير في العدلات في الدم غالباً عدوى بكتيرية مثل التهاب الرئة.",
+   "syn": [
+    "polymorphonuclear leukocyte"
+   ],
+   "ant": [],
+   "related": [
+    "phagocytosis",
+    "white blood cell",
+    "bacterial infection"
+   ],
+   "specialty": "أمراض الدم",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "أمراض الدم",
+   "type": "term"
+  },
+  {
+   "en": "Monocyte",
+   "ar": "الخلية الوحيدة",
+   "def_en": "A large circulating white blood cell that leaves the bloodstream and matures into a macrophage or dendritic cell in tissues.",
+   "exp_ar": "خلية بيضاء كبيرة تدور في الدم ثم تغادره إلى الأنسجة لتتحول إلى خلية بلعمية كبيرة أو خلية متغصنة تشارك في المناعة.",
+   "ex_en": "After a skin injury, monocytes arrive and mature into macrophages that clear dead cells and debris.",
+   "ex_ar": "بعد إصابة الجلد تصل الخلايا الوحيدة وتتحول إلى بلعميات كبيرة تنظف الخلايا الميتة والحطام.",
+   "syn": [
+    "mononuclear phagocyte precursor"
+   ],
+   "ant": [],
+   "related": [
+    "macrophage",
+    "dendritic cell",
+    "innate immunity"
+   ],
+   "specialty": "أمراض الدم",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "أمراض الدم",
+   "type": "term"
+  },
+  {
+   "en": "Hematopoiesis",
+   "ar": "تكون الدم",
+   "def_en": "The process by which blood cells are produced from stem cells, mainly in the bone marrow throughout life.",
+   "exp_ar": "عملية إنتاج خلايا الدم من خلايا جذعية، وتحدث أساساً في نخاع العظم طوال الحياة لتعويض الخلايا التي تنتهي أعمارها.",
+   "ex_en": "After significant blood loss, hematopoiesis speeds up to replace the missing red cells.",
+   "ex_ar": "بعد فقدان كمية كبيرة من الدم يتسارع تكوّن الدم لتعويض الكريات الحمر المفقودة.",
+   "syn": [
+    "blood cell formation"
+   ],
+   "ant": [],
+   "related": [
+    "bone marrow",
+    "stem cell",
+    "erythropoiesis"
+   ],
+   "specialty": "أمراض الدم",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "أمراض الدم",
+   "type": "concept"
+  },
+  {
+   "en": "Pancytopenia",
+   "ar": "قلة الكريات الشاملة",
+   "def_en": "A reduction in all three blood cell lines at once: red cells, white cells, and platelets.",
+   "exp_ar": "انخفاض خطوط خلايا الدم الثلاثة معاً، أي الكريات الحمر والبيض والصفيحات، فيجتمع فقر الدم وضعف مقاومة العدوى وسهولة النزف.",
+   "ex_en": "A patient with pancytopenia may feel exhausted, catch infections easily, and bruise after minor knocks.",
+   "ex_ar": "قد يشعر مريض قلة الكريات الشاملة بالإنهاك، ويصاب بالعدوى بسهولة، وتظهر عليه الكدمات بعد صدمات بسيطة.",
+   "syn": [
+    "trilineage cytopenia"
+   ],
+   "ant": [],
+   "related": [
+    "bone marrow failure",
+    "anemia",
+    "thrombocytopenia"
+   ],
+   "specialty": "أمراض الدم",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "أمراض الدم",
+   "type": "definition"
+  },
+  {
+   "en": "Leukocytosis",
+   "ar": "كثرة الكريات البيض",
+   "def_en": "An increase in the total white blood cell count above the usual range, commonly a response to infection or inflammation.",
+   "exp_ar": "ارتفاع العدد الكلي لكريات الدم البيضاء فوق المجال المعتاد، ويحدث غالباً استجابة لعدوى أو التهاب في الجسم.",
+   "ex_en": "Marked leukocytosis with fever led the team to search for a hidden abscess.",
+   "ex_ar": "قادت كثرة الكريات البيض الواضحة مع الحمى الفريقَ إلى البحث عن خراج خفي.",
+   "syn": [
+    "raised white cell count"
+   ],
+   "ant": [
+    "leukopenia"
+   ],
+   "related": [
+    "infection",
+    "inflammation",
+    "differential count"
+   ],
+   "specialty": "أمراض الدم",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "أمراض الدم",
+   "type": "term"
+  },
+  {
+   "en": "Polycythemia",
+   "ar": "كثرة الكريات الحمر",
+   "def_en": "An abnormal increase in red blood cell mass that thickens the blood and can slow its flow through small vessels.",
+   "exp_ar": "زيادة غير طبيعية في كتلة الكريات الحمر تجعل الدم أكثر لزوجة وقد تبطئ جريانه في الأوعية الصغيرة.",
+   "ex_en": "A ruddy face with headaches and itching after a hot shower can be clues to polycythemia.",
+   "ex_ar": "الوجه المحمر مع الصداع والحكة بعد حمام ساخن قد يكون من علامات كثرة الكريات الحمر.",
+   "syn": [
+    "erythrocytosis"
+   ],
+   "ant": [
+    "anemia"
+   ],
+   "related": [
+    "blood viscosity",
+    "hematocrit",
+    "thrombosis risk"
+   ],
+   "specialty": "أمراض الدم",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "أمراض الدم",
+   "type": "term"
+  },
+  {
+   "en": "Ferritin",
+   "ar": "الفيريتين",
+   "def_en": "A protein that stores iron inside cells; its blood level is widely used as an indicator of the body's iron reserves.",
+   "exp_ar": "بروتين يخزّن الحديد داخل الخلايا، ويُستخدم مستواه في الدم مؤشراً شائعاً على مخزون الحديد في الجسم.",
+   "ex_en": "Low ferritin in a tired young woman pointed to depleted iron stores even before anemia became severe.",
+   "ex_ar": "دلّ انخفاض الفيريتين لدى شابة مرهقة على نضوب مخزون الحديد حتى قبل أن يشتد فقر الدم.",
+   "syn": [
+    "iron storage protein"
+   ],
+   "ant": [],
+   "related": [
+    "iron deficiency",
+    "iron stores",
+    "anemia"
+   ],
+   "specialty": "أمراض الدم",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "أمراض الدم",
+   "type": "term"
+  },
+  {
+   "en": "ESR",
+   "ar": "سرعة الترسب",
+   "abbr": "ESR",
+   "def_en": "A laboratory test measuring how quickly red blood cells settle in a vertical tube, rising non-specifically with inflammation.",
+   "exp_ar": "فحص مختبري يقيس سرعة ترسب الكريات الحمر في أنبوب عمودي، ويرتفع بصورة غير نوعية عند وجود التهاب في الجسم.",
+   "ex_en": "A very high ESR in an older patient with shoulder stiffness raised suspicion of an inflammatory artery condition.",
+   "ex_ar": "أثار ارتفاع سرعة الترسب الشديد لدى مريض مسن يشكو تيبس الكتفين الشك في حالة التهابية بالشرايين.",
+   "syn": [
+    "erythrocyte sedimentation rate"
+   ],
+   "ant": [],
+   "related": [
+    "inflammation",
+    "C-reactive protein",
+    "laboratory test"
+   ],
+   "specialty": "أمراض الدم",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "أمراض الدم",
+   "type": "abbreviation"
+  },
+  {
+   "en": "International normalized ratio",
+   "ar": "النسبة المعيارية الدولية",
+   "abbr": "INR",
+   "def_en": "A standardized ratio derived from prothrombin time that allows clotting results to be compared between laboratories, especially during anticoagulant therapy.",
+   "exp_ar": "نسبة موحّدة مشتقة من زمن البروثرومبين تتيح مقارنة نتائج التخثر بين المختبرات المختلفة، وتُستخدم خاصة لمتابعة العلاج المانع للتجلط.",
+   "ex_en": "The clinic checks the INR regularly so anticoagulant treatment stays strong enough to prevent clots without causing bleeding.",
+   "ex_ar": "يفحص المركز النسبة المعيارية الدولية بانتظام حتى يبقى العلاج المانع للتجلط قوياً بما يكفي لمنع الخثرات دون أن يسبب نزفاً.",
+   "syn": [
+    "INR"
+   ],
+   "ant": [],
+   "related": [
+    "prothrombin time",
+    "anticoagulant",
+    "clotting"
+   ],
+   "specialty": "أمراض الدم",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "أمراض الدم",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Abscess",
+   "ar": "الخراج",
+   "def_en": "A localized collection of pus within tissue, walled off by inflamed tissue as the body attempts to contain infection.",
+   "exp_ar": "تجمع موضعي للقيح داخل نسيج، تحيط به منطقة ملتهبة تحاول حصر العدوى ومنع انتشارها إلى ما حولها.",
+   "ex_en": "A painful, warm, fluctuant swelling on the thigh turned out to be an abscess that needed drainage.",
+   "ex_ar": "تبيّن أن تورماً مؤلماً دافئاً متموّجاً في الفخذ خراج يحتاج إلى تصريف.",
+   "syn": [
+    "pus collection"
+   ],
+   "ant": [],
+   "related": [
+    "pus",
+    "drainage",
+    "bacterial infection"
+   ],
+   "specialty": "علم الأمراض",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "علم الأمراض",
+   "type": "term"
+  },
+  {
+   "en": "Hyperemia",
+   "ar": "فرط الدم الموضعي",
+   "def_en": "An increased amount of blood in a tissue due to widening of its small arteries, producing redness and warmth.",
+   "exp_ar": "زيادة كمية الدم في نسيج ما بسبب توسع شرايينه الصغيرة، فيظهر الاحمرار والدفء في المنطقة المصابة.",
+   "ex_en": "The red, warm skin over an inflamed joint reflects hyperemia bringing extra blood to the area.",
+   "ex_ar": "يعكس الجلد الأحمر الدافئ فوق مفصل ملتهب فرط دم موضعي يجلب دماً إضافياً إلى المنطقة.",
+   "syn": [
+    "active congestion"
+   ],
+   "ant": [
+    "ischemia"
+   ],
+   "related": [
+    "vasodilation",
+    "inflammation",
+    "redness"
+   ],
+   "specialty": "علم الأمراض",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "علم الأمراض",
+   "type": "concept"
+  },
+  {
+   "en": "Adenoma",
+   "ar": "الورم الغدي الحميد",
+   "def_en": "A benign tumour arising from glandular tissue that grows locally without invading surrounding structures or spreading elsewhere.",
+   "exp_ar": "ورم حميد ينشأ من نسيج غدي وينمو موضعياً دون أن يغزو ما حوله أو ينتشر إلى أماكن بعيدة.",
+   "ex_en": "A small thyroid adenoma was found by chance on ultrasound and simply kept under observation.",
+   "ex_ar": "اكتُشف ورم غدي حميد صغير في الغدة الدرقية مصادفة بالموجات فوق الصوتية وبقي تحت المراقبة فقط.",
+   "syn": [
+    "benign glandular tumour"
+   ],
+   "ant": [
+    "adenocarcinoma"
+   ],
+   "related": [
+    "gland",
+    "benign tumour",
+    "biopsy"
+   ],
+   "specialty": "علم الأمراض",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "علم الأمراض",
+   "type": "term"
+  },
+  {
+   "en": "Effusion",
+   "ar": "الانصباب",
+   "def_en": "An abnormal accumulation of fluid in a body cavity or potential space, such as around the lungs or within a joint.",
+   "exp_ar": "تجمع غير طبيعي للسائل في تجويف أو فراغ في الجسم، مثل حول الرئتين أو داخل مفصل، فيسبب ضغطاً أو ألماً بحسب موضعه.",
+   "ex_en": "Fluid around the lung caused breathlessness until the effusion was drained.",
+   "ex_ar": "سبب السائل حول الرئة ضيقاً في التنفس حتى صُرّف الانصباب.",
+   "syn": [
+    "fluid accumulation"
+   ],
+   "ant": [],
+   "related": [
+    "pleural cavity",
+    "ascites",
+    "drainage"
+   ],
+   "specialty": "علم الأمراض",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "علم الأمراض",
+   "type": "term"
+  },
+  {
+   "en": "Gangrene",
+   "ar": "الغنغرينا",
+   "def_en": "Death of a substantial area of tissue, usually from loss of blood supply, often followed by bacterial invasion and dark discoloration.",
+   "exp_ar": "موت منطقة واسعة من النسيج غالباً بسبب انقطاع إمدادها بالدم، وكثيراً ما يتبعه غزو بكتيري وتغيّر لون المنطقة إلى الداكن.",
+   "ex_en": "A black, cold toe in a patient with poor circulation signalled gangrene requiring urgent surgical review.",
+   "ex_ar": "أشار إصبع قدم أسود بارد لدى مريض ضعيف الدورة الدموية إلى غنغرينا تتطلب تقييماً جراحياً عاجلاً.",
+   "syn": [
+    "tissue death"
+   ],
+   "ant": [
+    "viable tissue"
+   ],
+   "related": [
+    "necrosis",
+    "ischemia",
+    "amputation"
+   ],
+   "specialty": "علم الأمراض",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "علم الأمراض",
+   "type": "term"
+  },
+  {
+   "en": "Exudate",
+   "ar": "النضح الالتهابي",
+   "def_en": "Protein-rich fluid that escapes from inflamed blood vessels into tissues, carrying white cells and debris from the inflammatory response.",
+   "exp_ar": "سائل غني بالبروتين يتسرب من أوعية ملتهبة إلى الأنسجة حاملاً كريات بيضاء وبقايا عملية الالتهاب، ويدل على التهاب نشط.",
+   "ex_en": "Cloudy, protein-rich fluid from the chest suggested an exudate caused by infection rather than simple pressure changes.",
+   "ex_ar": "أشار سائل صدري عكر غني بالبروتين إلى نضح التهابي سببه عدوى لا مجرد تغيرات في الضغط.",
+   "syn": [
+    "inflammatory fluid"
+   ],
+   "ant": [
+    "transudate"
+   ],
+   "related": [
+    "inflammation",
+    "vascular permeability",
+    "pleural fluid"
+   ],
+   "specialty": "علم الأمراض",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "علم الأمراض",
+   "type": "definition"
+  },
+  {
+   "en": "Aneurysm",
+   "ar": "أم الدم",
+   "def_en": "A localized balloon-like widening of a blood vessel wall that weakens it and raises the risk of rupture.",
+   "exp_ar": "اتساع موضعي في جدار وعاء دموي يشبه البالون، يضعف الجدار ويرفع خطر تمزقه ونزفه.",
+   "ex_en": "An abdominal aortic aneurysm found on a scan was monitored with regular imaging because of its size.",
+   "ex_ar": "رُصدت أم دم في الشريان الأبهر البطني اكتُشفت بالتصوير بفحوص منتظمة بسبب حجمها.",
+   "syn": [
+    "arterial dilatation"
+   ],
+   "ant": [],
+   "related": [
+    "blood vessel wall",
+    "rupture",
+    "ultrasound surveillance"
+   ],
+   "specialty": "علم الأمراض",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "علم الأمراض",
+   "type": "term"
+  },
+  {
+   "en": "Anaplasia",
+   "ar": "الكشم الخلوي",
+   "def_en": "Loss of the normal mature features of cells in a tumour, with marked variation in size and shape indicating aggressive behaviour.",
+   "exp_ar": "فقدان الخلايا الورمية صفاتها الناضجة الطبيعية مع تفاوت واضح في الحجم والشكل، وهو ما يدل على سلوك عدواني للورم.",
+   "ex_en": "Under the microscope, pronounced anaplasia helped the pathologist grade the tumour as high grade.",
+   "ex_ar": "تحت المجهر ساعد الكشم الخلوي الواضح أخصائي علم الأمراض على تصنيف الورم عالي الدرجة.",
+   "syn": [
+    "cellular dedifferentiation"
+   ],
+   "ant": [
+    "differentiation"
+   ],
+   "related": [
+    "tumour grade",
+    "malignancy",
+    "microscopy"
+   ],
+   "specialty": "علم الأمراض",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "علم الأمراض",
+   "type": "definition"
+  },
+  {
+   "en": "Cachexia",
+   "ar": "الهزال المرضي",
+   "def_en": "Severe loss of weight and muscle mass driven by chronic disease, which ordinary feeding alone cannot fully reverse.",
+   "exp_ar": "فقدان شديد للوزن وكتلة العضلات تسببه أمراض مزمنة، ولا يستطيع الغذاء وحده عكسه بالكامل لأن الجسم في حالة هدم مستمر.",
+   "ex_en": "Despite eating reasonably, the patient with advanced cancer developed cachexia with visible muscle wasting.",
+   "ex_ar": "رغم تناول المريض المصاب بسرطان متقدم طعاماً معقولاً، ظهر عليه هزال مرضي مع ضمور واضح في العضلات.",
+   "syn": [
+    "wasting syndrome"
+   ],
+   "ant": [],
+   "related": [
+    "muscle wasting",
+    "chronic disease",
+    "malnutrition"
+   ],
+   "specialty": "علم الأمراض",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "علم الأمراض",
+   "type": "concept"
+  },
+  {
+   "ant": [],
+   "ar": "قصور البصر الشيخوخي",
+   "college": "الطب والجراحة",
+   "def_en": "An age-related loss of the eye's ability to focus on near objects, caused by reduced flexibility of the natural lens.",
+   "department": "طب العيون",
+   "en": "Presbyopia",
+   "ex_ar": "معلمة في الثامنة والأربعين تبعد هاتفها عن عينيها لقراءة الرسائل، بينما ترى لافتات الطريق بوضوح.",
+   "ex_en": "A 48-year-old teacher holds her phone farther away to read messages, although road signs remain clear.",
+   "exp_ar": "مع التقدم في العمر تفقد عدسة العين مرونتها تدريجياً، فيصعب تركيز النظر على الأشياء القريبة مثل القراءة، بينما قد تبقى الرؤية البعيدة أوضح نسبياً.",
+   "level": "basic",
+   "related": [
+    "lens flexibility",
+    "near vision",
+    "reading glasses"
+   ],
+   "specialty": "طب العيون",
+   "syn": [
+    "age-related near-vision loss"
+   ],
+   "type": "definition"
+  },
+  {
+   "ant": [
+    "single binocular vision"
+   ],
+   "ar": "ازدواج الرؤية",
+   "college": "الطب والجراحة",
+   "def_en": "The perception of two images of a single object, which may affect one eye or both eyes together.",
+   "department": "طب العيون",
+   "en": "Diplopia",
+   "ex_ar": "لاحظ السائق أن صورة إشارة المرور المزدوجة تعود واحدة عند تغطية إحدى عينيه.",
+   "ex_en": "After covering one eye, the driver notices that the doubled traffic light becomes single again.",
+   "exp_ar": "يرى الشخص صورتين للشيء نفسه بدل صورة واحدة، وقد يكون السبب خللاً في حركة العينين أو في أجزاء العين البصرية، ويحتاج ظهوره المفاجئ إلى تقييم طبي.",
+   "level": "basic",
+   "related": [
+    "eye movement",
+    "cranial nerves",
+    "binocular vision"
+   ],
+   "specialty": "طب العيون",
+   "syn": [
+    "double vision"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [],
+   "ar": "النفور من الضوء",
+   "college": "الطب والجراحة",
+   "def_en": "Abnormal sensitivity or discomfort in the eyes when exposed to light.",
+   "department": "طب العيون",
+   "en": "Photophobia",
+   "ex_ar": "أثناء نوبة الصداع النصفي خففت الطالبة إضاءة الغرفة لأن الضوء العادي كان يؤلم عينيها.",
+   "ex_en": "During a migraine attack, the student dims the room lights because ordinary brightness hurts her eyes.",
+   "exp_ar": "يشعر المصاب بانزعاج أو ألم في العين عند التعرض للضوء الساطع، وقد يرافق ذلك التهاب العين أو الصداع النصفي أو مشكلات أخرى تحتاج إلى فحص.",
+   "level": "basic",
+   "related": [
+    "migraine",
+    "eye inflammation",
+    "bright light"
+   ],
+   "specialty": "طب العيون",
+   "syn": [
+    "light sensitivity"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [],
+   "ar": "الرأرأة",
+   "college": "الطب والجراحة",
+   "def_en": "Involuntary, rhythmic oscillation of the eyes that may be horizontal, vertical, or rotary.",
+   "department": "طب العيون",
+   "en": "Nystagmus",
+   "ex_ar": "لاحظ الفاحص حركات سريعة للعينين من جانب إلى آخر عندما نظر الطفل نحو اليسار.",
+   "ex_en": "The examiner observes rapid side-to-side eye movements when the child looks toward the left.",
+   "exp_ar": "حركة لا إرادية متكررة للعينين ذهاباً وإياباً أو دوراناً، وقد تكون موجودة منذ الولادة أو تظهر لاحقاً بسبب مشكلة في الأذن الداخلية أو الجهاز العصبي.",
+   "level": "intermediate",
+   "related": [
+    "balance system",
+    "eye movement",
+    "visual stability"
+   ],
+   "specialty": "طب العيون",
+   "syn": [
+    "involuntary eye oscillation"
+   ],
+   "type": "concept"
+  },
+  {
+   "ant": [],
+   "ar": "التهاب الجفن",
+   "college": "الطب والجراحة",
+   "def_en": "Inflammation of the eyelid margins, often causing redness, irritation, crusting, and a gritty sensation.",
+   "department": "طب العيون",
+   "en": "Blepharitis",
+   "ex_ar": "يجد الموظف كل صباح قشوراً على رموشه، ويزداد شعوره بالحكة عندما يفرك عينيه.",
+   "ex_en": "Each morning, the office worker finds flaky crusts along his lashes and rubbing makes the itching worse.",
+   "exp_ar": "التهاب يصيب حافة الجفن فيسبب احمراراً وحكة وقشوراً حول الرموش وإحساساً بوجود رمل في العين، وغالباً ما يكون مزمناً ومتكرراً.",
+   "level": "intermediate",
+   "related": [
+    "eyelid hygiene",
+    "dry eye",
+    "eyelashes"
+   ],
+   "specialty": "طب العيون",
+   "syn": [
+    "eyelid margin inflammation"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [],
+   "ar": "البردة",
+   "college": "الطب والجراحة",
+   "def_en": "A firm, usually painless lump in the eyelid caused by blockage and inflammation of an oil gland.",
+   "department": "طب العيون",
+   "en": "Chalazion",
+   "ex_ar": "بقيت كتلة صغيرة بحجم حبة البازلاء في جفن المرأة العلوي لعدة أسابيع دون ألم.",
+   "ex_en": "A small pea-like lump has remained in the woman's upper eyelid for several weeks without pain.",
+   "exp_ar": "كتلة صلبة تظهر داخل الجفن نتيجة انسداد إحدى الغدد الدهنية والتهابها، وغالباً لا تكون مؤلمة إلا إذا أصيبت بعدوى إضافية.",
+   "level": "intermediate",
+   "related": [
+    "meibomian gland",
+    "eyelid lump",
+    "stye"
+   ],
+   "specialty": "طب العيون",
+   "syn": [
+    "meibomian cyst"
+   ],
+   "type": "definition"
+  },
+  {
+   "abbr": "IOP",
+   "ant": [],
+   "ar": "ضغط العين الداخلي",
+   "college": "الطب والجراحة",
+   "def_en": "The fluid pressure inside the eye, measured during eye examinations to help assess eye health.",
+   "department": "طب العيون",
+   "en": "IOP",
+   "ex_ar": "في عيادة الزرق يُستخدم جهاز قياس خاص لتسجيل الضغط داخل كل عين.",
+   "ex_en": "At the glaucoma clinic, a tonometer is used to record the pressure inside each eye.",
+   "exp_ar": "هو ضغط السائل داخل مقلة العين، ويقاس بجهاز خاص أثناء فحص العين، لأن ارتفاعه قد يرتبط بتلف العصب البصري مع مرور الوقت.",
+   "level": "intermediate",
+   "related": [
+    "tonometry",
+    "aqueous humour",
+    "optic nerve"
+   ],
+   "specialty": "طب العيون",
+   "syn": [
+    "intraocular pressure"
+   ],
+   "type": "abbreviation"
+  },
+  {
+   "ant": [],
+   "ar": "التنكس البقعي",
+   "college": "الطب والجراحة",
+   "def_en": "Damage to the macula, the central part of the retina, leading mainly to loss of detailed central vision.",
+   "department": "طب العيون",
+   "en": "Macular Degeneration",
+   "ex_ar": "يستطيع رجل مسن التنقل في منزله، لكنه يجد صعوبة في تمييز الوجوه الواقعة أمامه مباشرة.",
+   "ex_en": "An older man can walk around his home but struggles to recognise faces directly in front of him.",
+   "exp_ar": "تدهور يصيب البقعة في مركز الشبكية المسؤولة عن الرؤية الدقيقة، فيصعب القراءة وتمييز الوجوه بينما قد تبقى الرؤية الطرفية أفضل.",
+   "level": "advanced",
+   "related": [
+    "macula",
+    "central vision",
+    "retinal imaging"
+   ],
+   "specialty": "طب العيون",
+   "syn": [
+    "macular degeneration disease"
+   ],
+   "type": "concept"
+  },
+  {
+   "ant": [],
+   "ar": "القرنية المخروطية",
+   "college": "الطب والجراحة",
+   "def_en": "A progressive thinning and cone-shaped bulging of the cornea that distorts vision.",
+   "department": "طب العيون",
+   "en": "Keratoconus",
+   "ex_ar": "يحتاج مراهق إلى تغيير نظارته كل بضعة أشهر، ومع ذلك تبدو الخطوط المستقيمة متموجة عبر العدسات.",
+   "ex_en": "A teenager needs new glasses every few months, yet straight lines still look warped through the lenses.",
+   "exp_ar": "ترقق تدريجي في القرنية يجعلها تبرز إلى الأمام على شكل مخروط، فتتشوه الرؤية وتتغير مقاسات النظارة بصورة متكررة، ويبدأ غالباً في سن الشباب.",
+   "level": "advanced",
+   "related": [
+    "corneal thinning",
+    "corneal topography",
+    "contact lenses"
+   ],
+   "specialty": "طب العيون",
+   "syn": [
+    "conical cornea"
+   ],
+   "type": "application"
+  },
+  {
+   "ant": [],
+   "ar": "الخفقان",
+   "college": "الطب والجراحة",
+   "def_en": "An uncomfortable awareness of one's own heartbeat, felt as racing, pounding, fluttering, or skipped beats.",
+   "department": "أمراض القلب",
+   "en": "Palpitations",
+   "ex_ar": "أثناء الراحة بعد صعود الدرج شعرت المرأة برفرفة في قلبها ولاحظت تخطي نبضة من حين لآخر.",
+   "ex_en": "While resting after climbing stairs, the woman feels her heart fluttering and notices an occasional skipped beat.",
+   "exp_ar": "إحساس مزعج بضربات القلب كأنها سريعة أو قوية أو متقطعة، وقد يحدث مع التوتر والجهد أو يدل أحياناً على اضطراب في نظم القلب يستدعي التقييم.",
+   "level": "basic",
+   "related": [
+    "heart rhythm",
+    "pulse",
+    "electrocardiogram"
+   ],
+   "specialty": "أمراض القلب",
+   "syn": [
+    "racing heartbeat sensation"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [],
+   "ar": "نفخة القلب",
+   "college": "الطب والجراحة",
+   "def_en": "An extra or unusual sound heard during the heartbeat, produced by turbulent blood flow.",
+   "department": "أمراض القلب",
+   "en": "Heart Murmur",
+   "ex_ar": "أثناء فحص روتيني سمع الطبيب صوتاً خفيفاً يشبه النفخ بين صوتي القلب الطبيعيين.",
+   "ex_en": "During a routine examination, the clinician hears a soft whooshing sound between the normal heart sounds.",
+   "exp_ar": "صوت إضافي يسمعه الطبيب بالسماعة أثناء ضربات القلب نتيجة اضطراب تدفق الدم، وقد يكون بريئاً أو علامة على مشكلة في صمامات القلب.",
+   "level": "basic",
+   "related": [
+    "auscultation",
+    "heart valves",
+    "turbulent flow"
+   ],
+   "specialty": "أمراض القلب",
+   "syn": [
+    "cardiac murmur"
+   ],
+   "type": "definition"
+  },
+  {
+   "ant": [],
+   "ar": "ضيق النفس الاضطجاعي",
+   "college": "الطب والجراحة",
+   "def_en": "Shortness of breath that occurs when lying flat and improves when sitting or standing up.",
+   "department": "أمراض القلب",
+   "en": "Orthopnea",
+   "ex_ar": "أصبح الرجل ينام مستنداً إلى ثلاث وسائد لأن الاستلقاء المستوي يسبب له ضيقاً في التنفس خلال دقائق.",
+   "ex_en": "The man now sleeps propped on three pillows because lying flat makes him breathless within minutes.",
+   "exp_ar": "ضيق في التنفس يظهر عند الاستلقاء على الظهر ويخف عند الجلوس أو رفع الرأس بوسائد إضافية، وقد يرتبط باحتقان السوائل في الرئتين.",
+   "level": "intermediate",
+   "related": [
+    "dyspnea",
+    "pulmonary congestion",
+    "pillow count"
+   ],
+   "specialty": "أمراض القلب",
+   "syn": [
+    "breathlessness when lying flat"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [
+    "aortic stenosis"
+   ],
+   "ar": "قلس الصمام الأبهري",
+   "college": "الطب والجراحة",
+   "def_en": "Backward leakage of blood from the aorta into the left ventricle because the aortic valve does not close completely.",
+   "department": "أمراض القلب",
+   "en": "Aortic Regurgitation",
+   "ex_ar": "أظهر تصوير القلب بالموجات فوق الصوتية نفثة دم تتدفق عائدة عبر الصمام الأبهري بعد كل نبضة.",
+   "ex_en": "An ultrasound scan of the heart shows a jet of blood flowing backward through the aortic valve after each beat.",
+   "exp_ar": "تسرب الدم عائداً من الشريان الأبهري إلى البطين الأيسر بسبب عدم انغلاق الصمام الأبهري بإحكام، مما يزيد العبء على عضلة القلب مع الوقت.",
+   "level": "intermediate",
+   "related": [
+    "aortic valve",
+    "left ventricle",
+    "diastolic murmur"
+   ],
+   "specialty": "أمراض القلب",
+   "syn": [
+    "aortic insufficiency"
+   ],
+   "type": "concept"
+  },
+  {
+   "ant": [],
+   "ar": "الانقباض البطيني المبكر",
+   "college": "الطب والجراحة",
+   "def_en": "An early heartbeat arising from the ventricles before the normal electrical impulse arrives.",
+   "department": "أمراض القلب",
+   "en": "Premature Ventricular Contraction",
+   "ex_ar": "ظهرت في شريط النظم نبضة مبكرة عريضة قبل المركب الطبيعي المتوقع.",
+   "ex_en": "On the rhythm strip, a wide early beat appears before the expected normal complex.",
+   "exp_ar": "نبضة مبكرة تنشأ من بطيني القلب قبل وصول الإشارة الكهربائية الطبيعية، وقد يشعر بها الشخص كنبضة قوية أو فائتة، وتظهر بوضوح في تخطيط القلب.",
+   "level": "intermediate",
+   "related": [
+    "ventricles",
+    "ectopic beat",
+    "rhythm monitoring"
+   ],
+   "specialty": "أمراض القلب",
+   "syn": [
+    "ventricular ectopic beat"
+   ],
+   "type": "application"
+  },
+  {
+   "ant": [],
+   "ar": "تضخم البطين الأيسر",
+   "college": "الطب والجراحة",
+   "def_en": "Thickening of the muscular wall of the left ventricle, often in response to prolonged pressure overload.",
+   "department": "أمراض القلب",
+   "en": "Left Ventricular Hypertrophy",
+   "ex_ar": "بعد سنوات من ارتفاع ضغط الدم غير المنضبط أظهر تصوير القلب صدىً جداراً سميكاً للبطين الأيسر.",
+   "ex_en": "Years of poorly controlled blood pressure are followed by an echocardiogram showing a thickened left ventricular wall.",
+   "exp_ar": "زيادة سمك جدار البطين الأيسر العضلي استجابة لعبء ضغط مستمر مثل ارتفاع ضغط الدم المزمن، وقد تؤثر مع الوقت في كفاءة ضخ القلب.",
+   "level": "advanced",
+   "related": [
+    "pressure overload",
+    "blood pressure",
+    "echocardiogram"
+   ],
+   "specialty": "أمراض القلب",
+   "syn": [
+    "LVH"
+   ],
+   "type": "concept"
+  },
+  {
+   "ant": [],
+   "ar": "انصباب التامور",
+   "college": "الطب والجراحة",
+   "def_en": "An abnormal accumulation of fluid in the sac surrounding the heart.",
+   "department": "أمراض القلب",
+   "en": "Pericardial Effusion",
+   "ex_ar": "أظهر التصوير حافة داكنة من السائل حول حجرات القلب لم تكن موجودة في الفحص السابق.",
+   "ex_en": "Imaging reveals a dark rim of fluid around the heart chambers that was not present on the earlier scan.",
+   "exp_ar": "تجمع غير طبيعي للسائل داخل الكيس المحيط بالقلب، وقد يكون بسيطاً دون أعراض أو كبيراً فيضغط على القلب ويعيق امتلاءه بالدم.",
+   "level": "advanced",
+   "related": [
+    "pericardium",
+    "cardiac tamponade",
+    "echocardiography"
+   ],
+   "specialty": "أمراض القلب",
+   "syn": [
+    "fluid around the heart"
+   ],
+   "type": "definition"
+  },
+  {
+   "ant": [],
+   "ar": "قسطرة القلب",
+   "college": "الطب والجراحة",
+   "def_en": "A procedure in which a thin tube is guided through a blood vessel into the heart to measure pressures or image its arteries.",
+   "department": "أمراض القلب",
+   "en": "Cardiac Catheterization",
+   "ex_ar": "عبر ثقب صغير في الرسغ قدّم الفريق قسطرة لتسجيل الضغوط داخل القلب.",
+   "ex_en": "Through a small puncture at the wrist, the team advances a catheter to record pressures inside the heart.",
+   "exp_ar": "إجراء يُدخل فيه أنبوب رفيع عبر وعاء دموي حتى القلب لقياس الضغوط داخله أو تصوير شرايينه، ويستخدم للتشخيص وأحياناً للعلاج.",
+   "level": "advanced",
+   "related": [
+    "coronary arteries",
+    "contrast imaging",
+    "arterial access"
+   ],
+   "specialty": "أمراض القلب",
+   "syn": [
+    "heart catheterisation"
+   ],
+   "type": "application"
+  },
+  {
+   "abbr": "CABG",
+   "ant": [],
+   "ar": "مجازة الشريان التاجي",
+   "college": "الطب والجراحة",
+   "def_en": "An operation that creates a new route for blood around narrowed coronary arteries using a graft vessel.",
+   "department": "أمراض القلب",
+   "en": "CABG",
+   "ex_ar": "استخدم الفريق الجراحي وريداً من الساق لتجاوز شريانين تاجيين متضيقين بشدة.",
+   "ex_en": "The surgical team uses a vein from the leg to bypass two severely narrowed coronary arteries.",
+   "exp_ar": "عملية جراحية تُنشئ مساراً بديلاً لتدفق الدم حول الشرايين التاجية المتضيقة باستخدام وعاء دموي يؤخذ من مكان آخر في الجسم.",
+   "level": "advanced",
+   "related": [
+    "coronary arteries",
+    "graft vessel",
+    "open-heart surgery"
+   ],
+   "specialty": "أمراض القلب",
+   "syn": [
+    "coronary artery bypass grafting"
+   ],
+   "type": "abbreviation"
+  },
+  {
+   "ant": [],
+   "ar": "الرعاش",
+   "college": "الطب والجراحة",
+   "def_en": "Involuntary rhythmic shaking of a body part, such as the hands, head, or voice.",
+   "department": "طب الأعصاب",
+   "en": "Tremor",
+   "ex_ar": "ترتجف يد الرجل المسن وهي مستريحة على حجره، لكنها تثبت عندما يمدها لتناول الكوب.",
+   "ex_en": "The elderly man's hand shakes while resting on his lap but steadies when he reaches for a cup.",
+   "exp_ar": "اهتزاز إيقاعي لا إرادي يصيب اليدين أو الرأس أو الصوت، وقد يظهر أثناء الراحة أو عند الحركة، وتختلف أسبابه بين التوتر وأمراض عصبية معينة.",
+   "level": "basic",
+   "related": [
+    "resting tremor",
+    "action tremor",
+    "movement disorders"
+   ],
+   "specialty": "طب الأعصاب",
+   "syn": [
+    "involuntary shaking"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [],
+   "ar": "الدوار",
+   "college": "الطب والجراحة",
+   "def_en": "A false sensation of spinning or movement of oneself or the surroundings.",
+   "department": "طب الأعصاب",
+   "en": "Vertigo",
+   "ex_ar": "عندما تتقلب المرأة في السرير تشعر كأن الغرفة تدور بها، فتجلس ساكنة حتى يزول الإحساس.",
+   "ex_en": "Rolling over in bed makes the room seem to spin for the woman, and she must sit still until it passes.",
+   "exp_ar": "إحساس كاذب بأن الجسم أو ما حوله يدور، وغالباً يرتبط باضطراب في الأذن الداخلية المسؤولة عن التوازن، وقد يرافقه غثيان وعدم ثبات في المشي.",
+   "level": "basic",
+   "related": [
+    "inner ear",
+    "balance",
+    "dizziness"
+   ],
+   "specialty": "طب الأعصاب",
+   "syn": [
+    "spinning sensation"
+   ],
+   "type": "definition"
+  },
+  {
+   "ant": [],
+   "ar": "ألم العصب الوركي",
+   "college": "الطب والجراحة",
+   "def_en": "Pain radiating along the path of the sciatic nerve, typically from the lower back down the leg.",
+   "department": "طب الأعصاب",
+   "en": "Sciatica",
+   "ex_ar": "يسبب السعال ألماً حاداً يمتد من أسفل ظهر العامل إلى مؤخرة ساقه اليمنى.",
+   "ex_en": "Coughing sends a sharp pain from the labourer's lower back down the back of his right leg.",
+   "exp_ar": "ألم يمتد على مسار العصب الوركي من أسفل الظهر إلى الساق، وغالباً ينتج عن ضغط على جذور الأعصاب في العمود الفقري القطني.",
+   "level": "basic",
+   "related": [
+    "sciatic nerve",
+    "lumbar spine",
+    "leg pain"
+   ],
+   "specialty": "طب الأعصاب",
+   "syn": [
+    "sciatic nerve pain"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [
+    "fluent speech"
+   ],
+   "ar": "الحبسة الكلامية",
+   "college": "الطب والجراحة",
+   "def_en": "Impaired ability to produce or understand language due to damage in the brain's language areas.",
+   "department": "طب الأعصاب",
+   "en": "Aphasia",
+   "ex_ar": "يفهم المريض الأسئلة ويومئ بالإجابة الصحيحة، لكنه لا يستطيع نطق سوى كلمات قليلة بجهد كبير.",
+   "ex_en": "The patient understands questions and nods correctly, yet can only utter a few effortful words in reply.",
+   "exp_ar": "ضعف في القدرة على الكلام أو فهم اللغة نتيجة إصابة مناطق اللغة في الدماغ، بينما قد تبقى القدرات العقلية الأخرى سليمة نسبياً.",
+   "level": "intermediate",
+   "related": [
+    "language cortex",
+    "speech therapy",
+    "stroke recovery"
+   ],
+   "specialty": "طب الأعصاب",
+   "syn": [
+    "language impairment"
+   ],
+   "type": "concept"
+  },
+  {
+   "ant": [
+    "coordinated movement"
+   ],
+   "ar": "الرنح",
+   "college": "الطب والجراحة",
+   "def_en": "Lack of coordination of voluntary movements, leading to unsteady gait and clumsy limb actions.",
+   "department": "طب الأعصاب",
+   "en": "Ataxia",
+   "ex_ar": "يمشي الصبي بخطوات متباعدة مترنحة، ويتجاوز يده الهدف عندما يمدها نحو لعبة.",
+   "ex_en": "The boy walks with a wide-based, staggering gait and overshoots when reaching for a toy.",
+   "exp_ar": "فقدان تناسق الحركات الإرادية فيصبح المشي غير ثابت وحركات اليدين غير دقيقة، ويرتبط غالباً باضطراب وظيفة المخيخ.",
+   "level": "intermediate",
+   "related": [
+    "cerebellum",
+    "gait instability",
+    "coordination testing"
+   ],
+   "specialty": "طب الأعصاب",
+   "syn": [
+    "impaired coordination"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [
+    "normal bilateral strength"
+   ],
+   "ar": "الخزل النصفي",
+   "college": "الطب والجراحة",
+   "def_en": "Weakness affecting one side of the body, involving the arm and leg on the same side.",
+   "department": "طب الأعصاب",
+   "en": "Hemiparesis",
+   "ex_ar": "بعد إصابة الدماغ أصبحت ذراع المرأة اليسرى وساقها تتحركان، لكن بقوة أضعف بوضوح.",
+   "ex_en": "After the brain injury, the woman's left arm and leg move, but with clearly reduced strength.",
+   "exp_ar": "ضعف عضلي يصيب جانباً واحداً من الجسم فيشمل الذراع والساق معاً، دون أن يصل إلى الشلل الكامل، وغالباً يشير إلى إصابة في الجانب المقابل من الدماغ.",
+   "level": "intermediate",
+   "related": [
+    "muscle strength",
+    "motor pathways",
+    "rehabilitation"
+   ],
+   "specialty": "طب الأعصاب",
+   "syn": [
+    "one-sided weakness"
+   ],
+   "type": "definition"
+  },
+  {
+   "ant": [],
+   "ar": "متلازمة النفق الرسغي",
+   "college": "الطب والجراحة",
+   "def_en": "Compression of the median nerve at the wrist, causing tingling, numbness, and sometimes weakness in the hand.",
+   "department": "طب الأعصاب",
+   "en": "Carpal Tunnel Syndrome",
+   "ex_ar": "تستيقظ كاتبة ليلاً وهي تهز يدها لتخفيف التنميل في الإبهام والإصبعين التاليين.",
+   "ex_en": "A typist wakes at night shaking her hand to relieve tingling in the thumb and first two fingers.",
+   "exp_ar": "انضغاط العصب المتوسط عند الرسغ فيسبب تنميلاً وخدراً في الأصابع، يزداد غالباً ليلاً، وقد يضعف قبضة اليد إذا استمر دون علاج.",
+   "level": "intermediate",
+   "related": [
+    "median nerve",
+    "wrist splint",
+    "nerve conduction study"
+   ],
+   "specialty": "طب الأعصاب",
+   "syn": [
+    "median nerve compression"
+   ],
+   "type": "application"
+  },
+  {
+   "ant": [],
+   "ar": "ألم العصب ثلاثي التوائم",
+   "college": "الطب والجراحة",
+   "def_en": "Brief, severe, electric shock-like facial pain in the distribution of the trigeminal nerve.",
+   "department": "طب الأعصاب",
+   "en": "Trigeminal Neuralgia",
+   "ex_ar": "يثير تنظيف الأسنان لدى الرجل طعنة ألم مفاجئة عبر خده الأيمن تستمر ثواني معدودة.",
+   "ex_en": "Brushing his teeth triggers a sudden stab of pain across the man's right cheek lasting seconds.",
+   "exp_ar": "نوبات قصيرة من ألم شديد في الوجه يشبه الصدمة الكهربائية، تثيرها أحياناً لمسات بسيطة كغسل الوجه أو مضغ الطعام.",
+   "level": "advanced",
+   "related": [
+    "trigeminal nerve",
+    "facial pain",
+    "pain triggers"
+   ],
+   "specialty": "طب الأعصاب",
+   "syn": [
+    "tic douloureux"
+   ],
+   "type": "concept"
+  },
+  {
+   "ant": [],
+   "ar": "البزل القطني",
+   "college": "الطب والجراحة",
+   "def_en": "Insertion of a needle into the lower spinal canal to collect cerebrospinal fluid or measure its pressure.",
+   "department": "طب الأعصاب",
+   "en": "Lumbar Puncture",
+   "ex_ar": "بينما المريضة مستلقية على جانبها بجسم منحنٍ، جمع الطبيب قطرات السائل الصافي في أنابيب معقمة للفحص المخبري.",
+   "ex_en": "With the patient curled on her side, the clinician collects clear fluid drops into sterile tubes for laboratory testing.",
+   "exp_ar": "إجراء تُدخل فيه إبرة في أسفل القناة الشوكية لسحب عينة من السائل الدماغي الشوكي أو قياس ضغطه، ويُجرى بتقنية معقمة وتخدير موضعي.",
+   "level": "advanced",
+   "related": [
+    "cerebrospinal fluid",
+    "sterile technique",
+    "spinal canal"
+   ],
+   "specialty": "طب الأعصاب",
+   "syn": [
+    "spinal tap"
+   ],
+   "type": "application"
+  },
+  {
+   "ant": [],
+   "ar": "الحكة",
+   "college": "الطب والجراحة",
+   "def_en": "An unpleasant skin sensation that provokes the desire to scratch.",
+   "department": "الأمراض الجلدية",
+   "en": "Pruritus",
+   "ex_ar": "يترك هواء الشتاء الجاف ساقي الطفل مثيرة للحكة، ويعكر الحك ليلاً نومه.",
+   "ex_en": "Dry winter air leaves the child's shins itchy, and scratching at night disturbs his sleep.",
+   "exp_ar": "إحساس مزعج في الجلد يدفع إلى الحك، وقد ينتج عن جفاف الجلد أو الحساسية أو أمراض جلدية وداخلية متنوعة.",
+   "level": "basic",
+   "related": [
+    "dry skin",
+    "scratching",
+    "skin barrier"
+   ],
+   "specialty": "الأمراض الجلدية",
+   "syn": [
+    "itching"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [],
+   "ar": "التهاب الجلد التأتبي",
+   "college": "الطب والجراحة",
+   "def_en": "A chronic, itchy inflammatory skin condition associated with a sensitive skin barrier and allergic tendency.",
+   "department": "الأمراض الجلدية",
+   "en": "Atopic Dermatitis",
+   "ex_ar": "تحك الطفلة الصغيرة مراراً بقعاً حمراء جافة خلف ركبتيها، خاصة في الطقس البارد.",
+   "ex_en": "The toddler repeatedly scratches red, dry patches behind her knees, especially during cold weather.",
+   "exp_ar": "حالة جلدية التهابية مزمنة تسبب حكة شديدة وجفافاً واحمراراً، وترتبط بحساسية الجلد واستعداد وراثي للحساسية، وتتفاقم على فترات.",
+   "level": "basic",
+   "related": [
+    "skin barrier",
+    "moisturisers",
+    "allergic tendency"
+   ],
+   "specialty": "الأمراض الجلدية",
+   "syn": [
+    "atopic eczema"
+   ],
+   "type": "definition"
+  },
+  {
+   "ant": [],
+   "ar": "الوردية",
+   "college": "الطب والجراحة",
+   "def_en": "A chronic facial skin condition causing redness, visible small blood vessels, and sometimes pimple-like bumps.",
+   "department": "الأمراض الجلدية",
+   "en": "Rosacea",
+   "ex_ar": "بعد شرب الشاي الساخن يحمر خدا المرأة بشدة وتظهر حبوب حمراء صغيرة على أنفها.",
+   "ex_en": "After drinking hot tea, the woman's cheeks flush deeply and small red bumps appear across her nose.",
+   "exp_ar": "حالة مزمنة تصيب جلد الوجه فتسبب احمراراً مستمراً وشعيرات دموية ظاهرة وأحياناً حبوباً تشبه حب الشباب، وتتفاقم بمحفزات مثل الحرارة والشمس.",
+   "level": "intermediate",
+   "related": [
+    "facial redness",
+    "sun protection",
+    "skin triggers"
+   ],
+   "specialty": "الأمراض الجلدية",
+   "syn": [
+    "facial rosacea"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [],
+   "ar": "التهاب الجلد الدهني",
+   "college": "الطب والجراحة",
+   "def_en": "A common inflammatory skin condition affecting oily areas such as the scalp, face, and chest, with flaky scales.",
+   "department": "الأمراض الجلدية",
+   "en": "Seborrheic Dermatitis",
+   "ex_ar": "تتجمع قشور مصفرة في حاجبي الرجل وعلى خط شعره رغم الغسل المنتظم.",
+   "ex_en": "Yellowish flakes collect in the man's eyebrows and along his hairline despite regular washing.",
+   "exp_ar": "التهاب شائع يصيب المناطق الدهنية كفروة الرأس والوجه والصدر، فيسبب قشوراً صفراء أو بيضاء وحكة، ويعرف في فروة الرأس بقشرة الرأس الشديدة.",
+   "level": "intermediate",
+   "related": [
+    "dandruff",
+    "scalp scaling",
+    "oily skin areas"
+   ],
+   "specialty": "الأمراض الجلدية",
+   "syn": [
+    "seborrhoeic dermatitis"
+   ],
+   "type": "concept"
+  },
+  {
+   "ant": [],
+   "ar": "فطار الأظافر",
+   "college": "الطب والجراحة",
+   "def_en": "A fungal infection of the nail that causes thickening, discoloration, and brittleness.",
+   "department": "الأمراض الجلدية",
+   "en": "Onychomycosis",
+   "ex_ar": "تحول ظفر إصبع قدم المزارع الكبير تدريجياً إلى الأصفر السميك، فأصبح قصه صعباً.",
+   "ex_en": "The farmer's big toenail has gradually turned yellow and thick, making trimming difficult.",
+   "exp_ar": "عدوى فطرية تصيب الظفر فيصبح سميكاً متغير اللون إلى الأصفر أو البني وسهل التكسر، وتنتشر ببطء إن لم تعالج.",
+   "level": "intermediate",
+   "related": [
+    "nail plate",
+    "fungal culture",
+    "foot hygiene"
+   ],
+   "specialty": "الأمراض الجلدية",
+   "syn": [
+    "fungal nail infection"
+   ],
+   "type": "application"
+  },
+  {
+   "ant": [],
+   "ar": "الحزاز المسطح",
+   "college": "الطب والجراحة",
+   "def_en": "An inflammatory condition producing itchy, flat-topped, purplish bumps on the skin and sometimes the mouth.",
+   "department": "الأمراض الجلدية",
+   "en": "Lichen Planus",
+   "ex_ar": "تجمعت حبوب بنفسجية لامعة مسطحة حول رسغي المرأة وكانت حكتها شديدة ليلاً.",
+   "ex_en": "Shiny purple flat bumps cluster around the woman's wrists and itch intensely at night.",
+   "exp_ar": "حالة التهابية تظهر فيها حبوب بنفسجية مسطحة مثيرة للحكة على الجلد خاصة الرسغين والكاحلين، وقد تصيب باطن الفم بخطوط بيضاء.",
+   "level": "advanced",
+   "related": [
+    "immune inflammation",
+    "oral lesions",
+    "itchy papules"
+   ],
+   "specialty": "الأمراض الجلدية",
+   "syn": [
+    "lichenoid eruption"
+   ],
+   "type": "concept"
+  },
+  {
+   "ant": [],
+   "ar": "التقرن السفعي",
+   "college": "الطب والجراحة",
+   "def_en": "A rough, scaly patch on sun-exposed skin caused by long-term ultraviolet damage, with a small risk of skin cancer.",
+   "department": "الأمراض الجلدية",
+   "en": "Actinic Keratosis",
+   "ex_ar": "استمرت بقعة خشنة كالصنفرة على فروة رأس البحار الأصلع بعد عقود من العمل في الهواء الطلق.",
+   "ex_en": "A sandpaper-like rough spot persists on the sailor's bald scalp after decades of outdoor work.",
+   "exp_ar": "بقعة خشنة متقشرة تظهر على الجلد المعرض للشمس نتيجة أضرار الأشعة فوق البنفسجية المتراكمة، وتحمل احتمالاً صغيراً للتحول إلى سرطان جلد.",
+   "level": "advanced",
+   "related": [
+    "ultraviolet damage",
+    "sun-exposed skin",
+    "precancerous lesion"
+   ],
+   "specialty": "الأمراض الجلدية",
+   "syn": [
+    "solar keratosis"
+   ],
+   "type": "definition"
+  },
+  {
+   "ant": [],
+   "ar": "تنظير الجلد",
+   "college": "الطب والجراحة",
+   "def_en": "Examination of skin lesions with a handheld magnifying device and light to view structures below the surface.",
+   "department": "الأمراض الجلدية",
+   "en": "Dermoscopy",
+   "ex_ar": "وضع طبيب الجلد العدسة المضيئة على شامة لفحص نمط صبغتها عن قرب.",
+   "ex_en": "The dermatologist places the illuminated lens on a mole to inspect its pigment pattern closely.",
+   "exp_ar": "فحص آفات الجلد بجهاز يدوي مكبر مزود بإضاءة يتيح رؤية تراكيب تحت سطح الجلد، ويساعد في تقييم الشامات والبقع دون جراحة.",
+   "level": "advanced",
+   "related": [
+    "skin lesions",
+    "pigment pattern",
+    "magnification"
+   ],
+   "specialty": "الأمراض الجلدية",
+   "syn": [
+    "dermatoscopy"
+   ],
+   "type": "application"
+  },
+  {
+   "ant": [
+    "enjoyment"
+   ],
+   "ar": "فقدان التلذذ",
+   "college": "الطب والجراحة",
+   "def_en": "Loss of interest or pleasure in activities that were previously enjoyable.",
+   "department": "الطب النفسي",
+   "en": "Anhedonia",
+   "ex_ar": "لم يعد الموسيقي يمسك عوده، قائلاً إن الموسيقى التي كانت تبهجه أصبحت تبدو فارغة.",
+   "ex_en": "The musician no longer picks up his oud, saying that music which once delighted him now feels empty.",
+   "exp_ar": "فقدان الاهتمام أو المتعة بأنشطة كان الشخص يستمتع بها سابقاً، وهو عرض مهم في الاكتئاب وبعض الاضطرابات النفسية الأخرى.",
+   "level": "basic",
+   "related": [
+    "depressive symptoms",
+    "motivation",
+    "reward system"
+   ],
+   "specialty": "الطب النفسي",
+   "syn": [
+    "loss of pleasure"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [
+    "social confidence"
+   ],
+   "ar": "اضطراب القلق الاجتماعي",
+   "college": "الطب والجراحة",
+   "def_en": "Intense fear of social situations where one might be scrutinised or embarrassed, leading to avoidance.",
+   "department": "الطب النفسي",
+   "en": "Social Anxiety Disorder",
+   "ex_ar": "تتجنب طالبة متفوقة عرض مشروعها خوفاً من أن يحكم زملاؤها على صوتها المرتجف.",
+   "ex_en": "A capable student avoids presenting her project because she fears classmates will judge her trembling voice.",
+   "exp_ar": "خوف شديد من المواقف الاجتماعية خشية التقييم أو الإحراج، يدفع الشخص إلى تجنب التجمعات والحديث أمام الآخرين رغم رغبته في التواصل.",
+   "level": "basic",
+   "related": [
+    "avoidance",
+    "fear of scrutiny",
+    "public speaking"
+   ],
+   "specialty": "الطب النفسي",
+   "syn": [
+    "social phobia"
+   ],
+   "type": "definition"
+  },
+  {
+   "ant": [
+    "calmness"
+   ],
+   "ar": "اضطراب القلق العام",
+   "college": "الطب والجراحة",
+   "def_en": "Persistent, excessive worry about many everyday matters, accompanied by tension and difficulty relaxing.",
+   "department": "الطب النفسي",
+   "en": "Generalized Anxiety Disorder",
+   "ex_ar": "منذ أشهر يقلق الأب تباعاً بشأن المال والصحة وسلامة أطفاله، حتى عندما تكون الأمور كلها بخير.",
+   "ex_en": "For months, the father worries in turn about money, health, and his children's safety, even when all are well.",
+   "exp_ar": "قلق مفرط ومستمر بشأن أمور الحياة اليومية المتعددة يصعب السيطرة عليه، ويرافقه توتر عضلي وأرق وصعوبة في التركيز.",
+   "level": "intermediate",
+   "related": [
+    "excessive worry",
+    "muscle tension",
+    "sleep disturbance"
+   ],
+   "specialty": "الطب النفسي",
+   "syn": [
+    "GAD"
+   ],
+   "type": "concept"
+  },
+  {
+   "ant": [],
+   "ar": "رهاب الخلاء",
+   "college": "الطب والجراحة",
+   "def_en": "Fear of places or situations where escape might be difficult or help unavailable, often leading to avoidance.",
+   "department": "الطب النفسي",
+   "en": "Agoraphobia",
+   "ex_ar": "توقف صاحب المتجر عن ركوب الحافلات وأصبح لا يمشي إلا في طرق قريبة من منزله يشعر فيها بالأمان.",
+   "ex_en": "The shopkeeper has stopped taking buses and will only walk routes close to home where he feels safe.",
+   "exp_ar": "خوف من الأماكن أو المواقف التي يصعب الهروب منها أو طلب المساعدة فيها كالأسواق المزدحمة ووسائل النقل، فيتجنبها الشخص ويضيق نطاق حياته.",
+   "level": "intermediate",
+   "related": [
+    "avoidance behaviour",
+    "panic symptoms",
+    "safe places"
+   ],
+   "specialty": "الطب النفسي",
+   "syn": [
+    "fear of open or crowded places"
+   ],
+   "type": "term"
+  },
+  {
+   "ant": [
+    "abstinence"
+   ],
+   "ar": "اضطراب تعاطي المواد",
+   "college": "الطب والجراحة",
+   "def_en": "A pattern of continued use of alcohol or other substances despite harmful consequences and loss of control.",
+   "department": "الطب النفسي",
+   "en": "Substance Use Disorder",
+   "ex_ar": "رغم فقدانه أيام عمل ونشوب خلافات أسرية، يعود الرجل مراراً إلى الشرب بعد وعود بالتوقف.",
+   "ex_en": "Despite losing workdays and family conflict, the man repeatedly returns to drinking after promising to stop.",
+   "exp_ar": "نمط من الاستمرار في تعاطي الكحول أو مواد أخرى رغم الأضرار الصحية والاجتماعية، مع صعوبة في التوقف ورغبة ملحة في التعاطي.",
+   "level": "intermediate",
+   "related": [
+    "craving",
+    "withdrawal",
+    "relapse prevention"
+   ],
+   "specialty": "الطب النفسي",
+   "syn": [
+    "addiction disorder"
+   ],
+   "type": "concept"
+  },
+  {
+   "abbr": "CBT",
+   "ant": [],
+   "ar": "العلاج السلوكي المعرفي",
+   "college": "الطب والجراحة",
+   "def_en": "A structured talking therapy that helps people identify and change unhelpful thoughts and behaviours.",
+   "department": "الطب النفسي",
+   "en": "CBT",
+   "ex_ar": "في جلسات أسبوعية يسجل المراجع توقعاته القلقة ويختبرها مقابل ما يحدث فعلاً.",
+   "ex_en": "In weekly sessions, the client records anxious predictions and tests them against what actually happens.",
+   "exp_ar": "علاج نفسي منظم بالحوار يساعد الشخص على التعرف إلى الأفكار والسلوكيات غير المفيدة وتغييرها تدريجياً بمهارات عملية وتمارين بين الجلسات.",
+   "level": "intermediate",
+   "related": [
+    "thought records",
+    "behavioural experiments",
+    "coping skills"
+   ],
+   "specialty": "الطب النفسي",
+   "syn": [
+    "cognitive behavioural therapy"
+   ],
+   "type": "abbreviation"
+  },
+  {
+   "ant": [
+    "normal responsiveness"
+   ],
+   "ar": "الكتاتونيا",
+   "college": "الطب والجراحة",
+   "def_en": "A syndrome of abnormal movement and behaviour, such as immobility, mutism, posturing, or excessive purposeless activity.",
+   "department": "الطب النفسي",
+   "en": "Catatonia",
+   "ex_ar": "يجلس المريض ساكناً لساعات محدقاً أمامه ولا يستجيب عندما يُخاطب.",
+   "ex_en": "The patient sits motionless for hours, staring ahead and not responding when spoken to.",
+   "exp_ar": "متلازمة اضطراب في الحركة والسلوك تظهر كجمود وقلة كلام أو اتخاذ أوضاع غريبة أو نشاط مفرط بلا هدف، وترتبط باضطرابات نفسية وطبية متعددة.",
+   "level": "advanced",
+   "related": [
+    "mutism",
+    "posturing",
+    "psychomotor disturbance"
+   ],
+   "specialty": "الطب النفسي",
+   "syn": [
+    "catatonic syndrome"
+   ],
+   "type": "application"
+  },
+  {
+   "ant": [],
+   "ar": "فقدان الشهية العصبي",
+   "college": "الطب والجراحة",
+   "def_en": "An eating disorder marked by severe restriction of food intake, intense fear of weight gain, and distorted body image.",
+   "department": "الطب النفسي",
+   "en": "Anorexia Nervosa",
+   "ex_ar": "رغم نحافتها الواضحة تصر الشابة على أنها تبدو سمينة وتتخطى الوجبات مع أسرتها.",
+   "ex_en": "Although visibly underweight, the young woman insists she looks fat and skips meals with her family.",
+   "exp_ar": "اضطراب أكل يتميز بتقييد شديد لتناول الطعام وخوف مفرط من زيادة الوزن وصورة مشوهة عن الجسم، وقد يؤدي إلى نقص وزن خطير ومضاعفات طبية.",
+   "level": "advanced",
+   "related": [
+    "body image",
+    "food restriction",
+    "nutritional rehabilitation"
+   ],
+   "specialty": "الطب النفسي",
+   "syn": [
+    "anorexia"
+   ],
+   "type": "definition"
+  },
+  {
+   "en": "Anastomotic Leak",
+   "ar": "تسرب المفاغرة",
+   "def_en": "Escape of contents from a hollow organ through a defect at a surgically created join, most often after bowel surgery.",
+   "exp_ar": "يحدث عندما لا تلتئم الوصلة الجراحية بين جزأين من الأمعاء بإحكام، فيتسرب محتواها إلى تجويف البطن ويسبب التهاباً وعدوى قد تتطور بسرعة.",
+   "ex_en": "Fever and a racing pulse five days after a colectomy led the team to suspect an anastomotic leak and arrange urgent imaging.",
+   "ex_ar": "بعد خمسة أيام من استئصال جزء من القولون ظهرت حمى وتسارع في النبض، فاشتبه الفريق في تسرب المفاغرة ورتّب تصويراً عاجلاً.",
+   "syn": [
+    "anastomotic dehiscence"
+   ],
+   "ant": [],
+   "related": [
+    "peritonitis",
+    "sepsis",
+    "colectomy"
+   ],
+   "specialty": "الجراحة",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "الجراحة",
+   "type": "concept"
+  },
+  {
+   "en": "Damage Control Surgery",
+   "ar": "جراحة التحكم في الضرر",
+   "def_en": "A staged surgical strategy that first controls bleeding and contamination, temporarily closes the wound, and delays definitive repair until the patient is stabilised.",
+   "exp_ar": "أسلوب مرحلي في الإصابات الخطيرة: يُوقف النزيف والتلوث أولاً ويُغلق الجرح مؤقتاً، ثم يُستكمل الإصلاح النهائي بعد استقرار حالة المريض في العناية المركزة.",
+   "ex_en": "In a severely injured patient, the surgeons packed the bleeding liver, closed the abdomen temporarily, and returned later for definitive repair.",
+   "ex_ar": "عند مصاب بحالة خطيرة حشا الجراحون الكبد النازف وأغلقوا البطن مؤقتاً، ثم عادوا لاحقاً لإتمام الإصلاح النهائي.",
+   "syn": [
+    "staged trauma surgery"
+   ],
+   "ant": [],
+   "related": [
+    "hemorrhage control",
+    "temporary abdominal closure",
+    "resuscitation"
+   ],
+   "specialty": "الجراحة",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "الجراحة",
+   "type": "application"
+  },
+  {
+   "en": "NPWT",
+   "ar": "العلاج بالضغط السلبي للجروح",
+   "abbr": "NPWT",
+   "def_en": "Negative pressure wound therapy uses a sealed dressing connected to controlled suction to remove fluid and encourage granulation tissue formation.",
+   "exp_ar": "يُوضع ضماد محكم على الجرح ويُوصَل بجهاز شفط مضبوط، فيسحب السوائل الزائدة ويساعد على تكوّن نسيج حبيبي جديد يملأ الجرح تدريجياً.",
+   "ex_en": "After debridement of a diabetic foot wound, NPWT was applied to manage exudate and promote granulation before skin grafting.",
+   "ex_ar": "بعد تنضير جرح في قدم مريض سكري استُخدم العلاج بالضغط السلبي للسيطرة على الإفرازات وتحفيز النسيج الحبيبي قبل ترقيع الجلد.",
+   "syn": [
+    "vacuum-assisted closure",
+    "negative pressure therapy"
+   ],
+   "ant": [],
+   "related": [
+    "granulation tissue",
+    "wound exudate",
+    "skin graft"
+   ],
+   "specialty": "الجراحة",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الجراحة",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Fascial Closure",
+   "ar": "إغلاق اللفافة",
+   "def_en": "Suturing of the strong connective tissue layer of the abdominal wall to restore its strength after an incision.",
+   "exp_ar": "خياطة الطبقة الليفية القوية في جدار البطن بعد فتحه جراحياً، وهي الطبقة التي تتحمل الشد وتمنع بروز الأحشاء أو حدوث فتق لاحقاً.",
+   "ex_en": "Careful fascial closure after a midline laparotomy helps the abdominal wall heal with enough strength for coughing and movement.",
+   "ex_ar": "يساعد إغلاق اللفافة بعناية بعد شق البطن الأوسط على التئام جدار البطن بقوة تكفي لتحمّل السعال والحركة.",
+   "syn": [
+    "fascial approximation"
+   ],
+   "ant": [],
+   "related": [
+    "linea alba",
+    "incisional hernia",
+    "laparotomy"
+   ],
+   "specialty": "الجراحة",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الجراحة",
+   "type": "term"
+  },
+  {
+   "en": "Intraoperative Cholangiography",
+   "ar": "تصوير القنوات الصفراوية أثناء العملية",
+   "def_en": "Imaging of the bile ducts with contrast material during gallbladder surgery to check duct anatomy and look for stones.",
+   "exp_ar": "أثناء استئصال المرارة تُحقن مادة تباين في القنوات الصفراوية وتُلتقط صور شعاعية، للتأكد من تشريح القنوات والبحث عن حصوات عالقة فيها.",
+   "ex_en": "When a duct stone was suspected during cholecystectomy, intraoperative cholangiography outlined the bile ducts before the operation continued.",
+   "ex_ar": "عند الاشتباه في حصوة بالقناة أثناء استئصال المرارة، أظهر تصوير القنوات الصفراوية أثناء العملية مسار القنوات قبل متابعة الجراحة.",
+   "syn": [
+    "operative cholangiogram"
+   ],
+   "ant": [],
+   "related": [
+    "common bile duct",
+    "fluoroscopy",
+    "cholecystectomy"
+   ],
+   "specialty": "الجراحة",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الجراحة",
+   "type": "application"
+  },
+  {
+   "en": "Sentinel Lymph Node Biopsy",
+   "ar": "خزعة العقدة اللمفاوية الحارسة",
+   "def_en": "Removal and examination of the first lymph node or nodes draining a tumour to assess whether cancer has spread through lymphatics.",
+   "exp_ar": "تُحدَّد أول عقدة لمفاوية تستقبل التصريف من الورم وتُستأصل لفحصها؛ فإذا خلت من الخلايا السرطانية قلّ احتمال انتشار المرض إلى بقية العقد.",
+   "ex_en": "A tracer identified the sentinel lymph node in the armpit, and its biopsy helped stage the breast cancer without removing all axillary nodes.",
+   "ex_ar": "حدّدت مادة تتبّع العقدة الحارسة في الإبط، وساعدت خزعتها على تحديد مرحلة سرطان الثدي دون استئصال كل عقد الإبط.",
+   "syn": [
+    "SLNB"
+   ],
+   "ant": [],
+   "related": [
+    "lymphatic mapping",
+    "axillary lymph node",
+    "cancer staging"
+   ],
+   "specialty": "الجراحة",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الجراحة",
+   "type": "application"
+  },
+  {
+   "en": "Hartmann Procedure",
+   "ar": "عملية هارتمان",
+   "def_en": "Resection of a diseased segment of sigmoid colon or rectum with formation of an end colostomy and closure of the rectal stump.",
+   "exp_ar": "يُستأصل الجزء المريض من القولون السيني أو المستقيم، ويُفتح الطرف السليم على جدار البطن كفغر قولوني، مع إغلاق الطرف المتبقي من المستقيم.",
+   "ex_en": "For a perforated, inflamed sigmoid colon in an unstable patient, a Hartmann procedure avoided joining bowel ends in a contaminated field.",
+   "ex_ar": "في حالة ثقب والتهاب بالقولون السيني لدى مريض غير مستقر، تجنّبت عملية هارتمان وصل طرفي الأمعاء في وسط ملوث.",
+   "syn": [
+    "Hartmann operation"
+   ],
+   "ant": [],
+   "related": [
+    "colostomy",
+    "sigmoid resection",
+    "diverticulitis"
+   ],
+   "specialty": "الجراحة",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "الجراحة",
+   "type": "term"
+  },
+  {
+   "en": "Debridement",
+   "ar": "التنضير الجراحي",
+   "def_en": "Removal of dead, damaged, or contaminated tissue from a wound so that healthy tissue can heal more effectively.",
+   "exp_ar": "إزالة الأنسجة الميتة أو الملوثة من الجرح بأدوات جراحية، لأن بقاءها يعيق الالتئام ويوفر بيئة مناسبة لنمو البكتيريا.",
+   "ex_en": "Black necrotic tissue was trimmed from the pressure injury during debridement, leaving a cleaner wound bed for dressing.",
+   "ex_ar": "قُصّ النسيج الأسود الميت من إصابة الضغط أثناء التنضير الجراحي، فبقي قاع جرح أنظف لوضع الضماد.",
+   "syn": [
+    "wound debridement"
+   ],
+   "ant": [],
+   "related": [
+    "necrosis",
+    "granulation tissue",
+    "wound healing"
+   ],
+   "specialty": "الجراحة",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الجراحة",
+   "type": "term"
+  },
+  {
+   "en": "Tumor Microenvironment",
+   "ar": "البيئة الدقيقة للورم",
+   "def_en": "The surrounding cells, blood vessels, immune cells, and extracellular matrix that interact with cancer cells and influence tumour growth and treatment response.",
+   "exp_ar": "ليست الخلايا السرطانية وحدها هي الورم؛ فحولها أوعية وخلايا مناعية وألياف تتبادل معها إشارات قد تساعدها على النمو ومقاومة العلاج.",
+   "ex_en": "Fibroblasts and macrophages in the tumor microenvironment released signals that supported new blood vessel growth around the cancer.",
+   "ex_ar": "أطلقت الخلايا الليفية والبلعمية في البيئة الدقيقة للورم إشارات دعمت نمو أوعية دموية جديدة حول السرطان.",
+   "syn": [
+    "tumour microenvironment",
+    "tumor stroma"
+   ],
+   "ant": [],
+   "related": [
+    "angiogenesis",
+    "immune evasion",
+    "extracellular matrix"
+   ],
+   "specialty": "الأورام",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "الأورام",
+   "type": "concept"
+  },
+  {
+   "en": "TNM Staging",
+   "ar": "تصنيف TNM لمراحل السرطان",
+   "abbr": "TNM",
+   "def_en": "A cancer staging system describing the primary tumour extent (T), regional lymph node involvement (N), and distant metastasis (M).",
+   "exp_ar": "نظام لوصف مدى انتشار السرطان بثلاثة عناصر: حجم الورم وامتداده، وإصابة العقد اللمفاوية القريبة، ووجود انتشار بعيد في أعضاء أخرى.",
+   "ex_en": "A report of T2N1M0 means a moderately sized primary tumour, nearby node involvement, and no distant metastasis detected.",
+   "ex_ar": "يعني تقرير T2N1M0 أن الورم الأولي متوسط الامتداد، مع إصابة عقد قريبة، ودون انتشار بعيد مكتشف.",
+   "syn": [
+    "TNM classification"
+   ],
+   "ant": [],
+   "related": [
+    "lymph node",
+    "metastasis",
+    "prognosis"
+   ],
+   "specialty": "الأورام",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الأورام",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Neoadjuvant Therapy",
+   "ar": "العلاج التمهيدي قبل الجراحة",
+   "def_en": "Treatment given before the main surgery to shrink a tumour, make removal easier, or assess how the cancer responds.",
+   "exp_ar": "علاج يُعطى قبل العملية الأساسية بهدف تصغير الورم وتسهيل استئصاله، وأحياناً لمعرفة مدى استجابة السرطان للعلاج مبكراً.",
+   "ex_en": "Neoadjuvant therapy shrank the rectal tumour before surgery, making a complete resection more achievable.",
+   "ex_ar": "صغّر العلاج التمهيدي ورم المستقيم قبل الجراحة، فأصبح الاستئصال الكامل أكثر قابلية للتحقق.",
+   "syn": [
+    "preoperative therapy"
+   ],
+   "ant": [
+    "adjuvant therapy"
+   ],
+   "related": [
+    "downstaging",
+    "resection",
+    "tumour shrinkage"
+   ],
+   "specialty": "الأورام",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الأورام",
+   "type": "term"
+  },
+  {
+   "en": "Adjuvant Therapy",
+   "ar": "العلاج المساعد بعد الجراحة",
+   "def_en": "Additional treatment given after primary surgery to destroy possible microscopic cancer cells and reduce the risk of recurrence.",
+   "exp_ar": "علاج إضافي بعد استئصال الورم يستهدف أي خلايا سرطانية مجهرية قد تكون تبقّت، فيقلل احتمال عودة المرض لاحقاً.",
+   "ex_en": "Because pathology showed a high recurrence risk after colon surgery, adjuvant therapy was discussed with the patient.",
+   "ex_ar": "لأن فحص الأنسجة أظهر خطراً مرتفعاً لعودة المرض بعد جراحة القولون، نوقش العلاج المساعد مع المريض.",
+   "syn": [
+    "postoperative adjuvant treatment"
+   ],
+   "ant": [
+    "neoadjuvant therapy"
+   ],
+   "related": [
+    "recurrence",
+    "micrometastasis",
+    "pathology report"
+   ],
+   "specialty": "الأورام",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الأورام",
+   "type": "term"
+  },
+  {
+   "en": "Oncogene",
+   "ar": "الجين الورمي",
+   "def_en": "A gene that, when abnormally activated or amplified, drives uncontrolled cell growth and can contribute to cancer development.",
+   "exp_ar": "جين طبيعي في الأصل ينظم نمو الخلية، لكن إذا نشط بصورة مفرطة أو تضاعف عدد نسخه دفع الخلية إلى انقسام لا يتوقف.",
+   "ex_en": "Amplification of the HER2 oncogene can make some breast cancer cells grow under constant growth signalling.",
+   "ex_ar": "قد يجعل تضخيم الجين الورمي HER2 بعض خلايا سرطان الثدي تنمو تحت إشارات نمو مستمرة.",
+   "syn": [
+    "cancer gene"
+   ],
+   "ant": [
+    "tumor suppressor gene"
+   ],
+   "related": [
+    "gene amplification",
+    "cell proliferation",
+    "mutation"
+   ],
+   "specialty": "الأورام",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الأورام",
+   "type": "term"
+  },
+  {
+   "en": "Tumor Suppressor Gene",
+   "ar": "الجين الكابح للورم",
+   "def_en": "A gene whose normal function restrains cell division or triggers repair and cell death, so its loss removes an important brake on growth.",
+   "exp_ar": "جين يعمل كفرامل للخلية: يوقف انقسامها عند تلف الحمض النووي أو يدفعها للموت المبرمج، وفقدانه يترك النمو بلا ضابط.",
+   "ex_en": "Loss of TP53 tumor suppressor function weakens the cell response to DNA damage, allowing abnormal cells to survive.",
+   "ex_ar": "يُضعف فقدان وظيفة الجين الكابح TP53 استجابة الخلية لتلف الحمض النووي، فيسمح للخلايا غير الطبيعية بالبقاء.",
+   "syn": [
+    "tumour suppressor gene"
+   ],
+   "ant": [
+    "oncogene"
+   ],
+   "related": [
+    "TP53",
+    "DNA repair",
+    "apoptosis"
+   ],
+   "specialty": "الأورام",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الأورام",
+   "type": "concept"
+  },
+  {
+   "en": "Brachytherapy",
+   "ar": "العلاج الإشعاعي الموضعي الداخلي",
+   "def_en": "Radiation treatment in which a sealed radioactive source is placed inside or very close to a tumour to deliver a concentrated local dose.",
+   "exp_ar": "يُوضع مصدر إشعاعي مغلق داخل الورم أو بجواره مباشرة، فيصل إشعاع مركز إلى المنطقة المصابة مع تقليل تعرّض الأنسجة البعيدة.",
+   "ex_en": "In brachytherapy for cervical cancer, an applicator positions the radioactive source close to the tumour for a short treatment session.",
+   "ex_ar": "في العلاج الإشعاعي الموضعي لسرطان عنق الرحم يضع مطبّق خاص المصدر المشع قرب الورم خلال جلسة قصيرة.",
+   "syn": [
+    "internal radiotherapy",
+    "sealed-source radiotherapy"
+   ],
+   "ant": [],
+   "related": [
+    "radiation oncology",
+    "radioactive source",
+    "local dose"
+   ],
+   "specialty": "الأورام",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الأورام",
+   "type": "application"
+  },
+  {
+   "en": "Paraneoplastic Syndrome",
+   "ar": "المتلازمة المصاحبة للورم",
+   "def_en": "A set of symptoms caused by a cancer through hormones or immune reactions rather than by direct invasion or metastasis.",
+   "exp_ar": "أعراض يسببها السرطان عن بُعد، بإفراز مواد تشبه الهرمونات أو بإثارة المناعة ضد أنسجة الجسم، لا بانتشاره المباشر إلى العضو المتأثر.",
+   "ex_en": "Low blood sodium in a patient with small cell lung cancer raised suspicion of a paraneoplastic syndrome from inappropriate antidiuretic hormone secretion.",
+   "ex_ar": "أثار انخفاض صوديوم الدم لدى مريض بسرطان الرئة صغير الخلايا الشك في متلازمة مصاحبة للورم بسبب إفراز غير مناسب للهرمون المضاد لإدرار البول.",
+   "syn": [
+    "paraneoplastic disorder"
+   ],
+   "ant": [],
+   "related": [
+    "ectopic hormone secretion",
+    "autoimmunity",
+    "small cell lung cancer"
+   ],
+   "specialty": "الأورام",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "الأورام",
+   "type": "concept"
+  },
+  {
+   "en": "Circle of Willis",
+   "ar": "دائرة ويليس",
+   "def_en": "A ring of interconnected arteries at the base of the brain that links the carotid and vertebrobasilar circulations.",
+   "exp_ar": "حلقة شريانية في قاعدة الدماغ تصل بين الدورة الدموية القادمة من الشريانين السباتيين وتلك القادمة من الشريانين الفقريين، فتوفر مسارات بديلة للدم.",
+   "ex_en": "If one carotid artery narrows gradually, the circle of Willis may help maintain blood flow to parts of the brain through collateral routes.",
+   "ex_ar": "إذا تضيّق أحد الشريانين السباتيين تدريجياً، قد تساعد دائرة ويليس على استمرار تدفق الدم إلى أجزاء من الدماغ عبر مسارات جانبية.",
+   "syn": [
+    "cerebral arterial circle"
+   ],
+   "ant": [],
+   "related": [
+    "internal carotid artery",
+    "basilar artery",
+    "collateral circulation"
+   ],
+   "specialty": "التشريح",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "التشريح",
+   "type": "term"
+  },
+  {
+   "en": "Foramen Magnum",
+   "ar": "الثقبة العظمى",
+   "def_en": "The large opening in the occipital bone through which the spinal cord connects with the brainstem.",
+   "exp_ar": "فتحة كبيرة في عظم القذال أسفل الجمجمة، يمر عبرها النخاع الشوكي ليتصل بجذع الدماغ، كما تمر قربها أوعية مهمة.",
+   "ex_en": "On a skull model, the foramen magnum is the wide opening between the two occipital condyles at the skull base.",
+   "ex_ar": "في نموذج الجمجمة تظهر الثقبة العظمى فتحة واسعة بين اللقمتين القذاليتين في قاعدة الجمجمة.",
+   "syn": [
+    "great foramen"
+   ],
+   "ant": [],
+   "related": [
+    "occipital bone",
+    "medulla oblongata",
+    "spinal cord"
+   ],
+   "specialty": "التشريح",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "التشريح",
+   "type": "definition"
+  },
+  {
+   "en": "Inguinal Canal",
+   "ar": "القناة الإربية",
+   "def_en": "An oblique passage through the lower abdominal wall transmitting the spermatic cord in males or the round ligament in females.",
+   "exp_ar": "ممر مائل في أسفل جدار البطن يعبره الحبل المنوي عند الذكر والرباط المستدير عند الأنثى، وهو نقطة ضعف قد تبرز عبرها الفتوق الإربية.",
+   "ex_en": "A bulge that appears in the groin on coughing may follow the inguinal canal as an indirect inguinal hernia.",
+   "ex_ar": "قد يتبع انتفاخ يظهر في المغبن عند السعال مسار القناة الإربية على صورة فتق إربي غير مباشر.",
+   "syn": [
+    "inguinal passage"
+   ],
+   "ant": [],
+   "related": [
+    "spermatic cord",
+    "round ligament",
+    "inguinal hernia"
+   ],
+   "specialty": "التشريح",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "التشريح",
+   "type": "term"
+  },
+  {
+   "en": "Popliteal Fossa",
+   "ar": "الحفرة المأبضية",
+   "def_en": "The diamond-shaped hollow behind the knee containing the popliteal vessels, tibial nerve, and part of the common fibular nerve.",
+   "exp_ar": "تجويف على شكل معيّن خلف الركبة تمر فيه الأوعية المأبضية والعصب الظنبوبي، ولذلك يُفحص نبض الشريان المأبضي في عمقه.",
+   "ex_en": "The clinician palpated deep in the popliteal fossa to feel the popliteal pulse behind the flexed knee.",
+   "ex_ar": "جسّ الطبيب عميقاً في الحفرة المأبضية لتحسس نبض الشريان المأبضي خلف الركبة المثنية.",
+   "syn": [
+    "popliteal space"
+   ],
+   "ant": [],
+   "related": [
+    "tibial nerve",
+    "popliteal artery",
+    "hamstring muscles"
+   ],
+   "specialty": "التشريح",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "التشريح",
+   "type": "term"
+  },
+  {
+   "en": "Carpal Tunnel",
+   "ar": "النفق الرسغي",
+   "def_en": "A narrow passage in the wrist bounded by carpal bones and the flexor retinaculum, transmitting the median nerve and flexor tendons.",
+   "exp_ar": "ممر ضيق في الرسغ تحده عظام الرسغ ورباط قوي، ويمر فيه العصب المتوسط وأوتار عضلات ثني الأصابع؛ وضغطه يسبب تنميلاً في اليد.",
+   "ex_en": "Night-time tingling in the thumb and index finger suggested compression of the median nerve inside the carpal tunnel.",
+   "ex_ar": "أوحى تنميل ليلي في الإبهام والسبابة بانضغاط العصب المتوسط داخل النفق الرسغي.",
+   "syn": [
+    "carpal canal"
+   ],
+   "ant": [],
+   "related": [
+    "median nerve",
+    "flexor retinaculum",
+    "flexor tendons"
+   ],
+   "specialty": "التشريح",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "التشريح",
+   "type": "term"
+  },
+  {
+   "en": "Rotator Cuff",
+   "ar": "الكفة المدورة",
+   "def_en": "The group of four shoulder muscles and their tendons that centre the humeral head in its socket and control arm rotation.",
+   "exp_ar": "أربع عضلات تحيط بمفصل الكتف وتثبّت رأس عظم العضد في تجويفه أثناء رفع الذراع وتدويرها، وتمزق أوتارها يضعف هذه الحركات.",
+   "ex_en": "A torn rotator cuff made it painful and difficult for the patient to lift the arm sideways above shoulder level.",
+   "ex_ar": "جعل تمزق الكفة المدورة رفع الذراع جانباً فوق مستوى الكتف مؤلماً وصعباً على المريض.",
+   "syn": [
+    "rotator cuff muscles"
+   ],
+   "ant": [],
+   "related": [
+    "supraspinatus",
+    "humeral head",
+    "shoulder joint"
+   ],
+   "specialty": "التشريح",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "التشريح",
+   "type": "concept"
+  },
+  {
+   "en": "Femoral Triangle",
+   "ar": "المثلث الفخذي",
+   "def_en": "A triangular region in the upper front thigh bounded by the inguinal ligament, sartorius, and adductor longus, containing the femoral nerve, artery, and vein.",
+   "exp_ar": "منطقة مثلثة أعلى مقدمة الفخذ يمر فيها العصب والشريان والوريد الفخذي بترتيب معروف من الخارج إلى الداخل، ويُجس نبض الشريان فيها.",
+   "ex_en": "The femoral pulse is felt in the femoral triangle just below the inguinal ligament, medial to the nerve and lateral to the vein.",
+   "ex_ar": "يُجس النبض الفخذي في المثلث الفخذي أسفل الرباط الإربي مباشرة، إلى الداخل من العصب والخارج من الوريد.",
+   "syn": [
+    "Scarpa triangle"
+   ],
+   "ant": [],
+   "related": [
+    "femoral artery",
+    "femoral vein",
+    "inguinal ligament"
+   ],
+   "specialty": "التشريح",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "التشريح",
+   "type": "term"
+  },
+  {
+   "en": "Cubital Fossa",
+   "ar": "الحفرة المرفقية",
+   "def_en": "The triangular hollow in front of the elbow containing the biceps tendon, brachial artery, and median nerve.",
+   "exp_ar": "تجويف مثلث أمام المرفق يمر فيه وتر العضلة ذات الرأسين والشريان العضدي والعصب المتوسط، ويُستخدم لقياس ضغط الدم وسحب عينات الدم.",
+   "ex_en": "The stethoscope was placed over the brachial artery in the cubital fossa while the cuff pressure was released.",
+   "ex_ar": "وُضع السماع فوق الشريان العضدي في الحفرة المرفقية أثناء تفريغ هواء كفة قياس الضغط.",
+   "syn": [
+    "antecubital fossa"
+   ],
+   "ant": [],
+   "related": [
+    "brachial artery",
+    "median nerve",
+    "biceps tendon"
+   ],
+   "specialty": "التشريح",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "التشريح",
+   "type": "term"
+  },
+  {
+   "en": "Frank-Starling Mechanism",
+   "ar": "آلية فرانك-ستارلينغ",
+   "def_en": "The intrinsic property by which increased ventricular filling stretches cardiac muscle fibres and raises the force of contraction and stroke volume, within physiological limits.",
+   "exp_ar": "كلما امتلأ البطين بدم أكثر قبل الانقباض تمددت أليافه العضلية فانقبض بقوة أكبر وضخ كمية أكبر، ما دام ذلك ضمن الحدود الطبيعية.",
+   "ex_en": "During exercise, greater venous return stretches the ventricles and the Frank-Starling mechanism helps raise stroke volume.",
+   "ex_ar": "أثناء التمرين يزيد العائد الوريدي فيمدد البطينين، وتساعد آلية فرانك-ستارلينغ على رفع حجم الضربة.",
+   "syn": [
+    "Starling law of the heart"
+   ],
+   "ant": [],
+   "related": [
+    "preload",
+    "stroke volume",
+    "venous return"
+   ],
+   "specialty": "وظائف الأعضاء",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "وظائف الأعضاء",
+   "type": "concept"
+  },
+  {
+   "en": "Countercurrent Multiplier",
+   "ar": "المضاعف بالتيار المعاكس",
+   "def_en": "The mechanism in the loop of Henle where fluid flowing in opposite directions in adjacent limbs builds a concentrated osmotic gradient in the renal medulla.",
+   "exp_ar": "في عروة هنلي يسري السائل في اتجاهين متعاكسين في طرفيها المتجاورين، فيتراكم تركيز الأملاح تدريجياً في لب الكلية ويسمح بتركيز البول.",
+   "ex_en": "After a day with little water intake, the countercurrent multiplier gradient allowed the kidneys to excrete a small volume of concentrated urine.",
+   "ex_ar": "بعد يوم قليل شرب الماء سمح تدرّج المضاعف بالتيار المعاكس للكليتين بإخراج كمية صغيرة من بول مركز.",
+   "syn": [
+    "countercurrent multiplication"
+   ],
+   "ant": [],
+   "related": [
+    "loop of Henle",
+    "renal medulla",
+    "urine concentration"
+   ],
+   "specialty": "وظائف الأعضاء",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "وظائف الأعضاء",
+   "type": "concept"
+  },
+  {
+   "en": "V/Q Ratio",
+   "ar": "نسبة التهوية إلى التروية",
+   "abbr": "V/Q",
+   "def_en": "The ratio of alveolar ventilation to pulmonary capillary blood flow, describing how well air delivery matches blood delivery in the lungs.",
+   "exp_ar": "تقارن كمية الهواء الواصلة إلى الحويصلات بكمية الدم المار بجوارها؛ فإذا اختل التوازن بينهما ساء تبادل الغازات رغم سلامة أحدهما.",
+   "ex_en": "A pulmonary embolism can leave alveoli ventilated but poorly perfused, raising the V/Q ratio in the affected region.",
+   "ex_ar": "قد يترك الانصمام الرئوي حويصلات تصلها التهوية لكن ترويتها ضعيفة، فيرتفع معدل نسبة التهوية إلى التروية في المنطقة المصابة.",
+   "syn": [
+    "ventilation-perfusion ratio"
+   ],
+   "ant": [],
+   "related": [
+    "alveolar ventilation",
+    "pulmonary perfusion",
+    "V/Q mismatch"
+   ],
+   "specialty": "وظائف الأعضاء",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "وظائف الأعضاء",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Oxygen-Hemoglobin Dissociation Curve",
+   "ar": "منحنى تفكك الأكسجين والهيموغلوبين",
+   "def_en": "A sigmoid graph relating blood oxygen partial pressure to hemoglobin oxygen saturation, showing how readily hemoglobin binds and releases oxygen.",
+   "exp_ar": "رسم على شكل حرف S يوضح تشبع الهيموغلوبين بالأكسجين عند ضغوط مختلفة، ويفسر لماذا يلتقط الأكسجين في الرئة ويطلقه بسهولة في الأنسجة النشطة.",
+   "ex_en": "In exercising muscle, acidity and heat shift the oxygen-hemoglobin dissociation curve rightward, favouring oxygen release where it is needed.",
+   "ex_ar": "في العضلة العاملة تدفع الحموضة والحرارة منحنى تفكك الأكسجين والهيموغلوبين إلى اليمين، فيسهل إطلاق الأكسجين حيث تشتد الحاجة إليه.",
+   "syn": [
+    "oxyhemoglobin dissociation curve"
+   ],
+   "ant": [],
+   "related": [
+    "hemoglobin saturation",
+    "partial pressure of oxygen",
+    "Bohr effect"
+   ],
+   "specialty": "وظائف الأعضاء",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "وظائف الأعضاء",
+   "type": "concept"
+  },
+  {
+   "en": "Synaptic Transmission",
+   "ar": "النقل المشبكي",
+   "def_en": "Transfer of a signal from a presynaptic neuron to a postsynaptic cell, usually by neurotransmitter release across the synaptic cleft.",
+   "exp_ar": "تنتقل الإشارة العصبية من خلية إلى أخرى بإطلاق ناقل كيميائي في شق صغير بينهما، فيرتبط بمستقبلات الخلية التالية ويغير نشاطها.",
+   "ex_en": "At the neuromuscular junction, synaptic transmission releases acetylcholine that triggers contraction of the muscle fibre.",
+   "ex_ar": "عند الوصل العصبي العضلي يطلق النقل المشبكي الأسيتيل كولين الذي يحفز انقباض الليف العضلي.",
+   "syn": [
+    "synaptic signalling"
+   ],
+   "ant": [],
+   "related": [
+    "neurotransmitter",
+    "synaptic cleft",
+    "postsynaptic receptor"
+   ],
+   "specialty": "وظائف الأعضاء",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "وظائف الأعضاء",
+   "type": "concept"
+  },
+  {
+   "en": "Renin-Angiotensin System",
+   "ar": "نظام الرينين-أنجيوتنسين",
+   "def_en": "A hormonal cascade activated by the kidney that generates angiotensin II and promotes aldosterone release, raising blood pressure and conserving salt and water.",
+   "exp_ar": "عند انخفاض تروية الكلية تفرز الرينين فيبدأ سلسلة تنتج الأنجيوتنسين الثاني، فينقبض الوعاء الدموي ويحتفظ الجسم بالملح والماء ويرتفع الضغط.",
+   "ex_en": "Reduced renal perfusion switched on the renin-angiotensin system, increasing vascular tone and sodium retention.",
+   "ex_ar": "فعّل انخفاض تروية الكلية نظام الرينين-أنجيوتنسين، فزاد توتر الأوعية واحتباس الصوديوم.",
+   "syn": [
+    "RAS",
+    "renin-angiotensin-aldosterone system"
+   ],
+   "ant": [],
+   "related": [
+    "renin",
+    "angiotensin II",
+    "aldosterone"
+   ],
+   "specialty": "وظائف الأعضاء",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "وظائف الأعضاء",
+   "type": "concept"
+  },
+  {
+   "en": "Bile Salt",
+   "ar": "ملح الصفراء",
+   "def_en": "An amphipathic molecule derived from cholesterol that emulsifies dietary fat and forms micelles to aid lipid absorption in the intestine.",
+   "exp_ar": "جزيء له طرف يحب الماء وآخر يحب الدهن، فيفتت قطرات الدهن الكبيرة في الأمعاء إلى قطرات صغيرة يسهل على الإنزيمات هضمها وامتصاصها.",
+   "ex_en": "After a fatty meal, bile salts released from the gallbladder emulsified fat droplets in the duodenum.",
+   "ex_ar": "بعد وجبة دهنية فتّتت أملاح الصفراء المنطلقة من المرارة قطرات الدهن في الاثني عشر.",
+   "syn": [
+    "bile acid salt"
+   ],
+   "ant": [],
+   "related": [
+    "micelle",
+    "emulsification",
+    "gallbladder"
+   ],
+   "specialty": "وظائف الأعضاء",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "وظائف الأعضاء",
+   "type": "term"
+  },
+  {
+   "en": "Pulmonary Compliance",
+   "ar": "المطاوعة الرئوية",
+   "def_en": "The change in lung volume produced by a given change in distending pressure, reflecting how easily the lungs expand.",
+   "exp_ar": "تقيس سهولة تمدد الرئة: فكلما زاد تغير حجمها مقابل تغير معين في الضغط كانت أكثر مطاوعة، والرئة المتصلبة تحتاج ضغطاً أكبر لتنتفخ.",
+   "ex_en": "In pulmonary fibrosis, reduced pulmonary compliance means greater inspiratory effort is needed to achieve the same tidal volume.",
+   "ex_ar": "في تليف الرئة يعني نقص المطاوعة الرئوية أن جهد شهيق أكبر يلزم لتحقيق حجم المدّ نفسه.",
+   "syn": [
+    "lung compliance"
+   ],
+   "ant": [
+    "pulmonary elastance"
+   ],
+   "related": [
+    "tidal volume",
+    "lung elasticity",
+    "pulmonary fibrosis"
+   ],
+   "specialty": "وظائف الأعضاء",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "وظائف الأعضاء",
+   "type": "concept"
+  },
+  {
+   "en": "Competitive Inhibition",
+   "ar": "التثبيط التنافسي",
+   "def_en": "Enzyme inhibition in which a molecule resembling the substrate competes for the active site, so raising substrate concentration can overcome the inhibition.",
+   "exp_ar": "يشبه المثبط المادة المتفاعلة فيزاحمها على الموقع النشط للإنزيم، ولذلك يمكن تجاوز تأثيره بزيادة تركيز المادة المتفاعلة.",
+   "ex_en": "In the assay, adding more substrate restored enzyme activity, showing that the inhibitor acted by competitive inhibition.",
+   "ex_ar": "في المقايسة أعادت زيادة المادة المتفاعلة نشاط الإنزيم، ما دل على أن المثبط يعمل بالتثبيط التنافسي.",
+   "syn": [
+    "competitive enzyme inhibition"
+   ],
+   "ant": [
+    "noncompetitive inhibition"
+   ],
+   "related": [
+    "active site",
+    "substrate",
+    "enzyme kinetics"
+   ],
+   "specialty": "الكيمياء الحيوية",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الكيمياء الحيوية",
+   "type": "concept"
+  },
+  {
+   "en": "Allosteric Regulation",
+   "ar": "التنظيم الألوستيري",
+   "def_en": "Control of a protein's activity by an effector molecule binding at a site distinct from the active site and altering the protein's shape.",
+   "exp_ar": "يرتبط جزيء منظم بموقع بعيد عن الموقع النشط فيغير شكل الإنزيم، فينشّطه أو يثبطه بحسب حاجة الخلية دون منافسة المادة المتفاعلة.",
+   "ex_en": "ATP inhibits phosphofructokinase-1 by allosteric regulation, slowing glycolysis when the cell already has abundant energy.",
+   "ex_ar": "يثبط ATP إنزيم فوسفوفركتوكيناز-1 بالتنظيم الألوستيري، فيبطئ تحلل الغلوكوز عندما تملك الخلية طاقة وفيرة.",
+   "syn": [
+    "allosteric control"
+   ],
+   "ant": [],
+   "related": [
+    "effector molecule",
+    "phosphofructokinase-1",
+    "feedback regulation"
+   ],
+   "specialty": "الكيمياء الحيوية",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "الكيمياء الحيوية",
+   "type": "concept"
+  },
+  {
+   "en": "Denaturation",
+   "ar": "تمسخ البروتين",
+   "def_en": "Loss of a protein's three-dimensional structure due to heat, pH change, or chemicals, without breaking its peptide bonds.",
+   "exp_ar": "يفقد البروتين شكله الفراغي الدقيق بالحرارة أو تغير الحموضة فيتوقف عن أداء وظيفته، مع بقاء سلسلة أحماضه الأمينية متصلة كما هي.",
+   "ex_en": "Cooking egg white causes denaturation of albumin, turning the clear liquid into an opaque white solid.",
+   "ex_ar": "يسبب طهي بياض البيض تمسخ الألبومين، فيتحول السائل الشفاف إلى مادة بيضاء معتمة صلبة.",
+   "syn": [
+    "protein unfolding"
+   ],
+   "ant": [
+    "renaturation",
+    "refolding"
+   ],
+   "related": [
+    "peptide bond",
+    "protein structure",
+    "albumin"
+   ],
+   "specialty": "الكيمياء الحيوية",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الكيمياء الحيوية",
+   "type": "definition"
+  },
+  {
+   "en": "Isoenzyme",
+   "ar": "الإنزيم المتماثل",
+   "def_en": "One of several molecular forms of an enzyme that catalyse the same reaction but differ in structure, tissue distribution, or regulation.",
+   "exp_ar": "صور مختلفة من الإنزيم نفسه تؤدي التفاعل ذاته لكنها تختلف في تركيبها والأنسجة التي توجد فيها، فيدل نوعها على مصدرها في الجسم.",
+   "ex_en": "Different lactate dehydrogenase isoenzyme patterns in blood can hint at which tissue released the enzyme.",
+   "ex_ar": "قد تلمّح أنماط الإنزيمات المتماثلة المختلفة لنازعة هيدروجين اللاكتات في الدم إلى النسيج الذي أطلق الإنزيم.",
+   "syn": [
+    "isozyme"
+   ],
+   "ant": [],
+   "related": [
+    "lactate dehydrogenase",
+    "tissue distribution",
+    "enzyme form"
+   ],
+   "specialty": "الكيمياء الحيوية",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الكيمياء الحيوية",
+   "type": "term"
+  },
+  {
+   "en": "Ketone Body",
+   "ar": "الجسم الكيتوني",
+   "def_en": "A water-soluble fuel made in the liver from fatty acid breakdown, including acetoacetate and beta-hydroxybutyrate, used by tissues during fasting.",
+   "exp_ar": "وقود ذوّاب في الماء تصنعه الكبد من تكسير الدهون عند الصيام، فتستخدمه العضلات والدماغ مصدراً بديلاً للطاقة عند شح الغلوكوز.",
+   "ex_en": "During prolonged fasting, the brain increasingly uses ketone bodies produced by the liver from fatty acids.",
+   "ex_ar": "أثناء الصيام الطويل يستخدم الدماغ بصورة متزايدة الأجسام الكيتونية التي تنتجها الكبد من الأحماض الدهنية.",
+   "syn": [
+    "ketone compound"
+   ],
+   "ant": [],
+   "related": [
+    "acetoacetate",
+    "beta-hydroxybutyrate",
+    "fatty acid oxidation"
+   ],
+   "specialty": "الكيمياء الحيوية",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الكيمياء الحيوية",
+   "type": "term"
+  },
+  {
+   "en": "Transamination",
+   "ar": "نقل الأمين",
+   "def_en": "Transfer of an amino group from an amino acid to a keto acid, catalysed by an aminotransferase, forming a new amino acid and a new keto acid.",
+   "exp_ar": "تنقل مجموعة الأمين من حمض أميني إلى حمض كيتوني بمساعدة إنزيم ناقل، فيتبادلان الهوية وينتج حمض أميني جديد وآخر كيتوني.",
+   "ex_en": "Alanine transfers its amino group to alpha-ketoglutarate by transamination, producing pyruvate and glutamate.",
+   "ex_ar": "ينقل الألانين مجموعة الأمين إلى ألفا-كيتوغلوتارات بنقل الأمين، فينتج البيروفات والغلوتامات.",
+   "syn": [
+    "amino group transfer"
+   ],
+   "ant": [],
+   "related": [
+    "aminotransferase",
+    "alpha-ketoglutarate",
+    "pyruvate"
+   ],
+   "specialty": "الكيمياء الحيوية",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الكيمياء الحيوية",
+   "type": "concept"
+  },
+  {
+   "en": "PPP",
+   "ar": "مسار فوسفات البنتوز",
+   "abbr": "PPP",
+   "def_en": "The pentose phosphate pathway oxidises glucose-6-phosphate to produce NADPH for reductive reactions and ribose-5-phosphate for nucleotide synthesis.",
+   "exp_ar": "مسار جانبي لاستقلاب الغلوكوز ينتج جزيء NADPH اللازم لبناء الدهون وحماية الخلية من الأكسدة، وسكر الريبوز اللازم لصنع النيوكليوتيدات.",
+   "ex_en": "Red blood cells depend on the PPP to generate NADPH that protects hemoglobin from oxidative damage.",
+   "ex_ar": "تعتمد كريات الدم الحمراء على مسار فوسفات البنتوز لتوليد NADPH الذي يحمي الهيموغلوبين من الضرر التأكسدي.",
+   "syn": [
+    "pentose phosphate pathway",
+    "hexose monophosphate shunt"
+   ],
+   "ant": [],
+   "related": [
+    "NADPH",
+    "ribose-5-phosphate",
+    "glucose-6-phosphate"
+   ],
+   "specialty": "الكيمياء الحيوية",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "الكيمياء الحيوية",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Electron Transport Chain",
+   "ar": "سلسلة نقل الإلكترونات",
+   "def_en": "A series of protein complexes in the inner mitochondrial membrane that pass electrons to oxygen and pump protons to drive ATP synthesis.",
+   "exp_ar": "سلسلة مركبات بروتينية في الغشاء الداخلي للميتوكوندريا تنقل الإلكترونات حتى الأكسجين، وتضخ البروتونات لبناء تدرج يولّد الطاقة على صورة ATP.",
+   "ex_en": "NADH delivers electrons to the electron transport chain, and the resulting proton gradient powers ATP synthase.",
+   "ex_ar": "يُسلّم NADH الإلكترونات إلى سلسلة نقل الإلكترونات، ويشغّل تدرج البروتونات الناتج إنزيم صنع ATP.",
+   "syn": [
+    "respiratory chain",
+    "ETC"
+   ],
+   "ant": [],
+   "related": [
+    "mitochondrion",
+    "ATP synthase",
+    "proton gradient"
+   ],
+   "specialty": "الكيمياء الحيوية",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الكيمياء الحيوية",
+   "type": "concept"
+  },
+  {
+   "en": "Preeclampsia",
+   "ar": "ما قبل تسمم الحمل",
+   "def_en": "A pregnancy disorder arising after mid-gestation, marked by raised blood pressure together with protein in the urine or signs of maternal organ strain.",
+   "exp_ar": "اضطراب يظهر عادة في النصف الثاني من الحمل، يجمع ارتفاع ضغط الدم مع تأثر أعضاء الأم كالكلى أو الكبد، ويحتاج متابعة دقيقة لأنه قد يتطور بسرعة.",
+   "ex_en": "At a routine antenatal visit, raised blood pressure with a headache prompted urine testing and same-day obstetric review.",
+   "ex_ar": "في زيارة متابعة للحمل، أدى ارتفاع الضغط مع الصداع إلى فحص البول ومراجعة توليدية في اليوم نفسه.",
+   "syn": [
+    "pregnancy-induced hypertension"
+   ],
+   "ant": [],
+   "related": [
+    "eclampsia",
+    "proteinuria",
+    "placenta"
+   ],
+   "specialty": "النساء والتوليد",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "النساء والتوليد",
+   "type": "term"
+  },
+  {
+   "en": "Cervical Effacement",
+   "ar": "ترقق عنق الرحم",
+   "def_en": "The gradual thinning and shortening of the cervix as labor approaches and progresses, usually expressed as a percentage.",
+   "exp_ar": "مع اقتراب المخاض وتقدمه يصبح عنق الرحم أقصر وأرق تدريجياً، ويُعبَّر عن ذلك غالباً بنسبة مئوية أثناء الفحص.",
+   "ex_en": "The examiner recorded marked effacement, showing that the cervix had thinned considerably before full dilatation.",
+   "ex_ar": "سجّل الفاحص ترققاً واضحاً، مما دل على أن عنق الرحم أصبح رقيقاً بدرجة كبيرة قبل اكتمال الاتساع.",
+   "syn": [
+    "cervical thinning"
+   ],
+   "ant": [],
+   "related": [
+    "cervical dilatation",
+    "labor",
+    "cervix"
+   ],
+   "specialty": "النساء والتوليد",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "النساء والتوليد",
+   "type": "concept"
+  },
+  {
+   "en": "Breech Presentation",
+   "ar": "المجئ المقعدي",
+   "def_en": "A fetal position in which the buttocks or feet lie lowest in the uterus and would enter the birth canal before the head.",
+   "exp_ar": "وضعية يكون فيها مقعد الجنين أو قدماه في الأسفل داخل الرحم، فيتقدمان نحو قناة الولادة قبل الرأس.",
+   "ex_en": "An ultrasound late in pregnancy showed a breech presentation, so the team discussed delivery options with the mother.",
+   "ex_ar": "أظهر تصوير بالموجات فوق الصوتية في أواخر الحمل مجيئاً مقعدياً، فناقش الفريق خيارات الولادة مع الأم.",
+   "syn": [
+    "breech position"
+   ],
+   "ant": [
+    "cephalic presentation"
+   ],
+   "related": [
+    "fetal presentation",
+    "ultrasound",
+    "delivery"
+   ],
+   "specialty": "النساء والتوليد",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "النساء والتوليد",
+   "type": "term"
+  },
+  {
+   "en": "Hyperemesis Gravidarum",
+   "ar": "القيء المفرط الحملي",
+   "def_en": "Severe, persistent vomiting in pregnancy that interferes with eating and drinking and can cause dehydration and weight loss.",
+   "exp_ar": "قيء شديد ومستمر أثناء الحمل يعيق الأكل والشرب، وقد يؤدي إلى الجفاف وفقدان الوزن واضطراب الأملاح.",
+   "ex_en": "A pregnant patient unable to keep fluids down for several days was assessed for dehydration and electrolyte disturbance.",
+   "ex_ar": "قُيّمت حامل لم تستطع الاحتفاظ بالسوائل لأيام عدة للتحقق من الجفاف واضطراب الكهارل.",
+   "syn": [
+    "severe pregnancy vomiting"
+   ],
+   "ant": [],
+   "related": [
+    "dehydration",
+    "pregnancy",
+    "electrolytes"
+   ],
+   "specialty": "النساء والتوليد",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "النساء والتوليد",
+   "type": "term"
+  },
+  {
+   "en": "Oligohydramnios",
+   "ar": "قلة السائل الأمنيوسي",
+   "def_en": "An abnormally low volume of amniotic fluid surrounding the fetus during pregnancy.",
+   "exp_ar": "انخفاض غير طبيعي في كمية السائل المحيط بالجنين داخل الرحم، وقد يرتبط بمشكلات في المشيمة أو الكلى أو تسرب السائل.",
+   "ex_en": "Reduced fetal movements led to a scan that found oligohydramnios and closer surveillance was arranged.",
+   "ex_ar": "أدت قلة حركة الجنين إلى تصوير أظهر قلة السائل الأمنيوسي، فرُتبت متابعة أوثق.",
+   "syn": [
+    "low amniotic fluid"
+   ],
+   "ant": [
+    "polyhydramnios"
+   ],
+   "related": [
+    "amniotic fluid",
+    "placenta",
+    "fetal growth"
+   ],
+   "specialty": "النساء والتوليد",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "النساء والتوليد",
+   "type": "term"
+  },
+  {
+   "en": "Partogram",
+   "ar": "مخطط الولادة",
+   "def_en": "A chart used during labor to plot cervical dilatation and fetal descent over time alongside maternal and fetal observations.",
+   "exp_ar": "رسم بياني يُستخدم أثناء المخاض لتتبع اتساع عنق الرحم ونزول الجنين مع الزمن، إلى جانب ملاحظات الأم والجنين.",
+   "ex_en": "When progress crossed the alert line on the partogram, the midwife escalated the case for obstetric assessment.",
+   "ex_ar": "عندما تجاوز التقدم خط التنبيه في مخطط الولادة، صعّدت القابلة الحالة للتقييم التوليدي.",
+   "syn": [
+    "labor chart",
+    "partograph"
+   ],
+   "ant": [],
+   "related": [
+    "labor",
+    "cervical dilatation",
+    "fetal monitoring"
+   ],
+   "specialty": "النساء والتوليد",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "النساء والتوليد",
+   "type": "application"
+  },
+  {
+   "en": "HELLP Syndrome",
+   "ar": "متلازمة هيلب",
+   "abbr": "HELLP",
+   "def_en": "A serious pregnancy complication combining hemolysis, elevated liver enzymes, and a low platelet count, often linked with preeclampsia.",
+   "exp_ar": "مضاعفة خطيرة في الحمل تجمع انحلال الدم وارتفاع إنزيمات الكبد وانخفاض الصفائح، وترتبط غالباً بما قبل تسمم الحمل.",
+   "ex_en": "Right upper abdominal pain in late pregnancy led to blood tests that revealed the pattern of HELLP syndrome.",
+   "ex_ar": "أدى ألم أعلى البطن الأيمن في أواخر الحمل إلى فحوص دم أظهرت نمط متلازمة هيلب.",
+   "syn": [
+    "HELLP"
+   ],
+   "ant": [],
+   "related": [
+    "preeclampsia",
+    "platelets",
+    "liver enzymes"
+   ],
+   "specialty": "النساء والتوليد",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "النساء والتوليد",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Shoulder Dystocia",
+   "ar": "عسر ولادة الكتف",
+   "def_en": "A delivery emergency in which, after the head is born, a fetal shoulder becomes stuck behind the mother's pubic bone.",
+   "exp_ar": "حالة طارئة أثناء الولادة يعلق فيها كتف الجنين خلف عظم عانة الأم بعد خروج الرأس، فتحتاج مناورات فورية مدروسة.",
+   "ex_en": "The delivery team called for help and used positional maneuvers when shoulder dystocia was recognized.",
+   "ex_ar": "طلب فريق الولادة المساعدة واستخدم مناورات وضعية عند التعرف على عسر ولادة الكتف.",
+   "syn": [
+    "stuck shoulder delivery"
+   ],
+   "ant": [],
+   "related": [
+    "delivery",
+    "birth canal",
+    "obstetric emergency"
+   ],
+   "specialty": "النساء والتوليد",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "النساء والتوليد",
+   "type": "concept"
+  },
+  {
+   "en": "Glasgow Coma Scale",
+   "ar": "مقياس غلاسكو للغيبوبة",
+   "abbr": "GCS",
+   "def_en": "A bedside scoring system that grades consciousness from eye opening, verbal response, and motor response.",
+   "exp_ar": "نظام تقييم سريري لدرجة الوعي يعتمد على فتح العينين والاستجابة اللفظية والاستجابة الحركية، ويُستخدم لمتابعة تغير الحالة العصبية.",
+   "ex_en": "After a head injury, repeated Glasgow Coma Scale scores helped the team notice a fall in responsiveness.",
+   "ex_ar": "بعد إصابة في الرأس، ساعد تكرار قياس مقياس غلاسكو الفريق على ملاحظة تراجع الاستجابة.",
+   "syn": [
+    "GCS"
+   ],
+   "ant": [],
+   "related": [
+    "consciousness",
+    "head injury",
+    "neurological assessment"
+   ],
+   "specialty": "طب الطوارئ",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "طب الطوارئ",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Hemorrhagic Shock",
+   "ar": "الصدمة النزفية",
+   "def_en": "A state of inadequate tissue perfusion caused by severe blood loss, with compensatory rapid pulse and falling blood pressure.",
+   "exp_ar": "حالة لا تصل فيها كمية كافية من الدم إلى الأنسجة بسبب فقدان شديد للدم، فيتسارع النبض وينخفض ضغط الدم تدريجياً.",
+   "ex_en": "A pale, tachycardic patient after major bleeding was treated as hemorrhagic shock while the source was sought.",
+   "ex_ar": "عولج مريض شاحب متسارع النبض بعد نزيف كبير على أنه في صدمة نزفية بينما كان يُبحث عن مصدر النزيف.",
+   "syn": [
+    "hypovolemic shock from bleeding"
+   ],
+   "ant": [],
+   "related": [
+    "blood loss",
+    "perfusion",
+    "transfusion"
+   ],
+   "specialty": "طب الطوارئ",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "طب الطوارئ",
+   "type": "concept"
+  },
+  {
+   "en": "Rapid Sequence Intubation",
+   "ar": "التنبيب السريع المتسلسل",
+   "def_en": "A planned sequence of preoxygenation, induction, and paralysis designed to secure the airway quickly while reducing aspiration risk.",
+   "exp_ar": "تسلسل مخطط يشمل الأكسجة المسبقة ثم أدوية التحريض وإرخاء العضلات لتأمين مجرى الهواء بسرعة وتقليل خطر الاستنشاق.",
+   "ex_en": "For a patient with a full stomach and failing oxygenation, the team prepared equipment for rapid sequence intubation.",
+   "ex_ar": "لمريض ممتلئ المعدة وتتدهور أكسجته، جهّز الفريق المعدات للتنبيب السريع المتسلسل.",
+   "syn": [
+    "RSI"
+   ],
+   "ant": [],
+   "related": [
+    "airway",
+    "aspiration",
+    "preoxygenation"
+   ],
+   "specialty": "طب الطوارئ",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "طب الطوارئ",
+   "type": "application"
+  },
+  {
+   "en": "AMPLE History",
+   "ar": "تاريخ أمبل",
+   "abbr": "AMPLE",
+   "def_en": "A rapid emergency history covering allergies, medications, past illness, last meal, and events surrounding the presentation.",
+   "exp_ar": "أخذ سريع للتاريخ المرضي في الطوارئ يشمل الحساسية والأدوية والأمراض السابقة وآخر وجبة والأحداث المحيطة بالحالة.",
+   "ex_en": "Before sedation, the clinician asked an AMPLE history and learned of a drug allergy.",
+   "ex_ar": "قبل التهدئة، أخذ الطبيب تاريخ أمبل فعرف بوجود حساسية دوائية.",
+   "syn": [
+    "AMPLE assessment"
+   ],
+   "ant": [],
+   "related": [
+    "allergy",
+    "medication history",
+    "emergency assessment"
+   ],
+   "specialty": "طب الطوارئ",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "طب الطوارئ",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Pulseless Electrical Activity",
+   "ar": "النشاط الكهربائي دون نبض",
+   "def_en": "Organized electrical activity on the cardiac monitor without a palpable pulse or effective circulation.",
+   "exp_ar": "نشاط كهربائي منظم يظهر على مراقب القلب دون نبض محسوس أو دورة دموية فعالة، فيُعامل كتوقف قلبي.",
+   "ex_en": "The monitor showed a rhythm, but no pulse was felt, so resuscitation continued for pulseless electrical activity.",
+   "ex_ar": "أظهر المراقب نظماً قلبياً لكن لم يُحس نبض، فاستمر الإنعاش على أساس النشاط الكهربائي دون نبض.",
+   "syn": [
+    "PEA"
+   ],
+   "ant": [
+    "return of spontaneous circulation"
+   ],
+   "related": [
+    "cardiac arrest",
+    "resuscitation",
+    "pulse check"
+   ],
+   "specialty": "طب الطوارئ",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "طب الطوارئ",
+   "type": "term"
+  },
+  {
+   "en": "Acute Abdomen",
+   "ar": "البطن الحاد",
+   "def_en": "A sudden, severe abdominal condition, usually with pain and tenderness, that requires urgent evaluation for a possible surgical cause.",
+   "exp_ar": "حالة بطنية مفاجئة وشديدة يصاحبها غالباً ألم وإيلام عند اللمس، وتتطلب تقييماً عاجلاً لاحتمال وجود سبب جراحي.",
+   "ex_en": "A rigid, tender abdomen with vomiting was managed as an acute abdomen pending surgical review.",
+   "ex_ar": "عولج بطن متصلب مؤلم مصحوب بقيء على أنه بطن حاد بانتظار المراجعة الجراحية.",
+   "syn": [
+    "surgical abdomen"
+   ],
+   "ant": [
+    "chronic abdominal pain"
+   ],
+   "related": [
+    "peritonitis",
+    "abdominal pain",
+    "surgical emergency"
+   ],
+   "specialty": "طب الطوارئ",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "طب الطوارئ",
+   "type": "concept"
+  },
+  {
+   "en": "Golden Hour",
+   "ar": "الساعة الذهبية",
+   "def_en": "The early period after major trauma during which prompt assessment and treatment offer the best chance of limiting harm.",
+   "exp_ar": "الفترة المبكرة بعد الإصابات الكبرى التي يمنح فيها التقييم والعلاج السريعان أفضل فرصة للحد من الضرر والمضاعفات.",
+   "ex_en": "Trauma teams aim to control bleeding and complete primary assessment within the golden hour.",
+   "ex_ar": "تهدف فرق الإصابات إلى السيطرة على النزيف وإكمال التقييم الأولي خلال الساعة الذهبية.",
+   "syn": [
+    "first hour after trauma"
+   ],
+   "ant": [],
+   "related": [
+    "trauma",
+    "primary survey",
+    "resuscitation"
+   ],
+   "specialty": "طب الطوارئ",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "طب الطوارئ",
+   "type": "concept"
+  },
+  {
+   "en": "Disaster Triage",
+   "ar": "فرز الكوارث",
+   "def_en": "Sorting many casualties by urgency and likely benefit when needs exceed available resources, so care reaches those who need it most first.",
+   "exp_ar": "تصنيف عدد كبير من المصابين حسب الإلحاح واحتمال الاستفادة عندما تتجاوز الاحتياجات الموارد، لتصل الرعاية أولاً إلى الأشد حاجة.",
+   "ex_en": "During a bus crash response, disaster triage tags separated immediate cases from those who could safely wait.",
+   "ex_ar": "أثناء الاستجابة لحادث حافلة، فصلت بطاقات فرز الكوارث الحالات الفورية عن التي يمكنها الانتظار بأمان.",
+   "syn": [
+    "mass-casualty triage"
+   ],
+   "ant": [],
+   "related": [
+    "triage",
+    "mass casualty",
+    "resources"
+   ],
+   "specialty": "طب الطوارئ",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "طب الطوارئ",
+   "type": "application"
+  },
+  {
+   "en": "Growth Velocity",
+   "ar": "سرعة النمو",
+   "def_en": "The rate at which a child gains height or weight over a defined period, judged against age-appropriate expectations.",
+   "exp_ar": "معدل زيادة طول الطفل أو وزنه خلال فترة محددة، ويُقارن بما هو متوقع لعمره لاكتشاف تباطؤ النمو مبكراً.",
+   "ex_en": "Plotting serial heights showed reduced growth velocity even though a single measurement looked unremarkable.",
+   "ex_ar": "أظهر رسم القياسات المتتالية للطول انخفاض سرعة النمو رغم أن قياساً واحداً بدا غير لافت.",
+   "syn": [
+    "growth rate"
+   ],
+   "ant": [],
+   "related": [
+    "growth chart",
+    "height",
+    "development"
+   ],
+   "specialty": "طب الأطفال",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "طب الأطفال",
+   "type": "concept"
+  },
+  {
+   "en": "Mid-Upper Arm Circumference",
+   "ar": "محيط منتصف الذراع العلوي",
+   "abbr": "MUAC",
+   "def_en": "A tape measurement around the midpoint of the upper arm used to screen children for acute malnutrition.",
+   "exp_ar": "قياس بشريط حول منتصف الذراع العلوي يُستخدم لفرز الأطفال بحثاً عن سوء التغذية الحاد، خاصة في الميدان والمجتمع.",
+   "ex_en": "A community health worker used mid-upper arm circumference to identify a toddler needing nutrition assessment.",
+   "ex_ar": "استخدم عامل صحة مجتمعي محيط منتصف الذراع العلوي لتحديد طفل يحتاج تقييماً غذائياً.",
+   "syn": [
+    "MUAC"
+   ],
+   "ant": [],
+   "related": [
+    "malnutrition",
+    "screening",
+    "nutrition"
+   ],
+   "specialty": "طب الأطفال",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "طب الأطفال",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Exclusive Breastfeeding",
+   "ar": "الرضاعة الطبيعية الحصرية",
+   "def_en": "Feeding an infant only breast milk, with no other food or drink except prescribed medicines or vitamins, during the early months.",
+   "exp_ar": "إطعام الرضيع حليب الأم فقط دون أطعمة أو مشروبات أخرى، باستثناء الأدوية أو الفيتامينات الموصوفة، خلال الأشهر الأولى.",
+   "ex_en": "Counseling at the clinic supported exclusive breastfeeding and addressed the mother's concerns about milk supply.",
+   "ex_ar": "دعمت المشورة في العيادة الرضاعة الطبيعية الحصرية وعالجت مخاوف الأم بشأن كمية الحليب.",
+   "syn": [
+    "exclusive nursing"
+   ],
+   "ant": [
+    "mixed feeding"
+   ],
+   "related": [
+    "breast milk",
+    "infant nutrition",
+    "lactation"
+   ],
+   "specialty": "طب الأطفال",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "طب الأطفال",
+   "type": "concept"
+  },
+  {
+   "en": "Kangaroo Mother Care",
+   "ar": "رعاية الأم الكنغرية",
+   "def_en": "Continuous skin-to-skin contact between a caregiver and a small or preterm baby, combined with feeding support and close observation.",
+   "exp_ar": "ملامسة مستمرة بين جلد مقدم الرعاية وطفل صغير أو خديج، مع دعم الرضاعة والملاحظة القريبة للحرارة والتنفس.",
+   "ex_en": "The preterm baby stayed warm against the mother's chest during kangaroo mother care between feeds.",
+   "ex_ar": "بقي الطفل الخديج دافئاً على صدر أمه أثناء رعاية الأم الكنغرية بين الرضعات.",
+   "syn": [
+    "skin-to-skin care"
+   ],
+   "ant": [],
+   "related": [
+    "preterm baby",
+    "thermoregulation",
+    "bonding"
+   ],
+   "specialty": "طب الأطفال",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "طب الأطفال",
+   "type": "application"
+  },
+  {
+   "en": "Neonatal Sepsis",
+   "ar": "إنتان حديثي الولادة",
+   "def_en": "A serious bloodstream infection in a newborn, often presenting with poor feeding, temperature instability, or breathing difficulty.",
+   "exp_ar": "عدوى خطيرة في مجرى الدم لدى حديث الولادة، تظهر غالباً بضعف الرضاعة أو اضطراب الحرارة أو صعوبة التنفس.",
+   "ex_en": "A two-day-old who stopped feeding and became lethargic was evaluated urgently for neonatal sepsis.",
+   "ex_ar": "قُيّم مولود عمره يومان توقف عن الرضاعة وأصبح خاملاً بصورة عاجلة بحثاً عن إنتان حديثي الولادة.",
+   "syn": [
+    "newborn sepsis"
+   ],
+   "ant": [],
+   "related": [
+    "newborn",
+    "blood culture",
+    "infection"
+   ],
+   "specialty": "طب الأطفال",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "طب الأطفال",
+   "type": "term"
+  },
+  {
+   "en": "Tetralogy of Fallot",
+   "ar": "رباعية فالو",
+   "def_en": "A congenital heart defect combining four structural abnormalities that allow oxygen-poor blood to bypass the lungs.",
+   "exp_ar": "عيب قلبي خلقي يجمع أربعة تشوهات بنيوية تسمح لدم فقير بالأكسجين بتجاوز الرئتين، فيظهر ازرقاق لدى الطفل.",
+   "ex_en": "Cyanosis that worsened with crying prompted echocardiography, which showed tetralogy of Fallot.",
+   "ex_ar": "دفع ازرقاق يزداد مع البكاء إلى تخطيط صدى القلب، فأظهر رباعية فالو.",
+   "syn": [
+    "Fallot tetralogy"
+   ],
+   "ant": [],
+   "related": [
+    "cyanosis",
+    "congenital heart disease",
+    "echocardiography"
+   ],
+   "specialty": "طب الأطفال",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "طب الأطفال",
+   "type": "term"
+  },
+  {
+   "en": "Nephrotic Syndrome",
+   "ar": "المتلازمة الكلائية",
+   "def_en": "A kidney disorder in which heavy protein loss in urine causes low blood albumin, swelling, and raised blood lipids.",
+   "exp_ar": "اضطراب كلوي يفقد فيه الجسم كمية كبيرة من البروتين في البول، فينخفض ألبومين الدم ويظهر التورم وترتفع دهون الدم.",
+   "ex_en": "Puffy eyelids in the morning and frothy urine led to tests confirming nephrotic syndrome.",
+   "ex_ar": "أدى انتفاخ الجفون صباحاً وبول رغوي إلى فحوص أكدت المتلازمة الكلائية.",
+   "syn": [
+    "nephrosis"
+   ],
+   "ant": [
+    "nephritic syndrome"
+   ],
+   "related": [
+    "proteinuria",
+    "edema",
+    "albumin"
+   ],
+   "specialty": "طب الأطفال",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "طب الأطفال",
+   "type": "term"
+  },
+  {
+   "en": "Object Permanence",
+   "ar": "ديمومة الأشياء",
+   "def_en": "The developmental understanding that objects continue to exist even when they can no longer be seen, heard, or touched.",
+   "exp_ar": "إدراك نمائي بأن الأشياء تظل موجودة حتى عندما لا يراها الطفل أو يسمعها أو يلمسها، ويظهر في ألعاب الإخفاء والبحث.",
+   "ex_en": "The infant lifted the cloth to find the hidden toy, showing emerging object permanence.",
+   "ex_ar": "رفع الرضيع القماش ليجد اللعبة المخفية، مظهراً بداية ديمومة الأشياء.",
+   "syn": [
+    "object constancy"
+   ],
+   "ant": [],
+   "related": [
+    "cognitive development",
+    "infant",
+    "play"
+   ],
+   "specialty": "طب الأطفال",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "طب الأطفال",
+   "type": "definition"
+  },
+  {
+   "en": "Preoperative Assessment",
+   "ar": "التقييم قبل الجراحة",
+   "def_en": "A structured review before surgery of the patient's health, airway, medicines, and risks, used to plan safe anesthesia.",
+   "exp_ar": "مراجعة منظمة قبل الجراحة لصحة المريض ومجرى هوائه وأدويته ومخاطره، تُستخدم لوضع خطة تخدير آمنة.",
+   "ex_en": "Preoperative assessment uncovered untreated sleep apnea, so postoperative monitoring was planned.",
+   "ex_ar": "كشف التقييم قبل الجراحة عن انقطاع نفس أثناء النوم غير معالج، فخُططت مراقبة بعد العملية.",
+   "syn": [
+    "preanesthetic evaluation"
+   ],
+   "ant": [],
+   "related": [
+    "airway assessment",
+    "fasting",
+    "risk stratification"
+   ],
+   "specialty": "التخدير",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "التخدير",
+   "type": "application"
+  },
+  {
+   "en": "Neuromuscular Blockade",
+   "ar": "الحصار العصبي العضلي",
+   "def_en": "Temporary paralysis of skeletal muscles produced by drugs that interrupt transmission between nerve endings and muscle fibers.",
+   "exp_ar": "شلل مؤقت للعضلات الهيكلية تحدثه أدوية تقطع نقل الإشارة بين نهايات الأعصاب وألياف العضلات، ويُستخدم لتسهيل الجراحة والتنبيب.",
+   "ex_en": "Neuromuscular blockade relaxed the abdominal muscles, improving surgical access while ventilation was controlled.",
+   "ex_ar": "أرخى الحصار العصبي العضلي عضلات البطن فحسّن الوصول الجراحي بينما كانت التهوية مضبوطة.",
+   "syn": [
+    "muscle relaxation"
+   ],
+   "ant": [],
+   "related": [
+    "muscle relaxant",
+    "ventilation",
+    "reversal"
+   ],
+   "specialty": "التخدير",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "التخدير",
+   "type": "concept"
+  },
+  {
+   "en": "Minimum Alveolar Concentration",
+   "ar": "التركيز السنخي الأدنى",
+   "abbr": "MAC",
+   "def_en": "The alveolar concentration of an inhaled anesthetic that prevents movement in response to a surgical stimulus in half of patients.",
+   "exp_ar": "تركيز المخدر الاستنشاقي في الأسناخ الذي يمنع الحركة استجابة لمنبه جراحي لدى نصف المرضى، ويُستخدم لمقارنة قوة المخدرات.",
+   "ex_en": "Agents with a lower minimum alveolar concentration are more potent and need smaller inspired amounts.",
+   "ex_ar": "المخدرات ذات التركيز السنخي الأدنى الأقل أقوى وتحتاج كميات مستنشقة أصغر.",
+   "syn": [
+    "MAC"
+   ],
+   "ant": [],
+   "related": [
+    "inhalational anesthetic",
+    "potency",
+    "alveoli"
+   ],
+   "specialty": "التخدير",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "التخدير",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Difficult Airway",
+   "ar": "مجرى الهواء الصعب",
+   "def_en": "A situation in which mask ventilation, intubation, or both are expected or found to be hard to perform.",
+   "exp_ar": "حالة يُتوقع فيها أو يُكتشف أن التهوية بالقناع أو التنبيب أو كليهما صعب الأداء، فتحتاج خطة بديلة ومعدات جاهزة.",
+   "ex_en": "Limited mouth opening flagged a difficult airway, so a video laryngoscope was prepared before induction.",
+   "ex_ar": "دلّت محدودية فتح الفم على مجرى هواء صعب، فجُهز منظار حنجرة بالفيديو قبل التحريض.",
+   "syn": [
+    "difficult intubation airway"
+   ],
+   "ant": [
+    "easy airway"
+   ],
+   "related": [
+    "intubation",
+    "laryngoscopy",
+    "ventilation"
+   ],
+   "specialty": "التخدير",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "التخدير",
+   "type": "concept"
+  },
+  {
+   "en": "Preoxygenation",
+   "ar": "الأكسجة المسبقة",
+   "def_en": "Breathing high-concentration oxygen before induction to fill the lungs' oxygen reserve and delay desaturation during apnea.",
+   "exp_ar": "استنشاق أكسجين عالي التركيز قبل بدء التخدير لملء مخزون الرئتين من الأكسجين وتأخير هبوط التشبع أثناء توقف التنفس.",
+   "ex_en": "Three minutes of preoxygenation gave the team more time to place the tube safely.",
+   "ex_ar": "منحت ثلاث دقائق من الأكسجة المسبقة الفريق وقتاً أطول لوضع الأنبوب بأمان.",
+   "syn": [
+    "denitrogenation"
+   ],
+   "ant": [],
+   "related": [
+    "oxygen reserve",
+    "apnea",
+    "induction"
+   ],
+   "specialty": "التخدير",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "التخدير",
+   "type": "application"
+  },
+  {
+   "en": "Train of Four",
+   "ar": "قطار الأربعة",
+   "def_en": "A nerve-stimulation pattern of four pulses used to judge the depth and recovery of neuromuscular blockade.",
+   "exp_ar": "نمط تنبيه عصبي من أربع نبضات يُستخدم للحكم على عمق الحصار العصبي العضلي ودرجة التعافي منه قبل إيقاظ المريض.",
+   "ex_en": "A fading fourth twitch on train of four showed that muscle strength had not fully recovered.",
+   "ex_ar": "أظهر ضعف الارتعاشة الرابعة في قطار الأربعة أن قوة العضلات لم تتعافَ تماماً.",
+   "syn": [
+    "TOF monitoring"
+   ],
+   "ant": [],
+   "related": [
+    "neuromuscular monitoring",
+    "muscle relaxant",
+    "recovery"
+   ],
+   "specialty": "التخدير",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "التخدير",
+   "type": "application"
+  },
+  {
+   "en": "Postanesthesia Care Unit",
+   "ar": "وحدة رعاية ما بعد التخدير",
+   "abbr": "PACU",
+   "def_en": "A monitored recovery area where patients are observed after anesthesia until airway, breathing, circulation, and pain are stable.",
+   "exp_ar": "منطقة إفاقة مراقبة يُلاحظ فيها المرضى بعد التخدير حتى يستقر مجرى الهواء والتنفس والدورة الدموية ويُضبط الألم.",
+   "ex_en": "In the postanesthesia care unit, nurses tracked oxygen saturation and pain before ward transfer.",
+   "ex_ar": "في وحدة رعاية ما بعد التخدير، تابعت الممرضات تشبع الأكسجين والألم قبل النقل إلى الجناح.",
+   "syn": [
+    "recovery room"
+   ],
+   "ant": [],
+   "related": [
+    "recovery",
+    "monitoring",
+    "pain control"
+   ],
+   "specialty": "التخدير",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "التخدير",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Balanced Anesthesia",
+   "ar": "التخدير المتوازن",
+   "def_en": "Combining several anesthetic agents, each contributing a component such as unconsciousness, pain relief, or muscle relaxation.",
+   "exp_ar": "الجمع بين عدة أدوية تخدير يسهم كل منها بمكون مثل فقدان الوعي أو تسكين الألم أو إرخاء العضلات، بدل الاعتماد على دواء واحد.",
+   "ex_en": "Balanced anesthesia let the anesthetist reduce each drug's dose while keeping the patient still and pain-free.",
+   "ex_ar": "سمح التخدير المتوازن لطبيب التخدير بتقليل جرعة كل دواء مع إبقاء المريض ساكناً ودون ألم.",
+   "syn": [
+    "balanced anaesthesia"
+   ],
+   "ant": [],
+   "related": [
+    "analgesia",
+    "hypnosis",
+    "muscle relaxation"
+   ],
+   "specialty": "التخدير",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "التخدير",
+   "type": "concept"
+  },
+  {
+   "en": "Pleural Effusion",
+   "ar": "الانصباب الجنبي",
+   "def_en": "An abnormal collection of fluid in the space between the lung and the chest wall, which can compress the lung.",
+   "exp_ar": "تجمع غير طبيعي للسائل في الفراغ بين الرئة وجدار الصدر، وقد يضغط على الرئة ويسبب ضيق نفس.",
+   "ex_en": "Dullness to percussion at the lung base and reduced breath sounds suggested a pleural effusion.",
+   "ex_ar": "دلّت أصمية القرع عند قاعدة الرئة وضعف أصوات التنفس على انصباب جنبي.",
+   "syn": [
+    "fluid on the lung"
+   ],
+   "ant": [],
+   "related": [
+    "pleura",
+    "dyspnea",
+    "thoracentesis"
+   ],
+   "specialty": "الطب الباطني",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الطب الباطني",
+   "type": "term"
+  },
+  {
+   "en": "Hypoxemia",
+   "ar": "نقص أكسجة الدم",
+   "def_en": "An abnormally low level of oxygen in arterial blood, which may cause breathlessness, rapid breathing, and bluish discoloration.",
+   "exp_ar": "انخفاض غير طبيعي في مستوى الأكسجين في الدم الشرياني، وقد يسبب ضيق النفس وتسارع التنفس وازرقاق الشفاه.",
+   "ex_en": "Low pulse-oximeter readings confirmed hypoxemia in a patient with worsening pneumonia.",
+   "ex_ar": "أكدت قراءات منخفضة لمقياس التأكسج نقص أكسجة الدم لدى مريض يتفاقم التهاب رئته.",
+   "syn": [
+    "low blood oxygen"
+   ],
+   "ant": [
+    "hyperoxemia"
+   ],
+   "related": [
+    "oxygen saturation",
+    "respiratory failure",
+    "cyanosis"
+   ],
+   "specialty": "الطب الباطني",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الطب الباطني",
+   "type": "definition"
+  },
+  {
+   "en": "Diabetic Nephropathy",
+   "ar": "اعتلال الكلية السكري",
+   "def_en": "Gradual kidney damage caused by long-standing diabetes, first shown by albumin leaking into the urine.",
+   "exp_ar": "تلف تدريجي في الكلى بسبب السكري طويل الأمد، يظهر أولاً بتسرب الألبومين إلى البول ثم يتراجع عمل الكلى مع الزمن.",
+   "ex_en": "Annual urine albumin screening detected early diabetic nephropathy before symptoms appeared.",
+   "ex_ar": "كشف فحص ألبومين البول السنوي اعتلال الكلية السكري المبكر قبل ظهور الأعراض.",
+   "syn": [
+    "diabetic kidney disease"
+   ],
+   "ant": [],
+   "related": [
+    "albuminuria",
+    "diabetes",
+    "kidney failure"
+   ],
+   "specialty": "الطب الباطني",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الطب الباطني",
+   "type": "concept"
+  },
+  {
+   "en": "Osteoporosis",
+   "ar": "هشاشة العظام",
+   "def_en": "A condition of reduced bone density and weakened bone structure that raises the risk of fractures from minor falls.",
+   "exp_ar": "حالة تنخفض فيها كثافة العظام ويضعف بناؤها، فيزداد خطر الكسور حتى من سقطات بسيطة، خاصة في الورك والفقرات.",
+   "ex_en": "A wrist fracture after a minor fall led to bone-density testing that showed osteoporosis.",
+   "ex_ar": "أدى كسر في الرسغ بعد سقطة بسيطة إلى فحص كثافة العظام الذي أظهر هشاشتها.",
+   "syn": [
+    "brittle bones"
+   ],
+   "ant": [],
+   "related": [
+    "bone density",
+    "fracture",
+    "calcium"
+   ],
+   "specialty": "الطب الباطني",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الطب الباطني",
+   "type": "term"
+  },
+  {
+   "en": "Addison Disease",
+   "ar": "مرض أديسون",
+   "def_en": "Failure of the adrenal glands to produce enough cortisol and aldosterone, causing fatigue, weight loss, and low blood pressure.",
+   "exp_ar": "قصور الغدتين الكظريتين عن إنتاج ما يكفي من الكورتيزول والألدوستيرون، فيسبب الإرهاق وفقدان الوزن وانخفاض ضغط الدم وتصبغ الجلد.",
+   "ex_en": "Darkening skin creases with dizziness on standing pointed toward Addison disease.",
+   "ex_ar": "دلّ اسوداد ثنيات الجلد مع دوخة عند الوقوف على مرض أديسون.",
+   "syn": [
+    "primary adrenal insufficiency"
+   ],
+   "ant": [
+    "Cushing syndrome"
+   ],
+   "related": [
+    "adrenal gland",
+    "cortisol",
+    "aldosterone"
+   ],
+   "specialty": "الطب الباطني",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "الطب الباطني",
+   "type": "term"
+  },
+  {
+   "en": "Gastroesophageal Reflux Disease",
+   "ar": "مرض الارتجاع المعدي المريئي",
+   "abbr": "GERD",
+   "def_en": "Repeated backward flow of stomach acid into the esophagus, causing heartburn and regurgitation and sometimes esophageal injury.",
+   "exp_ar": "رجوع متكرر لحمض المعدة إلى المريء يسبب حرقة وارتجاعاً للطعام، وقد يجرح بطانة المريء مع الاستمرار.",
+   "ex_en": "Heartburn that worsened when lying flat after meals was typical of gastroesophageal reflux disease.",
+   "ex_ar": "كانت حرقة تزداد عند الاستلقاء بعد الوجبات نموذجية لمرض الارتجاع المعدي المريئي.",
+   "syn": [
+    "GERD",
+    "acid reflux disease"
+   ],
+   "ant": [],
+   "related": [
+    "heartburn",
+    "esophagus",
+    "acid reflux"
+   ],
+   "specialty": "الطب الباطني",
+   "level": "intermediate",
+   "college": "الطب والجراحة",
+   "department": "الطب الباطني",
+   "type": "abbreviation"
+  },
+  {
+   "en": "Anion Gap",
+   "ar": "الفجوة الأنيونية",
+   "def_en": "The calculated difference between measured cations and anions in blood, used to classify causes of metabolic acidosis.",
+   "exp_ar": "الفرق المحسوب بين الشوارد الموجبة والسالبة المقاسة في الدم، ويُستخدم لتصنيف أسباب الحماض الأيضي وتوجيه البحث عن سببه.",
+   "ex_en": "A raised anion gap in acidotic breathing directed attention to unmeasured acids in the blood.",
+   "ex_ar": "وجّه ارتفاع الفجوة الأنيونية مع تنفس حماضي الانتباه إلى أحماض غير مقاسة في الدم.",
+   "syn": [
+    "serum anion gap"
+   ],
+   "ant": [],
+   "related": [
+    "metabolic acidosis",
+    "electrolytes",
+    "bicarbonate"
+   ],
+   "specialty": "الطب الباطني",
+   "level": "advanced",
+   "college": "الطب والجراحة",
+   "department": "الطب الباطني",
+   "type": "definition"
+  },
+  {
+   "en": "Ascites",
+   "ar": "الاستسقاء البطني",
+   "def_en": "Accumulation of free fluid within the abdominal cavity, most often from advanced liver disease with portal hypertension.",
+   "exp_ar": "تجمع سائل حر داخل تجويف البطن، يحدث غالباً بسبب مرض كبد متقدم مع ارتفاع ضغط الوريد البابي، فينتفخ البطن تدريجياً.",
+   "ex_en": "Increasing abdominal girth with shifting dullness indicated ascites in a patient with cirrhosis.",
+   "ex_ar": "دلّ ازدياد محيط البطن مع أصمية متنقلة على استسقاء بطني لدى مريض بتليف الكبد.",
+   "syn": [
+    "abdominal fluid"
+   ],
+   "ant": [],
+   "related": [
+    "cirrhosis",
+    "portal hypertension",
+    "paracentesis"
+   ],
+   "specialty": "الطب الباطني",
+   "level": "basic",
+   "college": "الطب والجراحة",
+   "department": "الطب الباطني",
+   "type": "term"
   }
  ],
  "kind": "college-references"
