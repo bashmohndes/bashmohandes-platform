@@ -734,3 +734,9 @@ main.wrap{padding-bottom:calc(var(--nav-h) + 48px + env(safe-area-inset-bottom))
 @media (orientation:landscape) and (max-height:500px){
  :root{--header-h:48px}.shortcut{min-height:72px}
  nav.bottom button{min-height:48px}}
+
+/* Hidden owner access: subtle logo glow on secret gesture, no visible admin UI */
+.brand{touch-action:manipulation;-webkit-touch-callout:none;cursor:default}
+.brand .brand-icon{transition:box-shadow .45s ease,transform .45s ease}
+.brand.owner-glow .brand-icon{box-shadow:0 0 0 3px rgba(124,92,252,.55),0 0 26px rgba(56,189,248,.85);transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.brand .brand-icon{transition:none}}

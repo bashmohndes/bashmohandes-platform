@@ -1,4 +1,4 @@
-import { configured, signIn, signUp, resetPassword, refreshSession, getUser } from "./services/auth.js";
+import { configured, signIn, signUp, resetPassword, refreshSession, getUser, signOutOtherSessions } from "./services/auth.js";
 import { examsConfigured, getExamQuestions, submitExam, markLessonComplete } from "./services/exams.js";
 import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
   ensureProfile, submitReceipt,
@@ -6,13 +6,16 @@ import { paymentsConfigured, PRICE_SDG, mySubscription, mySubscriptionDirect,
   decidePayment, adminContent, setCourseStatus,
   setCourseFree, adminExams, setExamStatus, getSettings, setPrice, addWisdom,
   startPaymentChat, ensureMyConversation, listConversations, conversationMessages,
-  sendChatMessage, chatUnreadCount, collegeCourses, courseLessons, getLesson, updateMyCollege, myPayments }
+  sendChatMessage, chatUnreadCount, collegeCourses, courseLessons, getLesson, updateMyCollege, myPayments,
+  myProfile, logOwnerAttempt, ownerAccessLog }
   from "./services/payments.js";
+import {createGestureDetector,createIdleGuard,ownerAccessDecision,biometricMessage,OWNER_GESTURE} from "./owner-access.js";
 import {initEncyclopedia,renderEncAdmin,renderDepartmentRefs,renderCollegeSearch,contentCounts,searchTerms,openTermByKey,favoriteTerms,lastActivity,quizResults} from "./encyclopedia.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const BANKAK_ACCOUNT="9843209", OWNER_PHONE="0115366414", OWNER_WA="249115366414";
 let profile=null, subscription=null, currentPrice=PRICE_SDG;
 let hasChatAccess=false, chatAccessChecked=false, paymentJustSubmitted=false, chatUnread=0;
+let pendingOwnerAccess=false, ownerBiometricState="unavailable", ownerBiometricPassedAt=null;
 
 /* ===== منع التكبير والنسخ (رادع واجهة، الحقول مستثناة) ===== */
 ["gesturestart","gesturechange","gestureend"].forEach(ev=>
@@ -140,6 +143,12 @@ async function enterWithSession(session,okText){
   await refreshUserState();
   const sub=normalizedSubscription(await renderSubscription());
   // المدير والمشترك النشط وصاحب الطلب المعلّق يدخلون مباشرة دون صفحة دفع.
+  if(pendingOwnerAccess&&profile?.role==="admin"&&
+     ownerAccessDecision({biometric:ownerBiometricState,biometricPassedAt:ownerBiometricPassedAt,
+       now:Date.now(),loggedIn:true,serverRole:profile.role})==="open"){
+    pendingOwnerAccess=false;openOwnerPanel("login-hop");return;
+  }
+  pendingOwnerAccess=false;
   if(profile?.role==="admin"||["approved","pending"].includes(sub?.status))go("home");
   else go("payment");
 }
@@ -1042,6 +1051,169 @@ async function startExam(ex){
   }catch(err){msg.className="notice error";msg.textContent=friendly(err);}
 }
 
+/* ===== دخول المالك السري: حركة على الشعار ← بصمة أصلية ← تحقق الخادم =====
+   الحركة وحدها لا تمنح شيئاً. اللوحة تُفتح فقط بعد نجاح بصمة الهاتف
+   (في التطبيق) وتأكيد الخادم أن دور الحساب admin بطلب جديد. لا رسالة
+   تكشف للطالب وجود لوحة إدارة، ولا مفتاح أو كلمة سر داخل التطبيق. */
+const ownerIdle=createIdleGuard();
+let ownerIdleTimer=null;
+function ownerPlugin(){return window.Capacitor?.Plugins?.OwnerBiometric||null;}
+function logOwner(result,method){
+  // أفضل جهد: يعمل بعد تشغيل fix-oloumak-7.sql، ولا يعطّل الدخول قبله.
+  try{logOwnerAttempt(result,method).catch(()=>{});}catch{/* صامت */}
+}
+function openOwnerPanel(method){
+  logOwner("opened",method);
+  go("admin");
+  ownerIdle.start(Date.now());
+  clearInterval(ownerIdleTimer);
+  ownerIdleTimer=setInterval(()=>{
+    if(!$("#screen-admin").classList.contains("active")){
+      ownerIdle.stop();clearInterval(ownerIdleTimer);return;
+    }
+    if(ownerIdle.expired(Date.now())){
+      ownerIdle.stop();clearInterval(ownerIdleTimer);
+      ownerBiometricPassedAt=null;ownerBiometricState="unavailable";
+      logOwner("idle_timeout",method);
+      go("account");toast("أُغلقت لوحة المالك لعدم النشاط. أعد الحركة السرية للدخول.");
+    }
+  },15000);
+}
+["pointerdown","keydown","touchstart"].forEach(ev=>
+  document.addEventListener(ev,()=>{
+    if($("#screen-admin").classList.contains("active"))ownerIdle.activity(Date.now());
+  },{passive:true}));
+async function onOwnerGesture(method){
+  const brand=$(".brand");
+  brand?.classList.add("owner-glow");
+  setTimeout(()=>brand?.classList.remove("owner-glow"),900);
+  try{navigator.vibrate?.(30);}catch{/* اختياري */}
+  let biometric="unavailable";
+  const plugin=ownerPlugin();
+  if(plugin){
+    try{
+      const avail=await plugin.isAvailable();
+      if(avail?.available){
+        await plugin.authenticate({title:"علومك",subtitle:"تحقق من الهوية للمتابعة"});
+        biometric="passed";ownerBiometricPassedAt=Date.now();
+      }else{
+        // لا بصمة/رمز قفل على الجهاز: لا نافذة مزيفة، ويبقى تحقق الخادم هو البوابة.
+        toast(biometricMessage(avail?.code));
+      }
+    }catch(err){
+      const code=err?.code||"failed";
+      logOwner("denied_biometric",method+":"+code);
+      if(code!=="cancelled")toast(biometricMessage(code));
+      return;
+    }
+  }
+  ownerBiometricState=biometric;
+  // تحقق جديد من الخادم الآن — لا نعتمد على دور محفوظ محلياً.
+  let serverRole=null;
+  const loggedIn=Boolean(getSession()?.access_token);
+  if(loggedIn){
+    try{
+      const fresh=await myProfile();
+      if(fresh){profile={...profile,...fresh};serverRole=fresh.role;updateAdminVisibility();}
+    }catch{/* تعذّر التحقق: لا فتح */}
+  }
+  const decision=ownerAccessDecision({biometric,biometricPassedAt:ownerBiometricPassedAt,
+    now:Date.now(),loggedIn,serverRole});
+  if(decision==="open"){openOwnerPanel(method);return;}
+  if(decision==="login"){
+    pendingOwnerAccess=true;
+    logOwner("login_required",method);
+    go("account"); // صفحة الدخول العادية، بلا أي إشارة للوحة إدارة
+    return;
+  }
+  if(decision==="gesture-again"){toast("أعد الحركة السرية للمتابعة.");return;}
+  // طالب أو دور غير مدير: صمت كامل، وتسجيل للمحاولة.
+  logOwner("denied_not_admin",method);
+}
+(function wireOwnerGesture(){
+  const brand=$(".brand");if(!brand)return;
+  const detector=createGestureDetector();
+  let pressTimer=null,pressAt=0,longFired=false;
+  brand.addEventListener("pointerdown",e=>{
+    pressAt=Date.now();longFired=false;
+    detector.pressStart(pressAt);
+    clearTimeout(pressTimer);
+    pressTimer=setTimeout(()=>{
+      if(detector.longPressReached(Date.now())&&detector.pressEnd(Date.now())){
+        longFired=true;onOwnerGesture("long-press");
+      }
+    },OWNER_GESTURE.longPressMs);
+  });
+  const release=()=>{
+    clearTimeout(pressTimer);
+    if(longFired)return;
+    const now=Date.now();
+    detector.pressCancel();
+    // نقرة قصيرة فقط تُحسب ضمن النقرات الخمس؛ الضغط العادي لا يفعّل شيئاً.
+    if(now-pressAt<400&&detector.tap(now))onOwnerGesture("five-taps");
+  };
+  brand.addEventListener("pointerup",release);
+  brand.addEventListener("pointercancel",()=>{clearTimeout(pressTimer);detector.pressCancel();});
+  brand.addEventListener("pointerleave",()=>{clearTimeout(pressTimer);detector.pressCancel();});
+})();
+
+/* تبويب أمان المالك داخل اللوحة: سجل المحاولات، إلغاء جلسات الأجهزة
+   الأخرى، وطريقة الاسترداد. يظهر للمدير فقط كبقية اللوحة. */
+async function renderOwnerSecurity(box){
+  box.innerHTML="";
+  const plugin=ownerPlugin();
+  let bioText="نسخة الويب: لا بصمة أصلية هنا، والدخول بتحقق الخادم من دور المدير فقط.";
+  if(plugin){
+    try{
+      const a=await plugin.isAvailable();
+      bioText=a?.available?"بصمة الهاتف متاحة ومفعّلة لهذا الجهاز ✅"
+        :"بصمة الهاتف غير متاحة الآن: "+biometricMessage(a?.code);
+    }catch{bioText="تعذّر فحص بصمة الهاتف.";}
+  }
+  const info=el("section","card glass");
+  info.append(el("h3",null,"🔐 أمان دخول المالك"),
+    el("p","muted",bioText),
+    el("p","muted","طريقة الدخول: ضغط مطول على شعار علومك 3 ثوانٍ أو 5 نقرات سريعة ← بصمة الهاتف ← تحقق الخادم أن الحساب مدير. تُغلق اللوحة تلقائياً بعد 10 دقائق بلا نشاط."),
+    el("p","muted","استرداد عند تغيير الهاتف أو فقدانه: سجّل دخولك بحساب المدير على الهاتف الجديد ثم نفّذ الحركة السرية. عند فقدان الهاتف غيّر كلمة مرور حساب المدير فوراً ثم ألغِ جلسات الأجهزة الأخرى من الزر التالي."));
+  const revoke=el("button","btn grad","إلغاء جلسات الأجهزة الأخرى");
+  revoke.type="button";
+  revoke.onclick=async()=>{
+    revoke.disabled=true;revoke.textContent="جارٍ الإلغاء…";
+    try{
+      await signOutOtherSessions(getSession().access_token);
+      logOwner("revoked_others","panel");
+      toast("أُلغيت جلسات الأجهزة الأخرى ✅ هذا الجهاز ما زال مسجلاً.");
+    }catch(err){toast(friendly(err));}
+    revoke.disabled=false;revoke.textContent="إلغاء جلسات الأجهزة الأخرى";
+  };
+  const lock=el("button","btn ghost","قفل اللوحة الآن");
+  lock.type="button";lock.style.marginInlineStart="8px";
+  lock.onclick=()=>{
+    ownerIdle.stop();clearInterval(ownerIdleTimer);
+    ownerBiometricPassedAt=null;ownerBiometricState="unavailable";
+    go("account");toast("قُفلت لوحة المالك.");
+  };
+  info.append(revoke,lock);
+  box.append(info);
+  const logCard=el("section","card glass");
+  logCard.append(el("h3",null,"سجل محاولات الدخول"));
+  box.append(logCard);
+  try{
+    const rows=await ownerAccessLog();
+    if(!rows.length)logCard.append(el("p","muted","لا محاولات مسجلة بعد."));
+    const names={opened:"✅ فُتحت اللوحة",denied_not_admin:"⛔ حساب ليس مديراً",
+      denied_biometric:"⛔ فشل التحقق بالبصمة",login_required:"🔑 طُلب تسجيل الدخول",
+      idle_timeout:"⏱️ إغلاق لعدم النشاط",revoked_others:"📴 أُلغيت جلسات أخرى"};
+    rows.forEach(r=>logCard.append(el("p","muted",
+      (names[r.result]||r.result)+" · "+(r.email||"غير مسجل")+" · "+
+      (r.created_at?new Date(r.created_at).toLocaleString("ar-SD",
+        {dateStyle:"medium",timeStyle:"short"}):""))));
+  }catch{
+    logCard.append(el("p","muted",
+      "سجل المحاولات غير مفعّل بعد: شغّل ملف fix-oloumak-7.sql في Supabase مرة واحدة."));
+  }
+}
+
 /* ===== لوحة المدير ===== */
 let currentAdminTab="students";
 function adminMsg(text,err=false){
@@ -1070,7 +1242,9 @@ async function renderAdmin(tab){
   }
   const box=adminMsg("جارٍ التحميل من الخادم…");
   try{
-    if(tab==="encyclopedia"){
+    if(tab==="owner"){
+      await renderOwnerSecurity(box);
+    }else if(tab==="encyclopedia"){
       await renderEncAdmin(box);
     }else if(tab==="chats"){
       await renderAdminChats(box);

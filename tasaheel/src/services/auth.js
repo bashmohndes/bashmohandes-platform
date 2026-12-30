@@ -32,3 +32,21 @@ export async function getUser(accessToken) {
   if (!r.ok) throw new Error(data.error_code || data.msg || data.message || "AUTH_ERROR");
   return data;
 }
+
+// إلغاء جلسات الحساب على الأجهزة الأخرى (يبقى هذا الجهاز مسجلاً).
+// Supabase Auth: POST /auth/v1/logout?scope=others برمز الجلسة الحالي.
+export async function signOutOtherSessions(accessToken) {
+  if (!configured()) throw new Error("NOT_CONFIGURED");
+  let r;
+  try {
+    r = await fetch(cfg().supabaseUrl.replace(/\/$/, "") + "/auth/v1/logout?scope=others", {
+      method: "POST",
+      headers: { "apikey": cfg().supabaseAnonKey, "Authorization": "Bearer " + accessToken }
+    });
+  } catch { throw new Error("NETWORK"); }
+  if (!r.ok) {
+    const data = await r.json().catch(() => ({}));
+    throw new Error(data.error_code || data.msg || data.message || "AUTH_ERROR");
+  }
+  return true;
+}

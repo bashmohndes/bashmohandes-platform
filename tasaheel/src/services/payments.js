@@ -125,3 +125,10 @@ export async function updateMyCollege(college,department){
      body:{college:college||null,department:department||null}});
   return Array.isArray(rows)?rows[0]:rows;
 }
+
+// سجل محاولات دخول المالك (fix-oloumak-7): تسجيل أفضل جهد، لا يعطّل الدخول
+// إن لم يُشغَّل الملف بعد. القراءة للمدير فقط (RLS).
+export const logOwnerAttempt=(result,method)=>
+  rpc("log_owner_attempt",{p_result:result,p_method:method||null});
+export const ownerAccessLog=()=>table("owner_access_log",
+  "?select=id,user_id,email,result,method,created_at&order=created_at.desc&limit=30");
