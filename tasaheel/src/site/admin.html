@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لوحة إدارة باشمهندس</title>
-<!-- lit-categories-v1 -->
+<!-- lit-parts-v2 -->
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -36,6 +36,15 @@ label{display:block;color:var(--mute);font-size:.9rem}
 .item{border-bottom:1px solid var(--line);padding:10px 0}
 .item small{color:var(--mint)}
 .msg{min-height:1.6em;color:var(--mint)}
+.modebtns{display:flex;gap:8px;margin-bottom:12px}
+.modebtns button{flex:1;font:700 1.05rem inherit;font-family:inherit;background:none;color:var(--mute);border:2px solid var(--line);border-radius:14px;padding:14px 6px;min-height:60px;cursor:pointer}
+.modebtns button[aria-pressed=true]{background:linear-gradient(135deg,#3df5e0,#27b9d6);color:#04202a;border-color:var(--mint)}
+.part-block{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.part-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.part-head b{color:var(--mint);font-size:1.05rem}
+.part-head .btn{margin:0;padding:6px 14px;min-height:44px}
+.part-block textarea{min-height:160px;line-height:1.9}
+#addPartBtn{width:100%;min-height:56px;font-size:1.05rem;margin:0 0 12px}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #ffc94d;outline-offset:2px}
 </style>
@@ -89,7 +98,23 @@ label{display:block;color:var(--mute);font-size:.9rem}
           <option value="novels">الروايات</option>
         </select></label>
       <label>العنوان<input id="f_title" required></label>
-      <label>النص / الوصف<textarea id="f_body" rows="4"></textarea></label>
+      <div id="litModeWrap" hidden>
+        <label>طريقة النشر</label>
+        <div class="modebtns" role="group" aria-label="طريقة نشر النص الأدبي">
+          <button type="button" id="modePdfBtn" aria-pressed="false">رفع ملف PDF</button>
+          <button type="button" id="modeTextBtn" aria-pressed="true">كتابة نص</button>
+        </div>
+      </div>
+      <div id="pdfWrap" hidden>
+        <label>ملف PDF<input id="f_pdf_upload" type="file" accept=".pdf,application/pdf"></label>
+        <label>صورة الغلاف (اختياري)<input id="f_cover_upload" type="file" accept="image/*"></label>
+        <p class="msg" id="pdfCurrent"></p>
+      </div>
+      <label id="bodyWrap"><span id="bodyLabel">النص / الوصف</span><textarea id="f_body" rows="4"></textarea></label>
+      <div id="partsWrap" hidden>
+        <div id="partsList"></div>
+        <button type="button" class="btn alt" id="addPartBtn">+ إضافة جزء</button>
+      </div>
       <label><input id="f_published" type="checkbox" checked style="width:auto;min-height:auto"> منشور</label>
       <details class="adv"><summary>روابط ورفع ملفات (اختياري)</summary>
       <label>رابط خارجي<input id="f_url" type="url" dir="ltr" placeholder="https://"></label>
@@ -205,7 +230,62 @@ async function uploadFile(file) {
 }
 var typeNames = { device: "جهاز", article: "مقال", literary: "نص أدبي", project: "مشروع", link: "رابط" };
 var categoryNames = { thoughts: "الخواطر", poetry: "الشعر", essays: "المقالات الفكرية", quotes: "اقتباسات مختارة", novels: "الروايات" };
-function syncCategoryField() { $("categoryWrap").hidden = $("f_type").value !== "literary"; }
+function syncCategoryField() { $("categoryWrap").hidden = $("f_type").value !== "literary"; syncLitUI(); }
+/* Literary publishing: PDF upload or written text in numbered parts.
+   Parts are encoded inside body with a marker line, so no new DB column
+   is needed. Plain old texts (no marker) keep working as one part. */
+var PART_MARKER = "<!--bashmohndes-part-->";
+var litMode = "text";
+var partOrdinals = ["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر"];
+function partName(n) { return "الجزء " + (partOrdinals[n - 1] || n); }
+function parseParts(body) {
+  var text = String(body || "");
+  if (text.indexOf(PART_MARKER) === -1) return { intro: "", parts: text.trim() ? [text] : [""] };
+  var segs = text.split(PART_MARKER).map(function (x) { return x.replace(/^\n+|\n+$/g, ""); });
+  return { intro: segs[0].trim(), parts: segs.slice(1).filter(function (x) { return x.trim(); }) };
+}
+function encodeParts(intro, parts) {
+  var clean = parts.map(function (x) { return x.trim(); }).filter(Boolean);
+  if (!clean.length) return (intro || "").trim();
+  if (clean.length === 1 && !(intro || "").trim()) return clean[0];
+  return ((intro || "").trim() ? (intro || "").trim() + "\n\n" : "") +
+    clean.map(function (x) { return PART_MARKER + "\n" + x; }).join("\n\n");
+}
+function partValues() {
+  return Array.prototype.map.call(document.querySelectorAll(".part-text"), function (t) { return t.value; });
+}
+function renderParts(values) {
+  var list = values && values.length ? values : [""];
+  $("partsList").innerHTML = list.map(function (v, idx) {
+    return '<div class="part-block"><div class="part-head"><b>' + partName(idx + 1) + "</b>" +
+      (list.length > 1 ? '<button type="button" class="btn danger" data-del-part="' + idx + '">حذف الجزء</button>' : "") +
+      '</div><textarea class="part-text" rows="8" placeholder="اكتب ' + partName(idx + 1) + ' هنا…">' + esc(v) + "</textarea></div>";
+  }).join("");
+  document.querySelectorAll("[data-del-part]").forEach(function (b) { b.onclick = function () {
+    var vals = partValues(), idx = Number(b.dataset.delPart);
+    if (vals[idx].trim() && !confirm("حذف " + partName(idx + 1) + " ونصه؟ بقية الأجزاء تبقى كما هي.")) return;
+    vals.splice(idx, 1); renderParts(vals);
+  }; });
+}
+$("addPartBtn").onclick = function () {
+  var vals = partValues(); vals.push(""); renderParts(vals);
+  var areas = document.querySelectorAll(".part-text");
+  var last = areas[areas.length - 1]; last.focus(); last.scrollIntoView({ behavior: "smooth", block: "center" });
+};
+function setLitMode(mode) { litMode = mode; syncLitUI(); }
+$("modePdfBtn").onclick = function () { setLitMode("pdf"); };
+$("modeTextBtn").onclick = function () { setLitMode("text"); };
+function syncLitUI() {
+  var lit = $("f_type").value === "literary";
+  $("litModeWrap").hidden = !lit;
+  $("pdfWrap").hidden = !(lit && litMode === "pdf");
+  $("partsWrap").hidden = !(lit && litMode === "text");
+  $("modePdfBtn").setAttribute("aria-pressed", litMode === "pdf" ? "true" : "false");
+  $("modeTextBtn").setAttribute("aria-pressed", litMode === "text" ? "true" : "false");
+  $("bodyLabel").textContent = lit
+    ? (litMode === "pdf" ? "وصف قصير (اختياري)" : "وصف قصير يظهر قبل الأجزاء (اختياري)")
+    : "النص / الوصف";
+}
 $("f_type").addEventListener("change", syncCategoryField);
 var allItems = [], filterType = "";
 function showTab(id) {
@@ -237,8 +317,15 @@ function renderItems() {
 }
 function editItem(id) {
   var i = allItems.find(function (x) { return String(x.id) === String(id); }); if (!i) return;
-  $("f_id").value = i.id; $("f_type").value = i.type; $("f_category").value = i.category || ""; syncCategoryField(); $("f_title").value = i.title || "";
-  $("f_body").value = i.body || ""; $("f_url").value = i.url || "";
+  $("f_id").value = i.id; $("f_type").value = i.type; $("f_category").value = i.category || ""; $("f_title").value = i.title || "";
+  var parsed = parseParts(i.body || "");
+  $("f_body").value = parsed.intro || "";
+  renderParts(parsed.parts.length ? parsed.parts : [""]);
+  litMode = (i.type === "literary" && i.file_url && String(i.body || "").indexOf(PART_MARKER) === -1) ? "pdf" : "text";
+  if (litMode === "pdf") $("f_body").value = i.body || "";
+  $("pdfCurrent").textContent = i.file_url ? "يوجد ملف PDF محفوظ لهذا العنصر. ارفع ملفاً جديداً فقط إن أردت استبداله." : "";
+  syncCategoryField();
+  $("f_url").value = i.url || "";
   $("f_image").value = i.image_url || ""; $("f_file").value = i.file_url || "";
   $("f_sort").value = i.sort || 0; $("f_published").checked = !!i.published;
   $("formTitle").textContent = "تعديل عنصر"; $("deleteBtn").hidden = false; showTab("formTab"); scrollTo(0, 0);
@@ -257,7 +344,7 @@ async function deleteItem(id) {
     $("msg").textContent = "تم الحذف."; await loadItems();
   } catch (e) { $("msg").textContent = e.message; }
 }
-$("resetBtn").onclick = function () { $("itemForm").reset(); syncCategoryField(); $("f_id").value = ""; $("f_published").checked = true; $("deleteBtn").hidden = true; $("formTitle").textContent = "إضافة عنصر"; };
+$("resetBtn").onclick = function () { $("itemForm").reset(); litMode = "text"; renderParts([""]); $("pdfCurrent").textContent = ""; syncCategoryField(); $("f_id").value = ""; $("f_published").checked = true; $("deleteBtn").hidden = true; $("formTitle").textContent = "إضافة عنصر"; };
 $("deleteBtn").onclick = function () { if ($("f_id").value) deleteItem($("f_id").value).then(function () { $("resetBtn").click(); showTab("itemsTab"); }); };
 $("itemForm").onsubmit = async function (e) {
   e.preventDefault(); $("saveBtn").disabled = true;
@@ -267,12 +354,35 @@ $("itemForm").onsubmit = async function (e) {
       var url = await uploadFile(file);
       if (/^image\//.test(file.type)) $("f_image").value = url; else $("f_file").value = url;
     }
-    if ($("f_type").value === "literary" && !$("f_category").value) {
+    var isLit = $("f_type").value === "literary";
+    if (isLit && !$("f_category").value) {
       $("msg").textContent = "اختر التصنيف الأدبي أولاً: الخواطر أو الشعر أو المقالات الفكرية أو اقتباسات مختارة أو الروايات.";
       $("f_category").focus(); return;
     }
+    if (isLit && litMode === "pdf") {
+      var pdfFile = $("f_pdf_upload").files[0];
+      if (pdfFile) $("f_file").value = await uploadFile(pdfFile);
+      var coverFile = $("f_cover_upload").files[0];
+      if (coverFile) $("f_image").value = await uploadFile(coverFile);
+      if (!$("f_file").value.trim()) {
+        $("msg").textContent = "اختر ملف PDF أولاً، أو بدّل إلى «كتابة نص».";
+        $("f_pdf_upload").focus(); return;
+      }
+    }
+    var bodyValue = $("f_body").value.trim();
+    if (isLit) {
+      var parts = partValues();
+      if (litMode === "text" && !parts.some(function (x) { return x.trim(); })) {
+        $("msg").textContent = "اكتب النص في «الجزء الأول» أولاً، أو بدّل إلى «رفع ملف PDF».";
+        var firstArea = document.querySelector(".part-text"); if (firstArea) firstArea.focus();
+        return;
+      }
+      var cleanParts = parts.map(function (x) { return x.trim(); }).filter(Boolean);
+      if (cleanParts.length === 1 && bodyValue && cleanParts[0] === bodyValue) bodyValue = "";
+      bodyValue = encodeParts(bodyValue, parts);
+    }
     var row = {
-      type: $("f_type").value, title: $("f_title").value.trim(), body: $("f_body").value.trim(),
+      type: $("f_type").value, title: $("f_title").value.trim(), body: bodyValue,
       url: $("f_url").value.trim() || null, image_url: $("f_image").value.trim() || null,
       file_url: $("f_file").value.trim() || null, sort: Number($("f_sort").value || 0),
       published: $("f_published").checked, updated_at: new Date().toISOString()
@@ -381,6 +491,7 @@ $("textsForm").onsubmit = async function (e) {
     $("msg").textContent = "تم حفظ النصوص.";
   } catch (err) { $("msg").textContent = err.message; }
 };
+renderParts([""]); syncCategoryField();
 if (session && session.access_token) {
   enterPanel().catch(function () {
     session = null; localStorage.removeItem("bashmohandes_site_session");
