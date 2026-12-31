@@ -10,30 +10,56 @@
   var targets = { device: "devices", article: "articles", literary: "lit", project: "prog", link: "channels" };
   var headings = { device: "أجهزة مضافة", article: "مقالات مضافة", literary: "نصوص مضافة", project: "مشاريع مضافة", link: "روابط مضافة" };
 
+  var litCategories = ["thoughts", "poetry", "essays", "quotes", "novels"];
+  function makeCard(i, novel) {
+    var fileUrl = safeUrl(i.file_url), url = safeUrl(i.url);
+    var card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      (safeUrl(i.image_url) ? '<img src="' + esc(i.image_url) + '" alt="" style="width:100%;border-radius:12px;margin-bottom:8px" loading="lazy">' : "") +
+      "<h3>" + esc(i.title) + "</h3>" +
+      (i.body ? '<p style="white-space:pre-line">' + esc(i.body) + "</p>" : "") +
+      (fileUrl ? '<a class="btn" href="' + esc(fileUrl) + '" target="_blank" rel="noopener">' + (novel ? "فتح / تحميل الرواية" : "افتح الملف") + "</a>" : "") +
+      (url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">افتح</a>' : "");
+    return card;
+  }
+  function appendSection(view, heading, list, novel) {
+    if (!view || !list.length) return;
+    var h = document.createElement("h2"); h.textContent = heading; view.appendChild(h);
+    var grid = document.createElement("div"); grid.className = "grid";
+    list.forEach(function (i) { grid.appendChild(makeCard(i, novel)); });
+    view.appendChild(grid);
+  }
+
   fetch(cfg.supabaseUrl + "/rest/v1/site_items?select=*&published=eq.true&order=sort.asc,created_at.desc", { headers: headers })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (items) {
       if (!Array.isArray(items) || !items.length) return;
       Object.keys(targets).forEach(function (type) {
+        if (type === "literary") return;
         var list = items.filter(function (i) { return i.type === type; });
-        var view = document.querySelector('[data-v="' + targets[type] + '"]');
-        if (!list.length || !view) return;
-        var h = document.createElement("h2"); h.textContent = headings[type]; view.appendChild(h);
-        var grid = document.createElement("div"); grid.className = "grid";
-        list.forEach(function (i) {
-          var url = safeUrl(i.url) || safeUrl(i.file_url);
-          var card = document.createElement(url ? "a" : "div");
-          card.className = "card";
-          if (url) { card.href = url; card.target = "_blank"; card.rel = "noopener"; }
-          card.innerHTML =
-            (safeUrl(i.image_url) ? '<img src="' + esc(i.image_url) + '" alt="" style="width:100%;border-radius:12px;margin-bottom:8px" loading="lazy">' : "") +
-            "<h3>" + esc(i.title) + "</h3>" +
-            (i.body ? "<p>" + esc(i.body) + "</p>" : "") +
-            (url ? '<span class="btn">افتح</span>' : "");
-          grid.appendChild(card);
-        });
-        view.appendChild(grid);
+        appendSection(document.querySelector('[data-v="' + targets[type] + '"]'), headings[type], list, false);
       });
+      var lit = items.filter(function (i) { return i.type === "literary"; });
+      // Categorised texts go inside their own literary section; novels to the library.
+      litCategories.forEach(function (cat) {
+        var list = lit.filter(function (i) { return i.category === cat; });
+        if (!list.length) return;
+        if (cat === "novels") {
+          var empty = document.getElementById("libraryEmpty");
+          if (empty) empty.hidden = true;
+          appendSection(document.querySelector('[data-v="library"]'), "رواياتي", list, true);
+          return;
+        }
+        var box = document.querySelector('[data-lit-cat="' + cat + '"] .lit-items');
+        var placeholder = document.querySelector('[data-lit-cat="' + cat + '"] .lit-empty');
+        if (!box) return;
+        if (placeholder) placeholder.hidden = true;
+        list.forEach(function (i) { box.appendChild(makeCard(i, false)); });
+      });
+      // Older texts without a category stay visible under «نصوص مضافة».
+      var uncategorised = lit.filter(function (i) { return litCategories.indexOf(i.category) === -1; });
+      appendSection(document.querySelector('[data-v="lit"]'), headings.literary, uncategorised, false);
     }).catch(function () { /* static content remains */ });
 
   fetch(cfg.supabaseUrl + "/rest/v1/site_texts?select=key,value", { headers: headers })

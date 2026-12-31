@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لوحة إدارة باشمهندس</title>
+<!-- lit-categories-v1 -->
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -77,6 +78,15 @@ label{display:block;color:var(--mute);font-size:.9rem}
           <option value="literary">نص أدبي</option>
           <option value="project">مشروع</option>
           <option value="link">رابط</option>
+        </select></label>
+      <label id="categoryWrap" hidden>التصنيف الأدبي
+        <select id="f_category" style="min-height:60px;font-size:1.1rem;font-weight:600">
+          <option value="">— اختر التصنيف الأدبي —</option>
+          <option value="thoughts">الخواطر</option>
+          <option value="poetry">الشعر</option>
+          <option value="essays">المقالات الفكرية</option>
+          <option value="quotes">اقتباسات مختارة</option>
+          <option value="novels">الروايات</option>
         </select></label>
       <label>العنوان<input id="f_title" required></label>
       <label>النص / الوصف<textarea id="f_body" rows="4"></textarea></label>
@@ -194,6 +204,9 @@ async function uploadFile(file) {
   return cfg.supabaseUrl + "/storage/v1/object/public/site-files/" + encodeURIComponent(path);
 }
 var typeNames = { device: "جهاز", article: "مقال", literary: "نص أدبي", project: "مشروع", link: "رابط" };
+var categoryNames = { thoughts: "الخواطر", poetry: "الشعر", essays: "المقالات الفكرية", quotes: "اقتباسات مختارة", novels: "الروايات" };
+function syncCategoryField() { $("categoryWrap").hidden = $("f_type").value !== "literary"; }
+$("f_type").addEventListener("change", syncCategoryField);
 var allItems = [], filterType = "";
 function showTab(id) {
   ["itemsTab", "formTab", "textsTab", "commentsTab"].forEach(function (t) { $(t).hidden = t !== id; });
@@ -215,7 +228,7 @@ async function loadItems() {
 function renderItems() {
   var list = filterType ? allItems.filter(function (i) { return i.type === filterType; }) : allItems;
   $("items").innerHTML = list.length ? list.map(function (i) {
-    return '<div class="item"><span><b>' + esc(i.title) + '</b> <small>' + esc(typeNames[i.type] || i.type) + " · " + (i.published ? "منشور" : "غير منشور") + "</small></span>" +
+    return '<div class="item"><span><b>' + esc(i.title) + '</b> <small>' + esc(typeNames[i.type] || i.type) + (i.type === "literary" ? " · " + esc(categoryNames[i.category] || "بدون تصنيف") : "") + " · " + (i.published ? "منشور" : "غير منشور") + "</small></span>" +
       '<span class="acts"><button class="btn alt" data-edit="' + i.id + '">تعديل</button>' +
       '<button class="btn alt" data-toggle="' + i.id + '">' + (i.published ? "إخفاء" : "نشر") + "</button></span></div>";
   }).join("") : "<p>لا توجد عناصر هنا بعد.</p>";
@@ -224,7 +237,7 @@ function renderItems() {
 }
 function editItem(id) {
   var i = allItems.find(function (x) { return String(x.id) === String(id); }); if (!i) return;
-  $("f_id").value = i.id; $("f_type").value = i.type; $("f_title").value = i.title || "";
+  $("f_id").value = i.id; $("f_type").value = i.type; $("f_category").value = i.category || ""; syncCategoryField(); $("f_title").value = i.title || "";
   $("f_body").value = i.body || ""; $("f_url").value = i.url || "";
   $("f_image").value = i.image_url || ""; $("f_file").value = i.file_url || "";
   $("f_sort").value = i.sort || 0; $("f_published").checked = !!i.published;
@@ -244,7 +257,7 @@ async function deleteItem(id) {
     $("msg").textContent = "تم الحذف."; await loadItems();
   } catch (e) { $("msg").textContent = e.message; }
 }
-$("resetBtn").onclick = function () { $("itemForm").reset(); $("f_id").value = ""; $("f_published").checked = true; $("deleteBtn").hidden = true; $("formTitle").textContent = "إضافة عنصر"; };
+$("resetBtn").onclick = function () { $("itemForm").reset(); syncCategoryField(); $("f_id").value = ""; $("f_published").checked = true; $("deleteBtn").hidden = true; $("formTitle").textContent = "إضافة عنصر"; };
 $("deleteBtn").onclick = function () { if ($("f_id").value) deleteItem($("f_id").value).then(function () { $("resetBtn").click(); showTab("itemsTab"); }); };
 $("itemForm").onsubmit = async function (e) {
   e.preventDefault(); $("saveBtn").disabled = true;
@@ -254,18 +267,36 @@ $("itemForm").onsubmit = async function (e) {
       var url = await uploadFile(file);
       if (/^image\//.test(file.type)) $("f_image").value = url; else $("f_file").value = url;
     }
+    if ($("f_type").value === "literary" && !$("f_category").value) {
+      $("msg").textContent = "اختر التصنيف الأدبي أولاً: الخواطر أو الشعر أو المقالات الفكرية أو اقتباسات مختارة أو الروايات.";
+      $("f_category").focus(); return;
+    }
     var row = {
       type: $("f_type").value, title: $("f_title").value.trim(), body: $("f_body").value.trim(),
       url: $("f_url").value.trim() || null, image_url: $("f_image").value.trim() || null,
       file_url: $("f_file").value.trim() || null, sort: Number($("f_sort").value || 0),
       published: $("f_published").checked, updated_at: new Date().toISOString()
     };
-    if ($("f_id").value) {
-      await api("/rest/v1/site_items?id=eq." + encodeURIComponent($("f_id").value), { method: "PATCH", headers: authHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(row) });
-    } else {
-      await api("/rest/v1/site_items", { method: "POST", headers: authHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(row) });
+    if (row.type === "literary") row.category = $("f_category").value;
+    var categoryDropped = false;
+    async function saveRow(r) {
+      if ($("f_id").value) {
+        await api("/rest/v1/site_items?id=eq." + encodeURIComponent($("f_id").value), { method: "PATCH", headers: authHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(r) });
+      } else {
+        await api("/rest/v1/site_items", { method: "POST", headers: authHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(r) });
+      }
     }
-    $("msg").textContent = "تم الحفظ."; $("resetBtn").click(); await loadItems(); showTab("itemsTab");
+    try { await saveRow(row); }
+    catch (err2) {
+      if (row.category && /category/.test(err2.message || "")) {
+        var rowNoCat = Object.assign({}, row); delete rowNoCat.category;
+        await saveRow(rowNoCat); categoryDropped = true;
+      } else throw err2;
+    }
+    $("msg").textContent = categoryDropped
+      ? "تم الحفظ بدون تصنيف: عمود التصنيف غير موجود في قاعدة البيانات بعد. شغّل ملف SQL القصير في Supabase ثم عدّل العنصر واختر تصنيفه واحفظ."
+      : "تم الحفظ" + (row.category ? " في قسم " + categoryNames[row.category] + "." : ".");
+    $("resetBtn").click(); await loadItems(); showTab("itemsTab");
   } catch (err) { $("msg").textContent = err.message; }
   finally { $("saveBtn").disabled = false; }
 };
